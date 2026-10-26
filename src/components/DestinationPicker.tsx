@@ -5,9 +5,10 @@ type DestinationPickerProps = {
   destinations: ItineraryStop[]
   value: DestinationId
   onChange: (id: DestinationId) => void
+  hrefFor?: (id: DestinationId) => string
 }
 
-export function DestinationPicker({ destinations, value, onChange }: DestinationPickerProps) {
+export function DestinationPicker({ destinations, value, onChange, hrefFor }: DestinationPickerProps) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const labelId = useId()
@@ -56,21 +57,31 @@ export function DestinationPicker({ destinations, value, onChange }: Destination
       </button>
       {open ? (
         <ul className="destination-menu" id={listId} role="listbox" aria-labelledby={labelId}>
-          {destinations.map((stop) => (
-            <li key={stop.id}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={stop.id === value}
-                onClick={() => {
-                  onChange(stop.id)
-                  setOpen(false)
-                }}
-              >
-                {stop.name}
-              </button>
-            </li>
-          ))}
+          {destinations.map((stop) => {
+            const itemProps = {
+              role: 'option' as const,
+              'aria-selected': stop.id === value,
+              onClick: () => {
+                onChange(stop.id)
+                setOpen(false)
+              },
+            }
+            const href = hrefFor?.(stop.id)
+
+            return (
+              <li key={stop.id}>
+                {href ? (
+                  <a href={href} {...itemProps}>
+                    {stop.name}
+                  </a>
+                ) : (
+                  <button type="button" {...itemProps}>
+                    {stop.name}
+                  </button>
+                )}
+              </li>
+            )
+          })}
         </ul>
       ) : null}
     </div>

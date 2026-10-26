@@ -56,7 +56,12 @@ export function CountryPage({ country }: { country: Country }) {
         Cards, ATMs and street exchanges will be worse than this.
       </p>
 
-      <DestinationPicker destinations={destinations} value={destinationId} onChange={setDestinationId} />
+      <DestinationPicker
+        destinations={destinations}
+        value={destinationId}
+        onChange={setDestinationId}
+        hrefFor={(id) => `/${country}/${id}`}
+      />
       <PriceGuideList guide={guide} currency={currency} />
     </main>
   )

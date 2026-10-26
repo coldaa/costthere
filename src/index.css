@@ -345,7 +345,7 @@ html[data-country='peru'] .country-switch::before,
   margin: 0;
 }
 
-.destination-menu button {
+.destination-menu :is(button, a) {
   position: relative;
   min-height: 3.25rem;
   width: 100%;
@@ -360,14 +360,16 @@ html[data-country='peru'] .country-switch::before,
   font-size: 1.2rem;
   font-weight: 600;
   font-variation-settings: 'SOFT' 30, 'WONK' 1;
+  color: inherit;
+  text-decoration: none;
 }
 
-.destination-menu button[aria-selected='true'] {
+.destination-menu :is(button, a)[aria-selected='true'] {
   background: var(--primary-container);
   color: var(--on-primary-container);
 }
 
-.destination-menu button[aria-selected='true']::before {
+.destination-menu :is(button, a)[aria-selected='true']::before {
   content: '';
   position: absolute;
   left: 1.15rem;
@@ -380,7 +382,7 @@ html[data-country='peru'] .country-switch::before,
 
 .field-amount:focus-within,
 .destination-trigger:focus-visible,
-.destination-menu button:focus-visible,
+.destination-menu :is(button, a):focus-visible,
 .country-switch a:focus-visible,
 .sources a:focus-visible {
   outline: 3px solid var(--primary);

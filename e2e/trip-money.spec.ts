@@ -28,6 +28,8 @@ test('opens Colombia and converts ten pounds', async ({ page }) => {
   await expect(page.getByText(/Rate from 14 Sept$/)).toBeVisible()
   await page.getByRole('button', { name: /^Price guide/ }).click()
   await page.getByRole('option', { name: 'Palomino' }).click()
+  await expect(page).toHaveURL(/\/colombia\/palomino$/)
+  await expect(page.getByRole('heading', { name: 'Prices in Palomino' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Price guide Palomino' })).toBeVisible()
   await page.getByLabel('Colombian pesos (COP)').fill('20000')
   await expect(page.getByLabel('Pound sterling (GBP)')).toHaveValue('4.79')
@@ -50,6 +52,10 @@ test('Bogotá page converts beside its price guide', async ({ page }) => {
   await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('41,728')
   await page.getByLabel('Pound sterling (GBP)').fill('20')
   await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('83,456')
+  await page.getByRole('button', { name: 'Price guide Bogotá' }).click()
+  await page.getByRole('option', { name: 'Cartagena' }).click()
+  await expect(page).toHaveURL(/\/colombia\/cartagena$/)
+  await expect(page.getByRole('heading', { name: 'Prices in Cartagena' })).toBeVisible()
 })
 
 test('serves Bogotá prices in the HTML without the app shell', async ({ request }) => {
@@ -58,7 +64,7 @@ test('serves Bogotá prices in the HTML without the app shell', async ({ request
   const html = await response.text()
   expect(html).toContain('Casual lunch')
   expect(html).toContain('COP 12,000 to 22,000')
-  expect(html).toContain('https://trip-money.up.railway.app/colombia/bogota')
+  expect(html).toContain('https://costthere.com/colombia/bogota')
   expect(html.toLowerCase()).not.toContain('verified')
   expect(html).not.toContain('id="root"')
 })

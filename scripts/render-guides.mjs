@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-export const DEFAULT_SITE_URL = 'https://trip-money.up.railway.app'
+export const DEFAULT_SITE_URL = 'https://costthere.com'
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
