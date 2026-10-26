@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
+import { destinationsForCountry } from '../features/trip/itinerary'
 import { FALLBACK_RATES } from '../features/rates/fallback-rates'
 import { CountryPage } from './CountryPage'
 
@@ -13,19 +13,49 @@ vi.mock('../hooks/useRates', () => ({
   }),
 }))
 
+function renderCountry(country: 'colombia' | 'peru') {
+  return render(
+    <MemoryRouter>
+      <CountryPage country={country} />
+    </MemoryRouter>,
+  )
+}
+
 describe('CountryPage', () => {
-  it('links each price guide to that city page', async () => {
-    const user = userEvent.setup()
+  it('is a country hub, not a default city guide', () => {
+    renderCountry('colombia')
 
-    render(
-      <MemoryRouter>
-        <CountryPage country="colombia" />
-      </MemoryRouter>,
-    )
+    expect(screen.getByRole('heading', { name: 'CostThere' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Colombia', exact: true })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByLabelText('Colombian pesos (COP)')).toBeVisible()
+    expect(screen.getByText('Colombia uses the Colombian peso (COP).')).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Typical prices' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Select a city' })).toBeVisible()
+    expect(
+      screen.getByText(
+        'A price guide lists typical local prices so you can judge a quote without converting it back to pounds first.',
+      ),
+    ).toBeVisible()
+    expect(screen.queryByRole('button', { name: /^Price guide/ })).not.toBeInTheDocument()
+    expect(screen.queryByText('TransMilenio / SITP')).not.toBeInTheDocument()
+    expect(screen.queryByText('Metro')).not.toBeInTheDocument()
+  })
 
-    await user.click(screen.getByRole('button', { name: /^Price guide/ }))
+  it('links every catalogue city so the hub can be crawled', () => {
+    renderCountry('colombia')
 
-    expect(screen.getByRole('option', { name: 'Bogotá' })).toHaveAttribute('href', '/colombia/bogota')
-    expect(screen.getByRole('option', { name: 'Palomino' })).toHaveAttribute('href', '/colombia/palomino')
+    for (const stop of destinationsForCountry('colombia')) {
+      expect(screen.getByRole('link', { name: stop.name })).toHaveAttribute('href', `/colombia/${stop.id}`)
+    }
+  })
+
+  it('states Peru’s currency and links its places', () => {
+    renderCountry('peru')
+
+    expect(screen.getByText('Peru uses the Peruvian sol (PEN).')).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Peru', exact: true })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Lima' })).toHaveAttribute('href', '/peru/lima')
+    expect(screen.getByRole('link', { name: 'Salkantay Trek' })).toHaveAttribute('href', '/peru/salkantay')
+    expect(screen.queryByText('Metropolitano')).not.toBeInTheDocument()
   })
 })

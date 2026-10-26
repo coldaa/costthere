@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { destinationsForCountry, type DestinationId } from '../../features/trip/itinerary'
-import { CITY_ITEM_IDS, getGuide, TREK_ITEM_IDS } from './index'
+import { CITY_ITEM_IDS, countryAverages, getGuide, TREK_ITEM_IDS } from './index'
 
 const CITY_DESTINATIONS: DestinationId[] = [
   'bogota',
@@ -45,6 +45,23 @@ describe('price guides', () => {
         expect(item.context.length).toBeGreaterThan(12)
       }
     }
+  })
+
+  it('averages shared city prices for a country and ignores treks', () => {
+    const coffee = countryAverages('colombia').find((item) => item.id === 'coffee')
+    const cities = destinationsForCountry('colombia').map((stop) => getGuide(stop.id))
+    const lows = cities.map((guide) => guide.items.find((item) => item.id === 'coffee')!.low)
+    const highs = cities.map((guide) => guide.items.find((item) => item.id === 'coffee')!.high)
+    const mean = (values: number[]) => Math.round(values.reduce((sum, value) => sum + value, 0) / values.length)
+
+    expect(coffee).toEqual({
+      id: 'coffee',
+      label: 'Coffee',
+      low: mean(lows),
+      high: mean(highs),
+    })
+    expect(countryAverages('colombia').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
+    expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
   })
 
   it('gives trek and canyon guides the trail extras basket', () => {

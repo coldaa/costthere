@@ -1,36 +1,31 @@
-import { useLayoutEffect, useState } from 'react'
-import { getGuide } from '../data/price-guides'
+import { useLayoutEffect } from 'react'
+import { countryAverages } from '../data/price-guides'
 import { Converter } from '../components/Converter'
 import { CountrySwitch } from '../components/CountrySwitch'
-import { DestinationPicker } from '../components/DestinationPicker'
 import { FreshnessBanner } from '../components/FreshnessBanner'
-import { PriceGuideList } from '../components/PriceGuideList'
+import { formatLocal, type LocalCurrency } from '../features/converter/conversion'
+import { destinationsForCountry, type Country } from '../features/trip/itinerary'
 import { useRates } from '../hooks/useRates'
-import {
-  destinationForDate,
-  destinationsForCountry,
-  todayInTripTz,
-  type Country,
-  type DestinationId,
-} from '../features/trip/itinerary'
 
-function defaultDestination(country: Country, date: string): DestinationId {
-  const todayStop = destinationForDate(date)
-  if (todayStop.country === country) return todayStop.id
+function formatRange(low: number, high: number, currency: LocalCurrency): string {
+  if (low === high) return formatLocal(low, currency)
+  const highText = formatLocal(high, currency)
+  const prefix = currency === 'COP' ? 'COP ' : 'S/ '
+  return `${formatLocal(low, currency)} to ${highText.replace(prefix, '')}`
+}
 
-  const stops = destinationsForCountry(country)
-  const last = stops[stops.length - 1]
-  return date > last.end ? last.id : stops[0].id
+function currencyCopy(country: Country): string {
+  return country === 'colombia'
+    ? 'Colombia uses the Colombian peso (COP).'
+    : 'Peru uses the Peruvian sol (PEN).'
 }
 
 export function CountryPage({ country }: { country: Country }) {
-  const date = todayInTripTz()
   const destinations = destinationsForCountry(country)
-  const [destinationId, setDestinationId] = useState<DestinationId>(() => defaultDestination(country, date))
   const rates = useRates()
   const currency = country === 'colombia' ? 'COP' : 'PEN'
   const rate = country === 'colombia' ? rates.snapshot?.cop ?? null : rates.snapshot?.pen ?? null
-  const guide = getGuide(destinationId)
+  const averages = countryAverages(country)
 
   useLayoutEffect(() => {
     document.documentElement.dataset.country = country
@@ -38,14 +33,10 @@ export function CountryPage({ country }: { country: Country }) {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme)
   }, [country])
 
-  useLayoutEffect(() => {
-    setDestinationId(defaultDestination(country, todayInTripTz()))
-  }, [country])
-
   return (
     <main className="app-shell" data-country={country}>
       <header className="masthead">
-        <h1 className="wordmark">Currency Converter</h1>
+        <h1 className="wordmark">CostThere</h1>
         <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       </header>
 
@@ -56,13 +47,39 @@ export function CountryPage({ country }: { country: Country }) {
         Cards, ATMs and street exchanges will be worse than this.
       </p>
 
-      <DestinationPicker
-        destinations={destinations}
-        value={destinationId}
-        onChange={setDestinationId}
-        hrefFor={(id) => `/${country}/${id}`}
-      />
-      <PriceGuideList guide={guide} currency={currency} />
+      <section className="country-hub">
+        <p className="hub-currency">{currencyCopy(country)}</p>
+
+        <h2>Typical prices</h2>
+        <ol className="guide-list">
+          {averages.map((item) => (
+            <li key={item.id}>
+              <div className="guide-row">
+                <span>{item.label}</span>
+                <strong>{formatRange(item.low, item.high, currency)}</strong>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="guide-note">
+          Averages across the city guides. Typical ranges, not live.
+        </p>
+
+        <h2>Select a city</h2>
+        <p className="guide-note">
+          A price guide lists typical local prices so you can judge a quote
+          without converting it back to pounds first.
+        </p>
+        <nav aria-label="City price guides">
+          <ul className="city-guides">
+            {destinations.map((stop) => (
+              <li key={stop.id}>
+                <a href={`/${country}/${stop.id}`}>{stop.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </section>
     </main>
   )
 }

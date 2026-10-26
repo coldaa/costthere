@@ -176,7 +176,7 @@ export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetH
   const canonical = placeCanonical(place, siteUrl)
   const heading = placeHeading(place)
   const lede = placeLede(place, country)
-  const title = `${heading}, ${country.name} (${country.currency}) | Trip Money`
+  const title = `${heading}, ${country.name} (${country.currency}) | CostThere`
   const checked = reviewLabel(place.reviewDate)
   const placeType = place.kind === 'trek' ? 'TouristAttraction' : 'City'
 
@@ -253,7 +253,7 @@ ${siblingLinks}
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trip Money', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 1, name: 'CostThere', item: `${siteUrl}/` },
       { '@type': 'ListItem', position: 2, name: country.name, item: `${siteUrl}/${country.slug}` },
       { '@type': 'ListItem', position: 3, name: place.name, item: canonical },
     ],
@@ -281,7 +281,7 @@ ${siblingLinks}
   <body>
     <main class="app-shell">
       <header class="masthead">
-        <p class="wordmark"><a href="/${escapeHtml(country.slug)}">Trip Money</a></p>
+        <p class="wordmark"><a href="/${escapeHtml(country.slug)}">CostThere</a></p>
       </header>
       <h1 class="place-title">${escapeHtml(heading)}</h1>
       <p class="guide-note">${escapeHtml(lede)}</p>

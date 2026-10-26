@@ -37,6 +37,11 @@ describe('city page renderer', () => {
     })
 
     expect(html).toContain('Casual lunch')
+    expect(html).toContain('>CostThere</a>')
+    expect(html).toContain('| CostThere')
+    expect(html).not.toContain('>Trip Money</a>')
+    expect(html).not.toContain('| Trip Money')
+    expect(html).not.toContain('Currency Converter')
     expect(html).toContain('COP 12,000 to 22,000')
     expect(html).toContain('href="https://trip-money.up.railway.app/colombia/bogota"')
     expect(html).toContain('https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/')
