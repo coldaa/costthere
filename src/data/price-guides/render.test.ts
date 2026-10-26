@@ -50,6 +50,8 @@ describe('city page renderer', () => {
     expect(html).toContain('id="converter-root"')
     expect(html).toContain('data-currency="COP"')
     expect(html).toContain('src="/assets/place.js"')
+    expect(html).toContain('https://static.cloudflareinsights.com/beacon.min.js')
+    expect(html).toContain('98b8445304d143d4847d072365423f3a')
   })
 
   it('lists each place once in the sitemap, with no currency variant', () => {

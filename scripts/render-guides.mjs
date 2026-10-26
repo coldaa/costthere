@@ -297,6 +297,7 @@ ${sources}
       </section>
 ${siblingNav}
     </main>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "98b8445304d143d4847d072365423f3a"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>
 `
