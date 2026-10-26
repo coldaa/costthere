@@ -58,6 +58,21 @@ test('Bogotá page converts beside its price guide', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Prices in Cartagena' })).toBeVisible()
 })
 
+test('robots.txt and sitemap.xml stay files after the service worker is ready', async ({ page }) => {
+  await page.goto('/colombia')
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+
+  await page.goto('/robots.txt')
+  await expect(page).toHaveURL(/\/robots\.txt$/)
+  await expect(page.locator('body')).toContainText('Sitemap: https://costthere.com/sitemap.xml')
+
+  await page.goto('/sitemap.xml')
+  await expect(page).toHaveURL(/\/sitemap\.xml$/)
+  await expect(page.locator('body')).toContainText('https://costthere.com/colombia/bogota')
+})
+
 test('serves Bogotá prices in the HTML without the app shell', async ({ request }) => {
   const response = await request.get('/colombia/bogota')
   expect(response.ok()).toBeTruthy()
