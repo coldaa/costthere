@@ -163,7 +163,16 @@ function jsonLdScript(data) {
   return `<script type="application/ld+json">${json}</script>`
 }
 
-export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetHref }) {
+export function converterTagsFromPlaceHtml(html) {
+  const scripts = [...html.matchAll(/<script type="module"[^>]*src="[^"]+"[^>]*><\/script>/g)].map(
+    (match) => match[0],
+  )
+  const preloads = [...html.matchAll(/<link rel="modulepreload"[^>]*>/g)].map((match) => match[0])
+  if (scripts.length === 0) throw new Error('Built place.html has no converter script')
+  return [...preloads, ...scripts].join('\n    ')
+}
+
+export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetHref, converterTags }) {
   const canonical = placeCanonical(place, siteUrl)
   const heading = placeHeading(place)
   const lede = placeLede(place, country)
@@ -251,7 +260,7 @@ ${siblingLinks}
   }
 
   return `<!doctype html>
-<html lang="en-GB" data-country="${escapeHtml(country.slug)}">
+<html lang="en-GB" data-country="${escapeHtml(country.slug)}" data-currency="${escapeHtml(country.currency)}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -265,6 +274,7 @@ ${siblingLinks}
     <meta property="og:locale" content="en_GB" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="stylesheet" href="${escapeHtml(stylesheetHref)}" />
+    ${converterTags}
     ${jsonLdScript(pageLd)}
     ${jsonLdScript(breadcrumbLd)}
   </head>
@@ -275,6 +285,7 @@ ${siblingLinks}
       </header>
       <h1 class="place-title">${escapeHtml(heading)}</h1>
       <p class="guide-note">${escapeHtml(lede)}</p>
+      <div id="converter-root" data-currency="${escapeHtml(country.currency)}"></div>
       <section class="guide" aria-label="${escapeHtml(place.name)} price guide">
         <ol class="guide-list">
 ${items}
@@ -285,7 +296,6 @@ ${sources}
         </ul>
       </section>
 ${siblingNav}
-      <p class="guide-note"><a href="/${escapeHtml(country.slug)}">Open the ${escapeHtml(country.name)} converter</a></p>
     </main>
   </body>
 </html>
@@ -325,6 +335,7 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
   const dist = path.join(root, 'dist')
   const indexHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
   const stylesheetHref = stylesheetHrefFromIndex(indexHtml)
+  const converterTags = converterTagsFromPlaceHtml(fs.readFileSync(path.join(dist, 'place.html'), 'utf8'))
   const origin = siteUrl.replace(/\/$/, '')
   const countries = new Map(catalogue.countries.map((country) => [country.slug, country]))
 
@@ -333,7 +344,7 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
     const siblings = catalogue.places
       .filter((other) => other.countrySlug === place.countrySlug && other.slug !== place.slug)
       .sort((a, b) => a.name.localeCompare(b.name, 'en'))
-    const html = renderPlacePage({ place, country, siblings, siteUrl: origin, stylesheetHref })
+    const html = renderPlacePage({ place, country, siblings, siteUrl: origin, stylesheetHref, converterTags })
     const dir = path.join(dist, place.countrySlug, place.slug)
     fs.mkdirSync(dir, { recursive: true })
     fs.writeFileSync(path.join(dir, 'index.html'), html)

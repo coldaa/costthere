@@ -1,8 +1,20 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
+const root = path.dirname(fileURLToPath(import.meta.url))
+
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(root, 'index.html'),
+        place: path.resolve(root, 'place.html'),
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({

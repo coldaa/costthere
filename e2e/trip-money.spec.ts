@@ -43,6 +43,15 @@ test('can switch to Peru and back', async ({ page }) => {
   await expect(page).toHaveURL(/\/colombia$/)
 })
 
+test('Bogotá page converts beside its price guide', async ({ page }) => {
+  await page.goto('/colombia/bogota')
+  await expect(page.getByRole('heading', { name: 'Prices in Bogotá' })).toBeVisible()
+  await expect(page.getByText('COP 12,000 to 22,000', { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('41,728')
+  await page.getByLabel('Pound sterling (GBP)').fill('20')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('83,456')
+})
+
 test('serves Bogotá prices in the HTML without the app shell', async ({ request }) => {
   const response = await request.get('/colombia/bogota')
   expect(response.ok()).toBeTruthy()

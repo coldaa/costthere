@@ -33,6 +33,7 @@ describe('city page renderer', () => {
       siblings,
       siteUrl: 'https://trip-money.up.railway.app',
       stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
     })
 
     expect(html).toContain('Casual lunch')
@@ -43,9 +44,12 @@ describe('city page renderer', () => {
     expect(html).toContain('"lowPrice":12000')
     expect(html).toContain('Sources checked September 2026')
     expect(html.toLowerCase()).not.toContain('verified')
-    expect(html).not.toContain('currency=')
+    expect(html).not.toContain('?currency')
     expect(html).not.toContain('id="root"')
     expect(html).toContain('href="/colombia/cartagena"')
+    expect(html).toContain('id="converter-root"')
+    expect(html).toContain('data-currency="COP"')
+    expect(html).toContain('src="/assets/place.js"')
   })
 
   it('lists each place once in the sitemap, with no currency variant', () => {
