@@ -27,13 +27,21 @@ Which average (one figure for the country, or a typical price per city) is still
 
 Not part of the Colombia trip. Trip URLs stay `noindex` and off the sitemap. More useful once the hub links the city pages.
 
-- [ ] Add the site to Google Search Console and submit the sitemap of catalogue pages.
+- [x] Add the site to Google Search Console and submit the sitemap of catalogue pages.
 
-## Umami analytics
+## Posthog analytics
 
 Not part of the Colombia trip. What to measure is still open.
 
-- [ ] Add Umami analytics.
+- [ ] Add Posthog analytics.
+
+
+
+## Agentic price guide creation
+
+Agents that autonomously: Determine next best price guide to make, research prices, verify them, auto-publish the page to site and add to sitemap if confident that prices are accurate or flag them for me to review if not confident. This way we can grow the site traffic cheaply and sustainably. 
+
+In cases where we cant find reputable price sources, we can explore: Using voice AI to call local restaurants/shops/etc. to ask them about their prices, potentially in return for a backlink. We could also look at using inflation figures or Big Mac Index, e.g. if a reputable price is found from a few years ago, get that and apply the growth in Big Mac prices over the period since the old price was published.
 
 ## Paid trip
 
