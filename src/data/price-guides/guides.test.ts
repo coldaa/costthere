@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest'
+import { destinationsForCountry, type DestinationId } from '../../features/trip/itinerary'
+import { CITY_ITEM_IDS, getGuide, TREK_ITEM_IDS } from './index'
+
+const CITY_DESTINATIONS: DestinationId[] = [
+  'bogota',
+  'palomino',
+  'cartagena',
+  'salento',
+  'medellin',
+  'cusco',
+  'arequipa',
+  'huacachina',
+  'lima',
+]
+
+const TREK_DESTINATIONS: DestinationId[] = ['salkantay', 'colca']
+
+describe('price guides', () => {
+  it('covers every itinerary destination', () => {
+    const expected = [
+      ...destinationsForCountry('colombia'),
+      ...destinationsForCountry('peru'),
+    ].map((stop) => stop.id)
+
+    expect(expected.map((id) => getGuide(id).destinationId)).toEqual(expected)
+  })
+
+  it('gives city guides the travel basket with ranges and context', () => {
+    for (const id of CITY_DESTINATIONS) {
+      const guide = getGuide(id)
+      const itemIds = guide.items.map((item) => item.id)
+      expect(itemIds).toEqual(expect.arrayContaining([...CITY_ITEM_IDS]))
+      expect(guide.reviewDate).toBe('2026-09')
+      expect(guide.sources.length).toBeGreaterThan(0)
+
+      for (const source of guide.sources) {
+        expect(source.title.length).toBeGreaterThan(3)
+        expect(source.url).toMatch(/^https:\/\//)
+      }
+
+      for (const item of guide.items) {
+        expect(item.high).toBeGreaterThanOrEqual(item.low)
+        expect(item.low).toBeGreaterThan(0)
+        expect(item.context.length).toBeGreaterThan(12)
+      }
+    }
+  })
+
+  it('gives trek and canyon guides the trail extras basket', () => {
+    for (const id of TREK_DESTINATIONS) {
+      const guide = getGuide(id)
+      const itemIds = guide.items.map((item) => item.id)
+      expect(itemIds).toEqual(expect.arrayContaining([...TREK_ITEM_IDS]))
+      expect(guide.sources.length).toBeGreaterThan(0)
+    }
+  })
+})

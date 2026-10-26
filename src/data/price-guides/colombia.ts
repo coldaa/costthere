@@ -1,0 +1,337 @@
+import type { PriceGuide } from './types'
+
+export const COLOMBIA_GUIDES: PriceGuide[] = [
+  {
+    destinationId: 'bogota',
+    reviewDate: '2026-09',
+    items: [
+      {
+        id: 'coffee',
+        label: 'Coffee',
+        low: 2000,
+        high: 15000,
+        context: 'Street tinto is COP 1,000–2,000. A café latte or specialty coffee is COP 7,000–18,000.',
+      },
+      {
+        id: 'lunch',
+        label: 'Casual lunch',
+        low: 12000,
+        high: 22000,
+        context: 'Menú del día (soup, main, drink, sometimes pudding) is the fair local benchmark.',
+      },
+      {
+        id: 'beer',
+        label: 'Local beer',
+        low: 4000,
+        high: 15000,
+        context: 'Tienda bottles sit around COP 3,000–5,000. Neighbourhood bars COP 8,000–15,000.',
+      },
+      {
+        id: 'water',
+        label: 'Bottled water',
+        low: 2000,
+        high: 4000,
+        context: 'A 600 ml–1.5 L bottle from a shop, not a hotel minibar.',
+      },
+      {
+        id: 'taxi',
+        label: 'Short taxi / app ride',
+        low: 10000,
+        high: 35000,
+        context: 'Typical in-city Uber or InDrive. Traffic can push the top end in peak hours.',
+      },
+      {
+        id: 'transit',
+        label: 'TransMilenio / SITP',
+        low: 3100,
+        high: 3550,
+        context: 'Single ride on the bus rapid-transit or city bus network.',
+      },
+      {
+        id: 'dinner',
+        label: 'Typical dinner',
+        low: 25000,
+        high: 80000,
+        context: 'Local neighbourhood restaurants at the low end; Chapinero or Usaquén sit-down closer to COP 50,000–80,000.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Cost of living in Bogotá 2026, Ruta Colombia',
+        url: 'https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/',
+      },
+      {
+        title: 'Numbeo Bogotá prices, September 2026',
+        url: 'https://www.numbeo.com/cost-of-living/in/Bogota',
+      },
+      {
+        title: 'Colombia Magico cost of living, June 2026',
+        url: 'https://colombiamagico.com/living/cost-of-living',
+      },
+    ],
+  },
+  {
+    destinationId: 'palomino',
+    reviewDate: '2026-09',
+    items: [
+      {
+        id: 'coffee',
+        label: 'Coffee',
+        low: 3000,
+        high: 12000,
+        context: 'Simple tinto or guesthouse coffee at the low end; beach-strip cafés charge tourist prices.',
+      },
+      {
+        id: 'lunch',
+        label: 'Casual lunch',
+        low: 12000,
+        high: 18000,
+        context: 'Almuerzo del día a short walk off the backpacker strip: rice, fish or chicken, patacones.',
+      },
+      {
+        id: 'beer',
+        label: 'Local beer',
+        low: 5000,
+        high: 12000,
+        context: 'Shop bottles stay cheap. Beach bars add a tourist premium.',
+      },
+      {
+        id: 'water',
+        label: 'Water / coconut',
+        low: 2000,
+        high: 5000,
+        context: 'Shop water or coconut water on the beach. Fresh juice is usually COP 3,000–5,000.',
+      },
+      {
+        id: 'taxi',
+        label: 'Mototaxi in town',
+        low: 3000,
+        high: 8000,
+        context: 'Short hops along the beach track. Palomino is walkable if you are not laden.',
+      },
+      {
+        id: 'transit',
+        label: 'Shared taxi to Santa Marta',
+        low: 10000,
+        high: 18000,
+        context: 'Carro de línea or minibus, about 75–90 minutes. This is the useful regional fare, not a city metro.',
+      },
+      {
+        id: 'dinner',
+        label: 'Typical dinner',
+        low: 18000,
+        high: 45000,
+        context: 'Walk ten minutes from the main strip and prices drop. Beachfront spots overcharge.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Palomino Colombia guide, Colombia Move',
+        url: 'https://colombiamove.com/blog/palomino-colombia-guide/',
+      },
+      {
+        title: 'Colombia Magico cost of living, June 2026',
+        url: 'https://colombiamagico.com/living/cost-of-living',
+      },
+    ],
+  },
+  {
+    destinationId: 'cartagena',
+    reviewDate: '2026-09',
+    items: [
+      {
+        id: 'coffee',
+        label: 'Coffee',
+        low: 6000,
+        high: 16000,
+        context: 'Cappuccino in the tourist core. A tinto outside the walls is far cheaper.',
+      },
+      {
+        id: 'lunch',
+        label: 'Casual lunch',
+        low: 15000,
+        high: 30000,
+        context: 'Inexpensive local meal. Inside the walled city, expect the top of this range or more.',
+      },
+      {
+        id: 'beer',
+        label: 'Local beer',
+        low: 5000,
+        high: 15000,
+        context: 'Draft or bottle in a normal bar. Beach clubs and Café del Mar cocktails are a different budget.',
+      },
+      {
+        id: 'water',
+        label: 'Bottled water',
+        low: 2000,
+        high: 6000,
+        context: 'Shop price at the low end; tourist cafés often triple it.',
+      },
+      {
+        id: 'taxi',
+        label: 'Short taxi',
+        low: 15000,
+        high: 30000,
+        context: 'Official taxi starts around COP 15,000. Use an app from the hotel rather than hailing on the street.',
+      },
+      {
+        id: 'transit',
+        label: 'City bus',
+        low: 3900,
+        high: 4000,
+        context: 'Official 2026 urban bus, buseta and microbus fares set by the city.',
+      },
+      {
+        id: 'dinner',
+        label: 'Typical dinner',
+        low: 35000,
+        high: 100000,
+        context: 'Getsemaní local spots at the low end. Centro Histórico restaurants routinely charge COP 50,000–100,000+.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Numbeo Cartagena prices, August 2026',
+        url: 'https://www.numbeo.com/cost-of-living/in/Cartagena',
+      },
+      {
+        title: 'Cartagena official bus fares, January 2026',
+        url: 'https://www.cartagena.gov.co/noticias/estas-son-nuevas-tarifas-transporte-publico-colectivo-cartagena',
+      },
+      {
+        title: 'Colombia travel costs 2026, My Trip to Colombia',
+        url: 'https://mytriptocolombia.com/budget-travel-cost-colombia/',
+      },
+    ],
+  },
+  {
+    destinationId: 'salento',
+    reviewDate: '2026-09',
+    items: [
+      {
+        id: 'coffee',
+        label: 'Coffee',
+        low: 3000,
+        high: 12000,
+        context: 'Plaza cups are modest. Finca tastings are a separate spend, often around COP 25,000 for a tour.',
+      },
+      {
+        id: 'lunch',
+        label: 'Casual lunch',
+        low: 10000,
+        high: 15000,
+        context: 'Set lunch around the plaza: soup, main, juice, pudding. Best-value meal of the day.',
+      },
+      {
+        id: 'beer',
+        label: 'Local beer',
+        low: 4000,
+        high: 10000,
+        context: 'Shop or plaza bar. Cards are unreliable; carry cash.',
+      },
+      {
+        id: 'water',
+        label: 'Bottled water',
+        low: 2000,
+        high: 4000,
+        context: 'Stock up; ATMs in town often run dry at weekends.',
+      },
+      {
+        id: 'taxi',
+        label: 'Willys jeep',
+        low: 4000,
+        high: 8000,
+        context: 'Shared jeep from the plaza to Cocora or Filandia, per person. Private jeeps cost much more.',
+      },
+      {
+        id: 'transit',
+        label: 'Local jeep / bus',
+        low: 4000,
+        high: 8000,
+        context: 'Same Willys network is the public transport. No metro here.',
+      },
+      {
+        id: 'dinner',
+        label: 'Typical dinner',
+        low: 18000,
+        high: 40000,
+        context: 'Trucha restaurants are the treat. Plaza set-dinner spots sit lower.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Salento guide 2026, Roammate',
+        url: 'https://roammate.com/guides/salento/',
+      },
+      {
+        title: 'Colombia Magico cost of living, June 2026',
+        url: 'https://colombiamagico.com/living/cost-of-living',
+      },
+    ],
+  },
+  {
+    destinationId: 'medellin',
+    reviewDate: '2026-09',
+    items: [
+      {
+        id: 'coffee',
+        label: 'Coffee',
+        low: 2000,
+        high: 15000,
+        context: 'Tinto is cheap. Specialty café drinks in Laureles or El Poblado land at COP 8,000–15,000.',
+      },
+      {
+        id: 'lunch',
+        label: 'Casual lunch',
+        low: 12000,
+        high: 18000,
+        context: 'Menú del día in local restaurants. El Poblado tourist menus sit higher.',
+      },
+      {
+        id: 'beer',
+        label: 'Local beer',
+        low: 4000,
+        high: 15000,
+        context: 'Tienda bottles COP 3,000–5,000. Provenza and Parque Lleras bars COP 8,000–15,000.',
+      },
+      {
+        id: 'water',
+        label: 'Bottled water',
+        low: 2000,
+        high: 4000,
+        context: 'Shop bottle. Malls and nightlife streets add a mark-up.',
+      },
+      {
+        id: 'taxi',
+        label: 'Short taxi / app ride',
+        low: 8000,
+        high: 18000,
+        context: 'Typical 15-minute InDrive or Uber across the valley floor.',
+      },
+      {
+        id: 'transit',
+        label: 'Metro',
+        low: 3800,
+        high: 3900,
+        context: 'Single Metro ride, around COP 3,820. Cable cars use the same system.',
+      },
+      {
+        id: 'dinner',
+        label: 'Typical dinner',
+        low: 25000,
+        high: 70000,
+        context: 'Local neighbourhood meals at the low end; Poblado sit-down closer to COP 45,000–70,000.',
+      },
+    ],
+    sources: [
+      {
+        title: 'Colombia Magico cost of living, June 2026',
+        url: 'https://colombiamagico.com/living/cost-of-living',
+      },
+      {
+        title: 'Colombia travel costs 2026, My Trip to Colombia',
+        url: 'https://mytriptocolombia.com/budget-travel-cost-colombia/',
+      },
+    ],
+  },
+]
