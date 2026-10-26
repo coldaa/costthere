@@ -1,0 +1,67 @@
+{
+  "slug": "palomino",
+  "name": "Palomino",
+  "kind": "city",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 3000,
+      "high": 12000,
+      "context": "Simple tinto or guesthouse coffee at the low end; beach-strip cafés charge tourist prices."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 12000,
+      "high": 18000,
+      "context": "Almuerzo del día a short walk off the backpacker strip: rice, fish or chicken, patacones."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 5000,
+      "high": 12000,
+      "context": "Shop bottles stay cheap. Beach bars add a tourist premium."
+    },
+    {
+      "id": "water",
+      "label": "Water / coconut",
+      "low": 2000,
+      "high": 5000,
+      "context": "Shop water or coconut water on the beach. Fresh juice is usually COP 3,000–5,000."
+    },
+    {
+      "id": "taxi",
+      "label": "Mototaxi in town",
+      "low": 3000,
+      "high": 8000,
+      "context": "Short hops along the beach track. Palomino is walkable if you are not laden."
+    },
+    {
+      "id": "transit",
+      "label": "Shared taxi to Santa Marta",
+      "low": 10000,
+      "high": 18000,
+      "context": "Carro de línea or minibus, about 75–90 minutes. This is the useful regional fare, not a city metro."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 18000,
+      "high": 45000,
+      "context": "Walk ten minutes from the main strip and prices drop. Beachfront spots overcharge."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Palomino Colombia guide, Colombia Move",
+      "url": "https://colombiamove.com/blog/palomino-colombia-guide/"
+    },
+    {
+      "title": "Colombia Magico cost of living, June 2026",
+      "url": "https://colombiamagico.com/living/cost-of-living"
+    }
+  ]
+}

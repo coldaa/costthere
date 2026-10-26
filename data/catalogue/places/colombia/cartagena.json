@@ -1,0 +1,71 @@
+{
+  "slug": "cartagena",
+  "name": "Cartagena",
+  "kind": "city",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 6000,
+      "high": 16000,
+      "context": "Cappuccino in the tourist core. A tinto outside the walls is far cheaper."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 15000,
+      "high": 30000,
+      "context": "Inexpensive local meal. Inside the walled city, expect the top of this range or more."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 5000,
+      "high": 15000,
+      "context": "Draft or bottle in a normal bar. Beach clubs and Café del Mar cocktails are a different budget."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 2000,
+      "high": 6000,
+      "context": "Shop price at the low end; tourist cafés often triple it."
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi",
+      "low": 15000,
+      "high": 30000,
+      "context": "Official taxi starts around COP 15,000. Use an app from the hotel rather than hailing on the street."
+    },
+    {
+      "id": "transit",
+      "label": "City bus",
+      "low": 3900,
+      "high": 4000,
+      "context": "Official 2026 urban bus, buseta and microbus fares set by the city."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 35000,
+      "high": 100000,
+      "context": "Getsemaní local spots at the low end. Centro Histórico restaurants routinely charge COP 50,000–100,000+."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Numbeo Cartagena prices, August 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Cartagena"
+    },
+    {
+      "title": "Cartagena official bus fares, January 2026",
+      "url": "https://www.cartagena.gov.co/noticias/estas-son-nuevas-tarifas-transporte-publico-colectivo-cartagena"
+    },
+    {
+      "title": "Colombia travel costs 2026, My Trip to Colombia",
+      "url": "https://mytriptocolombia.com/budget-travel-cost-colombia/"
+    }
+  ]
+}

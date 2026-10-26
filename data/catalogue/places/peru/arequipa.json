@@ -1,0 +1,67 @@
+{
+  "slug": "arequipa",
+  "name": "Arequipa",
+  "kind": "city",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 6,
+      "high": 12,
+      "context": "Cappuccino around S/8–9 in ordinary cafés. Plaza tourist spots add a little."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 10,
+      "high": 18,
+      "context": "Set lunch is the local benchmark. Historic picanterías are S/25–50 and worth it."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 6,
+      "high": 12,
+      "context": "Draft around S/7. Tourist rooftops sit higher."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 1.5,
+      "high": 3,
+      "context": "Shop price for a small or 1.5 L bottle."
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi",
+      "low": 7,
+      "high": 15,
+      "context": "In-city hops. Yanahuara picanterías are about ten minutes from the centre."
+    },
+    {
+      "id": "transit",
+      "label": "Combi",
+      "low": 1,
+      "high": 2,
+      "context": "Local bus or combi. The city is compact enough to walk much of the centre."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 20,
+      "high": 50,
+      "context": "Local restaurants S/20–35. Tourist mains S/35–65."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arequipa travel budget 2026, Turismo Liberty",
+      "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+    },
+    {
+      "title": "Numbeo Arequipa prices, September 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Arequipa-Peru"
+    }
+  ]
+}

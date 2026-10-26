@@ -1,0 +1,67 @@
+{
+  "slug": "cusco",
+  "name": "Cusco",
+  "kind": "city",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 8,
+      "high": 18,
+      "context": "Plaza-facing cafés sit at the top. Side-street cups are closer to S/8–12."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 12,
+      "high": 30,
+      "context": "Menú del día away from the plaza. Tourist restaurants jump to S/35–50."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 8,
+      "high": 18,
+      "context": "Shop bottles at the low end; historic-centre bars toward S/15–18."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 2,
+      "high": 4,
+      "context": "1.5 L from a shop. Buy extras here before the trek."
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi",
+      "low": 8,
+      "high": 18,
+      "context": "In-city hops are often a flat S/10–15. Airport to centre is more like S/30–40."
+    },
+    {
+      "id": "transit",
+      "label": "Combi / colectivo",
+      "low": 1,
+      "high": 3,
+      "context": "Local minibus rides inside the city. Sacred Valley vans are a separate fare."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 25,
+      "high": 65,
+      "context": "Local restaurants S/25–40. Mid-range tourist mains around S/35–65."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Peru travel costs 2026, The Peru Guides",
+      "url": "https://www.theperuguides.com/practical/peru-travel-costs/"
+    },
+    {
+      "title": "How to Peru city price comparison, 2026",
+      "url": "https://howtoperu.com/answers/how-does-the-cost-of-travel-in-peru-compare-to-other-popular-countries/"
+    }
+  ]
+}

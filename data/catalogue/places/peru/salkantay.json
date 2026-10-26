@@ -1,0 +1,67 @@
+{
+  "slug": "salkantay",
+  "name": "Salkantay Trek",
+  "kind": "trek",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "meal",
+      "label": "Trail or Aguas Calientes meal",
+      "low": 10,
+      "high": 40,
+      "context": "Meals on an organised trek are usually included. Independent lunches in Aguas Calientes start around S/10 and climb fast."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water on trail",
+      "low": 5,
+      "high": 10,
+      "context": "Much dearer than Cusco. Fill bottles in town before departure if your operator allows it."
+    },
+    {
+      "id": "snack",
+      "label": "Snacks / coca sweets",
+      "low": 5,
+      "high": 15,
+      "context": "Chocolate, biscuits and coca sweets from a Cusco shop, not from a high-pass stall."
+    },
+    {
+      "id": "tip",
+      "label": "Tips for the crew",
+      "low": 150,
+      "high": 230,
+      "context": "Common pooled tip is about US$40–60 in total, not per day. Check what your operator suggests."
+    },
+    {
+      "id": "extra",
+      "label": "Horse for a tough section",
+      "low": 80,
+      "high": 80,
+      "context": "Emergency horse hire is often quoted around S/80. Confirm with the guide before you need it."
+    },
+    {
+      "id": "entrance",
+      "label": "Machu Picchu entrance",
+      "low": 152,
+      "high": 163,
+      "context": "Foreign adult ticket is S/152, plus an 11-sol conservation surcharge in 2026. Circuits with Huayna Picchu cost more."
+    },
+    {
+      "id": "rental",
+      "label": "Sleeping bag and poles",
+      "low": 90,
+      "high": 130,
+      "context": "Typical combined rental is about US$25–35 if your package does not include them."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Salkantay trek price guide 2026, Ali Peru Treks",
+      "url": "https://aliperutreks.com/salkantay-trek-price-2026-2027/"
+    },
+    {
+      "title": "Peru trip cost 2026, Journey Machu Picchu",
+      "url": "https://www.journeymachupicchu.com/peru-trip-cost/"
+    }
+  ]
+}

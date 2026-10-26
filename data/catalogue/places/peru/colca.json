@@ -1,0 +1,60 @@
+{
+  "slug": "colca",
+  "name": "Colca Canyon",
+  "kind": "trek",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "meal",
+      "label": "Canyon meal",
+      "low": 15,
+      "high": 35,
+      "context": "Organised tours often include meals. Independent lunches in Chivay or Cabanaconde sit in this band."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 3,
+      "high": 6,
+      "context": "Dearer than Arequipa. Carry more than you think you need for the descent."
+    },
+    {
+      "id": "snack",
+      "label": "Snacks",
+      "low": 5,
+      "high": 12,
+      "context": "Buy in Arequipa. Village kiosks have less choice and higher prices."
+    },
+    {
+      "id": "tip",
+      "label": "Guide tip",
+      "low": 20,
+      "high": 40,
+      "context": "A fair per-person tip for a two-day group tour if service is good."
+    },
+    {
+      "id": "extra",
+      "label": "Colca entrance ticket",
+      "low": 70,
+      "high": 70,
+      "context": "Boleto Turístico del Colca, paid at the gate. Tour prices usually exclude it."
+    },
+    {
+      "id": "springs",
+      "label": "Hot springs",
+      "low": 15,
+      "high": 25,
+      "context": "Chivay La Calera access is a common extra on overnight tours."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arequipa travel budget 2026, Turismo Liberty",
+      "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+    },
+    {
+      "title": "How to Peru city and Colca costs, 2026",
+      "url": "https://howtoperu.com/answers/how-does-the-cost-of-travel-in-peru-compare-to-other-popular-countries/"
+    }
+  ]
+}

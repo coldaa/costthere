@@ -1,0 +1,67 @@
+{
+  "slug": "medellin",
+  "name": "Medellín",
+  "kind": "city",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 2000,
+      "high": 15000,
+      "context": "Tinto is cheap. Specialty café drinks in Laureles or El Poblado land at COP 8,000–15,000."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 12000,
+      "high": 18000,
+      "context": "Menú del día in local restaurants. El Poblado tourist menus sit higher."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 4000,
+      "high": 15000,
+      "context": "Tienda bottles COP 3,000–5,000. Provenza and Parque Lleras bars COP 8,000–15,000."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 2000,
+      "high": 4000,
+      "context": "Shop bottle. Malls and nightlife streets add a mark-up."
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi / app ride",
+      "low": 8000,
+      "high": 18000,
+      "context": "Typical 15-minute InDrive or Uber across the valley floor."
+    },
+    {
+      "id": "transit",
+      "label": "Metro",
+      "low": 3800,
+      "high": 3900,
+      "context": "Single Metro ride, around COP 3,820. Cable cars use the same system."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 25000,
+      "high": 70000,
+      "context": "Local neighbourhood meals at the low end; Poblado sit-down closer to COP 45,000–70,000."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Colombia Magico cost of living, June 2026",
+      "url": "https://colombiamagico.com/living/cost-of-living"
+    },
+    {
+      "title": "Colombia travel costs 2026, My Trip to Colombia",
+      "url": "https://mytriptocolombia.com/budget-travel-cost-colombia/"
+    }
+  ]
+}

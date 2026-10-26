@@ -1,0 +1,67 @@
+{
+  "slug": "salento",
+  "name": "Salento",
+  "kind": "city",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 3000,
+      "high": 12000,
+      "context": "Plaza cups are modest. Finca tastings are a separate spend, often around COP 25,000 for a tour."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 10000,
+      "high": 15000,
+      "context": "Set lunch around the plaza: soup, main, juice, pudding. Best-value meal of the day."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 4000,
+      "high": 10000,
+      "context": "Shop or plaza bar. Cards are unreliable; carry cash."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 2000,
+      "high": 4000,
+      "context": "Stock up; ATMs in town often run dry at weekends."
+    },
+    {
+      "id": "taxi",
+      "label": "Willys jeep",
+      "low": 4000,
+      "high": 8000,
+      "context": "Shared jeep from the plaza to Cocora or Filandia, per person. Private jeeps cost much more."
+    },
+    {
+      "id": "transit",
+      "label": "Local jeep / bus",
+      "low": 4000,
+      "high": 8000,
+      "context": "Same Willys network is the public transport. No metro here."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 18000,
+      "high": 40000,
+      "context": "Trucha restaurants are the treat. Plaza set-dinner spots sit lower."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Salento guide 2026, Roammate",
+      "url": "https://roammate.com/guides/salento/"
+    },
+    {
+      "title": "Colombia Magico cost of living, June 2026",
+      "url": "https://colombiamagico.com/living/cost-of-living"
+    }
+  ]
+}

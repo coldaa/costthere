@@ -1,0 +1,71 @@
+{
+  "slug": "bogota",
+  "name": "Bogotá",
+  "kind": "city",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 2000,
+      "high": 15000,
+      "context": "Street tinto is COP 1,000–2,000. A café latte or specialty coffee is COP 7,000–18,000."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 12000,
+      "high": 22000,
+      "context": "Menú del día (soup, main, drink, sometimes pudding) is the fair local benchmark."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 4000,
+      "high": 15000,
+      "context": "Tienda bottles sit around COP 3,000–5,000. Neighbourhood bars COP 8,000–15,000."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 2000,
+      "high": 4000,
+      "context": "A 600 ml–1.5 L bottle from a shop, not a hotel minibar."
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi / app ride",
+      "low": 10000,
+      "high": 35000,
+      "context": "Typical in-city Uber or InDrive. Traffic can push the top end in peak hours."
+    },
+    {
+      "id": "transit",
+      "label": "TransMilenio / SITP",
+      "low": 3100,
+      "high": 3550,
+      "context": "Single ride on the bus rapid-transit or city bus network."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 25000,
+      "high": 80000,
+      "context": "Local neighbourhood restaurants at the low end; Chapinero or Usaquén sit-down closer to COP 50,000–80,000."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cost of living in Bogotá 2026, Ruta Colombia",
+      "url": "https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/"
+    },
+    {
+      "title": "Numbeo Bogotá prices, September 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Bogota"
+    },
+    {
+      "title": "Colombia Magico cost of living, June 2026",
+      "url": "https://colombiamagico.com/living/cost-of-living"
+    }
+  ]
+}

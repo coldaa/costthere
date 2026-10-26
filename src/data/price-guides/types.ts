@@ -1,5 +1,3 @@
-import type { DestinationId } from '../../features/trip/itinerary'
-
 export const CITY_ITEM_IDS = [
   'coffee',
   'lunch',
@@ -26,8 +24,8 @@ export type PriceSource = {
 }
 
 export type PriceGuide = {
-  destinationId: DestinationId
-  reviewDate: '2026-09'
+  destinationId: string
+  reviewDate: string
   items: PriceItem[]
   sources: PriceSource[]
 }

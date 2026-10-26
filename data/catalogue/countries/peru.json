@@ -1,0 +1,9 @@
+{
+  "slug": "peru",
+  "name": "Peru",
+  "iso": "PE",
+  "currency": "PEN",
+  "symbol": "S/",
+  "minorUnits": 2,
+  "timezone": "America/Lima"
+}

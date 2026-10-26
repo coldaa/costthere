@@ -1,0 +1,9 @@
+{
+  "slug": "colombia",
+  "name": "Colombia",
+  "iso": "CO",
+  "currency": "COP",
+  "symbol": "COP",
+  "minorUnits": 0,
+  "timezone": "America/Bogota"
+}

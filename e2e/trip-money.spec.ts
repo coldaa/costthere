@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { countryForDate, todayInTripTz } from '../src/features/trip/itinerary'
 
 const RATES = [
   { date: '2026-09-14', base: 'GBP', quote: 'COP', rate: 4172.8 },
@@ -11,8 +12,13 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
-test('opens Colombia by default and converts ten pounds', async ({ page }) => {
+test('home opens the country for today', async ({ page }) => {
   await page.goto('/')
+  await expect(page).toHaveURL(new RegExp(`/${countryForDate(todayInTripTz())}$`))
+})
+
+test('opens Colombia and converts ten pounds', async ({ page }) => {
+  await page.goto('/colombia')
   await expect(page).toHaveURL(/\/colombia$/)
   await expect(page.getByRole('heading', { name: 'Currency Converter' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Colombia', exact: true })).toHaveAttribute('aria-current', 'page')
@@ -20,7 +26,7 @@ test('opens Colombia by default and converts ten pounds', async ({ page }) => {
   await expect(page.getByText(/Coffee/)).toBeVisible()
   await expect(page.getByText('Dates still point')).toHaveCount(0)
   await expect(page.getByText(/Rate from 14 Sept$/)).toBeVisible()
-  await page.getByRole('button', { name: 'Price guide Bogotá' }).click()
+  await page.getByRole('button', { name: /^Price guide/ }).click()
   await page.getByRole('option', { name: 'Palomino' }).click()
   await expect(page.getByRole('button', { name: 'Price guide Palomino' })).toBeVisible()
   await page.getByLabel('Colombian pesos (COP)').fill('20000')
@@ -35,6 +41,17 @@ test('can switch to Peru and back', async ({ page }) => {
   await expect(page.getByLabel('Peruvian soles (PEN)')).toHaveValue('45.53')
   await page.getByRole('link', { name: 'Colombia', exact: true }).click()
   await expect(page).toHaveURL(/\/colombia$/)
+})
+
+test('serves Bogotá prices in the HTML without the app shell', async ({ request }) => {
+  const response = await request.get('/colombia/bogota')
+  expect(response.ok()).toBeTruthy()
+  const html = await response.text()
+  expect(html).toContain('Casual lunch')
+  expect(html).toContain('COP 12,000 to 22,000')
+  expect(html).toContain('https://trip-money.up.railway.app/colombia/bogota')
+  expect(html.toLowerCase()).not.toContain('verified')
+  expect(html).not.toContain('id="root"')
 })
 
 test('keeps a rate after going offline', async ({ page, context }) => {

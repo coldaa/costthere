@@ -5,6 +5,7 @@ import { ExpirationPlugin } from 'workbox-expiration'
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
 import { NetworkFirst } from 'workbox-strategies'
+import { PLACE_PAGE_PATH } from './features/pages/place-path'
 
 declare let self: ServiceWorkerGlobalScope
 
@@ -12,7 +13,11 @@ self.skipWaiting()
 clientsClaim()
 cleanupOutdatedCaches()
 precacheAndRoute(self.__WB_MANIFEST)
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')))
+registerRoute(
+  new NavigationRoute(createHandlerBoundToURL('/index.html'), {
+    denylist: [PLACE_PAGE_PATH],
+  }),
+)
 
 registerRoute(
   ({ url }) => url.hostname === 'api.frankfurter.dev',

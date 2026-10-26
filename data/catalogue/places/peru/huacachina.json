@@ -1,0 +1,67 @@
+{
+  "slug": "huacachina",
+  "name": "Huacachina",
+  "kind": "city",
+  "reviewDate": "2026-09",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 8,
+      "high": 15,
+      "context": "Oasis cafés are tourist-priced. Ica town is cheaper if you pass through."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 20,
+      "high": 40,
+      "context": "The oasis is a tourist pocket. Expect a mark-up on ordinary Peruvian set-lunch prices."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 8,
+      "high": 15,
+      "context": "Lakeside bars. A shop bottle in Ica is closer to S/6–8."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 3,
+      "high": 6,
+      "context": "Desert heat: budget more than one bottle if you are sandboarding."
+    },
+    {
+      "id": "taxi",
+      "label": "Ica to Huacachina taxi",
+      "low": 15,
+      "high": 20,
+      "context": "Public buses stop in Ica, not at the oasis. This short taxi is the usual last hop."
+    },
+    {
+      "id": "transit",
+      "label": "Dune buggy / sandboard",
+      "low": 50,
+      "high": 60,
+      "context": "Typical sandboarding buggy tour is about US$15. Confirm whether sunset slots cost extra."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 25,
+      "high": 50,
+      "context": "Limited restaurants around the lagoon. You are paying for the setting."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Peru travel costs, buses and Huacachina, 2026",
+      "url": "https://bushop.com/peru/guides/peru-travel-costs-real-prices-hidden-fees-and-why-peru-hop-is-often-cheapest/"
+    },
+    {
+      "title": "Numbeo Lima prices for national food and drink context, August 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Lima"
+    }
+  ]
+}

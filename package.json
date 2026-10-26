@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/render-guides.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "start": "serve dist -s -l ${PORT:-3000}"
+    "start": "serve dist -l ${PORT:-3000}"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
