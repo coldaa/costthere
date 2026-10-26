@@ -59,10 +59,12 @@ describe('city page renderer', () => {
     expect(html).toContain('98b8445304d143d4847d072365423f3a')
   })
 
-  it('lists each place once in the sitemap, with no currency variant', () => {
-    const xml = renderSitemap(catalogue.places, 'https://trip-money.up.railway.app')
+  it('lists each country hub and place once in the sitemap, with no currency variant', () => {
+    const xml = renderSitemap(catalogue, 'https://trip-money.up.railway.app')
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-    expect(locs).toHaveLength(catalogue.places.length)
+    expect(locs).toHaveLength(catalogue.countries.length + catalogue.places.length)
+    expect(locs).toContain('https://trip-money.up.railway.app/colombia')
+    expect(locs).toContain('https://trip-money.up.railway.app/peru')
     expect(locs).toContain('https://trip-money.up.railway.app/peru/salkantay')
     expect(locs.some((loc) => loc.includes('?'))).toBe(false)
     expect(xml.toLowerCase()).not.toContain('gbp')

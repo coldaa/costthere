@@ -71,6 +71,8 @@ test('robots.txt and sitemap.xml stay files after the service worker is ready', 
 
   await page.goto('/sitemap.xml')
   await expect(page).toHaveURL(/\/sitemap\.xml$/)
+  await expect(page.locator('body')).toContainText('https://costthere.com/colombia')
+  await expect(page.locator('body')).toContainText('https://costthere.com/peru')
   await expect(page.locator('body')).toContainText('https://costthere.com/colombia/bogota')
 })
 

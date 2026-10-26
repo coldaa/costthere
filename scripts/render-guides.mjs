@@ -303,14 +303,25 @@ ${siblingNav}
 `
 }
 
-export function renderSitemap(places, siteUrl) {
-  const urls = places.map((place) => {
+export function renderSitemap({ countries, places }, siteUrl) {
+  const origin = siteUrl.replace(/\/$/, '')
+  const countryUrls = [...countries]
+    .sort((a, b) => a.slug.localeCompare(b.slug, 'en'))
+    .map((country) => {
+      const lastmod = places
+        .filter((place) => place.countrySlug === country.slug)
+        .map((place) => place.reviewDate)
+        .sort()
+        .at(-1)
+      return `  <url><loc>${escapeHtml(`${origin}/${country.slug}`)}</loc><lastmod>${lastmod}-01</lastmod></url>`
+    })
+  const placeUrls = places.map((place) => {
     const loc = placeCanonical(place, siteUrl)
     return `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${place.reviewDate}-01</lastmod></url>`
   })
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.join('\n')}
+${[...countryUrls, ...placeUrls].join('\n')}
 </urlset>
 `
 }
@@ -351,7 +362,7 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
     fs.writeFileSync(path.join(dir, 'index.html'), html)
   }
 
-  fs.writeFileSync(path.join(dist, 'sitemap.xml'), renderSitemap(catalogue.places, origin))
+  fs.writeFileSync(path.join(dist, 'sitemap.xml'), renderSitemap(catalogue, origin))
   fs.writeFileSync(path.join(dist, 'robots.txt'), renderRobots(origin))
   fs.writeFileSync(
     path.join(dist, 'serve.json'),
