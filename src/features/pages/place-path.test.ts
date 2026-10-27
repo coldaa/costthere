@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PLACE_PAGE_PATH, STATIC_FILE_PATH } from './place-path'
+import { COUNTRY_HUB_PATH, PLACE_PAGE_PATH, STATIC_FILE_PATH } from './place-path'
 
 describe('place page paths', () => {
   it('matches a place URL so the service worker leaves it alone', () => {
@@ -14,6 +14,14 @@ describe('place page paths', () => {
     expect(PLACE_PAGE_PATH.test('/colombia')).toBe(false)
     expect(PLACE_PAGE_PATH.test('/peru')).toBe(false)
     expect(PLACE_PAGE_PATH.test('/colombia/bogota/extra')).toBe(false)
+  })
+
+  it('matches the country hubs that stay on the app shell', () => {
+    expect(COUNTRY_HUB_PATH.test('/colombia')).toBe(true)
+    expect(COUNTRY_HUB_PATH.test('/peru/')).toBe(true)
+    expect(COUNTRY_HUB_PATH.test('/colombia?x=1')).toBe(true)
+    expect(COUNTRY_HUB_PATH.test('/japan')).toBe(false)
+    expect(COUNTRY_HUB_PATH.test('/colombia/bogota')).toBe(false)
   })
 
   it('matches static files so the service worker leaves them alone', () => {

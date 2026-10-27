@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { homeCurrencyFromLocale, readHomeCurrency, writeHomeCurrency } from './home-currency'
+import { homeCurrencyFromLocale, homeCurrencyName, readHomeCurrency, writeHomeCurrency } from './home-currency'
 
 function memoryStorage(initial: Record<string, string> = {}) {
   const data = { ...initial }
@@ -26,6 +26,16 @@ describe('homeCurrencyFromLocale', () => {
     expect(homeCurrencyFromLocale('en-CA')).toBe('CAD')
     expect(homeCurrencyFromLocale('fr-CA')).toBe('CAD')
     expect(homeCurrencyFromLocale('en-AU')).toBe('AUD')
+  })
+})
+
+describe('homeCurrencyName', () => {
+  it('names the five home currencies the way the landing page says them', () => {
+    expect(homeCurrencyName('USD')).toBe('dollars')
+    expect(homeCurrencyName('GBP')).toBe('pounds')
+    expect(homeCurrencyName('EUR')).toBe('euros')
+    expect(homeCurrencyName('CAD')).toBe('Canadian dollars')
+    expect(homeCurrencyName('AUD')).toBe('Australian dollars')
   })
 })
 

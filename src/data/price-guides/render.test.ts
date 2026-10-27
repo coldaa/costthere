@@ -1,8 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { HOME_CURRENCY_KEY, homeCurrencyName, readHomeCurrency } from '../../features/converter/home-currency'
+import { destinationsForCountry } from '../../features/trip/itinerary'
 import { CITY_ITEM_IDS, TREK_ITEM_IDS } from './types'
 import {
   CITY_ITEM_IDS as SCRIPT_CITY_IDS,
   loadCatalogue,
+  renderHomePage,
   renderPlacePage,
   renderSitemap,
   repoRoot,
@@ -37,7 +40,7 @@ describe('city page renderer', () => {
     })
 
     expect(html).toContain('Casual lunch')
-    expect(html).toContain('>CostThere</a>')
+    expect(html).toContain('<a href="/">CostThere</a>')
     expect(html).toContain('| CostThere')
     expect(html).not.toContain('>Trip Money</a>')
     expect(html).not.toContain('| Trip Money')
@@ -62,7 +65,8 @@ describe('city page renderer', () => {
   it('lists each country hub and place once in the sitemap, with no currency variant', () => {
     const xml = renderSitemap(catalogue, 'https://trip-money.up.railway.app')
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-    expect(locs).toHaveLength(catalogue.countries.length + catalogue.places.length)
+    expect(locs).toHaveLength(catalogue.countries.length + catalogue.places.length + 1)
+    expect(locs).toContain('https://trip-money.up.railway.app/')
     expect(locs).toContain('https://trip-money.up.railway.app/colombia')
     expect(locs).toContain('https://trip-money.up.railway.app/peru')
     expect(locs).toContain('https://trip-money.up.railway.app/peru/salkantay')
@@ -70,3 +74,75 @@ describe('city page renderer', () => {
     expect(xml.toLowerCase()).not.toContain('gbp')
   })
 })
+
+describe('home page', () => {
+  const catalogue = loadCatalogue(root)
+  const html = renderHomePage({
+    catalogue,
+    stylesheetHref: '/assets/index.css',
+    siteUrl: 'https://costthere.com',
+  })
+
+  afterEach(() => {
+    localStorage.clear()
+    vi.restoreAllMocks()
+    document.body.innerHTML = ''
+  })
+
+  it('explains the guides, links every place, and prerenders dollars', () => {
+    expect(html).toContain('Know what things cost before you get there.')
+    expect(html).toContain('draw roughly the right amount of cash')
+    expect(html).toContain('verifying the figures')
+    expect(html).toContain('COP 81,000 to 206,000')
+    expect(html).toContain('Two local beers')
+    expect(html).toContain('href="/colombia"')
+    expect(html).toContain('href="/peru"')
+    expect(html).toContain('href="/colombia/cartagena"')
+    expect(html).toContain('>dollars</span>')
+    expect(html.match(/<span data-home-currency>/g)).toHaveLength(2)
+
+    for (const country of ['colombia', 'peru'] as const) {
+      for (const stop of destinationsForCountry(country)) {
+        expect(html).toContain(`href="/${country}/${stop.id}"`)
+      }
+    }
+
+    const comingSoon = html.slice(html.indexOf('Plan the whole trip'), html.indexOf('Pick a country'))
+    expect(comingSoon).toContain('Coming soon')
+    expect(comingSoon).toContain('Share it with the people you\'re going with')
+    expect(comingSoon).not.toMatch(/<a |<button/)
+
+    const currencyScript = html.match(/<script id="home-currency">([\s\S]*?)<\/script>/)?.[1] ?? ''
+    expect(currencyScript).toContain(HOME_CURRENCY_KEY)
+    expect(currencyScript).not.toMatch(/https?:|fetch\(|XMLHttpRequest/)
+    for (const currency of ['USD', 'GBP', 'EUR', 'CAD', 'AUD'] as const) {
+      expect(currencyScript).toContain(homeCurrencyName(currency))
+    }
+  })
+
+  it('swaps the prerendered dollars for the saved or local home currency', () => {
+    expect(shownCurrency(html, 'en-US')).toEqual(['dollars', 'dollars'])
+    expect(shownCurrency(html, 'en-GB')).toEqual(['pounds', 'pounds'])
+    expect(shownCurrency(html, 'en-US', 'GBP')).toEqual(['pounds', 'pounds'])
+    expect(shownCurrency(html, 'fr-FR')).toEqual(['euros', 'euros'])
+    expect(shownCurrency(html, 'en-CA')).toEqual(['Canadian dollars', 'Canadian dollars'])
+    expect(shownCurrency(html, 'en-AU')).toEqual(['Australian dollars', 'Australian dollars'])
+    expect(shownCurrency(html, 'en-GB', 'COP')).toEqual(['pounds', 'pounds'])
+  })
+})
+
+function shownCurrency(html: string, locale: string, saved?: string) {
+  localStorage.clear()
+  vi.restoreAllMocks()
+  vi.spyOn(window.navigator, 'language', 'get').mockReturnValue(locale)
+  if (saved) localStorage.setItem(HOME_CURRENCY_KEY, saved)
+  document.body.innerHTML = new DOMParser().parseFromString(html, 'text/html').body.innerHTML
+  const script = document.getElementById('home-currency')?.textContent ?? ''
+  document.getElementById('home-currency')?.remove()
+  // The landing script is the same rule as readHomeCurrency, run before paint.
+  // eslint-disable-next-line no-eval
+  eval(script)
+  const shown = [...document.querySelectorAll('[data-home-currency]')].map((node) => node.textContent)
+  expect(homeCurrencyName(readHomeCurrency(localStorage, locale))).toBe(shown[0])
+  return shown
+}

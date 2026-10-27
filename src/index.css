@@ -1,3 +1,7 @@
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+
 html {
   --surface: oklch(0.97 0.035 98);
   --surface-dim: oklch(0.93 0.05 98);
@@ -432,7 +436,10 @@ html[data-country='peru'] .country-switch::before,
 .destination-menu :is(button, a):focus-visible,
 .city-guides a:focus-visible,
 .country-switch a:focus-visible,
-.sources a:focus-visible {
+.sources a:focus-visible,
+.home-actions a:focus-visible,
+.wordmark a:focus-visible,
+.receipt a:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
@@ -520,6 +527,107 @@ html[data-country='peru'] .country-switch::before,
 .city-guides a:active {
   background: var(--primary-container);
   color: var(--on-primary-container);
+}
+
+.home-actions {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.home-actions a {
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-radius: var(--shape-full);
+  background: var(--surface-container-low);
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 30, 'WONK' 1;
+}
+
+.home-actions a:active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.receipt {
+  margin: 1.75rem 0 0.5rem;
+  padding: 0.4rem 1.15rem 1.15rem;
+  border-radius: var(--shape-lg);
+  background: var(--surface-container-low);
+}
+
+.receipt h2 {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.receipt dl {
+  margin: 0;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.receipt-row dt,
+.receipt-row dd {
+  margin: 0;
+}
+
+.receipt-row dd {
+  font-family: var(--display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-variation-settings: 'SOFT' 20, 'WONK' 0;
+}
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0.35rem 0 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--on-surface);
+  font-family: var(--display);
+  font-weight: 600;
+  font-variation-settings: 'SOFT' 30, 'WONK' 1;
+}
+
+.receipt a {
+  color: var(--primary);
+}
+
+.app-shell h3 {
+  margin: 1.35rem 0.35rem 0.35rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.app-shell h3 a {
+  color: inherit;
+}
+
+.coming-soon-label {
+  display: inline-block;
+  margin: 0.15rem 0.35rem 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--shape-xs);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-size: 0.75rem;
 }
 
 .place-title {

@@ -35,7 +35,9 @@ export function CountryPage({ country }: { country: Country }) {
   return (
     <main className="app-shell" data-country={country}>
       <header className="masthead">
-        <h1 className="wordmark">CostThere</h1>
+        <h1 className="wordmark">
+          <a href="/">CostThere</a>
+        </h1>
         <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       </header>
 

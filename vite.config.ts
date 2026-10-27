@@ -1,8 +1,10 @@
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { defineConfig } from 'vitest/config'
+import { defineConfig, type Plugin } from 'vitest/config'
+import { DEFAULT_SITE_URL, loadCatalogue, renderHomePage, repoRoot } from './scripts/render-guides.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -16,6 +18,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    landingPage(),
     react(),
     VitePWA({
       strategies: 'injectManifest',
@@ -68,3 +71,55 @@ export default defineConfig({
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
   },
 })
+
+function landingPage(): Plugin {
+  const catalogue = loadCatalogue(repoRoot)
+
+  return {
+    name: 'landing-page',
+    generateBundle(_options, bundle) {
+      const css = Object.values(bundle).find((item) => item.type === 'asset' && item.fileName.endsWith('.css'))
+      if (!css || css.type !== 'asset') return
+      this.emitFile({
+        type: 'asset',
+        fileName: 'home.html',
+        source: renderHomePage({
+          catalogue,
+          stylesheetHref: `/${css.fileName}`,
+          siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
+        }),
+      })
+    },
+    closeBundle: {
+      order: 'pre',
+      handler() {
+        const dist = path.join(root, 'dist')
+        const index = path.join(dist, 'index.html')
+        if (!fs.existsSync(index)) return
+        fs.copyFileSync(index, path.join(dist, 'app-shell.html'))
+      },
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const pathname = req.url?.split('?')[0] ?? ''
+        if (!serveLanding(pathname)) return next()
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        res.end(
+          renderHomePage({
+            catalogue,
+            stylesheetHref: '/src/index.css',
+            siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
+          }),
+        )
+      })
+    },
+  }
+}
+
+function serveLanding(pathname: string) {
+  if (pathname === '/') return true
+  const match = pathname.match(/^\/([^/]+)\/?$/)
+  if (!match || match[1].includes('.')) return false
+  return match[1] !== 'colombia' && match[1] !== 'peru'
+}

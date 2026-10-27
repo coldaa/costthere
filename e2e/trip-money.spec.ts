@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test'
-import { countryForDate, todayInTripTz } from '../src/features/trip/itinerary'
 
 const RATES = [
   { date: '2026-10-27', base: 'USD', quote: 'AUD', rate: 1.4241 },
@@ -16,9 +15,35 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
-test('home opens the country for today', async ({ page }) => {
+test('home explains the guides and names dollars until a currency is saved', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (request) => requests.push(request.url()))
   await page.goto('/')
-  await expect(page).toHaveURL(new RegExp(`/${countryForDate(todayInTripTz())}$`))
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByRole('heading', { name: 'Know what things cost before you get there.' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Colombia prices' })).toHaveAttribute('href', '/colombia')
+  await expect(page.getByRole('link', { name: 'Peru prices' })).toHaveAttribute('href', '/peru')
+  await expect(page.getByText('into dollars')).toBeVisible()
+  await expect(page.getByText('COP 81,000 to 206,000')).toBeVisible()
+  expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
+})
+
+test('home uses a saved home currency without another lookup', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('trip-money-home-currency', 'GBP')
+  })
+  const requests: string[] = []
+  page.on('request', (request) => requests.push(request.url()))
+  await page.goto('/')
+  await expect(page.getByText('into pounds')).toBeVisible()
+  await expect(page.getByText('want pounds')).toBeVisible()
+  expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
+})
+
+test('an unknown path shows the landing page', async ({ page }) => {
+  await page.goto('/japan')
+  await expect(page).toHaveURL(/\/japan$/)
+  await expect(page.getByRole('heading', { name: 'Know what things cost before you get there.' })).toBeVisible()
 })
 
 test('opens Colombia and converts ten dollars', async ({ page }) => {

@@ -26,6 +26,7 @@ describe('CountryPage', () => {
     renderCountry('colombia')
 
     expect(screen.getByRole('heading', { name: 'CostThere' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'CostThere' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('link', { name: 'Colombia', exact: true })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByLabelText('Colombian pesos (COP)')).toBeVisible()
     expect(screen.getByText('Colombia uses the Colombian peso (COP).')).toBeVisible()

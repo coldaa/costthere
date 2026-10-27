@@ -16,7 +16,7 @@ City pages stay free and indexable. The converter stays free, including the last
 
 A later purchase of £5 for a trip unlocks the rest of that trip's guides, following the dates automatically, and a link the rest of the group can open. One payment covers the people on that trip. Offline use and date-following are part of the paid trip, and they are not the thing being withheld from the free converter.
 
-Pages and emails say "sources checked {month}". They do not say the prices have been verified.
+City pages and emails say "sources checked {month}". They do not say the prices have been verified. The home page can say that each figure is checked against a source and that the figures are verified again as they change.
 
 ## Acquisition
 

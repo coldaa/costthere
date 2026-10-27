@@ -10,6 +10,18 @@ export const HOME_CURRENCY_LABELS: Record<HomeCurrency, string> = {
   AUD: 'Australian dollars (AUD)',
 }
 
+const HOME_CURRENCY_NAMES: Record<HomeCurrency, string> = {
+  USD: 'dollars',
+  GBP: 'pounds',
+  EUR: 'euros',
+  CAD: 'Canadian dollars',
+  AUD: 'Australian dollars',
+}
+
+export function homeCurrencyName(currency: HomeCurrency): string {
+  return HOME_CURRENCY_NAMES[currency]
+}
+
 export const HOME_CURRENCY_KEY = 'trip-money-home-currency'
 
 const EURO_REGIONS = new Set([

@@ -48,6 +48,28 @@ for (const [modulePath, place] of Object.entries(placeModules)) {
   PLACES.push({ ...place, countrySlug })
 }
 
+export function dayTotal(
+  items: PriceItem[],
+  lines: Array<{ id: string; quantity: number; label?: string }>,
+) {
+  const rows = lines.map((line) => {
+    const item = items.find((entry) => entry.id === line.id)
+    if (!item) throw new Error(`Missing ${line.id}`)
+    return {
+      id: line.id,
+      label: line.label ?? item.label,
+      low: item.low * line.quantity,
+      high: item.high * line.quantity,
+    }
+  })
+
+  return {
+    rows,
+    low: rows.reduce((sum, row) => sum + row.low, 0),
+    high: rows.reduce((sum, row) => sum + row.high, 0),
+  }
+}
+
 export function getGuide(destinationId: DestinationId): PriceGuide {
   const guide = GUIDES.get(destinationId)
   if (!guide) {

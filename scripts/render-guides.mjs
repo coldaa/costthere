@@ -126,6 +126,111 @@ export function formatAmount(value, country) {
   return `${country.symbol} ${formatted}`
 }
 
+export const CARTAGENA_DAY = [
+  { id: 'coffee', quantity: 1 },
+  { id: 'lunch', quantity: 1 },
+  { id: 'beer', quantity: 2, label: 'Two local beers' },
+  { id: 'taxi', quantity: 1 },
+  { id: 'dinner', quantity: 1 },
+]
+
+const PLACE_ORDER = [
+  'bogota',
+  'palomino',
+  'cartagena',
+  'salento',
+  'medellin',
+  'cusco',
+  'salkantay',
+  'arequipa',
+  'colca',
+  'huacachina',
+  'lima',
+]
+
+const HOME_CURRENCY_NAMES = {
+  USD: 'dollars',
+  GBP: 'pounds',
+  EUR: 'euros',
+  CAD: 'Canadian dollars',
+  AUD: 'Australian dollars',
+}
+
+const EURO_REGIONS = [
+  'AT', 'BE', 'CY', 'DE', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR',
+  'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PT', 'SI', 'SK',
+]
+
+const EURO_LANGUAGES = [
+  'de', 'el', 'es', 'et', 'fi', 'fr', 'ga', 'hr', 'it', 'lt', 'lv', 'mt', 'nl', 'pt', 'sk', 'sl',
+]
+
+export function dayTotal(items, lines) {
+  const rows = lines.map((line) => {
+    const item = items.find((entry) => entry.id === line.id)
+    if (!item) throw new Error(`Missing ${line.id}`)
+    return {
+      id: line.id,
+      label: line.label ?? item.label,
+      low: item.low * line.quantity,
+      high: item.high * line.quantity,
+    }
+  })
+
+  return {
+    rows,
+    low: rows.reduce((sum, row) => sum + row.low, 0),
+    high: rows.reduce((sum, row) => sum + row.high, 0),
+  }
+}
+
+function homeCurrencyScript() {
+  return `(function () {
+  var names = ${JSON.stringify(HOME_CURRENCY_NAMES)};
+  var euroRegions = ${JSON.stringify(EURO_REGIONS)};
+  var euroLanguages = ${JSON.stringify(EURO_LANGUAGES)};
+  function fromLocale(locale) {
+    var language = '';
+    var region = null;
+    try {
+      var parsed = new Intl.Locale(String(locale).trim().replace(/_/g, '-'));
+      language = parsed.language.toLowerCase();
+      region = parsed.region ? parsed.region.toUpperCase() : null;
+    } catch (error) {
+      return 'USD';
+    }
+    if (region === 'US') return 'USD';
+    if (region === 'GB') return 'GBP';
+    if (region === 'CA') return 'CAD';
+    if (region === 'AU') return 'AUD';
+    if (region && euroRegions.indexOf(region) !== -1) return 'EUR';
+    if (!region && euroLanguages.indexOf(language) !== -1) return 'EUR';
+    return 'USD';
+  }
+  var currency = 'USD';
+  try {
+    var saved = localStorage.getItem('trip-money-home-currency');
+    if (saved && Object.prototype.hasOwnProperty.call(names, saved)) currency = saved;
+    else currency = fromLocale(navigator.language || '');
+  } catch (error) {}
+  var word = names[currency] || 'dollars';
+  if (word === 'dollars') return;
+  var nodes = document.querySelectorAll('[data-home-currency]');
+  for (var i = 0; i < nodes.length; i++) nodes[i].textContent = word;
+})();`
+}
+
+function orderedPlaces(places, countrySlug) {
+  return places
+    .filter((place) => place.countrySlug === countrySlug)
+    .sort((a, b) => {
+      const left = PLACE_ORDER.indexOf(a.slug)
+      const right = PLACE_ORDER.indexOf(b.slug)
+      if (left < 0 || right < 0) throw new Error(`No home page order for ${left < 0 ? a.slug : b.slug}`)
+      return left - right
+    })
+}
+
 export function formatRange(low, high, country) {
   if (low === high) return formatAmount(low, country)
   const highText = formatAmount(high, country)
@@ -281,7 +386,7 @@ ${siblingLinks}
   <body>
     <main class="app-shell">
       <header class="masthead">
-        <p class="wordmark"><a href="/${escapeHtml(country.slug)}">CostThere</a></p>
+        <p class="wordmark"><a href="/">CostThere</a></p>
       </header>
       <h1 class="place-title">${escapeHtml(heading)}</h1>
       <p class="guide-note">${escapeHtml(lede)}</p>
@@ -303,6 +408,105 @@ ${siblingNav}
 `
 }
 
+export function renderHomePage({ catalogue, stylesheetHref, siteUrl }) {
+  const origin = siteUrl.replace(/\/$/, '')
+  const colombia = catalogue.countries.find((country) => country.slug === 'colombia')
+  const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
+  if (!colombia || !cartagena) throw new Error('Cartagena is missing from the catalogue')
+
+  const day = dayTotal(cartagena.items, CARTAGENA_DAY)
+  const rows = day.rows
+    .map(
+      (row) =>
+        `            <div class="receipt-row"><dt>${escapeHtml(row.label)}</dt><dd>${escapeHtml(formatRange(row.low, row.high, colombia))}</dd></div>`,
+    )
+    .join('\n')
+  const total = formatRange(day.low, day.high, colombia)
+  const placeList = (countrySlug) =>
+    orderedPlaces(catalogue.places, countrySlug)
+      .map(
+        (place) =>
+          `            <li><a href="/${escapeHtml(countrySlug)}/${escapeHtml(place.slug)}">${escapeHtml(place.name)}</a></li>`,
+      )
+      .join('\n')
+
+  const description =
+    'Local prices for coffee, lunch, taxis and dinner in Colombia and Peru, in pesos and soles, so you can plan spending money and judge a quote.'
+
+  return `<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#003893" />
+    <title>Know what things cost before you get there | CostThere</title>
+    <meta name="description" content="${escapeHtml(description)}" />
+    <link rel="canonical" href="${escapeHtml(`${origin}/`)}" />
+    <link rel="stylesheet" href="${escapeHtml(stylesheetHref)}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <p class="wordmark"><a href="/">CostThere</a></p>
+      </header>
+      <h1 class="place-title">Know what things cost before you get there.</h1>
+      <p>Local prices for coffee, lunch, taxis and dinner in the cities you're visiting, written in pesos and soles, with a converter on the same page.</p>
+      <nav class="home-actions" aria-label="Countries">
+        <a href="/colombia">Colombia prices</a>
+        <a href="/peru">Peru prices</a>
+      </nav>
+
+      <section class="receipt" aria-label="A day in Cartagena">
+        <h2>A day in Cartagena</h2>
+        <dl>
+${rows}
+        </dl>
+        <p class="receipt-total"><span>About</span> <strong>${escapeHtml(total)} a day</strong></p>
+        <p>Eat in Getsemaní and you'll find places near the bottom of that range. Eat inside the walls and you'll find the top. <a href="/colombia/cartagena">See the Cartagena guide</a></p>
+      </section>
+
+      <h2>Bring the right amount</h2>
+      <p>Budget advice tends to give you one figure for a whole country. A day in Palomino is not a day in Medellín. Each city guide gives a range for the things you actually buy, so you can add up a day, multiply it by your nights there, and draw roughly the right amount of cash before you leave the airport. Fewer trips to the cash machine means fewer withdrawal fees.</p>
+
+      <h2>Know a fair price when you hear one</h2>
+      <p>A taxi driver in Cusco says S/40. Is that the airport rate, or the rate for you? The guide says a hop across town is usually S/10 to 15, and the airport run is S/30 to 40. Every range comes with a line of local context: where it's cheaper, where it isn't, and what to look out for. You can judge the quote in soles, standing on the kerb, without doing sums in your head.</p>
+
+      <h2>Stop converting everything</h2>
+      <p>Converting every price into <span data-home-currency>dollars</span> is slow, and it never quite tells you whether something is good value there. The guides are written in the currency you're spending, so you learn what normal looks like in a day or two instead of a week. When you do want <span data-home-currency>dollars</span>, the converter is on the same page, and it keeps the last rate it fetched when you lose signal.</p>
+      <script id="home-currency">${homeCurrencyScript()}</script>
+
+      <h2>Where the numbers come from</h2>
+      <p>Every range lists its sources and the month we checked them. Where a city publishes official fares, like Cartagena's 2026 bus fares, we use those. The rest we cross-check against cost-of-living data and recent travel reports. Prices move, fastest in the places tourism is changing, so we keep going back to the sources and verifying the figures. The date on each guide tells you how recent they are.</p>
+
+      <h2>Coming soon</h2>
+      <section class="coming-soon">
+        <h3>Plan the whole trip</h3>
+        <p class="coming-soon-label">Coming soon</p>
+        <p>Add your dates and the cities you're visiting, in the order you're doing them. CostThere will open on the city you're in today, so the prices on your screen match the street outside. Five cities over three weeks is five sets of prices. Keep them in one place with your dates, and you stop searching for the next guide on a bus with one bar of signal.</p>
+        <h3>Share it with the people you're going with</h3>
+        <p class="coming-soon-label">Coming soon</p>
+        <p>Send one link and everyone on the trip sees the same cities, dates and prices, with nothing to sign up for. Useful when you're putting money into a shared kitty, or when one person did the planning and everyone else just wants to know how much to bring.</p>
+      </section>
+
+      <h2>Pick a country to start</h2>
+      <section>
+        <h3><a href="/colombia">Colombia</a>, in pesos</h3>
+        <ul class="city-guides">
+${placeList('colombia')}
+        </ul>
+        <h3><a href="/peru">Peru</a>, in soles</h3>
+        <ul class="city-guides">
+${placeList('peru')}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
+`
+}
+
 export function renderSitemap({ countries, places }, siteUrl) {
   const origin = siteUrl.replace(/\/$/, '')
   const countryUrls = [...countries]
@@ -319,9 +523,10 @@ export function renderSitemap({ countries, places }, siteUrl) {
     const loc = placeCanonical(place, siteUrl)
     return `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${place.reviewDate}-01</lastmod></url>`
   })
+  const homeUrl = `  <url><loc>${escapeHtml(`${origin}/`)}</loc></url>`
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...countryUrls, ...placeUrls].join('\n')}
+${[homeUrl, ...countryUrls, ...placeUrls].join('\n')}
 </urlset>
 `
 }
@@ -370,8 +575,11 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
       {
         cleanUrls: true,
         rewrites: [
-          { source: '/', destination: '/index.html' },
-          { source: '/:country', destination: '/index.html' },
+          { source: '/colombia', destination: '/index.html' },
+          { source: '/peru', destination: '/index.html' },
+          { source: '/', destination: '/home.html' },
+          // Letters only: serve reapplies rules to the rewritten path, and a bare :country also matches index.html.
+          { source: '/:country([a-z]+)', destination: '/home.html' },
         ],
       },
       null,

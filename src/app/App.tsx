@@ -1,15 +1,23 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { CountryPage } from '../routes/CountryPage'
-import { HomeRedirect } from '../routes/HomeRedirect'
+
+function HomeLink() {
+  return (
+    <main className="app-shell">
+      <p>
+        <a href="/">CostThere</a>
+      </p>
+    </main>
+  )
+}
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomeRedirect />} />
         <Route path="/colombia" element={<CountryPage country="colombia" />} />
         <Route path="/peru" element={<CountryPage country="peru" />} />
-        <Route path="*" element={<HomeRedirect />} />
+        <Route path="*" element={<HomeLink />} />
       </Routes>
     </BrowserRouter>
   )

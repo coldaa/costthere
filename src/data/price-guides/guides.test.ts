@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { destinationsForCountry, type DestinationId } from '../../features/trip/itinerary'
-import { CITY_ITEM_IDS, countryAverages, getGuide, TREK_ITEM_IDS } from './index'
+import { CARTAGENA_DAY, dayTotal as scriptDayTotal } from '../../../scripts/render-guides.mjs'
+import { CITY_ITEM_IDS, countryAverages, dayTotal, getGuide, TREK_ITEM_IDS } from './index'
 
 const CITY_DESTINATIONS: DestinationId[] = [
   'bogota',
@@ -62,6 +63,16 @@ describe('price guides', () => {
     })
     expect(countryAverages('colombia').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
+  })
+
+  it('adds a Cartagena day of coffee, lunch, two beers, a taxi, and dinner', () => {
+    const items = getGuide('cartagena').items
+    const total = dayTotal(items, CARTAGENA_DAY)
+
+    expect(total).toEqual(scriptDayTotal(items, CARTAGENA_DAY))
+    expect(total.low).toBe(81000)
+    expect(total.high).toBe(206000)
+    expect(total.rows.find((row) => row.id === 'beer')?.label).toBe('Two local beers')
   })
 
   it('gives trek and canyon guides the trail extras basket', () => {
