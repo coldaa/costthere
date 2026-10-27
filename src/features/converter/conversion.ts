@@ -1,13 +1,43 @@
+import type { RateSnapshot } from '../rates/fallback-rates'
+import type { HomeCurrency } from './home-currency'
+
 export type LocalCurrency = 'COP' | 'PEN'
 
-export function gbpToLocal(gbp: number, rate: number, currency: LocalCurrency): number {
-  const raw = gbp * rate
-  return currency === 'COP' ? Math.round(raw) : roundTo(raw, 2)
+const QUOTE_KEY = {
+  COP: 'cop',
+  PEN: 'pen',
+  GBP: 'gbp',
+  EUR: 'eur',
+  CAD: 'cad',
+  AUD: 'aud',
+} as const
+
+function quotePerUsd(rates: RateSnapshot, currency: HomeCurrency | LocalCurrency): number {
+  if (currency === 'USD') return 1
+  return rates[QUOTE_KEY[currency]]
 }
 
-export function localToGbp(local: number, rate: number): number {
-  if (rate === 0) return 0
-  return roundTo(local / rate, 2)
+export function homeToLocal(
+  amount: number,
+  home: HomeCurrency,
+  rates: RateSnapshot,
+  local: LocalCurrency,
+): number {
+  const homePerUsd = quotePerUsd(rates, home)
+  if (homePerUsd === 0) return 0
+  const raw = (amount * quotePerUsd(rates, local)) / homePerUsd
+  return local === 'COP' ? Math.round(raw) : roundTo(raw, 2)
+}
+
+export function localToHome(
+  amount: number,
+  local: LocalCurrency,
+  rates: RateSnapshot,
+  home: HomeCurrency,
+): number {
+  const localPerUsd = quotePerUsd(rates, local)
+  if (localPerUsd === 0) return 0
+  return roundTo((amount * quotePerUsd(rates, home)) / localPerUsd, 2)
 }
 
 export function parseAmount(input: string): number | null {

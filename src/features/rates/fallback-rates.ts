@@ -3,11 +3,19 @@ export type RateSnapshot = {
   fetchedAt: string
   cop: number
   pen: number
+  gbp: number
+  eur: number
+  cad: number
+  aud: number
 }
 
 export const FALLBACK_RATES: RateSnapshot = {
-  date: '2026-09-14',
-  fetchedAt: '2026-09-14T12:00:00.000Z',
-  cop: 4172.8,
-  pen: 4.5528,
+  date: '2026-10-27',
+  fetchedAt: '2026-10-27T12:00:00.000Z',
+  cop: 3154.42,
+  pen: 3.4453,
+  gbp: 0.74813,
+  eur: 0.89247,
+  cad: 1.401,
+  aud: 1.4241,
 }

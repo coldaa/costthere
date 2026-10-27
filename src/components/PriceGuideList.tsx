@@ -24,7 +24,7 @@ export function PriceGuideList({ guide, currency }: { guide: PriceGuide; currenc
       </ol>
       <p className="guide-note">
         Snapshot reviewed {guide.reviewDate}. Typical ranges, not live. Use them to judge a
-        price in local currency without converting back to pounds first.
+        price in local currency before you convert it.
       </p>
       <ul className="sources">
         {guide.sources.map((source) => (

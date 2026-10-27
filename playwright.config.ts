@@ -11,6 +11,7 @@ export default defineConfig({
   },
   use: {
     baseURL: 'http://127.0.0.1:4174',
+    locale: 'en-US',
     viewport: { width: 412, height: 915 },
   },
   projects: [

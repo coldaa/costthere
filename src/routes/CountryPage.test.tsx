@@ -33,7 +33,7 @@ describe('CountryPage', () => {
     expect(screen.getByRole('heading', { name: 'Select a city' })).toBeVisible()
     expect(
       screen.getByText(
-        'A price guide lists typical local prices so you can judge a quote without converting it back to pounds first.',
+        'A price guide lists typical local prices so you can judge a quote before you convert it.',
       ),
     ).toBeVisible()
     expect(screen.queryByRole('button', { name: /^Price guide/ })).not.toBeInTheDocument()

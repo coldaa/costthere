@@ -26,7 +26,7 @@ export default defineConfig({
       manifest: {
         name: 'Trip Money',
         short_name: 'Trip Money',
-        description: 'GBP to Colombian peso and Peruvian sol, with local price guides.',
+        description: 'Colombian peso and Peruvian sol prices, with a converter beside them.',
         theme_color: '#003893',
         background_color: '#f4e27a',
         display: 'standalone',

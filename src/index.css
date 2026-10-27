@@ -255,15 +255,57 @@ html[data-country='peru'] .country-switch::before,
   color: var(--amount);
 }
 
-.field-gbp {
+.field-home {
   background: var(--surface-container-high);
 }
 
-.field-gbp .field-label {
-  color: var(--on-surface-variant);
+.home-currency-control {
+  position: relative;
+  justify-self: start;
+  display: inline-grid;
+  max-width: 100%;
 }
 
-.field-gbp input {
+.home-currency-sizer,
+.home-currency {
+  grid-area: 1 / 1;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.home-currency-sizer {
+  visibility: hidden;
+  white-space: nowrap;
+  padding-right: 0.78rem;
+}
+
+.home-currency {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+
+.home-currency-chevron {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  z-index: 1;
+  width: 0.7rem;
+  height: 0.48rem;
+  transform: translateY(-50%);
+  background: var(--on-surface);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.25 6 6.25 11 1.25' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.25 6 6.25 11 1.25' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.field-home input {
   color: var(--on-surface);
 }
 

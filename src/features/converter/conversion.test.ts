@@ -1,30 +1,36 @@
 import { describe, expect, it } from 'vitest'
-import {
-  formatGbp,
-  formatLocal,
-  gbpToLocal,
-  localToGbp,
-  parseAmount,
-} from './conversion'
+import { formatGbp, formatLocal, homeToLocal, localToHome, parseAmount } from './conversion'
 
-describe('gbpToLocal', () => {
-  it('rounds Colombian pesos to whole pesos', () => {
-    expect(gbpToLocal(10, 4172.8, 'COP')).toBe(41728)
-    expect(gbpToLocal(1.25, 4172.8, 'COP')).toBe(5216)
+const RATES = {
+  date: '2026-10-27',
+  fetchedAt: '2026-10-27T12:00:00.000Z',
+  cop: 3154.42,
+  pen: 3.4453,
+  gbp: 0.74813,
+  eur: 0.89247,
+  cad: 1.401,
+  aud: 1.4241,
+}
+
+describe('homeToLocal', () => {
+  it('converts dollars into whole pesos and two-decimal soles', () => {
+    expect(homeToLocal(10, 'USD', RATES, 'COP')).toBe(31544)
+    expect(homeToLocal(1.25, 'USD', RATES, 'COP')).toBe(3943)
+    expect(homeToLocal(10, 'USD', RATES, 'PEN')).toBe(34.45)
   })
 
-  it('keeps Peruvian soles to two decimals', () => {
-    expect(gbpToLocal(10, 4.5528, 'PEN')).toBe(45.53)
+  it('converts the other home currencies through the dollar quotes', () => {
+    expect(homeToLocal(10, 'GBP', RATES, 'COP')).toBe(42164)
+    expect(homeToLocal(10, 'GBP', RATES, 'PEN')).toBe(46.05)
+    expect(homeToLocal(10, 'EUR', RATES, 'COP')).toBe(35345)
   })
 })
 
-describe('localToGbp', () => {
-  it('converts pesos back to pounds at two decimals', () => {
-    expect(localToGbp(41728, 4172.8)).toBe(10)
-  })
-
-  it('converts soles back to pounds at two decimals', () => {
-    expect(localToGbp(45.53, 4.5528)).toBe(10)
+describe('localToHome', () => {
+  it('converts pesos and soles back into the selected home currency', () => {
+    expect(localToHome(31544, 'COP', RATES, 'USD')).toBe(10)
+    expect(localToHome(42164, 'COP', RATES, 'GBP')).toBe(10)
+    expect(localToHome(34.45, 'PEN', RATES, 'USD')).toBe(10)
   })
 })
 

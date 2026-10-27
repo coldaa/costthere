@@ -24,7 +24,6 @@ export function CountryPage({ country }: { country: Country }) {
   const destinations = destinationsForCountry(country)
   const rates = useRates()
   const currency = country === 'colombia' ? 'COP' : 'PEN'
-  const rate = country === 'colombia' ? rates.snapshot?.cop ?? null : rates.snapshot?.pen ?? null
   const averages = countryAverages(country)
 
   useLayoutEffect(() => {
@@ -42,7 +41,7 @@ export function CountryPage({ country }: { country: Country }) {
 
       <CountrySwitch country={country} />
 
-      <Converter key={currency} rate={rate} currency={currency} />
+      <Converter key={currency} rates={rates.snapshot} currency={currency} />
       <p className="rate-caveat">
         Cards, ATMs and street exchanges will be worse than this.
       </p>
@@ -68,7 +67,7 @@ export function CountryPage({ country }: { country: Country }) {
         <h2>Select a city</h2>
         <p className="guide-note">
           A price guide lists typical local prices so you can judge a quote
-          without converting it back to pounds first.
+          before you convert it.
         </p>
         <nav aria-label="City price guides">
           <ul className="city-guides">

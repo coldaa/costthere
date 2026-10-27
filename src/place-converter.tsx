@@ -22,12 +22,10 @@ function currentPlace(): { country: Country; value: DestinationId } | null {
 function PlaceConverter({ currency }: { currency: LocalCurrency }) {
   const rates = useRates()
   const place = currentPlace()
-  const rate = currency === 'COP' ? rates.snapshot?.cop ?? null : rates.snapshot?.pen ?? null
-
   return (
     <>
       <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
-      <Converter key={currency} rate={rate} currency={currency} />
+      <Converter key={currency} rates={rates.snapshot} currency={currency} />
       <p className="rate-caveat">Cards, ATMs and street exchanges will be worse than this.</p>
       {place ? (
         <DestinationPicker

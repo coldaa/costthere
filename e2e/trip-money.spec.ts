@@ -2,8 +2,12 @@ import { expect, test } from '@playwright/test'
 import { countryForDate, todayInTripTz } from '../src/features/trip/itinerary'
 
 const RATES = [
-  { date: '2026-09-14', base: 'GBP', quote: 'COP', rate: 4172.8 },
-  { date: '2026-09-14', base: 'GBP', quote: 'PEN', rate: 4.5528 },
+  { date: '2026-10-27', base: 'USD', quote: 'AUD', rate: 1.4241 },
+  { date: '2026-10-27', base: 'USD', quote: 'CAD', rate: 1.401 },
+  { date: '2026-10-27', base: 'USD', quote: 'COP', rate: 3154.42 },
+  { date: '2026-10-27', base: 'USD', quote: 'EUR', rate: 0.89247 },
+  { date: '2026-10-27', base: 'USD', quote: 'GBP', rate: 0.74813 },
+  { date: '2026-10-27', base: 'USD', quote: 'PEN', rate: 3.4453 },
 ]
 
 test.beforeEach(async ({ page }) => {
@@ -17,23 +21,35 @@ test('home opens the country for today', async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(`/${countryForDate(todayInTripTz())}$`))
 })
 
-test('opens Colombia and converts ten pounds', async ({ page }) => {
+test('opens Colombia and converts ten dollars', async ({ page }) => {
   await page.goto('/colombia')
   await expect(page).toHaveURL(/\/colombia$/)
   await expect(page.getByRole('heading', { name: 'CostThere' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Colombia', exact: true })).toHaveAttribute('aria-current', 'page')
-  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('41,728')
+  await expect(page.getByLabel('Home currency')).toHaveValue('USD')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('31,544')
   await expect(page.getByText('Colombia uses the Colombian peso (COP).')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Select a city' })).toBeVisible()
   await expect(page.getByText(/Coffee/)).toBeVisible()
   await expect(page.getByText('Dates still point')).toHaveCount(0)
-  await expect(page.getByText(/Rate from 14 Sept$/)).toBeVisible()
+  await expect(page.getByText(/Rate from 27 Oct$/)).toBeVisible()
   await page.getByRole('link', { name: 'Palomino' }).click()
   await expect(page).toHaveURL(/\/colombia\/palomino$/)
   await expect(page.getByRole('heading', { name: 'Prices in Palomino' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Price guide Palomino' })).toBeVisible()
   await page.getByLabel('Colombian pesos (COP)').fill('20000')
-  await expect(page.getByLabel('Pound sterling (GBP)')).toHaveValue('4.79')
+  await expect(page.getByLabel('US dollars (USD)')).toHaveValue('6.34')
+})
+
+test('keeps the peso amount when the home currency changes', async ({ page }) => {
+  await page.goto('/colombia')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('31,544')
+  await page.getByLabel('Home currency').selectOption('GBP')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('31,544')
+  await expect(page.getByLabel('Pound sterling (GBP)')).toHaveValue('7.48')
+  await page.reload()
+  await expect(page.getByLabel('Home currency')).toHaveValue('GBP')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('42,164')
 })
 
 test('can switch to Peru and back', async ({ page }) => {
@@ -41,7 +57,7 @@ test('can switch to Peru and back', async ({ page }) => {
   await page.getByRole('link', { name: 'Peru', exact: true }).click()
   await expect(page).toHaveURL(/\/peru$/)
   await expect(page.getByRole('link', { name: 'Peru', exact: true })).toHaveAttribute('aria-current', 'page')
-  await expect(page.getByLabel('Peruvian soles (PEN)')).toHaveValue('45.53')
+  await expect(page.getByLabel('Peruvian soles (PEN)')).toHaveValue('34.45')
   await page.getByRole('link', { name: 'Colombia', exact: true }).click()
   await expect(page).toHaveURL(/\/colombia$/)
 })
@@ -50,9 +66,9 @@ test('Bogotá page converts beside its price guide', async ({ page }) => {
   await page.goto('/colombia/bogota')
   await expect(page.getByRole('heading', { name: 'Prices in Bogotá' })).toBeVisible()
   await expect(page.getByText('COP 12,000 to 22,000', { exact: true })).toBeVisible()
-  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('41,728')
-  await page.getByLabel('Pound sterling (GBP)').fill('20')
-  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('83,456')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('31,544')
+  await page.getByLabel('US dollars (USD)').fill('20')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('63,088')
   await page.getByRole('button', { name: 'Price guide Bogotá' }).click()
   await page.getByRole('option', { name: 'Cartagena' }).click()
   await expect(page).toHaveURL(/\/colombia\/cartagena$/)
@@ -92,9 +108,9 @@ test('keeps a rate after going offline', async ({ page, context }) => {
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
   })
-  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('41,728')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('31,544')
   await context.setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.getByText(/Offline|Saved snapshot|Live/)).toBeVisible()
-  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('41,728')
+  await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('31,544')
 })

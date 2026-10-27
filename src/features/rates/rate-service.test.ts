@@ -7,15 +7,41 @@ import {
 } from './rate-service'
 
 const SAMPLE_PAYLOAD = [
-  { date: '2026-09-14', base: 'GBP', quote: 'COP', rate: 4172.8 },
-  { date: '2026-09-14', base: 'GBP', quote: 'PEN', rate: 4.5528 },
+  { date: '2026-10-27', base: 'USD', quote: 'AUD', rate: 1.4241 },
+  { date: '2026-10-27', base: 'USD', quote: 'CAD', rate: 1.401 },
+  { date: '2026-10-27', base: 'USD', quote: 'COP', rate: 3154.42 },
+  { date: '2026-10-27', base: 'USD', quote: 'EUR', rate: 0.89247 },
+  { date: '2026-10-27', base: 'USD', quote: 'GBP', rate: 0.74813 },
+  { date: '2026-10-27', base: 'USD', quote: 'PEN', rate: 3.4453 },
 ]
+
+const PARSED = {
+  date: '2026-10-27',
+  fetchedAt: '2026-10-27T10:00:00.000Z',
+  cop: 3154.42,
+  pen: 3.4453,
+  gbp: 0.74813,
+  eur: 0.89247,
+  cad: 1.401,
+  aud: 1.4241,
+}
 
 const CACHED = {
   date: '2026-09-13',
   fetchedAt: '2026-09-13T12:00:00.000Z',
-  cop: 4100,
-  pen: 4.4,
+  cop: 3100,
+  pen: 3.4,
+  gbp: 0.75,
+  eur: 0.9,
+  cad: 1.4,
+  aud: 1.42,
+}
+
+const POUND_CACHE = {
+  date: '2026-09-14',
+  fetchedAt: '2026-09-14T12:00:00.000Z',
+  cop: 4172.8,
+  pen: 4.5528,
 }
 
 function memoryStorage(initial: Record<string, string> = {}) {
@@ -29,13 +55,8 @@ function memoryStorage(initial: Record<string, string> = {}) {
 }
 
 describe('parseFrankfurterRates', () => {
-  it('extracts COP and PEN rates with the provider date', () => {
-    expect(parseFrankfurterRates(SAMPLE_PAYLOAD, '2026-09-14T10:00:00.000Z')).toEqual({
-      date: '2026-09-14',
-      fetchedAt: '2026-09-14T10:00:00.000Z',
-      cop: 4172.8,
-      pen: 4.5528,
-    })
+  it('extracts dollar quotes for the local currencies and the other home currencies', () => {
+    expect(parseFrankfurterRates(SAMPLE_PAYLOAD, '2026-10-27T10:00:00.000Z')).toEqual(PARSED)
   })
 
   it('rejects malformed or incomplete payloads', () => {
@@ -58,13 +79,17 @@ describe('loadRates', () => {
       fetchFn,
       storage,
       online: true,
-      now: () => new Date('2026-09-14T10:00:00.000Z'),
+      now: () => new Date('2026-10-27T10:00:00.000Z'),
     })
 
+    expect(fetchFn).toHaveBeenCalledWith(
+      'https://api.frankfurter.dev/v2/rates?base=usd&quotes=cop,pen,gbp,eur,cad,aud',
+      expect.anything(),
+    )
     expect(state.status).toBe('live')
     expect(state.source).toBe('network')
-    expect(state.snapshot?.cop).toBe(4172.8)
-    expect(readCachedRates(storage)?.date).toBe('2026-09-14')
+    expect(state.snapshot).toEqual(PARSED)
+    expect(readCachedRates(storage)?.date).toBe('2026-10-27')
   })
 
   it('keeps the cached rate when the network fails', async () => {
@@ -95,7 +120,7 @@ describe('loadRates', () => {
     expect(state.snapshot).toEqual(CACHED)
   })
 
-  it('uses the bundled fallback when nothing has been cached yet', async () => {
+  it('uses the bundled dollar rates when nothing has been cached yet', async () => {
     const storage = memoryStorage()
     const fetchFn = vi.fn().mockRejectedValue(new Error('offline'))
 
@@ -104,5 +129,21 @@ describe('loadRates', () => {
     expect(state.status).toBe('offline')
     expect(state.source).toBe('fallback')
     expect(state.snapshot).toEqual(FALLBACK_RATES)
+    expect(state.snapshot?.cop).toBe(3154.42)
+    expect(state.snapshot?.gbp).toBe(0.74813)
+  })
+
+  it('ignores a cached snapshot that has no home-currency quotes', async () => {
+    const storage = memoryStorage({
+      'trip-money-rates': JSON.stringify(POUND_CACHE),
+    })
+    const fetchFn = vi.fn().mockRejectedValue(new Error('offline'))
+
+    expect(readCachedRates(storage)).toBeNull()
+
+    const state = await loadRates({ fetchFn, storage, online: false })
+
+    expect(state.snapshot).toEqual(FALLBACK_RATES)
+    expect(state.snapshot?.cop).not.toBe(POUND_CACHE.cop)
   })
 })

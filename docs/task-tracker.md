@@ -41,7 +41,7 @@ Not part of the Colombia trip. What to measure is still open.
 
 Agents that autonomously: Determine next best price guide to make, research prices, verify them, auto-publish the page to site and add to sitemap if confident that prices are accurate or flag them for me to review if not confident. This way we can grow the site traffic cheaply and sustainably. 
 
-In cases where we cant find reputable price sources, we can explore: Using voice AI to call local restaurants/shops/etc. to ask them about their prices, potentially in return for a backlink. We could also look at using inflation figures or Big Mac Index, e.g. if a reputable price is found from a few years ago, get that and apply the growth in Big Mac prices over the period since the old price was published.
+In cases where we cant find reputable price sources, we can explore: Using voice AI to call local restaurants/shops/etc. to ask them about their prices, potentially in return for a backlink. We could also look at using inflation figures or Big Mac Index, e.g. if a reputable price is found from a few years ago, get that and apply the growth in Big Mac prices over the period since the old price was published. [https://www.kaggle.com/datasets/mrmorj/big-mac-index-data?select=big+mac.csv](https://www.kaggle.com/datasets/mrmorj/big-mac-index-data?select=big+mac.csv)
 
 ## Paid trip
 
@@ -58,9 +58,9 @@ The free trip spec already shares a link and follows dates with no payment. What
 
 ## Home currency
 
-Choosing a home currency comes later, as a preference on the converter. The pages stay in the destination currency.
+The converter has a home-currency preference. The pages stay in the destination currency.
 
-- [ ] Add a home-currency preference on the converter. Default to GBP.
+- [x] Add a home-currency preference on the converter. USD, GBP, EUR, CAD, and AUD. Browser language chooses the default, unrecognised locales and crawlers get USD, and a saved choice wins. Pages stay in the destination currency.
 
 ## After a Colombia trip has sold
 
