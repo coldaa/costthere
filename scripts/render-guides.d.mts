@@ -18,3 +18,12 @@ export function renderHomePage(options: {
   stylesheetHref: string
   siteUrl: string
 }): string
+
+export function renderPlacePage(options: {
+  place: Catalogue['places'][number]
+  country: Catalogue['countries'][number]
+  siblings: Catalogue['places']
+  siteUrl: string
+  stylesheetHref: string
+  converterTags: string
+}): string
