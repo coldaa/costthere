@@ -19,8 +19,7 @@ type PlaceFile = {
 export type CountryAverage = {
   id: (typeof AVERAGE_ITEM_IDS)[number]
   label: string
-  low: number
-  high: number
+  amount: number
 }
 
 const placeModules = import.meta.glob('../../../data/catalogue/places/*/*.json', {
@@ -92,12 +91,8 @@ export function countryAverages(country: Country): CountryAverage[] {
     return {
       id,
       label: present[0].label,
-      low: averageAmount(
-        present.map((item) => item.low),
-        currency,
-      ),
-      high: averageAmount(
-        present.map((item) => item.high),
+      amount: averageAmount(
+        present.map((item) => (item.low + item.high) / 2),
         currency,
       ),
     }

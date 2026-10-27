@@ -53,7 +53,7 @@ function PlaceConverter({ currency }: { currency: LocalCurrency }) {
     <>
       <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       <Converter key={currency} rates={rates.snapshot} currency={currency} />
-      <p className="rate-caveat">Cards, ATMs and street exchanges will be worse than this.</p>
+      <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
       {colombia ? <TripCallout stored={stored} page={colombia} onOpen={openEditor} /> : null}
       {place ? (
         <DestinationPicker

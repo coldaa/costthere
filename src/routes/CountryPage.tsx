@@ -1,23 +1,15 @@
 import { useLayoutEffect, useState } from 'react'
 import { countryAverages } from '../data/price-guides'
 import { Converter } from '../components/Converter'
-import { CountrySwitch } from '../components/CountrySwitch'
 import { FreshnessBanner } from '../components/FreshnessBanner'
 import { Wordmark } from '../components/Wordmark'
 import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
-import { formatLocal, type LocalCurrency } from '../features/converter/conversion'
+import { formatLocal } from '../features/converter/conversion'
 import { tripPath, type ColombiaTrip } from '../features/trip/colombia-trip'
 import { destinationsForCountry, type Country } from '../features/trip/itinerary'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
-
-function formatRange(low: number, high: number, currency: LocalCurrency): string {
-  if (low === high) return formatLocal(low, currency)
-  const highText = formatLocal(high, currency)
-  const prefix = currency === 'COP' ? 'COP ' : 'S/ '
-  return `${formatLocal(low, currency)} to ${highText.replace(prefix, '')}`
-}
 
 function currencyCopy(country: Country): string {
   return country === 'colombia'
@@ -63,11 +55,9 @@ export function CountryPage({ country }: { country: Country }) {
         <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       </header>
 
-      <CountrySwitch country={country} />
-
       <Converter key={currency} rates={rates.snapshot} currency={currency} />
       <p className="rate-caveat">
-        Cards, ATMs and street exchanges will be worse than this.
+        Cards, ATMs and street exchanges may have additional fees.
       </p>
       {country === 'colombia' ? (
         <TripCallout stored={stored} page="hub" onOpen={openEditor} />
@@ -75,21 +65,6 @@ export function CountryPage({ country }: { country: Country }) {
 
       <section className="country-hub">
         <p className="hub-currency">{currencyCopy(country)}</p>
-
-        <h2>Typical prices</h2>
-        <ol className="guide-list">
-          {averages.map((item) => (
-            <li key={item.id}>
-              <div className="guide-row">
-                <span>{item.label}</span>
-                <strong>{formatRange(item.low, item.high, currency)}</strong>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p className="guide-note">
-          Averages across the city guides. Typical ranges, not live.
-        </p>
 
         <h2>Select a city</h2>
         <p className="guide-note">
@@ -105,6 +80,21 @@ export function CountryPage({ country }: { country: Country }) {
             ))}
           </ul>
         </nav>
+
+        <h2>Average prices</h2>
+        <ol className="guide-list">
+          {averages.map((item) => (
+            <li key={item.id}>
+              <div className="guide-row">
+                <span>{item.label}</span>
+                <strong>{formatLocal(item.amount, currency)}</strong>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="guide-note">
+          Averages across the city guides. Typical ranges, not live.
+        </p>
       </section>
       {editor ? (
         <TripEditor baseline={editor.baseline} draft={editor.draft} onSave={saveTrip} onCancel={() => setEditor(null)} />

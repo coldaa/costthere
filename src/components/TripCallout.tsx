@@ -1,7 +1,9 @@
 import { useId } from 'react'
 import {
   cityForDate,
+  formatTripCities,
   formatTripSpan,
+  tripPath,
   type CatalogueSlug,
   type ColombiaTrip,
 } from '../features/trip/colombia-trip'
@@ -22,30 +24,46 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
   const copyId = useId()
   const trip = stored.state === 'ok' ? stored.trip : null
   const missing = Boolean(trip && page !== 'hub' && !includesCity(trip, page))
-  const title = trip ? `Trip: ${formatTripSpan(trip)}` : 'Plan a trip'
+  const viewing = Boolean(trip && page === 'hub')
+  const title = !trip ? 'Plan a trip' : viewing ? 'View your trip' : `Trip: ${formatTripSpan(trip)}`
   const copy = !trip
     ? TRIP_BENEFITS
     : page !== 'hub' && !includesCity(trip, page)
       ? `Add ${cityName(page)} to your trip`
       : 'Edit cities and nights, then send it to the people going with you.'
   const today = trip ? cityForDate(trip, todayInTripTz()) : null
+  const prompt = {
+    className: 'trip-prompt',
+    'aria-labelledby': titleId,
+    'aria-describedby': copyId,
+  } as const
 
   return (
     <div className="trip-callout">
-      <button
-        type="button"
-        className="trip-prompt"
-        aria-labelledby={titleId}
-        aria-describedby={copyId}
-        onClick={() => onOpen(trip ? (missing ? 'add' : 'edit') : 'start')}
-      >
-        <span id={titleId} className="trip-prompt-title">
-          {title}
-        </span>
-        <span id={copyId} className="trip-prompt-copy">
-          {copy}
-        </span>
-      </button>
+      {viewing && trip ? (
+        <a {...prompt} href={tripPath(trip)}>
+          <span id={titleId} className="trip-prompt-title">
+            {title}
+          </span>
+          <span id={copyId} className="trip-prompt-copy">
+            <span>{formatTripSpan(trip)}</span>
+            <span>{formatTripCities(trip)}</span>
+          </span>
+        </a>
+      ) : (
+        <button
+          type="button"
+          {...prompt}
+          onClick={() => onOpen(trip ? (missing ? 'add' : 'edit') : 'start')}
+        >
+          <span id={titleId} className="trip-prompt-title">
+            {title}
+          </span>
+          <span id={copyId} className="trip-prompt-copy">
+            {copy}
+          </span>
+        </button>
+      )}
       {today?.kind === 'catalogue' && page !== today.slug ? (
         <a className="trip-today" href={`/colombia/${today.slug}`}>
           {`Prices for today in ${cityName(today.slug)}`}

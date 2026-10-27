@@ -17,6 +17,7 @@ export function renderHomePage(options: {
   catalogue: Catalogue
   stylesheetHref: string
   siteUrl: string
+  tripScriptHref?: string
 }): string
 
 export function renderPlacePage(options: {

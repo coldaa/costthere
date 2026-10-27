@@ -42,6 +42,15 @@ test('home uses a saved home currency without another lookup', async ({ page }) 
   expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
 })
 
+test('home city menu opens a city page', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByText('COP 81,000 to 206,000')).toBeVisible()
+  await page.getByRole('button', { name: 'Cartagena' }).click()
+  await page.getByRole('option', { name: 'Lima' }).click()
+  await expect(page).toHaveURL(/\/peru\/lima$/)
+  await expect(page.getByRole('heading', { name: 'Prices in Lima' })).toBeVisible()
+})
+
 test('an unknown path shows the landing page', async ({ page }) => {
   await page.goto('/japan')
   await expect(page).toHaveURL(/\/japan$/)
@@ -52,11 +61,12 @@ test('opens Colombia and converts ten dollars', async ({ page }) => {
   await page.goto('/colombia')
   await expect(page).toHaveURL(/\/colombia$/)
   await expect(page.getByRole('heading', { name: 'CostThere' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Colombia', exact: true })).toHaveAttribute('aria-current', 'page')
   await expect(page.getByLabel('Home currency')).toHaveValue('USD')
   await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('31,544')
   await expect(page.getByText('Colombia uses the Colombian peso (COP).')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Select a city' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Average prices' })).toBeVisible()
+  await expect(page.getByText('COP 8,600')).toBeVisible()
   await expect(page.getByText(/Coffee/)).toBeVisible()
   await expect(page.getByText('Dates still point')).toHaveCount(0)
   await expect(page.getByText(/Rate from 27 Oct$/)).toBeVisible()
@@ -79,14 +89,41 @@ test('keeps the peso amount when the home currency changes', async ({ page }) =>
   await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('42,164')
 })
 
-test('can switch to Peru and back', async ({ page }) => {
-  await page.goto('/colombia')
-  await page.getByRole('link', { name: 'Peru', exact: true }).click()
+test('home still reaches Peru and Colombia', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Peru prices' }).click()
   await expect(page).toHaveURL(/\/peru$/)
-  await expect(page.getByRole('link', { name: 'Peru', exact: true })).toHaveAttribute('aria-current', 'page')
   await expect(page.getByLabel('Peruvian soles (PEN)')).toHaveValue('34.45')
-  await page.getByRole('link', { name: 'Colombia', exact: true }).click()
+  await page.getByRole('link', { name: 'CostThere' }).click()
+  await page.getByRole('link', { name: 'Colombia prices' }).click()
   await expect(page).toHaveURL(/\/colombia$/)
+})
+
+test('a saved trip is reachable from home and Colombia', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'trip-money.colombia-trip.v1',
+      JSON.stringify({
+        v: 1,
+        stops: [{ kind: 'catalogue', slug: 'bogota', start: '2026-11-01', end: '2026-11-04' }],
+      }),
+    )
+  })
+
+  await page.goto('/')
+  const homeCard = page.getByRole('link', { name: 'View your trip' })
+  await expect(homeCard).toBeVisible()
+  await expect(homeCard).toContainText('1 Nov 2026 to 4 Nov 2026')
+  await expect(homeCard).toContainText('Bogotá')
+  await expect(homeCard).toHaveAttribute('href', '/trip?stops=bogota.2026-11-01.2026-11-04')
+  await homeCard.click()
+  await expect(page).toHaveURL(/\/trip\?stops=bogota\.2026-11-01\.2026-11-04$/)
+
+  await page.goto('/colombia')
+  const hubCard = page.getByRole('link', { name: 'View your trip' })
+  await expect(hubCard).toHaveAttribute('href', '/trip?stops=bogota.2026-11-01.2026-11-04')
+  await expect(hubCard).toContainText('Bogotá')
+  await expect(page.getByRole('navigation', { name: 'Country' })).toHaveCount(0)
 })
 
 test('Bogotá page converts beside its price guide', async ({ page }) => {
@@ -125,6 +162,7 @@ test('serves Bogotá prices in the HTML without the app shell', async ({ request
   const html = await response.text()
   expect(html).toContain('Casual lunch')
   expect(html).toContain('COP 12,000 to 22,000')
+  expect(html).not.toContain('Casual lunch is COP 12,000 to 22,000')
   expect(html).toContain('https://costthere.com/colombia/bogota')
   expect(html.toLowerCase()).not.toContain('verified')
   expect(html).not.toContain('id="root"')

@@ -292,6 +292,10 @@ export function formatTripSpan(trip: ColombiaTrip): string {
   return `${formatDay(start)} to ${formatDay(end)}`
 }
 
+export function formatTripCities(trip: ColombiaTrip): string {
+  return trip.stops.map((stop) => stopName(stop)).join(', ')
+}
+
 export function stopName(stop: Pick<TripStop, 'kind'> & { slug?: string; name?: string }): string {
   if (stop.kind === 'other') return stop.name ?? 'Other'
   return NAMES.get(stop.slug as DestinationId) ?? 'Other'

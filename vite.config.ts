@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         main: path.resolve(root, 'index.html'),
         place: path.resolve(root, 'place.html'),
+        homeTrip: path.resolve(root, 'src/home-trip.ts'),
       },
     },
   },
@@ -80,13 +81,25 @@ function landingPage(): Plugin {
     name: 'landing-page',
     generateBundle(_options, bundle) {
       const css = Object.values(bundle).find((item) => item.type === 'asset' && item.fileName.endsWith('.css'))
-      if (!css || css.type !== 'asset') return
+      const tripScript = Object.values(bundle).find(
+        (item) =>
+          item.type === 'chunk' &&
+          typeof item.facadeModuleId === 'string' &&
+          item.facadeModuleId.replace(/\\/g, '/').endsWith('/src/home-trip.ts'),
+      )
+      if (!css || css.type !== 'asset') {
+        throw new Error('landing page needs a CSS asset')
+      }
+      if (!tripScript || tripScript.type !== 'chunk') {
+        throw new Error('landing page needs the home-trip script')
+      }
       this.emitFile({
         type: 'asset',
         fileName: 'home.html',
         source: renderHomePage({
           catalogue,
           stylesheetHref: `/${css.fileName}`,
+          tripScriptHref: `/${tripScript.fileName}`,
           siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
         }),
       })

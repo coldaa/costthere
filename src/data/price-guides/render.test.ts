@@ -42,6 +42,8 @@ describe('city page renderer', () => {
     })
 
     expect(html).toContain('Casual lunch')
+    expect(html).toContain('Typical prices in Bogotá, Colombia, sources checked September 2026.')
+    expect(html).not.toContain('Casual lunch is COP 12,000 to 22,000')
     expect(html).toContain('<span>CostThere</span></a>')
     expect(html).toContain('src="/logo-mark.png"')
     expect(html).toContain('| CostThere')
@@ -111,9 +113,33 @@ describe('home page', () => {
   it('explains the guides, links every place, and prerenders dollars', () => {
     expect(html).toContain('Know what things cost before you get there.')
     expect(html).toContain('draw roughly the right amount of cash')
+    expect(html).toContain('Add your dates and the cities you\'re visiting')
+    expect(html).toContain('Send one link and everyone on the trip sees the same cities')
     expect(html).toContain('verifying the figures')
+    expect(html).toContain('id="saved-trip"')
+    expect(html).toContain('src="/src/home-trip.ts"')
+    expect(html).not.toContain('Coming soon')
+    expect(html).not.toContain('Plan the whole trip')
     expect(html).toContain('COP 81,000 to 206,000')
     expect(html).toContain('Two local beers')
+    expect(html).toContain('A day in')
+    expect(html).toContain('id="home-city-menu"')
+    expect(html).toContain('aria-haspopup="listbox"')
+
+    const menu = html.slice(html.indexOf('id="home-city-menu"'), html.indexOf('See the Cartagena guide'))
+    const colombia = destinationsForCountry('colombia')
+    const peru = destinationsForCountry('peru')
+    for (const stop of colombia) {
+      expect(menu).toContain(`href="/colombia/${stop.id}"`)
+      expect(menu).toContain(`>${stop.name}</a>`)
+    }
+    for (const stop of peru) {
+      expect(menu).toContain(`href="/peru/${stop.id}"`)
+      expect(menu).toContain(`>${stop.name}</a>`)
+    }
+    expect(menu.indexOf('Bogotá')).toBeLessThan(menu.indexOf('Lima'))
+    expect(menu).toContain('aria-selected="true">Cartagena</a>')
+    expect(html).toContain('Eat in Getsemaní')
     expect(html).toContain('href="/colombia"')
     expect(html).toContain('href="/peru"')
     expect(html).toContain('href="/colombia/cartagena"')
@@ -125,11 +151,6 @@ describe('home page', () => {
         expect(html).toContain(`href="/${country}/${stop.id}"`)
       }
     }
-
-    const comingSoon = html.slice(html.indexOf('Plan the whole trip'), html.indexOf('Pick a country'))
-    expect(comingSoon).toContain('Coming soon')
-    expect(comingSoon).toContain('Share it with the people you\'re going with')
-    expect(comingSoon).not.toMatch(/<a |<button/)
 
     const currencyScript = html.match(/<script id="home-currency">([\s\S]*?)<\/script>/)?.[1] ?? ''
     expect(currencyScript).toContain(HOME_CURRENCY_KEY)

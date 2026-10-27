@@ -249,18 +249,13 @@ export function reviewLabel(reviewDate) {
   return month ? `${month} ${match[1]}` : reviewDate
 }
 
-function representativeItem(place) {
-  return place.items.find((item) => item.id === 'lunch') ?? place.items.find((item) => item.id === 'meal') ?? place.items[0]
-}
-
 export function placeHeading(place) {
   return place.kind === 'trek' ? `Prices for ${place.name}` : `Prices in ${place.name}`
 }
 
 export function placeLede(place, country) {
-  const item = representativeItem(place)
   const where = place.kind === 'trek' ? 'for' : 'in'
-  return `Typical prices ${where} ${place.name}, ${country.name}, sources checked ${reviewLabel(place.reviewDate)}. ${item.label} is ${formatRange(item.low, item.high, country)}.`
+  return `Typical prices ${where} ${place.name}, ${country.name}, sources checked ${reviewLabel(place.reviewDate)}.`
 }
 
 export function placeCanonical(place, siteUrl) {
@@ -412,7 +407,7 @@ ${siblingNav}
 `
 }
 
-export function renderHomePage({ catalogue, stylesheetHref, siteUrl }) {
+export function renderHomePage({ catalogue, stylesheetHref, siteUrl, tripScriptHref = '/src/home-trip.ts' }) {
   const origin = siteUrl.replace(/\/$/, '')
   const colombia = catalogue.countries.find((country) => country.slug === 'colombia')
   const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
@@ -433,6 +428,14 @@ export function renderHomePage({ catalogue, stylesheetHref, siteUrl }) {
           `            <li><a href="/${escapeHtml(countrySlug)}/${escapeHtml(place.slug)}">${escapeHtml(place.name)}</a></li>`,
       )
       .join('\n')
+  const cityOptions = ['colombia', 'peru']
+    .flatMap((countrySlug) =>
+      orderedPlaces(catalogue.places, countrySlug).map((place) => {
+        const selected = place.slug === 'cartagena' ? ' aria-selected="true"' : ''
+        return `            <li><a href="/${escapeHtml(countrySlug)}/${escapeHtml(place.slug)}" role="option"${selected}>${escapeHtml(place.name)}</a></li>`
+      }),
+    )
+    .join('\n')
 
   const description =
     'Local prices for coffee, lunch, taxis and dinner in Colombia and Peru, in pesos and soles, so you can plan spending money and judge a quote.'
@@ -461,9 +464,17 @@ export function renderHomePage({ catalogue, stylesheetHref, siteUrl }) {
         <a href="/colombia">Colombia prices</a>
         <a href="/peru">Peru prices</a>
       </nav>
+      <div id="saved-trip" class="trip-callout" hidden></div>
+      <script type="module" src="${escapeHtml(tripScriptHref)}"></script>
 
       <section class="receipt" aria-label="A day in Cartagena">
-        <h2>A day in Cartagena</h2>
+        <h2>
+          A day in
+          <button type="button" class="home-city-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="home-city-menu" id="home-city-trigger">Cartagena</button>
+        </h2>
+        <ul class="destination-menu" id="home-city-menu" role="listbox" aria-labelledby="home-city-trigger" hidden>
+${cityOptions}
+        </ul>
         <dl>
 ${rows}
         </dl>
@@ -473,6 +484,8 @@ ${rows}
 
       <h2>Bring the right amount</h2>
       <p>Budget advice tends to give you one figure for a whole country. A day in Palomino is not a day in Medellín. Each city guide gives a range for the things you actually buy, so you can add up a day, multiply it by your nights there, and draw roughly the right amount of cash before you leave the airport. Fewer trips to the cash machine means fewer withdrawal fees.</p>
+      <p>Add your dates and the cities you're visiting, in the order you're doing them. CostThere will open on the city you're in today, so the prices on your screen match the street outside. Five cities over three weeks is five sets of prices. Keep them in one place with your dates, and you stop searching for the next guide on a bus with one bar of signal.</p>
+      <p>Send one link and everyone on the trip sees the same cities, dates and prices, with nothing to sign up for. Useful when you're putting money into a shared kitty, or when one person did the planning and everyone else just wants to know how much to bring.</p>
 
       <h2>Know a fair price when you hear one</h2>
       <p>A taxi driver in Cusco says S/40. Is that the airport rate, or the rate for you? The guide says a hop across town is usually S/10 to 15, and the airport run is S/30 to 40. Every range comes with a line of local context: where it's cheaper, where it isn't, and what to look out for. You can judge the quote in soles, standing on the kerb, without doing sums in your head.</p>
@@ -483,16 +496,6 @@ ${rows}
 
       <h2>Where the numbers come from</h2>
       <p>Every range lists its sources and the month we checked them. Where a city publishes official fares, like Cartagena's 2026 bus fares, we use those. The rest we cross-check against cost-of-living data and recent travel reports. Prices move, fastest in the places tourism is changing, so we keep going back to the sources and verifying the figures. The date on each guide tells you how recent they are.</p>
-
-      <h2>Coming soon</h2>
-      <section class="coming-soon">
-        <h3>Plan the whole trip</h3>
-        <p class="coming-soon-label">Coming soon</p>
-        <p>Add your dates and the cities you're visiting, in the order you're doing them. CostThere will open on the city you're in today, so the prices on your screen match the street outside. Five cities over three weeks is five sets of prices. Keep them in one place with your dates, and you stop searching for the next guide on a bus with one bar of signal.</p>
-        <h3>Share it with the people you're going with</h3>
-        <p class="coming-soon-label">Coming soon</p>
-        <p>Send one link and everyone on the trip sees the same cities, dates and prices, with nothing to sign up for. Useful when you're putting money into a shared kitty, or when one person did the planning and everyone else just wants to know how much to bring.</p>
-      </section>
 
       <h2>Pick a country to start</h2>
       <section>

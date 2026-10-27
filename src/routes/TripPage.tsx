@@ -1,7 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Converter } from '../components/Converter'
-import { CountrySwitch } from '../components/CountrySwitch'
 import { DestinationPicker } from '../components/DestinationPicker'
 import { FreshnessBanner } from '../components/FreshnessBanner'
 import { PriceGuideList } from '../components/PriceGuideList'
@@ -102,7 +101,6 @@ export function TripPage() {
         <Wordmark />
         <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       </header>
-      <CountrySwitch country="colombia" />
       <div className="trip-heading">
         <h1>Colombia trip</h1>
         {trip ? (
@@ -178,7 +176,7 @@ export function TripPage() {
       )}
 
       <Converter key="COP" rates={rates.snapshot} currency="COP" />
-      <p className="rate-caveat">Cards, ATMs and street exchanges will be worse than this.</p>
+      <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
 
       {todayStop?.kind === 'other' ? (
         <p>{`No price guide for ${todayStop.name}. The converter still uses Colombian pesos.`}</p>

@@ -54,5 +54,6 @@ describe('TripPage', () => {
     const heading = screen.getByRole('heading', { name: 'Colombia trip' })
     const edit = screen.getByRole('button', { name: 'Edit trip' })
     expect(heading.nextElementSibling).toBe(edit)
+    expect(screen.queryByRole('navigation', { name: 'Country' })).not.toBeInTheDocument()
   })
 })

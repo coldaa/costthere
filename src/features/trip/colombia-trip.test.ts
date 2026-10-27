@@ -7,6 +7,7 @@ import {
   decodeTripSearch,
   encodeTrip,
   formatStopWhen,
+  formatTripCities,
   formatTripSpan,
   moveStop,
   removeStop,
@@ -250,5 +251,12 @@ describe('formatTripSpan', () => {
   it('says dates are not set when no stop is dated', () => {
     expect(formatTripSpan(dated('bogota'))).toBe('dates not set')
     expect(formatStopWhen(dated('o.Santa Marta').stops[0])).toBe('Santa Marta, dates not set')
+  })
+})
+
+describe('formatTripCities', () => {
+  it('lists stop names in trip order, including Other', () => {
+    const trip = dated('cartagena.2026-11-04.2026-11-08~bogota.2026-11-01.2026-11-04~o.Santa Marta')
+    expect(formatTripCities(trip)).toBe('Cartagena, Bogotá, Santa Marta')
   })
 })
