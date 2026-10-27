@@ -1,6 +1,6 @@
 import { formatTripCities, formatTripSpan, tripPath } from './features/trip/colombia-trip'
 import { readStoredTrip } from './features/trip/trip-storage'
-import { mountHomeCityPicker } from './home-city'
+import { mountHomeCityPicker, mountHomeCountryPicker, mountHomeMenu } from './home-city'
 
 export function mountSavedTrip(root: ParentNode = document): void {
   const mount = root.querySelector('#saved-trip')
@@ -34,3 +34,5 @@ export function mountSavedTrip(root: ParentNode = document): void {
 
 mountSavedTrip()
 mountHomeCityPicker()
+mountHomeCountryPicker()
+mountHomeMenu()

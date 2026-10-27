@@ -23,8 +23,11 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await page.goto('/')
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('heading', { name: 'Know what things cost before you get there.' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Colombia prices' })).toHaveAttribute('href', '/colombia')
-  await expect(page.getByRole('link', { name: 'Peru prices' })).toHaveAttribute('href', '/peru')
+  await page.getByRole('button', { name: 'Pick a country to get started' }).click()
+  await expect(page.getByRole('option', { name: 'Colombia' })).toHaveAttribute('href', '/colombia')
+  await expect(page.getByRole('option', { name: 'Peru' })).toHaveAttribute('href', '/peru')
+  await expect(page.getByRole('option', { name: /Japan/ })).toHaveAttribute('aria-disabled', 'true')
+  await expect(page.getByRole('option', { name: /France/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByText('into dollars')).toBeVisible()
   await expect(page.getByText('COP 81,000 to 206,000')).toBeVisible()
   expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
@@ -91,11 +94,13 @@ test('keeps the peso amount when the home currency changes', async ({ page }) =>
 
 test('home still reaches Peru and Colombia', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Peru prices' }).click()
+  await page.getByRole('button', { name: 'Pick a country to get started' }).click()
+  await page.getByRole('option', { name: 'Peru' }).click()
   await expect(page).toHaveURL(/\/peru$/)
   await expect(page.getByLabel('Peruvian soles (PEN)')).toHaveValue('34.45')
   await page.getByRole('link', { name: 'CostThere' }).click()
-  await page.getByRole('link', { name: 'Colombia prices' }).click()
+  await page.getByRole('button', { name: 'Pick a country to get started' }).click()
+  await page.getByRole('option', { name: 'Colombia' }).click()
   await expect(page).toHaveURL(/\/colombia$/)
 })
 
@@ -197,7 +202,7 @@ test('a shared link opens Bogotá for the day you set', async ({ page, browser, 
   await expect(page.getByText('Price guides and budgeting for every stop')).toBeVisible()
   await page.getByRole('button', { name: 'Plan a trip' }).click()
   const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
-  await expect(dialog.getByRole('button', { name: 'Trip starts' })).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Select start' })).toBeVisible()
   await dialog.getByRole('button', { name: todayName }).click()
   if (tomorrow.slice(0, 7) !== today.slice(0, 7)) {
     await dialog.getByRole('button', { name: 'Next month' }).click()

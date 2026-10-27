@@ -1,10 +1,4 @@
-export function mountHomeCityPicker(root: ParentNode = document): void {
-  const triggerEl = root.querySelector('.home-city-trigger')
-  const menuEl = root.querySelector('#home-city-menu')
-  if (!(triggerEl instanceof HTMLButtonElement) || !(menuEl instanceof HTMLElement)) return
-  const trigger = triggerEl
-  const menu = menuEl
-
+function mountListbox(trigger: HTMLButtonElement, menu: HTMLElement) {
   function close() {
     trigger.setAttribute('aria-expanded', 'false')
     menu.hidden = true
@@ -24,4 +18,25 @@ export function mountHomeCityPicker(root: ParentNode = document): void {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') close()
   })
+}
+
+export function mountHomeCityPicker(root: ParentNode = document): void {
+  const triggerEl = root.querySelector('.home-city-trigger')
+  const menuEl = root.querySelector('#home-city-menu')
+  if (!(triggerEl instanceof HTMLButtonElement) || !(menuEl instanceof HTMLElement)) return
+  mountListbox(triggerEl, menuEl)
+}
+
+export function mountHomeCountryPicker(root: ParentNode = document): void {
+  const triggerEl = root.querySelector('.home-country-trigger')
+  const menuEl = root.querySelector('#home-country-menu')
+  if (!(triggerEl instanceof HTMLButtonElement) || !(menuEl instanceof HTMLElement)) return
+  mountListbox(triggerEl, menuEl)
+}
+
+export function mountHomeMenu(root: ParentNode = document): void {
+  const triggerEl = root.querySelector('.home-menu-trigger')
+  const menuEl = root.querySelector('#home-menu-panel')
+  if (!(triggerEl instanceof HTMLButtonElement) || !(menuEl instanceof HTMLElement)) return
+  mountListbox(triggerEl, menuEl)
 }

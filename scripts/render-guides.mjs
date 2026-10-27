@@ -407,6 +407,172 @@ ${siblingNav}
 `
 }
 
+function lucideSvg(paths) {
+  return `<svg class="h-12 w-12 origin-left transform-gpu text-[var(--on-surface)] transition-all duration-300 ease-in-out group-hover:scale-75" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`
+}
+
+function guideSkeletonHtml() {
+  const rows = [
+    ['Coffee', '44%'],
+    ['Casual lunch', '50%'],
+    ['Local beer', '36%'],
+    ['Short taxi', '54%'],
+    ['Typical dinner', '40%'],
+  ]
+  return `<div class="guide-skeleton" aria-hidden="true">
+            <div class="guide-skeleton-shot">
+              <div class="converter">
+                <div class="field-amount">
+                  <span class="skel skel-label"></span>
+                  <span class="skel skel-figure"></span>
+                </div>
+                <div class="field-amount field-home">
+                  <span class="skel skel-label skel-short"></span>
+                  <span class="skel skel-figure skel-mid"></span>
+                </div>
+              </div>
+              <ol class="guide-list">
+${rows
+  .map(
+    ([label, price]) =>
+      `                <li><div class="guide-row"><span>${escapeHtml(label)}</span><span class="skel skel-price" style="width:${price}"></span></div><p class="skel skel-context"></p></li>`,
+  )
+  .join('\n')}
+              </ol>
+            </div>
+          </div>`
+}
+
+function homeBentoCard({ name, className, icon, descriptionHtml, href, cta, backgroundHtml = '' }) {
+  return `        <div class="group relative flex flex-col justify-between overflow-hidden rounded-xl bg-[var(--surface-container-low)] [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] ${escapeHtml(className)}">
+          <div>${backgroundHtml}</div>
+          <div class="home-bento-copy pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-6 pr-16 pb-14">
+            ${icon}
+            <h3 class="font-[family-name:var(--display)] text-xl font-semibold text-[var(--on-surface)]">${escapeHtml(name)}</h3>
+            <p class="max-w-lg text-[var(--on-surface-variant)]">${descriptionHtml}</p>
+          </div>
+          <div class="pointer-events-none absolute bottom-0 flex w-full transform-gpu flex-row items-center p-4">
+            <a class="pointer-events-auto inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium no-underline ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 h-9 px-3 hover:bg-accent hover:text-accent-foreground" href="${escapeHtml(href)}">
+              ${escapeHtml(cta)}
+              <svg class="ml-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+            </a>
+          </div>
+          <div class="pointer-events-none absolute inset-0 transform-gpu transition-all duration-300 group-hover:bg-black/[.03]"></div>
+        </div>`
+}
+
+function renderHomeBento() {
+  const cards = [
+    homeBentoCard({
+      name: 'Bring the right amount',
+      className: '',
+      icon: lucideSvg(
+        '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />',
+      ),
+      descriptionHtml:
+        "Each city guide gives a range for the things you actually buy, so you can draw roughly the right amount of cash. Add your dates and the cities you're visiting, and CostThere opens on the city you're in today.",
+      href: '/colombia',
+      cta: 'See Colombia',
+      backgroundHtml: guideSkeletonHtml(),
+    }),
+    homeBentoCard({
+      name: 'Know a fair price when you hear one',
+      className: '',
+      icon: lucideSvg(
+        '<path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" />',
+      ),
+      descriptionHtml:
+        'A taxi driver in Cusco says S/40. Is that the airport rate, or the rate for you? The guide says a hop across town is usually S/10 to 15. You can judge the quote in soles, standing on the kerb.',
+      href: '/peru/cusco',
+      cta: 'Cusco guide',
+    }),
+    homeBentoCard({
+      name: 'Works offline',
+      className: '',
+      icon: lucideSvg(
+        '<path d="M12 20h.01" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /><path d="M5 12.859a10 10 0 0 1 5.17-2.69" /><path d="M19 12.859a10 10 0 0 0-2.007-1.523" /><path d="M2 8.82a15 15 0 0 1 4.177-2.643" /><path d="M22 8.82a15 15 0 0 0-11.288-3.764" /><path d="m2 2 20 20" />',
+      ),
+      descriptionHtml:
+        'The last fetched rate stays on the phone. Convert into <span data-home-currency>dollars</span> when you do want <span data-home-currency>dollars</span>, even with no signal.',
+      href: '/colombia',
+      cta: 'Open the converter',
+    }),
+    homeBentoCard({
+      name: 'Send one link',
+      className: '',
+      icon: lucideSvg(
+        '<path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" />',
+      ),
+      descriptionHtml: 'Send one link and everyone on the trip sees the same cities.',
+      href: '/trip',
+      cta: 'Start a trip',
+    }),
+    homeBentoCard({
+      name: 'Where the numbers come from',
+      className: '',
+      icon: lucideSvg(
+        '<path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />',
+      ),
+      descriptionHtml:
+        'Every range lists its sources and the month we checked them. Prices move, so we keep going back to the sources and verifying the figures.',
+      href: '/peru',
+      cta: 'See Peru',
+    }),
+  ]
+
+  return `      <section class="home-bento" aria-label="What CostThere does" id="home-features">
+        <div class="home-bento-grid">
+${cards.join('\n')}
+        </div>
+      </section>`
+}
+
+function priceCloudsHtml() {
+  const clouds = [
+    ['coffee-paris', 'near', '☕', 'Coffee', 'Paris', '€4'],
+    ['coffee-bogota', 'near', '☕', 'Coffee', 'Bogotá', 'COP 9,200'],
+    ['beer', 'far', '🍺', 'Beer', 'Cusco', 'S/8'],
+    ['taxi', 'far', '🚕', 'Taxi', 'Cartagena', 'COP 15,000'],
+    ['pho', 'far', '🍜', 'Pho', 'Hanoi', '₫45,000'],
+    ['onigiri', 'far', '🍙', 'Onigiri', 'Tokyo', '¥180'],
+  ]
+  return clouds
+    .map(
+      ([id, depth, emoji, name, city, price]) => `          <div class="price-cloud price-cloud--${id} price-cloud--${depth}">
+            <span class="price-cloud-emoji">${emoji}</span>
+            <span class="price-cloud-copy">
+              <span class="price-cloud-name">${escapeHtml(name)}</span>
+              <span class="price-cloud-place">${escapeHtml(city)}</span>
+            </span>
+            <strong class="price-cloud-tag">${escapeHtml(price)}</strong>
+          </div>`,
+    )
+    .join('\n')
+}
+
+function flagCloudsHtml() {
+  const flags = ['colombia', 'peru', 'france', 'japan', 'italy', 'vietnam']
+  return flags
+    .map(
+      (id) => `          <div class="flag-cloud flag-cloud--${id}">
+            <span class="flag-cloud-flag"></span>
+          </div>`,
+    )
+    .join('\n')
+}
+
+function homeCountryMenuHtml() {
+  return `        <div class="home-country">
+          <button type="button" class="home-country-trigger" id="home-country-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="home-country-menu">Pick a country to get started</button>
+          <ul class="home-country-menu" id="home-country-menu" role="listbox" aria-labelledby="home-country-trigger" hidden>
+            <li><a class="home-country-option home-country-option--colombia" href="/colombia" role="option"><span class="home-country-flag" aria-hidden="true"></span>Colombia</a></li>
+            <li><a class="home-country-option home-country-option--peru" href="/peru" role="option"><span class="home-country-flag" aria-hidden="true"></span>Peru</a></li>
+            <li><span class="home-country-option home-country-option--soon home-country-option--japan" role="option" aria-disabled="true" aria-label="Japan, coming soon"><span class="home-country-flag" aria-hidden="true"></span><span class="home-country-name">Japan</span><span class="home-country-soon">Coming soon</span></span></li>
+            <li><span class="home-country-option home-country-option--soon home-country-option--france" role="option" aria-disabled="true" aria-label="France, coming soon"><span class="home-country-flag" aria-hidden="true"></span><span class="home-country-name">France</span><span class="home-country-soon">Coming soon</span></span></li>
+          </ul>
+        </div>`
+}
+
 export function renderHomePage({ catalogue, stylesheetHref, siteUrl, tripScriptHref = '/src/home-trip.ts' }) {
   const origin = siteUrl.replace(/\/$/, '')
   const colombia = catalogue.countries.find((country) => country.slug === 'colombia')
@@ -454,60 +620,67 @@ export function renderHomePage({ catalogue, stylesheetHref, siteUrl, tripScriptH
     <link rel="stylesheet" href="${escapeHtml(stylesheetHref)}" />
   </head>
   <body>
-    <main class="app-shell">
-      <header class="masthead">
+    <main class="app-shell home-shell">
+      <header class="masthead home-masthead">
         ${wordmarkHtml()}
+        <div class="home-menu">
+          <button type="button" class="home-menu-trigger" aria-expanded="false" aria-controls="home-menu-panel">Menu</button>
+          <nav id="home-menu-panel" class="home-menu-panel" aria-label="Menu" hidden>
+            <a href="/trip">My Trips</a>
+            <a href="/colombia">Colombia prices</a>
+            <a href="/peru">Peru prices</a>
+          </nav>
+        </div>
       </header>
-      <h1 class="place-title">Know what things cost before you get there.</h1>
-      <p>Local prices for coffee, lunch, taxis and dinner in the cities you're visiting, written in pesos and soles, with a converter on the same page.</p>
-      <nav class="home-actions" aria-label="Countries">
-        <a href="/colombia">Colombia prices</a>
-        <a href="/peru">Peru prices</a>
-      </nav>
-      <div id="saved-trip" class="trip-callout" hidden></div>
+      <section class="home-hero" aria-label="Get started">
+        <div class="home-hero-sky" aria-hidden="true">
+${priceCloudsHtml()}
+${flagCloudsHtml()}
+        </div>
+        <div class="home-hero-copy">
+          <h1 class="place-title">Know what things <span class="home-hero-accent">cost</span> before you get <span class="home-hero-accent">there.</span></h1>
+${homeCountryMenuHtml()}
+          <div id="saved-trip" class="trip-callout" hidden></div>
+        </div>
+      </section>
       <script type="module" src="${escapeHtml(tripScriptHref)}"></script>
 
-      <section class="receipt" aria-label="A day in Cartagena">
-        <h2>
-          A day in
-          <button type="button" class="home-city-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="home-city-menu" id="home-city-trigger">Cartagena</button>
-        </h2>
-        <ul class="destination-menu" id="home-city-menu" role="listbox" aria-labelledby="home-city-trigger" hidden>
-${cityOptions}
-        </ul>
-        <dl>
-${rows}
-        </dl>
-        <p class="receipt-total"><span>About</span> <strong>${escapeHtml(total)} a day</strong></p>
-        <p>Eat in Getsemaní and you'll find places near the bottom of that range. Eat inside the walls and you'll find the top. <a href="/colombia/cartagena">See the Cartagena guide</a></p>
-      </section>
-
-      <h2>Bring the right amount</h2>
-      <p>Budget advice tends to give you one figure for a whole country. A day in Palomino is not a day in Medellín. Each city guide gives a range for the things you actually buy, so you can add up a day, multiply it by your nights there, and draw roughly the right amount of cash before you leave the airport. Fewer trips to the cash machine means fewer withdrawal fees.</p>
-      <p>Add your dates and the cities you're visiting, in the order you're doing them. CostThere will open on the city you're in today, so the prices on your screen match the street outside. Five cities over three weeks is five sets of prices. Keep them in one place with your dates, and you stop searching for the next guide on a bus with one bar of signal.</p>
-      <p>Send one link and everyone on the trip sees the same cities, dates and prices, with nothing to sign up for. Useful when you're putting money into a shared kitty, or when one person did the planning and everyone else just wants to know how much to bring.</p>
-
-      <h2>Know a fair price when you hear one</h2>
-      <p>A taxi driver in Cusco says S/40. Is that the airport rate, or the rate for you? The guide says a hop across town is usually S/10 to 15, and the airport run is S/30 to 40. Every range comes with a line of local context: where it's cheaper, where it isn't, and what to look out for. You can judge the quote in soles, standing on the kerb, without doing sums in your head.</p>
-
-      <h2>Stop converting everything</h2>
-      <p>Converting every price into <span data-home-currency>dollars</span> is slow, and it never quite tells you whether something is good value there. The guides are written in the currency you're spending, so you learn what normal looks like in a day or two instead of a week. When you do want <span data-home-currency>dollars</span>, the converter is on the same page, and it keeps the last rate it fetched when you lose signal.</p>
+${renderHomeBento()}
       <script id="home-currency">${homeCurrencyScript()}</script>
 
-      <h2>Where the numbers come from</h2>
-      <p>Every range lists its sources and the month we checked them. Where a city publishes official fares, like Cartagena's 2026 bus fares, we use those. The rest we cross-check against cost-of-living data and recent travel reports. Prices move, fastest in the places tourism is changing, so we keep going back to the sources and verifying the figures. The date on each guide tells you how recent they are.</p>
+      <div class="home-intro">
+        <section class="receipt" aria-label="A day in Cartagena">
+          <h2>
+            A day in
+            <button type="button" class="home-city-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="home-city-menu" id="home-city-trigger">Cartagena</button>
+          </h2>
+          <ul class="destination-menu" id="home-city-menu" role="listbox" aria-labelledby="home-city-trigger" hidden>
+${cityOptions}
+          </ul>
+          <dl>
+${rows}
+          </dl>
+          <p class="receipt-total"><span>About</span> <strong>${escapeHtml(total)} a day</strong></p>
+          <p>Eat in Getsemaní and you'll find places near the bottom of that range. Eat inside the walls and you'll find the top. <a href="/colombia/cartagena">See the Cartagena guide</a></p>
+        </section>
+      </div>
 
-      <h2>Pick a country to start</h2>
-      <section>
-        <h3><a href="/colombia">Colombia</a>, in pesos</h3>
-        <ul class="city-guides">
+      <div class="home-catalogue">
+        <div class="home-catalogue-grid">
+          <section>
+            <h3><a href="/colombia">Colombia</a>, in pesos</h3>
+            <ul class="city-guides">
 ${placeList('colombia')}
-        </ul>
-        <h3><a href="/peru">Peru</a>, in soles</h3>
-        <ul class="city-guides">
+            </ul>
+          </section>
+          <section>
+            <h3><a href="/peru">Peru</a>, in soles</h3>
+            <ul class="city-guides">
 ${placeList('peru')}
-        </ul>
-      </section>
+            </ul>
+          </section>
+        </div>
+      </div>
     </main>
   </body>
 </html>

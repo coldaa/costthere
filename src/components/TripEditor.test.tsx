@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { addDays, formatDayName, type ColombiaTrip } from '../features/trip/colombia-trip'
+import { addDays, formatDay, formatDayName, type ColombiaTrip } from '../features/trip/colombia-trip'
 import { todayInTripTz } from '../features/trip/itinerary'
 import { TripEditor } from './TripEditor'
 
@@ -19,6 +19,14 @@ async function pickRange(user: ReturnType<typeof userEvent.setup>, start: string
   await user.click(screen.getByRole('button', { name: formatDayName(end) }))
 }
 
+function summaryName(from: string, to: string, nights: number) {
+  const dates =
+    from.slice(0, 4) === to.slice(0, 4)
+      ? `${formatDay(from).replace(/ \d{4}$/, '')} → ${formatDay(to)}`
+      : `${formatDay(from)} → ${formatDay(to)}`
+  return `${dates}, ${nights} ${nights === 1 ? 'night' : 'nights'}`
+}
+
 describe('TripEditor', () => {
   it('saves nights from a start-then-end calendar', async () => {
     const user = userEvent.setup()
@@ -28,9 +36,10 @@ describe('TripEditor', () => {
 
     render(<TripEditor baseline={empty} draft={bogota} onSave={onSave} onCancel={() => {}} />)
 
-    expect(screen.getByRole('button', { name: 'Trip starts' })).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Trip finishes' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Select start' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Trip finishes' })).not.toBeInTheDocument()
     await pickRange(user, today, tomorrow)
+    expect(screen.getByRole('button', { name: summaryName(today, tomorrow, 1) })).toBeVisible()
     await user.click(screen.getByRole('button', { name: 'Save trip' }))
 
     expect(onSave).toHaveBeenCalledWith({
@@ -38,6 +47,31 @@ describe('TripEditor', () => {
       stops: [{ kind: 'catalogue', slug: 'bogota', start: today, end: tomorrow }],
     })
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
+
+  it('blocks past dates and previews later nights on hover', async () => {
+    const user = userEvent.setup()
+    const today = todayInTripTz()
+    const yesterday = addDays(today, -1)
+    const end = addDays(today, 2)
+
+    render(<TripEditor baseline={empty} draft={bogota} onSave={() => {}} onCancel={() => {}} />)
+
+    expect(screen.getByRole('button', { name: 'Previous month' })).toBeDisabled()
+    if (yesterday.slice(0, 7) === today.slice(0, 7)) {
+      expect(screen.getByRole('button', { name: formatDayName(yesterday) })).toBeDisabled()
+    }
+
+    await user.click(screen.getByRole('button', { name: formatDayName(today) }))
+    const endInView = end.slice(0, 7) === today.slice(0, 7)
+    if (!endInView) await user.click(screen.getByRole('button', { name: 'Next month' }))
+    await user.hover(screen.getByRole('button', { name: formatDayName(end) }))
+
+    expect(screen.getByRole('button', { name: formatDayName(end) })).toHaveClass('is-end')
+    expect(screen.getByRole('button', { name: summaryName(today, end, 2) })).toBeVisible()
+    if (endInView) {
+      expect(screen.getByRole('button', { name: formatDayName(addDays(today, 1)) })).toHaveClass('is-between')
+    }
   })
 
   it('moves nights between cities without picking dates again', async () => {

@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig, type Plugin } from 'vitest/config'
@@ -9,6 +10,11 @@ import { DEFAULT_SITE_URL, loadCatalogue, renderHomePage, renderPlacePage, repoR
 const root = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      '@': path.resolve(root, 'src'),
+    },
+  },
   build: {
     rollupOptions: {
       input: {
@@ -19,6 +25,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    tailwindcss(),
     landingPage(),
     react(),
     VitePWA({
