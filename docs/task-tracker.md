@@ -4,13 +4,13 @@
 
 Spec: [2026-10-26-free-colombia-trip-draft.md](superpowers/specs/2026-10-26-free-colombia-trip-draft.md). These start once that draft is accepted. Each step stays shippable, and its tests fail before the behaviour exists.
 
-- [ ] `colombia-trip.ts` and its unit tests, including Other, list order, and `moveStop`. No UI.
-- [ ] `trip-storage.ts` and its unit tests.
-- [ ] `tripShellHtml`, `data-place`, and the render tests. Confirm the sitemap is still the eleven places.
-- [ ] `TripEditor` and `TripPage`, and the `/trip` route. Save, reorder, remove, keep, and send.
-- [ ] The city-page value line, button, and the same editor in `place-converter.tsx`.
-- [ ] `HomeRedirect` to `/colombia`, and `CountryPage` with no personal-date default. A saved trip selects today's city, including the Other note and the null picker value.
-- [ ] The Playwright test in the spec, then `npm test` and `npm run test:e2e`.
+- [x] `colombia-trip.ts` and its unit tests, including Other, list order, `moveStop`, and `formatTripSpan`. No UI.
+- [x] `trip-storage.ts` and its unit tests.
+- [x] `tripShellHtml`, `data-place`, `TRIP_PATH`, `serveLanding`, `serve.json`, the service-worker allowlist, and the render tests. Confirm `/` is still the landing page and the sitemap is still the eleven places plus the hubs and home.
+- [x] `TripEditor` and `TripPage`, and the `/trip` route. Save, reorder, remove, keep, send, named Other, the date menu, and disabled "Add a country".
+- [x] The city-page callout, start or add button, and the same editor in `place-converter.tsx`.
+- [x] The Colombia hub callout from storage. No `HomeRedirect`. A saved trip does not select a city on the hub.
+- [x] The Playwright test in the spec, then `npm test` and `npm run test:e2e`.
 
 ## Country hub
 
@@ -31,11 +31,10 @@ Not part of the Colombia trip. Trip URLs stay `noindex` and off the sitemap. Mor
 
 ## Posthog analytics
 
-Not part of the Colombia trip. What to measure is still open.
+Not part of the Colombia trip. When it lands, Other names from a saved trip are an input for which city guide to write next.
 
 - [ ] Add Posthog analytics.
-
-
+- [ ] On a successful trip save, emit `other_place_named` once per committed Other stop, with property `name` set to the stored display string, not the folded check string. Folded names that become a catalogue city are not Other, so they do not emit.
 
 ## Agentic price guide creation
 
@@ -61,6 +60,17 @@ The free trip spec already shares a link and follows dates with no payment. What
 The converter has a home-currency preference. The pages stay in the destination currency.
 
 - [x] Add a home-currency preference on the converter. USD, GBP, EUR, CAD, and AUD. Browser language chooses the default, unrecognised locales and crawlers get USD, and a saved choice wins. Pages stay in the destination currency.
+
+
+
+## Affiliate links
+
+Add an income stream via affiliate links for relevant travel products and services.
+
+- [ ] ESIM affiliate links
+- [ ] Fee-free card affiliate
+- [ ] Flight affiliates
+- [ ] Trael money affiliate
 
 ## After a Colombia trip has sold
 

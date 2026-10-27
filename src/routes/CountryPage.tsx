@@ -1,10 +1,15 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { countryAverages } from '../data/price-guides'
 import { Converter } from '../components/Converter'
 import { CountrySwitch } from '../components/CountrySwitch'
 import { FreshnessBanner } from '../components/FreshnessBanner'
+import { Wordmark } from '../components/Wordmark'
+import { TripCallout } from '../components/TripCallout'
+import { TripEditor } from '../components/TripEditor'
 import { formatLocal, type LocalCurrency } from '../features/converter/conversion'
+import { tripPath, type ColombiaTrip } from '../features/trip/colombia-trip'
 import { destinationsForCountry, type Country } from '../features/trip/itinerary'
+import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
 
 function formatRange(low: number, high: number, currency: LocalCurrency): string {
@@ -25,6 +30,25 @@ export function CountryPage({ country }: { country: Country }) {
   const rates = useRates()
   const currency = country === 'colombia' ? 'COP' : 'PEN'
   const averages = countryAverages(country)
+  const stored = country === 'colombia' ? readStoredTrip() : { state: 'empty' as const }
+  const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
+
+  function openEditor(intent: 'start' | 'add' | 'edit') {
+    const blank: ColombiaTrip = { v: 1, stops: [] }
+    const saved = stored.state === 'ok' ? stored.trip : blank
+    if (intent === 'edit') {
+      setEditor({ baseline: saved, draft: saved })
+      return
+    }
+    const seeded = intent === 'add' ? saved : blank
+    setEditor({ baseline: seeded, draft: seeded })
+  }
+
+  function saveTrip(trip: ColombiaTrip) {
+    if (trip.stops.length === 0) clearStoredTrip()
+    else writeStoredTrip(trip)
+    window.location.assign(tripPath(trip))
+  }
 
   useLayoutEffect(() => {
     document.documentElement.dataset.country = country
@@ -35,9 +59,7 @@ export function CountryPage({ country }: { country: Country }) {
   return (
     <main className="app-shell" data-country={country}>
       <header className="masthead">
-        <h1 className="wordmark">
-          <a href="/">CostThere</a>
-        </h1>
+        <Wordmark as="h1" />
         <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       </header>
 
@@ -47,6 +69,9 @@ export function CountryPage({ country }: { country: Country }) {
       <p className="rate-caveat">
         Cards, ATMs and street exchanges will be worse than this.
       </p>
+      {country === 'colombia' ? (
+        <TripCallout stored={stored} page="hub" onOpen={openEditor} />
+      ) : null}
 
       <section className="country-hub">
         <p className="hub-currency">{currencyCopy(country)}</p>
@@ -81,6 +106,9 @@ export function CountryPage({ country }: { country: Country }) {
           </ul>
         </nav>
       </section>
+      {editor ? (
+        <TripEditor baseline={editor.baseline} draft={editor.draft} onSave={saveTrip} onCancel={() => setEditor(null)} />
+      ) : null}
     </main>
   )
 }

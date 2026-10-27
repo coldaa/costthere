@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { COUNTRY_HUB_PATH, PLACE_PAGE_PATH, STATIC_FILE_PATH } from './place-path'
+import { COUNTRY_HUB_PATH, PLACE_PAGE_PATH, STATIC_FILE_PATH, TRIP_PATH } from './place-path'
 
 describe('place page paths', () => {
   it('matches a place URL so the service worker leaves it alone', () => {
@@ -14,6 +14,18 @@ describe('place page paths', () => {
     expect(PLACE_PAGE_PATH.test('/colombia')).toBe(false)
     expect(PLACE_PAGE_PATH.test('/peru')).toBe(false)
     expect(PLACE_PAGE_PATH.test('/colombia/bogota/extra')).toBe(false)
+  })
+
+  it('keeps /trip on the app shell and the landing page on everything else', () => {
+    expect(PLACE_PAGE_PATH.test('/trip')).toBe(false)
+    expect(PLACE_PAGE_PATH.test('/trip?stops=bogota.2026-11-01.2026-11-04')).toBe(false)
+    expect(PLACE_PAGE_PATH.test('/colombia/trip')).toBe(true)
+    expect(TRIP_PATH.test('/trip')).toBe(true)
+    expect(TRIP_PATH.test('/trip?stops=bogota.2026-11-01.2026-11-04')).toBe(true)
+    expect(TRIP_PATH.test('/trip/')).toBe(true)
+    expect(TRIP_PATH.test('/')).toBe(false)
+    expect(TRIP_PATH.test('/japan')).toBe(false)
+    expect(COUNTRY_HUB_PATH.test('/trip')).toBe(false)
   })
 
   it('matches the country hubs that stay on the app shell', () => {

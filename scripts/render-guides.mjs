@@ -118,6 +118,10 @@ export function escapeHtml(value) {
     .replaceAll("'", '&#39;')
 }
 
+function wordmarkHtml(tag = 'p') {
+  return `<${tag} class="wordmark"><a href="/"><img class="marque" src="/logo-mark.png" alt="" width="32" height="32" /><span>CostThere</span></a></${tag}>`
+}
+
 export function formatAmount(value, country) {
   const formatted = new Intl.NumberFormat('en-GB', {
     minimumFractionDigits: country.minorUnits,
@@ -386,11 +390,11 @@ ${siblingLinks}
   <body>
     <main class="app-shell">
       <header class="masthead">
-        <p class="wordmark"><a href="/">CostThere</a></p>
+        ${wordmarkHtml()}
       </header>
       <h1 class="place-title">${escapeHtml(heading)}</h1>
       <p class="guide-note">${escapeHtml(lede)}</p>
-      <div id="converter-root" data-currency="${escapeHtml(country.currency)}"></div>
+      <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
       <section class="guide" aria-label="${escapeHtml(place.name)} price guide">
         <ol class="guide-list">
 ${items}
@@ -449,7 +453,7 @@ export function renderHomePage({ catalogue, stylesheetHref, siteUrl }) {
   <body>
     <main class="app-shell">
       <header class="masthead">
-        <p class="wordmark"><a href="/">CostThere</a></p>
+        ${wordmarkHtml()}
       </header>
       <h1 class="place-title">Know what things cost before you get there.</h1>
       <p>Local prices for coffee, lunch, taxis and dinner in the cities you're visiting, written in pesos and soles, with a converter on the same page.</p>
@@ -539,6 +543,27 @@ Sitemap: ${siteUrl}/sitemap.xml
 `
 }
 
+export function tripShellHtml(indexHtml) {
+  if (indexHtml.includes('name="robots"')) {
+    throw new Error('App shell already sets robots')
+  }
+  const head = indexHtml.indexOf('<head>')
+  if (head === -1) throw new Error('App shell has no head')
+  const insertAt = head + '<head>'.length
+  return `${indexHtml.slice(0, insertAt)}<meta name="robots" content="noindex">${indexHtml.slice(insertAt)}`
+}
+
+export function serveRewrites() {
+  return [
+    { source: '/colombia', destination: '/index.html' },
+    { source: '/peru', destination: '/index.html' },
+    { source: '/trip', destination: '/trip/index.html' },
+    { source: '/', destination: '/home.html' },
+    // Letters only: serve reapplies rules to the rewritten path, and a bare :country also matches index.html.
+    { source: '/:country([a-z]+)', destination: '/home.html' },
+  ]
+}
+
 export function stylesheetHrefFromIndex(html) {
   const tag = html.match(/<link[^>]*rel="stylesheet"[^>]*>/)
   const href = tag?.[0].match(/href="([^"]+)"/)
@@ -567,24 +592,14 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
     fs.writeFileSync(path.join(dir, 'index.html'), html)
   }
 
+  fs.mkdirSync(path.join(dist, 'trip'), { recursive: true })
+  fs.writeFileSync(path.join(dist, 'trip', 'index.html'), tripShellHtml(indexHtml))
+
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), renderSitemap(catalogue, origin))
   fs.writeFileSync(path.join(dist, 'robots.txt'), renderRobots(origin))
   fs.writeFileSync(
     path.join(dist, 'serve.json'),
-    `${JSON.stringify(
-      {
-        cleanUrls: true,
-        rewrites: [
-          { source: '/colombia', destination: '/index.html' },
-          { source: '/peru', destination: '/index.html' },
-          { source: '/', destination: '/home.html' },
-          // Letters only: serve reapplies rules to the rewritten path, and a bare :country also matches index.html.
-          { source: '/:country([a-z]+)', destination: '/home.html' },
-        ],
-      },
-      null,
-      2,
-    )}\n`,
+    `${JSON.stringify({ cleanUrls: true, rewrites: serveRewrites() }, null, 2)}\n`,
   )
 }
 

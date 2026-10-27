@@ -8,6 +8,8 @@ import {
   renderHomePage,
   renderPlacePage,
   renderSitemap,
+  serveRewrites,
+  tripShellHtml,
   repoRoot,
   TREK_ITEM_IDS as SCRIPT_TREK_IDS,
   validateCatalogue,
@@ -40,7 +42,8 @@ describe('city page renderer', () => {
     })
 
     expect(html).toContain('Casual lunch')
-    expect(html).toContain('<a href="/">CostThere</a>')
+    expect(html).toContain('<span>CostThere</span></a>')
+    expect(html).toContain('src="/logo-mark.png"')
     expect(html).toContain('| CostThere')
     expect(html).not.toContain('>Trip Money</a>')
     expect(html).not.toContain('| Trip Money')
@@ -57,6 +60,8 @@ describe('city page renderer', () => {
     expect(html).toContain('href="/colombia/cartagena"')
     expect(html).toContain('id="converter-root"')
     expect(html).toContain('data-currency="COP"')
+    expect(html).toContain('data-place="bogota"')
+    expect(html).not.toContain('noindex')
     expect(html).toContain('src="/assets/place.js"')
     expect(html).toContain('https://static.cloudflareinsights.com/beacon.min.js')
     expect(html).toContain('98b8445304d143d4847d072365423f3a')
@@ -72,6 +77,20 @@ describe('city page renderer', () => {
     expect(locs).toContain('https://trip-money.up.railway.app/peru/salkantay')
     expect(locs.some((loc) => loc.includes('?'))).toBe(false)
     expect(xml.toLowerCase()).not.toContain('gbp')
+    expect(locs.some((loc) => new URL(loc).pathname === '/trip')).toBe(false)
+  })
+
+  it('marks the trip shell noindex and rewrites /trip before the landing catch-all', () => {
+    const shell = tripShellHtml('<html><head><title>Trip Money</title></head><body></body></html>')
+    expect(shell).toContain('name="robots" content="noindex"')
+    expect(shell.indexOf('name="robots"')).toBeLessThan(shell.indexOf('<title>'))
+    expect(() => tripShellHtml(shell)).toThrow(/robots/)
+
+    const rewrites = serveRewrites()
+    const trip = rewrites.find((rule) => rule.source === '/trip')
+    const landing = rewrites.find((rule) => rule.source === '/:country([a-z]+)')
+    expect(trip).toEqual({ source: '/trip', destination: '/trip/index.html' })
+    expect(rewrites.indexOf(trip)).toBeLessThan(rewrites.indexOf(landing))
   })
 })
 

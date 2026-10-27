@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { destinationsForCountry } from '../features/trip/itinerary'
 import { FALLBACK_RATES } from '../features/rates/fallback-rates'
 import { CountryPage } from './CountryPage'
@@ -22,6 +22,10 @@ function renderCountry(country: 'colombia' | 'peru') {
 }
 
 describe('CountryPage', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
   it('is a country hub, not a default city guide', () => {
     renderCountry('colombia')
 
@@ -58,5 +62,12 @@ describe('CountryPage', () => {
     expect(screen.getByRole('link', { name: 'Lima' })).toHaveAttribute('href', '/peru/lima')
     expect(screen.getByRole('link', { name: 'Salkantay Trek' })).toHaveAttribute('href', '/peru/salkantay')
     expect(screen.queryByText('Metropolitano')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Price guides and budgeting for every stop/)).not.toBeInTheDocument()
+  })
+
+  it('shows what a trip is for until this phone keeps one', () => {
+    renderCountry('colombia')
+    expect(screen.getByText(/Price guides and budgeting for every stop/)).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Plan a trip' })).toBeVisible()
   })
 })

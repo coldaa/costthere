@@ -22,4 +22,17 @@ describe('DestinationPicker', () => {
 
     expect(onChange).toHaveBeenCalledWith('palomino')
   })
+
+  it('does not fall back to the first city when nothing is selected', () => {
+    render(
+      <DestinationPicker
+        destinations={destinationsForCountry('colombia')}
+        value={null}
+        onChange={() => {}}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Price guide Choose a guide' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Price guide Bogotá' })).not.toBeInTheDocument()
+  })
 })

@@ -1,0 +1,67 @@
+import { useId } from 'react'
+import {
+  cityForDate,
+  formatTripSpan,
+  type CatalogueSlug,
+  type ColombiaTrip,
+} from '../features/trip/colombia-trip'
+import { destinationsForCountry, todayInTripTz } from '../features/trip/itinerary'
+import type { StoredTripRead } from '../features/trip/trip-storage'
+
+export const TRIP_BENEFITS =
+  'Price guides and budgeting for every stop, ready to share with your travel buddies.'
+
+type TripCalloutProps = {
+  stored: StoredTripRead
+  page: 'hub' | CatalogueSlug
+  onOpen: (intent: 'start' | 'add' | 'edit') => void
+}
+
+export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
+  const titleId = useId()
+  const copyId = useId()
+  const trip = stored.state === 'ok' ? stored.trip : null
+  const missing = Boolean(trip && page !== 'hub' && !includesCity(trip, page))
+  const title = trip ? `Trip: ${formatTripSpan(trip)}` : 'Plan a trip'
+  const copy = !trip
+    ? TRIP_BENEFITS
+    : page !== 'hub' && !includesCity(trip, page)
+      ? `Add ${cityName(page)} to your trip`
+      : 'Edit cities and nights, then send it to the people going with you.'
+  const today = trip ? cityForDate(trip, todayInTripTz()) : null
+
+  return (
+    <div className="trip-callout">
+      <button
+        type="button"
+        className="trip-prompt"
+        aria-labelledby={titleId}
+        aria-describedby={copyId}
+        onClick={() => onOpen(trip ? (missing ? 'add' : 'edit') : 'start')}
+      >
+        <span id={titleId} className="trip-prompt-title">
+          {title}
+        </span>
+        <span id={copyId} className="trip-prompt-copy">
+          {copy}
+        </span>
+      </button>
+      {today?.kind === 'catalogue' && page !== today.slug ? (
+        <a className="trip-today" href={`/colombia/${today.slug}`}>
+          {`Prices for today in ${cityName(today.slug)}`}
+        </a>
+      ) : null}
+      {today?.kind === 'other' ? (
+        <p className="trip-today">{`Today is ${today.name}. There's no price guide for it.`}</p>
+      ) : null}
+    </div>
+  )
+}
+
+function includesCity(trip: ColombiaTrip, slug: CatalogueSlug): boolean {
+  return trip.stops.some((stop) => stop.kind === 'catalogue' && stop.slug === slug)
+}
+
+function cityName(slug: CatalogueSlug): string {
+  return destinationsForCountry('colombia').find((stop) => stop.id === slug)?.name ?? slug
+}

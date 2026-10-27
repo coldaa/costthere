@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig, type Plugin } from 'vitest/config'
-import { DEFAULT_SITE_URL, loadCatalogue, renderHomePage, repoRoot } from './scripts/render-guides.mjs'
+import { DEFAULT_SITE_URL, loadCatalogue, renderHomePage, renderPlacePage, repoRoot } from './scripts/render-guides.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -25,7 +25,7 @@ export default defineConfig({
       srcDir: 'src',
       filename: 'sw.ts',
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.png', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'logo-mark.png'],
       manifest: {
         name: 'Trip Money',
         short_name: 'Trip Money',
@@ -58,6 +58,7 @@ export default defineConfig({
       },
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
+        globIgnores: ['**/node_modules/**/*', '**/logo.png'],
       },
       devOptions: {
         enabled: false,
@@ -102,6 +103,13 @@ function landingPage(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const pathname = req.url?.split('?')[0] ?? ''
+        const placePage = placePageHtml(catalogue, pathname)
+        if (placePage) {
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(placePage)
+          return
+        }
         if (!serveLanding(pathname)) return next()
         res.statusCode = 200
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -117,9 +125,37 @@ function landingPage(): Plugin {
   }
 }
 
+function placePageHtml(catalogue: ReturnType<typeof loadCatalogue>, pathname: string) {
+  const match = pathname.match(/^\/([a-z]+)\/([a-z]+)\/?$/)
+  if (!match) return null
+  const country = catalogue.countries.find((item) => item.slug === match[1])
+  const place = catalogue.places.find((item) => item.countrySlug === match[1] && item.slug === match[2])
+  if (!country || !place) return null
+  const siblings = catalogue.places
+    .filter((other) => other.countrySlug === place.countrySlug && other.slug !== place.slug)
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+  return renderPlacePage({
+    place,
+    country,
+    siblings,
+    siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
+    stylesheetHref: '/src/index.css',
+    converterTags: `<script type="module">
+      import { injectIntoGlobalHook } from '/@react-refresh'
+      injectIntoGlobalHook(window)
+      window.$RefreshReg$ = () => {}
+      window.$RefreshSig$ = () => (type) => type
+    </script>
+    <script type="module" src="/@vite/client"></script>
+    <script type="module" src="/src/place-converter.tsx"></script>`,
+  })
+}
+
 function serveLanding(pathname: string) {
   if (pathname === '/') return true
   const match = pathname.match(/^\/([^/]+)\/?$/)
-  if (!match || match[1].includes('.')) return false
-  return match[1] !== 'colombia' && match[1] !== 'peru'
+  // Letters only: Vite internals such as /@react-refresh are one segment and
+  // must reach the app, matching serve.json's /:country([a-z]+) rewrite.
+  if (!match || !/^[a-z]+$/.test(match[1])) return false
+  return match[1] !== 'colombia' && match[1] !== 'peru' && match[1] !== 'trip'
 }

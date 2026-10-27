@@ -3,7 +3,7 @@ import type { DestinationId, ItineraryStop } from '../features/trip/itinerary'
 
 type DestinationPickerProps = {
   destinations: ItineraryStop[]
-  value: DestinationId
+  value: DestinationId | null
   onChange: (id: DestinationId) => void
   hrefFor?: (id: DestinationId) => string
 }
@@ -14,7 +14,7 @@ export function DestinationPicker({ destinations, value, onChange, hrefFor }: De
   const labelId = useId()
   const valueId = useId()
   const listId = useId()
-  const selected = destinations.find((stop) => stop.id === value) ?? destinations[0]
+  const selected = value ? destinations.find((stop) => stop.id === value) : undefined
 
   useEffect(() => {
     if (!open) return
@@ -52,7 +52,7 @@ export function DestinationPicker({ destinations, value, onChange, hrefFor }: De
           Price guide
         </span>
         <span id={valueId} className="destination-value">
-          {selected.name}
+          {selected?.name ?? 'Choose a guide'}
         </span>
       </button>
       {open ? (

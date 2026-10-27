@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import { addDays, formatDayName } from '../src/features/trip/colombia-trip'
+import { todayInTripTz } from '../src/features/trip/itinerary'
 
 const RATES = [
   { date: '2026-10-27', base: 'USD', quote: 'AUD', rate: 1.4241 },
@@ -138,4 +140,44 @@ test('keeps a rate after going offline', async ({ page, context }) => {
   await page.reload({ waitUntil: 'domcontentloaded' })
   await expect(page.getByText(/Offline|Saved snapshot|Live/)).toBeVisible()
   await expect(page.getByLabel('Colombian pesos (COP)')).toHaveValue('31,544')
+})
+
+test('a shared link opens Bogotá for the day you set', async ({ page, browser, request }) => {
+  const today = todayInTripTz()
+  const tomorrow = addDays(today, 1)
+  const todayName = formatDayName(today)
+  const tomorrowName = formatDayName(tomorrow)
+
+  const tripShell = await request.get('/trip')
+  expect(tripShell.ok()).toBeTruthy()
+  expect(await tripShell.text()).toContain('name="robots" content="noindex"')
+
+  const bogotaDoc = await request.get('/colombia/bogota')
+  expect(await bogotaDoc.text()).not.toContain('noindex')
+
+  await page.goto('/colombia/bogota')
+  await expect(page.getByText('Price guides and budgeting for every stop')).toBeVisible()
+  await page.getByRole('button', { name: 'Plan a trip' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+  await expect(dialog.getByRole('button', { name: 'Trip starts' })).toBeVisible()
+  await dialog.getByRole('button', { name: todayName }).click()
+  if (tomorrow.slice(0, 7) !== today.slice(0, 7)) {
+    await dialog.getByRole('button', { name: 'Next month' }).click()
+  }
+  await dialog.getByRole('button', { name: tomorrowName }).click()
+  await dialog.getByRole('button', { name: 'Save trip' }).click()
+  await expect(page).toHaveURL(new RegExp(`/trip\\?stops=bogota\\.${today}\\.${tomorrow}$`))
+  await expect(page.getByRole('button', { name: 'Price guide Bogotá' })).toBeVisible()
+  await expect(page.getByText('COP 12,000 to 22,000')).toBeVisible()
+
+  const shareUrl = page.url()
+  const guest = await browser.newContext()
+  const guestPage = await guest.newPage()
+  await guestPage.goto(shareUrl)
+  await expect(guestPage.getByRole('button', { name: 'Price guide Bogotá' })).toBeVisible()
+  await expect(guestPage.getByText('COP 12,000 to 22,000')).toBeVisible()
+  await expect(guestPage.getByRole('button', { name: 'Keep on this phone' })).toBeVisible()
+  expect(await guestPage.evaluate(() => localStorage.getItem('trip-money.colombia-trip.v1'))).toBeNull()
+  expect((await guestPage.locator('body').innerText()).toLowerCase()).not.toContain('verified')
+  await guest.close()
 })
