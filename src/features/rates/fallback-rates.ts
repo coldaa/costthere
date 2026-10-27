@@ -7,6 +7,8 @@ export type RateSnapshot = {
   eur: number
   cad: number
   aud: number
+  jpy: number
+  vnd: number
 }
 
 export const FALLBACK_RATES: RateSnapshot = {
@@ -18,4 +20,6 @@ export const FALLBACK_RATES: RateSnapshot = {
   eur: 0.89247,
   cad: 1.401,
   aud: 1.4241,
+  jpy: 157.57,
+  vnd: 25806,
 }

@@ -38,7 +38,7 @@ Not part of the Colombia trip. When it lands, Other names from a saved trip are 
 
 ## Agentic price guide creation
 
-Agents that autonomously: Determine next best price guide to make, research prices, verify them, auto-publish the page to site and add to sitemap if confident that prices are accurate or flag them for me to review if not confident. This way we can grow the site traffic cheaply and sustainably. 
+Agents that autonomously: Determine next best price guide to make, research prices, verify them, auto-publish the page to site and add to sitemap if confident that prices are accurate or flag them for me to review if not confident. This way we can grow the site traffic cheaply and sustainably.
 
 In cases where we cant find reputable price sources, we can explore: Using voice AI to call local restaurants/shops/etc. to ask them about their prices, potentially in return for a backlink. We could also look at using inflation figures or Big Mac Index, e.g. if a reputable price is found from a few years ago, get that and apply the growth in Big Mac prices over the period since the old price was published. [https://www.kaggle.com/datasets/mrmorj/big-mac-index-data?select=big+mac.csv](https://www.kaggle.com/datasets/mrmorj/big-mac-index-data?select=big+mac.csv)
 
@@ -66,6 +66,12 @@ Then enable users to set their target budget for a trip, where their priorities 
 The converter has a home-currency preference. The pages stay in the destination currency.
 
 - [x] Add a home-currency preference on the converter. USD, GBP, EUR, CAD, and AUD. Browser language chooses the default, unrecognised locales and crawlers get USD, and a saved choice wins. Pages stay in the destination currency.
+
+
+
+## Home city comparison
+
+How much more/less expensive is the destination than the user's home city and is there a mental model they can use for converting.
 
 ## Affiliate links
 

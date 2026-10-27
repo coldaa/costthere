@@ -16,7 +16,7 @@ export type StorageLike = {
   setItem(key: string, value: string): void
 }
 
-export const RATE_URL = 'https://api.frankfurter.dev/v2/rates?base=usd&quotes=cop,pen,gbp,eur,cad,aud'
+export const RATE_URL = 'https://api.frankfurter.dev/v2/rates?base=usd&quotes=cop,pen,gbp,eur,cad,aud,jpy,vnd'
 export const STORAGE_KEY = 'trip-money-rates'
 const FETCH_TIMEOUT_MS = 4000
 
@@ -38,13 +38,15 @@ export function parseFrankfurterRates(payload: unknown, fetchedAt: string): Rate
   const eur = findRate(rows, 'EUR')
   const cad = findRate(rows, 'CAD')
   const aud = findRate(rows, 'AUD')
+  const jpy = findRate(rows, 'JPY')
+  const vnd = findRate(rows, 'VND')
   const date = typeof rows[0]?.date === 'string' ? rows[0].date : null
 
-  if (!date || !cop || !pen || !gbp || !eur || !cad || !aud) {
+  if (!date || !cop || !pen || !gbp || !eur || !cad || !aud || !jpy || !vnd) {
     throw new Error('Exchange rate response was missing a USD quote')
   }
 
-  return { date, fetchedAt, cop, pen, gbp, eur, cad, aud }
+  return { date, fetchedAt, cop, pen, gbp, eur, cad, aud, jpy, vnd }
 }
 
 export function readCachedRates(storage: StorageLike): RateSnapshot | null {
@@ -53,7 +55,7 @@ export function readCachedRates(storage: StorageLike): RateSnapshot | null {
 
   try {
     const parsed = JSON.parse(raw) as Partial<RateSnapshot>
-    const quotes = [parsed.cop, parsed.pen, parsed.gbp, parsed.eur, parsed.cad, parsed.aud]
+    const quotes = [parsed.cop, parsed.pen, parsed.gbp, parsed.eur, parsed.cad, parsed.aud, parsed.jpy, parsed.vnd]
     if (
       typeof parsed.date === 'string' &&
       typeof parsed.fetchedAt === 'string' &&

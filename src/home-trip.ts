@@ -1,3 +1,4 @@
+import { mountPriceClouds } from './features/home/price-clouds'
 import { formatTripCities, formatTripSpan, tripPath } from './features/trip/colombia-trip'
 import { readStoredTrip } from './features/trip/trip-storage'
 import { mountHomeCityPicker, mountHomeCountryPicker, mountHomeMenu } from './home-city'
@@ -36,3 +37,4 @@ mountSavedTrip()
 mountHomeCityPicker()
 mountHomeCountryPicker()
 mountHomeMenu()
+mountPriceClouds()

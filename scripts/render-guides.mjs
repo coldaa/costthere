@@ -529,22 +529,22 @@ ${cards.join('\n')}
 
 function priceCloudsHtml() {
   const clouds = [
-    ['coffee-paris', 'near', '☕', 'Coffee', 'Paris', '€4'],
-    ['coffee-bogota', 'near', '☕', 'Coffee', 'Bogotá', 'COP 9,200'],
-    ['beer', 'far', '🍺', 'Beer', 'Cusco', 'S/8'],
-    ['taxi', 'far', '🚕', 'Taxi', 'Cartagena', 'COP 15,000'],
-    ['pho', 'far', '🍜', 'Pho', 'Hanoi', '₫45,000'],
-    ['onigiri', 'far', '🍙', 'Onigiri', 'Tokyo', '¥180'],
+    ['coffee-paris', 'near', '☕', 'Coffee', 'Paris', '€4', '4', 'EUR'],
+    ['coffee-bogota', 'near', '☕', 'Coffee', 'Bogotá', 'COP 9,200', '9200', 'COP'],
+    ['beer', 'far', '🍺', 'Beer', 'Cusco', 'S/8', '8', 'PEN'],
+    ['taxi', 'far', '🚕', 'Taxi', 'Cartagena', 'COP 15,000', '15000', 'COP'],
+    ['pho', 'far', '🍜', 'Pho', 'Hanoi', '₫45,000', '45000', 'VND'],
+    ['onigiri', 'far', '🍙', 'Onigiri', 'Tokyo', '¥180', '180', 'JPY'],
   ]
   return clouds
     .map(
-      ([id, depth, emoji, name, city, price]) => `          <div class="price-cloud price-cloud--${id} price-cloud--${depth}">
+      ([id, depth, emoji, name, city, price, amount, currency]) => `          <div class="price-cloud price-cloud--${id} price-cloud--${depth}" data-cloud-amount="${escapeHtml(amount)}" data-cloud-currency="${escapeHtml(currency)}">
             <span class="price-cloud-emoji">${emoji}</span>
             <span class="price-cloud-copy">
               <span class="price-cloud-name">${escapeHtml(name)}</span>
               <span class="price-cloud-place">${escapeHtml(city)}</span>
             </span>
-            <strong class="price-cloud-tag">${escapeHtml(price)}</strong>
+            <strong class="price-cloud-tag"><span class="price-cloud-local">${escapeHtml(price)}</span><span class="price-cloud-home"></span></strong>
           </div>`,
     )
     .join('\n')

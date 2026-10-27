@@ -12,7 +12,9 @@ const SAMPLE_PAYLOAD = [
   { date: '2026-10-27', base: 'USD', quote: 'COP', rate: 3154.42 },
   { date: '2026-10-27', base: 'USD', quote: 'EUR', rate: 0.89247 },
   { date: '2026-10-27', base: 'USD', quote: 'GBP', rate: 0.74813 },
+  { date: '2026-10-27', base: 'USD', quote: 'JPY', rate: 157.57 },
   { date: '2026-10-27', base: 'USD', quote: 'PEN', rate: 3.4453 },
+  { date: '2026-10-27', base: 'USD', quote: 'VND', rate: 25806 },
 ]
 
 const PARSED = {
@@ -24,6 +26,8 @@ const PARSED = {
   eur: 0.89247,
   cad: 1.401,
   aud: 1.4241,
+  jpy: 157.57,
+  vnd: 25806,
 }
 
 const CACHED = {
@@ -35,6 +39,8 @@ const CACHED = {
   eur: 0.9,
   cad: 1.4,
   aud: 1.42,
+  jpy: 150,
+  vnd: 25000,
 }
 
 const POUND_CACHE = {
@@ -64,6 +70,12 @@ describe('parseFrankfurterRates', () => {
     expect(() =>
       parseFrankfurterRates([{ date: '2026-09-14', quote: 'COP', rate: 0 }], '2026-09-14T10:00:00.000Z'),
     ).toThrow()
+    expect(() =>
+      parseFrankfurterRates(
+        SAMPLE_PAYLOAD.filter((row) => row.quote !== 'JPY' && row.quote !== 'VND'),
+        '2026-10-27T10:00:00.000Z',
+      ),
+    ).toThrow()
   })
 })
 
@@ -83,7 +95,7 @@ describe('loadRates', () => {
     })
 
     expect(fetchFn).toHaveBeenCalledWith(
-      'https://api.frankfurter.dev/v2/rates?base=usd&quotes=cop,pen,gbp,eur,cad,aud',
+      'https://api.frankfurter.dev/v2/rates?base=usd&quotes=cop,pen,gbp,eur,cad,aud,jpy,vnd',
       expect.anything(),
     )
     expect(state.status).toBe('live')
@@ -131,6 +143,25 @@ describe('loadRates', () => {
     expect(state.snapshot).toEqual(FALLBACK_RATES)
     expect(state.snapshot?.cop).toBe(3154.42)
     expect(state.snapshot?.gbp).toBe(0.74813)
+    expect(state.snapshot?.jpy).toBe(157.57)
+    expect(state.snapshot?.vnd).toBe(25806)
+  })
+
+  it('ignores a cached snapshot that has no yen or dong quote', () => {
+    const storage = memoryStorage({
+      'trip-money-rates': JSON.stringify({
+        date: '2026-09-13',
+        fetchedAt: '2026-09-13T12:00:00.000Z',
+        cop: 3100,
+        pen: 3.4,
+        gbp: 0.75,
+        eur: 0.9,
+        cad: 1.4,
+        aud: 1.42,
+      }),
+    })
+
+    expect(readCachedRates(storage)).toBeNull()
   })
 
   it('ignores a cached snapshot that has no home-currency quotes', async () => {

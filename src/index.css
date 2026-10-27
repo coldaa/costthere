@@ -346,12 +346,53 @@ a.home-country-option:hover {
 }
 
 .price-cloud-tag {
+  display: grid;
+  overflow: hidden;
   font-family: var(--display);
   font-size: 1.02rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--amount);
   font-variation-settings: 'SOFT' 20, 'WONK' 0;
+}
+
+.price-cloud-local,
+.price-cloud-home {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.price-cloud-home {
+  color: var(--live);
+  opacity: 0;
+  translate: 110% 0;
+}
+
+.price-cloud--converts:hover .price-cloud-local,
+.price-cloud--converts.price-cloud--swap .price-cloud-local {
+  opacity: 0;
+  translate: -110% 0;
+}
+
+.price-cloud--converts:hover .price-cloud-home,
+.price-cloud--converts.price-cloud--swap .price-cloud-home {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (hover: hover) {
+  .price-cloud {
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .price-cloud-local,
+  .price-cloud-home {
+    transition:
+      translate 0.45s var(--ease-emphasized),
+      opacity 0.35s ease;
+  }
 }
 
 .flag-cloud {

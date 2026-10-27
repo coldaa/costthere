@@ -178,6 +178,18 @@ describe('home page', () => {
     }
   })
 
+  it('gives each price cloud a local amount and a slot for the home currency', () => {
+    expect(html).toContain('data-cloud-amount="4" data-cloud-currency="EUR"')
+    expect(html).toContain('data-cloud-amount="9200" data-cloud-currency="COP"')
+    expect(html).toContain('data-cloud-amount="8" data-cloud-currency="PEN"')
+    expect(html).toContain('data-cloud-amount="15000" data-cloud-currency="COP"')
+    expect(html).toContain('data-cloud-amount="45000" data-cloud-currency="VND"')
+    expect(html).toContain('data-cloud-amount="180" data-cloud-currency="JPY"')
+    expect(html).toContain('class="price-cloud-local">€4</span>')
+    expect(html).toContain('class="price-cloud-local">COP 9,200</span>')
+    expect(html.match(/class="price-cloud-home"/g)).toHaveLength(6)
+  })
+
   it('swaps the prerendered dollars for the saved or local home currency', () => {
     expect(shownCurrency(html, 'en-US')).toEqual(['dollars', 'dollars'])
     expect(shownCurrency(html, 'en-GB')).toEqual(['pounds', 'pounds'])

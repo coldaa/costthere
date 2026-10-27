@@ -10,6 +10,8 @@ const RATES = {
   eur: 0.89247,
   cad: 1.401,
   aud: 1.4241,
+  jpy: 157.57,
+  vnd: 25806,
 }
 
 describe('homeToLocal', () => {

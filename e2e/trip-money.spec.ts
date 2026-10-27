@@ -8,7 +8,9 @@ const RATES = [
   { date: '2026-10-27', base: 'USD', quote: 'COP', rate: 3154.42 },
   { date: '2026-10-27', base: 'USD', quote: 'EUR', rate: 0.89247 },
   { date: '2026-10-27', base: 'USD', quote: 'GBP', rate: 0.74813 },
+  { date: '2026-10-27', base: 'USD', quote: 'JPY', rate: 157.57 },
   { date: '2026-10-27', base: 'USD', quote: 'PEN', rate: 3.4453 },
+  { date: '2026-10-27', base: 'USD', quote: 'VND', rate: 25806 },
 ]
 
 test.beforeEach(async ({ page }) => {
@@ -31,6 +33,47 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await expect(page.getByText('into dollars')).toBeVisible()
   await expect(page.getByText('COP 81,000 to 206,000')).toBeVisible()
   expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
+})
+
+test('a price cloud slides to the saved home currency on hover', async ({ browser }) => {
+  const context = await browser.newContext({
+    locale: 'en-US',
+    viewport: { width: 1280, height: 900 },
+    hasTouch: false,
+  })
+  await context.addInitScript(() => {
+    localStorage.setItem('trip-money-home-currency', 'GBP')
+  })
+  const page = await context.newPage()
+  await page.goto('/')
+  const paris = page.locator('.price-cloud--coffee-paris')
+  const local = paris.locator('.price-cloud-local')
+  const home = paris.locator('.price-cloud-home')
+  await expect(local).toHaveText('€4')
+  await expect(home).toHaveText('= £3.35')
+  await expect(home).toHaveCSS('opacity', '0')
+  await paris.hover({ force: true })
+  await expect(home).toHaveCSS('opacity', '1')
+  const homeColor = await home.evaluate((element) => getComputedStyle(element).color)
+  const localColor = await local.evaluate((element) => getComputedStyle(element).color)
+  const channels = homeColor.match(/\d+/g)?.map(Number) ?? []
+  expect(homeColor).not.toBe(localColor)
+  expect(channels[1]).toBeGreaterThan(channels[0] ?? 0)
+  await page.mouse.move(0, 0)
+  await expect(local).toHaveCSS('opacity', '1')
+  await expect(home).toHaveCSS('opacity', '0')
+  await context.close()
+})
+
+test('one price cloud shows the home currency when the pointer cannot hover', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('trip-money-home-currency', 'GBP')
+  })
+  await page.goto('/')
+  const swapped = page.locator('.price-cloud--swap')
+  await expect(swapped).toHaveCount(1, { timeout: 6000 })
+  await expect(swapped.locator('.price-cloud-home')).toHaveText(/^= £/)
+  await expect(swapped).toHaveCount(0, { timeout: 4000 })
 })
 
 test('home uses a saved home currency without another lookup', async ({ page }) => {
