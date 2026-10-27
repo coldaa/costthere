@@ -55,13 +55,17 @@ The free trip spec already shares a link and follows dates with no payment. What
 - [ ] Follow the dates automatically on the paid trip.
 - [ ] Include a link the rest of the group can open, covered by that one payment.
 
+## Trip budget
+
+Show budget ranges, 'budget' 'mid-range' 'luxury' and explain what you get for your money in each, e.g. a beer from a corner shop vs. a rooftop bar, or a locals menu del dia vs a tasting menu in a touristy area.
+
+Then enable users to set their target budget for a trip, where their priorities lie for cities and categories to spend on, so that they have a target Amount to spend in each location of their trip. For example, I may be really keen to go for a fancy tasting menu at this place that I found in Cartagena, but that really stretches my budget. So, at start of my trip in Bogata, I'm going to need to aim to spend less each day so that I reach that milestone. This will help transition the app to a real travel companion and Keep them coming back throughout the trip. this should Help us move away from the initial currency converter or quick item lookup that I expect people will originally be searching for.
+
 ## Home currency
 
 The converter has a home-currency preference. The pages stay in the destination currency.
 
 - [x] Add a home-currency preference on the converter. USD, GBP, EUR, CAD, and AUD. Browser language chooses the default, unrecognised locales and crawlers get USD, and a saved choice wins. Pages stay in the destination currency.
-
-
 
 ## Affiliate links
 
