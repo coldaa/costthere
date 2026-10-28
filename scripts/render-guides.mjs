@@ -375,17 +375,21 @@ ${siblingLinks}
       </header>
       <h1 class="place-title">${escapeHtml(heading)}</h1>
       <p class="guide-note">${escapeHtml(lede)}</p>
+      <div id="place-picker"></div>
       <section class="guide" aria-label="${escapeHtml(place.name)} price guide">
         <ol class="guide-list">
 ${items}
         </ol>
-        <p class="guide-note">Sources checked ${escapeHtml(checked)}. Typical ranges, not a live menu.</p>
+        <p class="guide-note">Typical ranges, not a live menu.</p>
+      </section>
+      <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
+${siblingNav}
+      <section class="place-sources" aria-label="Sources">
+        <p class="guide-note">Sources checked ${escapeHtml(checked)}.</p>
         <ul class="sources">
 ${sources}
         </ul>
       </section>
-      <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
-${siblingNav}
     </main>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "98b8445304d143d4847d072365423f3a"}'></script><!-- End Cloudflare Web Analytics -->
   </body>

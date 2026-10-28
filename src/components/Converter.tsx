@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { CatalogueCountry } from '../data/catalogue'
 import { homeToLocal, localToHome, parseAmount } from '../features/converter/conversion'
 import {
@@ -15,6 +15,7 @@ type ConverterProps = {
   rates: RateSnapshot | null
   country: CatalogueCountry
   onHomeCurrencyChange?: (currency: HomeCurrency) => void
+  footer?: ReactNode
 }
 
 function idleAmount(value: number, decimals: number): string {
@@ -24,7 +25,7 @@ function idleAmount(value: number, decimals: number): string {
   }).format(value)
 }
 
-export function Converter({ rates, country, onHomeCurrencyChange }: ConverterProps) {
+export function Converter({ rates, country, onHomeCurrencyChange, footer }: ConverterProps) {
   const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
     readHomeCurrency(window.localStorage, navigator.language),
   )
@@ -110,6 +111,7 @@ export function Converter({ rates, country, onHomeCurrencyChange }: ConverterPro
           aria-label={homeLabel}
         />
       </div>
+      {footer}
     </section>
   )
 }

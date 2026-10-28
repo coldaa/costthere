@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { StrictMode } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import { Converter } from './components/Converter'
@@ -64,23 +63,19 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
 
   return (
     <>
-      <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       <Converter
         key={country.slug}
         rates={rates.snapshot}
         country={country}
         onHomeCurrencyChange={setHomeCurrency}
+        footer={
+          <div className="converter-notes">
+            <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
+            <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
+          </div>
+        }
       />
-      <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
       {place ? <TripCallout stored={stored} page={place.value} onOpen={openEditor} /> : null}
-      {place ? (
-        <DestinationPicker
-          destinations={placesForCountry(place.country)}
-          value={place.value}
-          onChange={() => {}}
-          hrefFor={(id) => `/${place.country}/${id}`}
-        />
-      ) : null}
       {editor ? (
         <TripEditor baseline={editor.baseline} draft={editor.draft} onSave={saveTrip} onCancel={() => setEditor(null)} />
       ) : null}
@@ -89,7 +84,19 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
 }
 
 const mount = document.getElementById('converter-root')
+const pickerMount = document.getElementById('place-picker')
 const published = country(document.documentElement.dataset.country ?? '')
+const placeForPicker = currentPlace()
+if (pickerMount && placeForPicker) {
+  createRoot(pickerMount).render(
+    <DestinationPicker
+      destinations={placesForCountry(placeForPicker.country)}
+      value={placeForPicker.value}
+      onChange={() => {}}
+      hrefFor={(id) => `/${placeForPicker.country}/${id}`}
+    />,
+  )
+}
 if (mount && published) {
   createRoot(mount).render(
     <StrictMode>

@@ -360,18 +360,28 @@ test('a saved trip is reachable from home and Colombia', async ({ page }) => {
 
 test('Bogotá shows the price guide before the converter and the trip callout', async ({ page }) => {
   await page.goto('/colombia/bogota')
+  const picker = page.getByRole('button', { name: /Price guide/ })
   const guide = page.getByRole('region', { name: 'Bogotá price guide' })
-  const converter = page.getByLabel('Colombian peso (COP)')
+  const converter = page.getByRole('region', { name: 'Currency converter' })
   const callout = page.getByRole('button', { name: 'Plan a trip' })
+  const sources = page.getByRole('region', { name: 'Sources' })
+  await expect(picker).toBeVisible()
   await expect(guide).toBeVisible()
   await expect(converter).toBeVisible()
   await expect(callout).toBeVisible()
+  await expect(sources).toBeVisible()
+  await expect(converter.getByText(/Rate from/)).toBeVisible()
+  await expect(converter.getByText(/Cards, ATMs/)).toBeVisible()
 
+  const pickerTop = await picker.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
   const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
   const converterTop = await converter.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
   const calloutTop = await callout.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const sourcesTop = await sources.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  expect(pickerTop).toBeLessThan(guideTop)
   expect(guideTop).toBeLessThan(converterTop)
   expect(converterTop).toBeLessThan(calloutTop)
+  expect(calloutTop).toBeLessThan(sourcesTop)
 })
 
 test('Salkantay Trek shows the price guide before the converter', async ({ page }) => {
@@ -450,7 +460,7 @@ test('a further place still shows its full guide', async ({ page }) => {
   await expect(guide.getByText('Mototaxi in town', { exact: true })).toBeVisible()
   await expect(guide.getByText('Shared taxi to Santa Marta', { exact: true })).toBeVisible()
   await expect(guide.getByText('Typical dinner', { exact: true })).toBeVisible()
-  await expect(guide.getByText('Sources checked September 2026')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Sources' }).getByText('Sources checked September 2026')).toBeVisible()
 })
 
 test('with no kept trip, Bogotá offers keeping and sending the Colombia guides', async ({ page }) => {
