@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import {
+  colombiaCountry,
   commitDraft,
   encodeTrip,
   formatDay,
@@ -13,7 +14,7 @@ import {
   type NightStop,
 } from '../features/trip/colombia-trip'
 import { placesForCountry } from '../data/catalogue'
-import { todayInTripTz } from '../features/trip/today'
+import { todayInCountryTz } from '../features/trip/today'
 
 type TripEditorProps = {
   baseline: ColombiaTrip
@@ -268,7 +269,7 @@ function DateRange({
   onToggle: () => void
   onChange: (start: string, end: string) => void
 }) {
-  const today = todayInTripTz()
+  const today = todayInCountryTz(colombiaCountry)
   const seed = start || today
   const [visible, setVisible] = useState(seed.slice(0, 7))
   const [picking, setPicking] = useState<'start' | 'end'>(start && !end ? 'end' : 'start')

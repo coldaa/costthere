@@ -1,4 +1,4 @@
-import { countries, placesForCountry } from '../../data/catalogue'
+import { countries, country, placesForCountry, type CatalogueCountry } from '../../data/catalogue'
 
 export type CatalogueSlug = string
 
@@ -70,6 +70,14 @@ function listed(country: string): ListedPlace[] {
     country: place.country,
     folded: foldName(place.name),
   }))
+}
+
+export const colombiaCountry: CatalogueCountry = publishedColombia()
+
+function publishedColombia(): CatalogueCountry {
+  const found = country('colombia')
+  if (!found) throw new Error('Colombia is not published')
+  return found
 }
 
 const COLOMBIA_NAMES = listed('colombia')

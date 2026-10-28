@@ -1,10 +1,6 @@
 import { useState } from 'react'
-import {
-  homeToLocal,
-  localToHome,
-  parseAmount,
-  type LocalCurrency,
-} from '../features/converter/conversion'
+import type { CatalogueCountry } from '../data/catalogue'
+import { homeToLocal, localToHome, parseAmount } from '../features/converter/conversion'
 import {
   HOME_CURRENCIES,
   HOME_CURRENCY_LABELS,
@@ -17,7 +13,7 @@ import type { RateSnapshot } from '../features/rates/fallback-rates'
 
 type ConverterProps = {
   rates: RateSnapshot | null
-  currency: LocalCurrency
+  country: CatalogueCountry
 }
 
 function idleAmount(value: number, decimals: number): string {
@@ -27,28 +23,28 @@ function idleAmount(value: number, decimals: number): string {
   }).format(value)
 }
 
-export function Converter({ rates, currency }: ConverterProps) {
+export function Converter({ rates, country }: ConverterProps) {
   const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
     readHomeCurrency(window.localStorage, navigator.language),
   )
   const [home, setHome] = useState('10')
   const [local, setLocal] = useState('')
   const [source, setSource] = useState<'home' | 'local'>('home')
-  const localLabel = currency === 'COP' ? 'Colombian pesos (COP)' : 'Peruvian soles (PEN)'
+  const localLabel = `${country.currencyName} (${country.currency})`
   const homeLabel = HOME_CURRENCY_LABELS[homeCurrency]
 
   function localFromHome(amountText: string, homeCode: HomeCurrency): string {
     if (rates == null) return ''
     const amount = parseAmount(amountText)
     if (amount == null) return ''
-    return idleAmount(homeToLocal(amount, homeCode, rates, currency), currency === 'COP' ? 0 : 2)
+    return idleAmount(homeToLocal(amount, homeCode, rates, country), country.minorUnits)
   }
 
   function homeFromLocal(amountText: string, homeCode: HomeCurrency): string {
     if (rates == null) return ''
     const amount = parseAmount(amountText)
     if (amount == null) return ''
-    return idleAmount(localToHome(amount, currency, rates, homeCode), 2)
+    return idleAmount(localToHome(amount, country, rates, homeCode), 2)
   }
 
   function changeHomeCurrency(next: string) {

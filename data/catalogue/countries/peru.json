@@ -3,6 +3,7 @@
   "name": "Peru",
   "iso": "PE",
   "currency": "PEN",
+  "currencyName": "Peruvian sol",
   "symbol": "S/",
   "minorUnits": 2,
   "timezone": "America/Lima"

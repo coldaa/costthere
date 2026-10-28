@@ -7,22 +7,15 @@ import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
 import { formatLocal } from '../features/converter/conversion'
 import { tripPath, type ColombiaTrip } from '../features/trip/colombia-trip'
-import { placesForCountry } from '../data/catalogue'
+import { placesForCountry, type CatalogueCountry } from '../data/catalogue'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
 
-function currencyCopy(country: string): string {
-  return country === 'colombia'
-    ? 'Colombia uses the Colombian peso (COP).'
-    : 'Peru uses the Peruvian sol (PEN).'
-}
-
-export function CountryPage({ country }: { country: string }) {
-  const destinations = placesForCountry(country)
+export function CountryPage({ country }: { country: CatalogueCountry }) {
+  const destinations = placesForCountry(country.slug)
   const rates = useRates()
-  const currency = country === 'colombia' ? 'COP' : 'PEN'
-  const averages = countryAverages(country)
-  const stored = country === 'colombia' ? readStoredTrip() : { state: 'empty' as const }
+  const averages = countryAverages(country.slug)
+  const stored = country.slug === 'colombia' ? readStoredTrip() : { state: 'empty' as const }
   const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
 
   function openEditor(intent: 'start' | 'add' | 'edit') {
@@ -43,28 +36,28 @@ export function CountryPage({ country }: { country: string }) {
   }
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.country = country
-    const theme = country === 'colombia' ? '#003893' : '#D91023'
+    document.documentElement.dataset.country = country.slug
+    const theme = country.slug === 'colombia' ? '#003893' : '#D91023'
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme)
-  }, [country])
+  }, [country.slug])
 
   return (
-    <main className="app-shell" data-country={country}>
+    <main className="app-shell" data-country={country.slug}>
       <header className="masthead">
         <Wordmark as="h1" />
         <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       </header>
 
-      <Converter key={currency} rates={rates.snapshot} currency={currency} />
+      <Converter key={country.slug} rates={rates.snapshot} country={country} />
       <p className="rate-caveat">
         Cards, ATMs and street exchanges may have additional fees.
       </p>
-      {country === 'colombia' ? (
+      {country.slug === 'colombia' ? (
         <TripCallout stored={stored} page="hub" onOpen={openEditor} />
       ) : null}
 
       <section className="country-hub">
-        <p className="hub-currency">{currencyCopy(country)}</p>
+        <p className="hub-currency">{`${country.name} uses the ${country.currencyName} (${country.currency}).`}</p>
 
         <h2>Select a city</h2>
         <p className="guide-note">
@@ -75,7 +68,7 @@ export function CountryPage({ country }: { country: string }) {
           <ul className="city-guides">
             {destinations.map((stop) => (
               <li key={stop.id}>
-                <a href={`/${country}/${stop.id}`}>{stop.name}</a>
+                <a href={`/${country.slug}/${stop.id}`}>{stop.name}</a>
               </li>
             ))}
           </ul>
@@ -87,7 +80,7 @@ export function CountryPage({ country }: { country: string }) {
             <li key={item.id}>
               <div className="guide-row">
                 <span>{item.label}</span>
-                <strong>{formatLocal(item.amount, currency)}</strong>
+                <strong>{formatLocal(item.amount, country)}</strong>
               </div>
             </li>
           ))}

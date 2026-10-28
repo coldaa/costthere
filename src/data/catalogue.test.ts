@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countries, placesForCountry } from './catalogue'
+import { countries, country, placesForCountry } from './catalogue'
 
 describe('catalogue', () => {
   it('publishes the countries that have a country file', () => {
@@ -27,5 +27,25 @@ describe('catalogue', () => {
 
   it('returns nothing for a country that is not published', () => {
     expect(placesForCountry('japan')).toEqual([])
+    expect(country('japan')).toBeNull()
+  })
+
+  it('keeps currency, symbol, minor units, timezone, and currency name from the country file', () => {
+    expect(country('peru')).toEqual({
+      slug: 'peru',
+      name: 'Peru',
+      currency: 'PEN',
+      currencyName: 'Peruvian sol',
+      symbol: 'S/',
+      minorUnits: 2,
+      timezone: 'America/Lima',
+    })
+    expect(country('colombia')).toMatchObject({
+      currency: 'COP',
+      currencyName: 'Colombian peso',
+      symbol: 'COP',
+      minorUnits: 0,
+      timezone: 'America/Bogota',
+    })
   })
 })

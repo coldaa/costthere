@@ -3,6 +3,7 @@
   "name": "Colombia",
   "iso": "CO",
   "currency": "COP",
+  "currencyName": "Colombian peso",
   "symbol": "COP",
   "minorUnits": 0,
   "timezone": "America/Bogota"

@@ -24,7 +24,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         {countries().map((country) => (
-          <Route key={country.slug} path={`/${country.slug}`} element={<CountryPage country={country.slug} />} />
+          <Route key={country.slug} path={`/${country.slug}`} element={<CountryPage country={country} />} />
         ))}
         <Route path="/trip" element={<TripPage />} />
         <Route path="*" element={<NotFound />} />

@@ -113,7 +113,7 @@ A calendar day that is the end of one stop and the start of the next. Stops may 
 _Avoid_: overlap, transfer day, buffer day
 
 **Today's stop**:
-The stop the trip is in on a given calendar day, in the trip timezone. Before the first dated stop it is the earliest; after the last it is the last; in a gap it stays on the previous stop; with no dates it is the first stop in list order.
+The stop the trip is in on a given calendar day, in that country's timezone. Before the first dated stop it is the earliest; after the last it is the last; in a gap it stays on the previous stop; with no dates it is the first stop in list order.
 _Avoid_: current destination, selected city, active place
 
 **Nights**:

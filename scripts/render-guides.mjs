@@ -67,6 +67,7 @@ export function validateCatalogue(catalogue) {
     if (!country.name) errors.push(`Country ${country.slug} is missing a name`)
     if (!/^[A-Z]{2}$/.test(country.iso ?? '')) errors.push(`Country ${country.slug} needs an ISO code`)
     if (!/^[A-Z]{3}$/.test(country.currency ?? '')) errors.push(`Country ${country.slug} needs a currency code`)
+    if (!country.currencyName) errors.push(`Country ${country.slug} is missing a currency name`)
     if (!country.symbol) errors.push(`Country ${country.slug} is missing a symbol`)
     if (!Number.isInteger(country.minorUnits) || country.minorUnits < 0) {
       errors.push(`Country ${country.slug} has invalid minor units`)

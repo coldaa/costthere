@@ -1,9 +1,13 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { country } from '../data/catalogue'
 import { addDays, formatDay, formatDayName, type ColombiaTrip } from '../features/trip/colombia-trip'
-import { todayInTripTz } from '../features/trip/today'
+import { todayInCountryTz } from '../features/trip/today'
 import { TripEditor } from './TripEditor'
+
+const colombia = country('colombia')
+if (!colombia) throw new Error('Colombia is not published')
 
 const empty: ColombiaTrip = { v: 1, stops: [] }
 const bogota: ColombiaTrip = {
@@ -31,7 +35,7 @@ describe('TripEditor', () => {
   it('saves nights from a start-then-end calendar', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
-    const today = todayInTripTz()
+    const today = todayInCountryTz(colombia)
     const tomorrow = addDays(today, 1)
 
     render(<TripEditor baseline={empty} draft={bogota} onSave={onSave} onCancel={() => {}} />)
@@ -51,7 +55,7 @@ describe('TripEditor', () => {
 
   it('blocks past dates and previews later nights on hover', async () => {
     const user = userEvent.setup()
-    const today = todayInTripTz()
+    const today = todayInCountryTz(colombia)
     const yesterday = addDays(today, -1)
     const end = addDays(today, 2)
 
@@ -77,7 +81,7 @@ describe('TripEditor', () => {
   it('moves nights between cities without picking dates again', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
-    const today = todayInTripTz()
+    const today = todayInCountryTz(colombia)
     const end = addDays(today, 2)
 
     render(<TripEditor baseline={empty} draft={bogota} onSave={onSave} onCancel={() => {}} />)

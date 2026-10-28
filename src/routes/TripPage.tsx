@@ -10,6 +10,7 @@ import { TRIP_BENEFITS } from '../components/TripCallout'
 import { getGuide } from '../data/price-guides'
 import {
   cityForDate,
+  colombiaCountry,
   encodeTrip,
   formatStopWhen,
   resolveOpening,
@@ -17,7 +18,7 @@ import {
   type ColombiaTrip,
 } from '../features/trip/colombia-trip'
 import { placesForCountry } from '../data/catalogue'
-import { todayInTripTz } from '../features/trip/today'
+import { todayInCountryTz } from '../features/trip/today'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
 
@@ -32,7 +33,7 @@ export function TripPage() {
   const search = searchParams.toString() ? `?${searchParams.toString()}` : ''
   const opened = resolveOpening(search, stored.state === 'ok' ? stored.trip : null)
   const trip = opened.state === 'ready' ? opened.trip : null
-  const today = todayInTripTz()
+  const today = todayInCountryTz(colombiaCountry)
   const todayStop = trip ? cityForDate(trip, today) : null
   const signature = trip ? encodeTrip(trip) : ''
   const catalogue = catalogueStops(trip)
@@ -176,11 +177,11 @@ export function TripPage() {
         </button>
       )}
 
-      <Converter key="COP" rates={rates.snapshot} currency="COP" />
+      <Converter key={colombiaCountry.slug} rates={rates.snapshot} country={colombiaCountry} />
       <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
 
       {todayStop?.kind === 'other' ? (
-        <p>{`No price guide for ${todayStop.name}. The converter still uses Colombian pesos.`}</p>
+        <p>{`No price guide for ${todayStop.name}. The converter still uses the ${colombiaCountry.currencyName}.`}</p>
       ) : null}
       {catalogue.length > 0 ? (
         <DestinationPicker
@@ -189,7 +190,7 @@ export function TripPage() {
           onChange={(id) => setPicked({ signature, id })}
         />
       ) : null}
-      {selected ? <PriceGuideList guide={getGuide(selected)} currency="COP" /> : null}
+      {selected ? <PriceGuideList guide={getGuide(selected)} country={colombiaCountry} /> : null}
 
       {editor ? (
         <TripEditor baseline={editor.baseline} draft={editor.draft} onSave={save} onCancel={() => setEditor(null)} />

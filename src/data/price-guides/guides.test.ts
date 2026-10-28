@@ -61,6 +61,7 @@ describe('price guides', () => {
     })
     expect(countryAverages('colombia').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
+    expect(() => countryAverages('japan')).toThrow('Unknown country japan')
   })
 
   it('adds a Cartagena day of coffee, lunch, two beers, a taxi, and dinner', () => {

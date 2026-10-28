@@ -1,5 +1,4 @@
-import { publishedPlaces } from '../catalogue'
-import type { LocalCurrency } from '../../features/converter/conversion'
+import { country, publishedPlaces } from '../catalogue'
 import type { PriceGuide, PriceItem } from './types'
 
 export { CITY_ITEM_IDS, TREK_ITEM_IDS } from './types'
@@ -55,14 +54,15 @@ export function getGuide(destinationId: string): PriceGuide {
   return guide
 }
 
-export function countryAverages(country: string): CountryAverage[] {
-  const cities = PLACES.filter((place) => place.country === country && place.kind === 'city')
-  const currency: LocalCurrency = country === 'colombia' ? 'COP' : 'PEN'
+export function countryAverages(slug: string): CountryAverage[] {
+  const published = country(slug)
+  if (!published) throw new Error(`Unknown country ${slug}`)
+  const cities = PLACES.filter((place) => place.country === slug && place.kind === 'city')
 
   return AVERAGE_ITEM_IDS.map((id) => {
     const items = cities.map((place) => place.items.find((item) => item.id === id))
     if (items.some((item) => item == null)) {
-      throw new Error(`Missing ${id} in ${country} city guides`)
+      throw new Error(`Missing ${id} in ${slug} city guides`)
     }
     const present = items.filter((item): item is PriceItem => item != null)
 
@@ -71,13 +71,18 @@ export function countryAverages(country: string): CountryAverage[] {
       label: present[0].label,
       amount: averageAmount(
         present.map((item) => (item.low + item.high) / 2),
-        currency,
+        published.minorUnits,
       ),
     }
   })
 }
 
-function averageAmount(values: number[], currency: LocalCurrency): number {
+function averageAmount(values: number[], minorUnits: number): number {
   const mean = values.reduce((sum, value) => sum + value, 0) / values.length
-  return currency === 'COP' ? Math.round(mean) : Math.round(mean * 100) / 100
+  return roundTo(mean, minorUnits)
+}
+
+function roundTo(value: number, decimals: number): number {
+  const factor = 10 ** decimals
+  return Math.round(value * factor) / factor
 }

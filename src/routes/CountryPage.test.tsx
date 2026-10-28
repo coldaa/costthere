@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { decodeTripSearch, tripPath } from '../features/trip/colombia-trip'
-import { placesForCountry } from '../data/catalogue'
+import { country, placesForCountry } from '../data/catalogue'
 import { FALLBACK_RATES } from '../features/rates/fallback-rates'
 import { writeStoredTrip } from '../features/trip/trip-storage'
 import { CountryPage } from './CountryPage'
@@ -15,10 +15,12 @@ vi.mock('../hooks/useRates', () => ({
   }),
 }))
 
-function renderCountry(country: 'colombia' | 'peru') {
+function renderCountry(slug: 'colombia' | 'peru') {
+  const published = country(slug)
+  if (!published) throw new Error(`${slug} is not published`)
   return render(
     <MemoryRouter>
-      <CountryPage country={country} />
+      <CountryPage country={published} />
     </MemoryRouter>,
   )
 }
@@ -34,7 +36,7 @@ describe('CountryPage', () => {
     expect(screen.getByRole('heading', { name: 'CostThere' })).toBeVisible()
     expect(screen.getByRole('link', { name: 'CostThere' })).toHaveAttribute('href', '/')
     expect(screen.queryByRole('navigation', { name: 'Country' })).not.toBeInTheDocument()
-    expect(screen.getByLabelText('Colombian pesos (COP)')).toBeVisible()
+    expect(screen.getByLabelText('Colombian peso (COP)')).toBeVisible()
     expect(screen.getByText('Colombia uses the Colombian peso (COP).')).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Average prices' })).toBeVisible()
     expect(screen.queryByRole('heading', { name: 'Typical prices' })).not.toBeInTheDocument()

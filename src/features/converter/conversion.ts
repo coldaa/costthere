@@ -1,41 +1,33 @@
+import type { CatalogueCountry } from '../../data/catalogue'
 import type { RateSnapshot } from '../rates/fallback-rates'
 import type { HomeCurrency } from './home-currency'
 
-export type LocalCurrency = 'COP' | 'PEN'
-
-const QUOTE_KEY = {
-  COP: 'cop',
-  PEN: 'pen',
-  GBP: 'gbp',
-  EUR: 'eur',
-  CAD: 'cad',
-  AUD: 'aud',
-} as const
-
-function quotePerUsd(rates: RateSnapshot, currency: HomeCurrency | LocalCurrency): number {
-  if (currency === 'USD') return 1
-  return rates[QUOTE_KEY[currency]]
+function quotePerUsd(rates: RateSnapshot, code: string): number {
+  if (code === 'USD') return 1
+  const value = rates[code.toLowerCase() as keyof RateSnapshot]
+  if (typeof value !== 'number') throw new Error(`No USD quote for ${code}`)
+  return value
 }
 
 export function homeToLocal(
   amount: number,
   home: HomeCurrency,
   rates: RateSnapshot,
-  local: LocalCurrency,
+  country: CatalogueCountry,
 ): number {
   const homePerUsd = quotePerUsd(rates, home)
   if (homePerUsd === 0) return 0
-  const raw = (amount * quotePerUsd(rates, local)) / homePerUsd
-  return local === 'COP' ? Math.round(raw) : roundTo(raw, 2)
+  const raw = (amount * quotePerUsd(rates, country.currency)) / homePerUsd
+  return roundTo(raw, country.minorUnits)
 }
 
 export function localToHome(
   amount: number,
-  local: LocalCurrency,
+  country: CatalogueCountry,
   rates: RateSnapshot,
   home: HomeCurrency,
 ): number {
-  const localPerUsd = quotePerUsd(rates, local)
+  const localPerUsd = quotePerUsd(rates, country.currency)
   if (localPerUsd === 0) return 0
   return roundTo((amount * quotePerUsd(rates, home)) / localPerUsd, 2)
 }
@@ -56,15 +48,20 @@ export function formatGbp(value: number): string {
   }).format(value)
 }
 
-export function formatLocal(value: number, currency: LocalCurrency): string {
-  if (currency === 'COP') {
-    return `COP ${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(value)}`
-  }
+export function formatLocal(value: number, country: CatalogueCountry): string {
+  const formatted = new Intl.NumberFormat('en-GB', {
+    minimumFractionDigits: country.minorUnits,
+    maximumFractionDigits: country.minorUnits,
+  }).format(value)
+  return `${country.symbol} ${formatted}`
+}
 
-  return `S/ ${new Intl.NumberFormat('en-GB', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value)}`
+export function formatRange(low: number, high: number, country: CatalogueCountry): string {
+  if (low === high) return formatLocal(low, country)
+  const highText = formatLocal(high, country)
+  const prefix = `${country.symbol} `
+  const highAmount = highText.startsWith(prefix) ? highText.slice(prefix.length) : highText
+  return `${formatLocal(low, country)} to ${highAmount}`
 }
 
 function roundTo(value: number, decimals: number): number {

@@ -1,14 +1,8 @@
-import { formatLocal, type LocalCurrency } from '../features/converter/conversion'
+import type { CatalogueCountry } from '../data/catalogue'
 import type { PriceGuide } from '../data/price-guides'
+import { formatRange } from '../features/converter/conversion'
 
-function formatRange(low: number, high: number, currency: LocalCurrency): string {
-  if (low === high) return formatLocal(low, currency)
-  const highText = formatLocal(high, currency)
-  const prefix = currency === 'COP' ? 'COP ' : 'S/ '
-  return `${formatLocal(low, currency)} to ${highText.replace(prefix, '')}`
-}
-
-export function PriceGuideList({ guide, currency }: { guide: PriceGuide; currency: LocalCurrency }) {
+export function PriceGuideList({ guide, country }: { guide: PriceGuide; country: CatalogueCountry }) {
   return (
     <section className="guide" aria-label={`${guide.destinationId} price guide`}>
       <ol className="guide-list">
@@ -16,7 +10,7 @@ export function PriceGuideList({ guide, currency }: { guide: PriceGuide; currenc
           <li key={item.id}>
             <div className="guide-row">
               <span>{item.label}</span>
-              <strong>{formatRange(item.low, item.high, currency)}</strong>
+              <strong>{formatRange(item.low, item.high, country)}</strong>
             </div>
             <p>{item.context}</p>
           </li>

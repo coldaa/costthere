@@ -7,24 +7,23 @@ import { DestinationPicker } from './components/DestinationPicker'
 import { FreshnessBanner } from './components/FreshnessBanner'
 import { TripCallout } from './components/TripCallout'
 import { TripEditor } from './components/TripEditor'
-import type { LocalCurrency } from './features/converter/conversion'
 import { addCatalogueStop, tripPath, type ColombiaTrip } from './features/trip/colombia-trip'
-import { countries, placesForCountry } from './data/catalogue'
+import { countries, country, placesForCountry, type CatalogueCountry } from './data/catalogue'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from './features/trip/trip-storage'
 import { useRates } from './hooks/useRates'
 
 registerSW({ immediate: true })
 
 function currentPlace(): { country: string; value: string } | null {
-  const country = document.documentElement.dataset.country
-  if (!country || !countries().some((item) => item.slug === country)) return null
+  const slug = document.documentElement.dataset.country
+  if (!slug || !countries().some((item) => item.slug === slug)) return null
 
-  const slug = document.getElementById('converter-root')?.dataset.place
-  const match = placesForCountry(country).find((place) => place.id === slug)
-  return match ? { country, value: match.id } : null
+  const placeSlug = document.getElementById('converter-root')?.dataset.place
+  const match = placesForCountry(slug).find((place) => place.id === placeSlug)
+  return match ? { country: slug, value: match.id } : null
 }
 
-function PlaceConverter({ currency }: { currency: LocalCurrency }) {
+function PlaceConverter({ country }: { country: CatalogueCountry }) {
   const rates = useRates()
   const place = currentPlace()
   const colombia = place?.country === 'colombia' ? place.value : null
@@ -52,7 +51,7 @@ function PlaceConverter({ currency }: { currency: LocalCurrency }) {
   return (
     <>
       <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
-      <Converter key={currency} rates={rates.snapshot} currency={currency} />
+      <Converter key={country.slug} rates={rates.snapshot} country={country} />
       <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
       {colombia ? <TripCallout stored={stored} page={colombia} onOpen={openEditor} /> : null}
       {place ? (
@@ -71,11 +70,11 @@ function PlaceConverter({ currency }: { currency: LocalCurrency }) {
 }
 
 const mount = document.getElementById('converter-root')
-const currency = mount?.dataset.currency
-if (mount && (currency === 'COP' || currency === 'PEN')) {
+const published = country(document.documentElement.dataset.country ?? '')
+if (mount && published) {
   createRoot(mount).render(
     <StrictMode>
-      <PlaceConverter currency={currency} />
+      <PlaceConverter country={published} />
     </StrictMode>,
   )
 }

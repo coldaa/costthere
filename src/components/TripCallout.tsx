@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import {
   cityForDate,
+  colombiaCountry,
   formatTripCities,
   formatTripSpan,
   tripPath,
@@ -8,7 +9,7 @@ import {
   type ColombiaTrip,
 } from '../features/trip/colombia-trip'
 import { placesForCountry } from '../data/catalogue'
-import { todayInTripTz } from '../features/trip/today'
+import { todayInCountryTz } from '../features/trip/today'
 import type { StoredTripRead } from '../features/trip/trip-storage'
 
 export const TRIP_BENEFITS =
@@ -32,7 +33,7 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
     : page !== 'hub' && !includesCity(trip, page)
       ? `Add ${cityName(page)} to your trip`
       : 'Edit cities and nights, then send it to the people going with you.'
-  const today = trip ? cityForDate(trip, todayInTripTz()) : null
+  const today = trip ? cityForDate(trip, todayInCountryTz(colombiaCountry)) : null
   const prompt = {
     className: 'trip-prompt',
     'aria-labelledby': titleId,

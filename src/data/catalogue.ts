@@ -3,6 +3,11 @@ import type { PriceItem, PriceSource } from './price-guides/types'
 export type CatalogueCountry = {
   slug: string
   name: string
+  currency: string
+  currencyName: string
+  symbol: string
+  minorUnits: number
+  timezone: string
 }
 
 export type PublishedPlace = {
@@ -12,10 +17,7 @@ export type PublishedPlace = {
   country: string
 }
 
-type CountryFile = {
-  slug: string
-  name: string
-}
+type CountryFile = CatalogueCountry
 
 type PlaceFile = {
   slug: string
@@ -39,7 +41,15 @@ const placeModules = import.meta.glob('../../data/catalogue/places/*/*.json', {
 }) as Record<string, PlaceFile>
 
 const COUNTRIES: CatalogueCountry[] = Object.values(countryModules)
-  .map((country) => ({ slug: country.slug, name: country.name }))
+  .map((country) => ({
+    slug: country.slug,
+    name: country.name,
+    currency: country.currency,
+    currencyName: country.currencyName,
+    symbol: country.symbol,
+    minorUnits: country.minorUnits,
+    timezone: country.timezone,
+  }))
   .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 
 const COUNTRY_SLUGS = new Set(COUNTRIES.map((country) => country.slug))
@@ -59,6 +69,10 @@ for (const [modulePath, place] of Object.entries(placeModules)) {
 
 export function countries(): CatalogueCountry[] {
   return COUNTRIES
+}
+
+export function country(slug: string): CatalogueCountry | null {
+  return COUNTRIES.find((item) => item.slug === slug) ?? null
 }
 
 export function placesForCountry(country: string): PublishedPlace[] {

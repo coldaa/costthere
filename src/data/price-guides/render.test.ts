@@ -27,6 +27,13 @@ describe('city page renderer', () => {
     expect(SCRIPT_CITY_IDS).toEqual([...CITY_ITEM_IDS])
     expect(SCRIPT_TREK_IDS).toEqual([...TREK_ITEM_IDS])
     expect(() => validateCatalogue(catalogue)).not.toThrow()
+    const nameless = {
+      ...catalogue,
+      countries: catalogue.countries.map((item) =>
+        item.slug === 'peru' ? { ...item, currencyName: '' } : item,
+      ),
+    }
+    expect(() => validateCatalogue(nameless)).toThrow('Country peru is missing a currency name')
     expect(catalogue.places).toHaveLength(11)
   })
 
