@@ -1,5 +1,5 @@
 import { publishedPlaces, type CatalogueCountry } from '../../data/catalogue'
-import { localToHome } from '../converter/conversion'
+import { formatHome, localToHome } from '../converter/conversion'
 import type { HomeCurrency } from '../converter/home-currency'
 import type { RateSnapshot } from '../rates/fallback-rates'
 
@@ -42,24 +42,15 @@ export function fillPlaceRangeTranslations(
     const strong = row.querySelector('strong')
     if (!item || !(strong instanceof HTMLElement)) continue
     const text = homeRangeText(item.low, item.high, country, rates, home)
-    const slot = text ? homeSlot(strong) : existingSlot(strong)
+    const slot = text ? homeSlot(strong) : existingHomeRange(strong)
     if (!slot) continue
     if (text) slot.textContent = text
     else slot.remove()
   }
 }
 
-function formatHome(value: number, home: HomeCurrency): string {
-  return new Intl.NumberFormat('en-GB', {
-    style: 'currency',
-    currency: home,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value)
-}
-
 function homeSlot(strong: HTMLElement): HTMLElement {
-  const figures = figuresFor(strong)
+  const figures = localAmountFigures(strong)
   const existing = figures.querySelector(':scope > .range-home')
   if (existing instanceof HTMLElement) return existing
   const slot = document.createElement('span')
@@ -68,14 +59,14 @@ function homeSlot(strong: HTMLElement): HTMLElement {
   return slot
 }
 
-function existingSlot(strong: HTMLElement): HTMLElement | null {
+function existingHomeRange(strong: HTMLElement): HTMLElement | null {
   const parent = strong.parentElement
   if (!parent?.classList.contains('guide-figures')) return null
   const slot = parent.querySelector(':scope > .range-home')
   return slot instanceof HTMLElement ? slot : null
 }
 
-function figuresFor(strong: HTMLElement): HTMLElement {
+function localAmountFigures(strong: HTMLElement): HTMLElement {
   const parent = strong.parentElement
   if (parent?.classList.contains('guide-figures')) return parent
   const figures = document.createElement('div')

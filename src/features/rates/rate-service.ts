@@ -98,10 +98,6 @@ export async function loadRates(options: LoadRatesOptions = {}): Promise<RateSta
 
   try {
     const payload = await fetchJson(fetchFn, RATE_URL)
-    if (Array.isArray(payload) && payload.length === 0) {
-      if (cached) return { snapshot: cached, status: 'offline', source: 'cache' }
-      return { snapshot: null, status: 'unavailable', source: null }
-    }
     const snapshot = parseFrankfurterRates(payload, now().toISOString())
     writeCachedRates(storage, snapshot)
     return { snapshot, status: 'live', source: 'network' }

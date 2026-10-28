@@ -72,7 +72,7 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
         onHomeCurrencyChange={setHomeCurrency}
       />
       <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
-      {colombia ? <TripCallout stored={stored} page={colombia} onOpen={openEditor} /> : null}
+      {place ? <TripCallout stored={stored} page={place.value} onOpen={openEditor} /> : null}
       {place ? (
         <DestinationPicker
           destinations={placesForCountry(place.country)}

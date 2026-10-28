@@ -28,15 +28,16 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
   const titleId = useId()
   const copyId = useId()
   const trip = stored.state === 'ok' ? stored.trip : null
-  const missing = Boolean(trip && page !== 'hub' && !includesCity(trip, page))
+  const stop = colombiaCatalogueStop(page)
+  const missing = Boolean(trip && stop && !includesCity(trip, stop))
   const viewing = Boolean(trip && page === 'hub')
   const title = !trip ? 'Plan a trip' : viewing ? 'View your trip' : `Trip: ${formatTripSpan(trip)}`
   const copy = !trip
     ? page === 'hub'
       ? TRIP_BENEFITS
       : PLACE_OFFER
-    : page !== 'hub' && !includesCity(trip, page)
-      ? `Add ${cityName(page)} to your trip`
+    : missing && stop
+      ? `Add ${cityName(stop)} to your trip`
       : 'Edit cities and nights, then send it to the people going with you.'
   const today = trip ? cityForDate(trip, todayInCountryTz(colombiaCountry)) : null
   const prompt = {
@@ -81,6 +82,11 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
       ) : null}
     </div>
   )
+}
+
+function colombiaCatalogueStop(page: 'hub' | CatalogueSlug): CatalogueSlug | null {
+  if (page === 'hub') return null
+  return placesForCountry('colombia').some((place) => place.id === page) ? page : null
 }
 
 function includesCity(trip: ColombiaTrip, slug: CatalogueSlug): boolean {

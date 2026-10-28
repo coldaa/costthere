@@ -117,6 +117,28 @@ describe('loadRates', () => {
     expect(state.snapshot).toEqual(CACHED)
   })
 
+  it('treats an empty rate list as a failed payload', async () => {
+    const fetchFn = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [],
+    })
+    const cachedStorage = memoryStorage({
+      'trip-money-rates': JSON.stringify(CACHED),
+    })
+
+    const cached = await loadRates({ fetchFn, storage: cachedStorage, online: true })
+
+    expect(cached.status).toBe('offline')
+    expect(cached.source).toBe('cache')
+    expect(cached.snapshot).toEqual(CACHED)
+
+    const bundled = await loadRates({ fetchFn, storage: memoryStorage(), online: true })
+
+    expect(bundled.status).toBe('offline')
+    expect(bundled.source).toBe('fallback')
+    expect(bundled.snapshot).toEqual(FALLBACK_RATES)
+  })
+
   it('keeps the cached rate when the payload is malformed', async () => {
     const storage = memoryStorage({
       'trip-money-rates': JSON.stringify(CACHED),
