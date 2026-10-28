@@ -132,7 +132,7 @@ describe('city page renderer', () => {
       converterTags: '<script type="module" src="/assets/place.js"></script>',
     })
     const answer =
-      'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 3,900 to 4,000. Dinner is COP 15,000 to 25,000 at a casual restaurant in Getsemaní, COP 45,000 to 65,000 at a mid-range restaurant in the Walled City or Getsemaní, and COP 60,000 to 100,000 at an upscale restaurant in the Walled City.'
+      'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 4,000. Dinner is COP 15,000 to 25,000 at a casual restaurant in Getsemaní, COP 45,000 to 65,000 at a mid-range restaurant in the Walled City or Getsemaní, and COP 60,000 to 100,000 at an upscale restaurant in the Walled City.'
 
     expect(html).toContain('<title>Prices in Cartagena, Colombia (COP) | CostThere</title>')
     expect(html).toContain(answer)
@@ -368,8 +368,9 @@ describe('city page renderer', () => {
     expect(dinner).toContain('A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop.')
     expect(dinner).not.toContain('COP 15,000 to 100,000')
 
-    expect(bus).toContain('COP 3,900 to 4,000')
-    expect(bus).toContain('Official 2026 urban bus, buseta and microbus fares set by the city.')
+    expect(bus).toContain('COP 4,000')
+    expect(bus).not.toContain('COP 3,900 to 4,000')
+    expect(bus).toContain('Official 2026 urban bus and buseta fare. A microbus is COP 3,900.')
     expect(bus).not.toContain('>Budget<')
     expect(guide).toContain('COP 12,000 to 16,000')
     expect(guide).toContain('A regular cappuccino in the city.')
@@ -390,7 +391,7 @@ describe('city page renderer', () => {
       '"name":"Typical dinner (Luxury) in Cartagena","priceCurrency":"COP","lowPrice":60000,"highPrice":100000,"description":"A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop."',
     )
     expect(html).toContain(
-      '"name":"City bus in Cartagena","priceCurrency":"COP","lowPrice":3900,"highPrice":4000,"description":"Official 2026 urban bus, buseta and microbus fares set by the city."',
+      '"name":"City bus in Cartagena","priceCurrency":"COP","lowPrice":4000,"highPrice":4000,"description":"Official 2026 urban bus and buseta fare. A microbus is COP 3,900."',
     )
     expect(html).toContain('https://ttdi.net/co/cartagena/cost-per-day/')
     expect(html).toContain('https://two.travel/cartagena/cost-of-food-cartagena-colombia/')

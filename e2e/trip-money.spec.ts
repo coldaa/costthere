@@ -117,7 +117,7 @@ const cartagenaTranslation: PlaceTranslation = {
     ['Bottled water', 'COP 2,000', '£0.47'],
     ['Bottled water', 'COP 8,000 to 12,000', '£1.90 to £2.85'],
     ['Short taxi', 'COP 15,000 to 19,312', '£3.56 to £4.58'],
-    ['City bus', 'COP 3,900 to 4,000', '£0.92 to £0.95'],
+    ['City bus', 'COP 4,000', '£0.95'],
     ['Typical dinner', 'COP 15,000 to 25,000', '£3.56 to £5.93'],
     ['Typical dinner', 'COP 45,000 to 65,000', '£10.67 to £15.42'],
     ['Typical dinner', 'COP 60,000 to 100,000', '£14.23 to £23.72'],

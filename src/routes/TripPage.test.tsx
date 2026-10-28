@@ -71,8 +71,8 @@ describe('TripPage', () => {
     expect(within(guide).getByText('COP 28,000 to 35,000')).toBeVisible()
     expect(within(guide).getByText('COP 60,000 to 100,000')).toBeVisible()
     expect(within(guide).getByText('Luxury')).toBeVisible()
-    expect(within(guide).getByText('COP 3,900 to 4,000')).toBeVisible()
-    expect(within(guide).getByText('Official 2026 urban bus, buseta and microbus fares set by the city.')).toBeVisible()
+    expect(within(guide).getByText('COP 4,000')).toBeVisible()
+    expect(within(guide).getByText('Official 2026 urban bus and buseta fare. A microbus is COP 3,900.')).toBeVisible()
     expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
     expect(guide.textContent?.indexOf('Budget')).toBeLessThan(guide.textContent?.indexOf('Mid-range') ?? -1)
     expect(guide).not.toHaveTextContent(

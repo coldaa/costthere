@@ -24,7 +24,7 @@ function GuideItems({ items, country }: { items: PriceItem[]; country: Catalogue
         isBanded(item) ? (
           <li key={item.id}>
             <h3>{item.label}</h3>
-            <ol>
+            <ol className="guide-bands">
               {orderedBands(item).map((band) => (
                 <li key={band.name} className={band.name === 'mid-range' ? 'guide-band guide-band-mid' : `guide-band guide-band-${band.name}`}>
                   <div className="guide-row">

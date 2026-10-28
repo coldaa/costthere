@@ -339,7 +339,7 @@ ${renderPriceRow(BAND_LABEL[band.name], band.low, band.high, country)}
     .join('\n')
   return `        <li>
           <h3>${escapeHtml(item.label)}</h3>
-          <ol>
+          <ol class="guide-bands">
 ${bands}
           </ol>
         </li>`
