@@ -1,6 +1,6 @@
 # CostThere
 
-A phone-first guide to what things cost in the place you are, in that place's currency, with a converter beside it. Success is saying yes or no to a local price without converting it back first, and seeing which place the trip is in today.
+A phone-first guide to what a trip will cost before the traveller arrives, in that place's currency, with the home-currency translation beside it. Judging a local price is part of knowing that cost. Success is knowing the cost, and seeing which place the trip is in today.
 
 ## Product
 
@@ -15,6 +15,10 @@ _Avoid_: user, account, customer, client
 **Owner**:
 Whoever holds a trip document: the link, or the kept copy on a phone. There is no account and no server record of who that is.
 _Avoid_: user, account, login
+
+**Allowance**:
+How many place guides this browser may read before further place guides are locked, including a guide opened from search. Opening a stop's guide spends it. A browser that has not stored an allowance has not spent it. The published guide stays on the page either way.
+_Avoid_: free tier, meter, paywall, account
 
 ## Places
 
@@ -35,11 +39,11 @@ A place that is a multi-day trail, not a town stay. Salkantay Trek and Colca Can
 _Avoid_: hike, tour, city
 
 **Catalogue**:
-The published set of countries and places. We write it. Travellers do not. It grows by publishing new places; an Other name is a request for a place, not a place until we publish it.
+The published set of countries and places. We write it. Travellers do not. It grows by publishing places and the items in their guides. An Other name is a request for a place, not a place until we publish it.
 _Avoid_: database, CMS, content library
 
 **Local currency**:
-The currency of the country a place is in. Pages state prices only in this currency. Currently COP and PEN.
+The currency of the country a place is in. A range is stated in this currency, with the home-currency translation beside it, never instead of it. Currently COP and PEN.
 _Avoid_: destination currency, foreign currency, target currency
 
 ## Prices
@@ -49,11 +53,15 @@ The sourced typical prices for one place, shown on that place's page. Not a live
 _Avoid_: price list, cost of living, verified prices
 
 **Range**:
-The typical low and high for one item in local currency, plus a line of context for what that span means on the ground.
+The typical low and high for one item, stated in local currency, with the home-currency translation beside both ends. A line of context says what that span means on the ground.
 _Avoid_: price, quote, live price
 
+**Band**:
+Budget, mid-range, or luxury for one item, published only where the prices actually differ. Each band has its own low and high in local currency, and a line on what that money buys. An item without that split has one range and no bands.
+_Avoid_: tier, level, price point
+
 **Item**:
-One thing a traveller judges, such as coffee, lunch, or a short taxi. Cities and treks use different item baskets.
+One thing a traveller judges, such as a coffee, a lunch, a short taxi, or a named activity or meal. Cities and treks use different item baskets.
 _Avoid_: SKU, product, category
 
 **Source**:
@@ -71,11 +79,11 @@ _Avoid_: mean price, national price
 ## Converter
 
 **Converter**:
-The two-way amount tool that sits beside the guide. Local currency is the ground truth; home currency is the translation.
+The two-way amount tool that sits with the guide. Local currency is the ground truth; home currency is the translation shown beside a local amount, never instead of it.
 _Avoid_: calculator, FX widget, exchange form
 
 **Home currency**:
-The currency the traveller thinks in. A preference on the converter, never a path segment and never a query string. Pages stay in local currency.
+The currency the traveller thinks in. On a place page it is the translation beside each local range, never instead of it, and never a path segment or a query string.
 _Avoid_: base currency, from currency, display currency
 
 **Rate**:
@@ -131,7 +139,7 @@ The page at `/{country}`. Converter, local currency, country averages, and links
 _Avoid_: country page, destination home, index
 
 **Place page**:
-The one indexable URL per place, at `/{country}/{place}`. Prices in local currency. This is the page that can rank.
+The indexable URL for one place, at `/{country}/{place}`, and the permanent home of its priced guide. Each range is in local currency, with the home-currency translation beside it. Items, bands, and named activities are not split onto an item URL or a category URL. Headings may group items on the page. A heading has no URL of its own.
 _Avoid_: city URL, destination page, guide URL (the URL is the place page; the guide is the content)
 
 **Trip page**:

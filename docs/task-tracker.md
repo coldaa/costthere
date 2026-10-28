@@ -57,7 +57,7 @@ The free trip spec already shares a link and follows dates with no payment. What
 
 ## Trip budget
 
-Show budget ranges, 'budget' 'mid-range' 'luxury' and explain what you get for your money in each, e.g. a beer from a corner shop vs. a rooftop bar, or a locals menu del dia vs a tasting menu in a touristy area.
+Show budget bands, 'budget' 'mid-range' 'luxury' and explain what you get for your money in each, e.g. a beer from a corner shop vs. a rooftop bar, or a locals menu del dia vs a tasting menu in a touristy area.
 
 Then enable users to set their target budget for a trip, where their priorities lie for cities and categories to spend on, so that they have a target Amount to spend in each location of their trip. For example, I may be really keen to go for a fancy tasting menu at this place that I found in Cartagena, but that really stretches my budget. So, at start of my trip in Bogata, I'm going to need to aim to spend less each day so that I reach that milestone. This will help transition the app to a real travel companion and Keep them coming back throughout the trip. this should Help us move away from the initial currency converter or quick item lookup that I expect people will originally be searching for.
 
@@ -69,15 +69,15 @@ The converter has a home-currency preference. The pages stay in the destination 
 
 ## Improved SEO value
 
-- [ ] conduct keyword research and competitor research on [spendsanity.com https://www.seomonitor.com/ai-visibility/uk/domain/spendsanity.com](http://spendsanity.com)
+- [x] conduct keyword research and competitor research on [spendsanity.com https://www.seomonitor.com/ai-visibility/uk/domain/spendsanity.com](http://spendsanity.com)
 - [ ] answer questions on the page. we currently just have item and price range, which doesn't directly correlate to keywords or a question asked in a search engine or LLM
 - [ ] add more detail to items (e.g. what beers, what restaurants at each price bracket, where are the expensive areas)
 - [ ] organise items by category (food, transport, activities, accommodation)
-- [ ] consider breaking out items or categories into their own pages (e.g. /bogota/beer or /bogota/food-and-drink)
+- [x] consider breaking out items or categories into their own pages (e.g. /bogota/beer or /bogota/food-and-drink)
 
 ## Reconsider flow
 
-we've got to a point where there's a converter, then trip creation, then price guide. Consider the actual JTBD and hierarchy of those jobs. At the moment if I arrive via "how much is a beer in Cartagena" I see a currency converter, then a prompt to create a trip (unclear why I need a trip), then the prices. Need to think about this in much more detail but I'd propose: Prices → Auto-convert to home currency → Explain cash calculator (how much to bring), budget tracking per stop and in-trip price helper benefits of the trip creation (needs building) → Extend converter to copy spendsanity's value score for a price
+- [x] we've got to a point where there's a converter, then trip creation, then price guide. Consider the actual JTBD and hierarchy of those jobs. At the moment if I arrive via "how much is a beer in Cartagena" I see a currency converter, then a prompt to create a trip (unclear why I need a trip), then the prices. Need to think about this in much more detail but I'd propose: Prices → Auto-convert to home currency → Explain cash calculator (how much to bring), budget tracking per stop and in-trip price helper benefits of the trip creation (needs building) → Extend converter to copy spendsanity's value score for a price
 
 ## Home city comparison
 
