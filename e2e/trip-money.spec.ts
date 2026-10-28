@@ -334,10 +334,11 @@ test('an unknown path is a 404', async ({ page }) => {
 test('opens Colombia and converts ten dollars', async ({ page }) => {
   await page.goto('/colombia')
   await expect(page).toHaveURL(/\/colombia$/)
-  await expect(page.getByRole('heading', { name: 'CostThere' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Prices in Colombia' })).toBeVisible()
   await expect(page.getByLabel('Home currency')).toHaveValue('USD')
   await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
   await expect(page.getByText('Colombia uses the Colombian peso (COP).')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Currency converter' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Select a city' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Average prices' })).toBeVisible()
   await expect(page.getByText('COP 9,200')).toBeVisible()

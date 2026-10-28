@@ -492,8 +492,9 @@ ${siblingLinks}
   </head>
   <body>
     <main class="app-shell place-shell">
-      <header class="masthead">
+      <header class="masthead home-masthead">
         ${wordmarkHtml()}
+${homeMenuHtml(loadCatalogue(repoRoot).countries)}
       </header>
       <h1 class="place-title">${escapeHtml(heading)}</h1>
       <p class="guide-note">${escapeHtml(lede)}</p>
@@ -502,6 +503,7 @@ ${siblingLinks}
 ${items}
         <p class="guide-note">Typical ranges, not a live menu.</p>
       </section>
+      <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
 ${siblingNav}
       <section class="place-sources" aria-label="Sources">
@@ -671,6 +673,19 @@ function flagCloudsHtml() {
     .join('\n')
 }
 
+function homeMenuHtml(countryList) {
+  const links = orderedCountries(countryList)
+    .map((item) => `            <a href="/${escapeHtml(item.slug)}">${escapeHtml(item.name)} prices</a>`)
+    .join('\n')
+  return `        <div class="home-menu">
+          <button type="button" class="home-menu-trigger" aria-expanded="false" aria-controls="home-menu-panel">Menu</button>
+          <nav id="home-menu-panel" class="home-menu-panel" aria-label="Menu" hidden>
+            <a href="/trip">My Trips</a>
+${links}
+          </nav>
+        </div>`
+}
+
 function homeCountryMenuHtml() {
   return `        <div class="home-country">
           <button type="button" class="home-country-trigger" id="home-country-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="home-country-menu">Pick a country to get started</button>
@@ -698,12 +713,6 @@ export function renderHomePage({ catalogue, stylesheetHref, siteUrl, tripScriptH
     )
     .join('\n')
   const total = formatRange(day.low, day.high, colombia)
-  const mastheadCountries = countries
-    .map(
-      (item) =>
-        `            <a href="/${escapeHtml(item.slug)}">${escapeHtml(item.name)} prices</a>`,
-    )
-    .join('\n')
   const cityOptions = countries
     .flatMap((item) =>
       orderedPlaces(catalogue.places, item.slug).map((place) => {
@@ -749,13 +758,7 @@ ${links}
     <main class="app-shell home-shell">
       <header class="masthead home-masthead">
         ${wordmarkHtml()}
-        <div class="home-menu">
-          <button type="button" class="home-menu-trigger" aria-expanded="false" aria-controls="home-menu-panel">Menu</button>
-          <nav id="home-menu-panel" class="home-menu-panel" aria-label="Menu" hidden>
-            <a href="/trip">My Trips</a>
-${mastheadCountries}
-          </nav>
-        </div>
+${homeMenuHtml(countries)}
       </header>
       <section class="home-hero" aria-label="Get started">
         <div class="home-hero-sky" aria-hidden="true">

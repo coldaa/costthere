@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { decodeTripSearch, tripPath } from '../features/trip/colombia-trip'
@@ -33,27 +34,43 @@ describe('CountryPage', () => {
   it('is a country hub, not a default city guide', () => {
     renderCountry('colombia')
 
-    expect(screen.getByRole('heading', { name: 'CostThere' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Prices in Colombia' })).toBeVisible()
     expect(screen.getByRole('link', { name: 'CostThere' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('button', { name: 'Menu' })).toBeVisible()
     expect(screen.queryByRole('navigation', { name: 'Country' })).not.toBeInTheDocument()
     expect(screen.getByLabelText('Colombian peso (COP)')).toBeVisible()
-    expect(screen.getByText('Colombia uses the Colombian peso (COP).')).toBeVisible()
+    expect(
+      screen.getByText(
+        'Colombia uses the Colombian peso (COP). Each city has a price guide of typical local prices so you can judge a quote, and a converter to see specific prices in your home currency.',
+      ),
+    ).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Currency converter' })).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Average prices' })).toBeVisible()
     expect(screen.queryByRole('heading', { name: 'Typical prices' })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Select a city' })).toBeVisible()
     expect(
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
-    ).toEqual(['Select a city', 'Average prices'])
+    ).toEqual(['Currency converter', 'Select a city', 'Average prices'])
     expect(screen.getByText('COP 9,200')).toBeVisible()
     expect(screen.queryByText(/to 14,000/)).not.toBeInTheDocument()
-    expect(
-      screen.getByText(
-        'A price guide lists typical local prices so you can judge a quote before you convert it.',
-      ),
-    ).toBeVisible()
     expect(screen.queryByRole('button', { name: /^Price guide/ })).not.toBeInTheDocument()
     expect(screen.queryByText('TransMilenio / SITP')).not.toBeInTheDocument()
     expect(screen.queryByText('Metro')).not.toBeInTheDocument()
+  })
+
+  it('opens the same trip and country links as the home menu', async () => {
+    const user = userEvent.setup()
+    renderCountry('colombia')
+
+    expect(screen.queryByRole('link', { name: 'My Trips' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Menu' }))
+    expect(screen.getByRole('link', { name: 'My Trips' })).toHaveAttribute('href', '/trip')
+    expect(screen.getByRole('link', { name: 'Colombia prices' })).toHaveAttribute('href', '/colombia')
+    expect(screen.getByRole('link', { name: 'Peru prices' })).toHaveAttribute('href', '/peru')
+
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('link', { name: 'My Trips' })).not.toBeInTheDocument()
   })
 
   it('links every catalogue city so the hub can be crawled', () => {
@@ -67,7 +84,12 @@ describe('CountryPage', () => {
   it('states Peru’s currency and links its places', () => {
     renderCountry('peru')
 
-    expect(screen.getByText('Peru uses the Peruvian sol (PEN).')).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Prices in Peru' })).toBeVisible()
+    expect(
+      screen.getByText(
+        'Peru uses the Peruvian sol (PEN). Each city has a price guide of typical local prices so you can judge a quote, and a converter to see specific prices in your home currency.',
+      ),
+    ).toBeVisible()
     expect(screen.queryByRole('navigation', { name: 'Country' })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Lima' })).toHaveAttribute('href', '/peru/lima')
     expect(screen.getByRole('link', { name: 'Salkantay Trek' })).toHaveAttribute('href', '/peru/salkantay')

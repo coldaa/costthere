@@ -1002,6 +1002,8 @@ a.home-country-option:hover {
 }
 
 .home-masthead {
+  --home-bar-block: calc(max(0.65rem, env(safe-area-inset-top)) + 3.4rem);
+  --home-frost-fade: 3.5rem;
   position: sticky;
   top: 0;
   z-index: 40;
@@ -1027,13 +1029,18 @@ a.home-country-option:hover {
   right: 0;
   top: 0;
   z-index: -1;
-  height: calc(100% + 3.5rem);
+  height: calc(100% + var(--home-frost-fade));
   pointer-events: none;
-  background: oklch(0.97 0.035 98 / 0.55);
+  background: color-mix(in oklch, var(--surface) 55%, transparent);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 var(--home-bar-block), transparent);
   mask-image: linear-gradient(to bottom, #000 0, #000 var(--home-bar-block), transparent);
+}
+
+.app-shell:not(.home-shell) .home-masthead {
+  --home-frost-fade: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .home-menu {
@@ -1548,10 +1555,6 @@ a.home-country-option:hover {
   margin: 1rem 0.35rem 0.6rem;
 }
 
-.hub-currency {
-  margin: 0 0.35rem 1.25rem;
-}
-
 .city-guides {
   list-style: none;
   margin: 0.4rem 0 0;
@@ -1733,6 +1736,11 @@ a.home-country-option:hover {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
+}
+
+.app-shell h2 + .converter,
+.app-shell h2 + #converter-root {
+  margin-top: 0.45rem;
 }
 
 .guide h2 {

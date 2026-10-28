@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from 'react'
 import { countryAverages } from '../data/price-guides'
 import { Converter } from '../components/Converter'
 import { FreshnessBanner } from '../components/FreshnessBanner'
+import { SiteMenu } from '../components/SiteMenu'
 import { Wordmark } from '../components/Wordmark'
 import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
@@ -43,27 +44,34 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
 
   return (
     <main className="app-shell" data-country={country.slug}>
-      <header className="masthead">
-        <Wordmark as="h1" />
-        <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
+      <header className="masthead home-masthead">
+        <Wordmark />
+        <SiteMenu />
       </header>
 
-      <Converter key={country.slug} rates={rates.snapshot} country={country} />
-      <p className="rate-caveat">
-        Cards, ATMs and street exchanges may have additional fees.
+      <h1 className="place-title">{`Prices in ${country.name}`}</h1>
+      <p className="guide-note">
+        {`${country.name} uses the ${country.currencyName} (${country.currency}). Each city has a price guide of typical local prices so you can judge a quote, and a converter to see specific prices in your home currency.`}
       </p>
+
+      <h2>Currency converter</h2>
+      <Converter
+        key={country.slug}
+        rates={rates.snapshot}
+        country={country}
+        footer={
+          <div className="converter-notes">
+            <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
+            <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
+          </div>
+        }
+      />
       {country.slug === 'colombia' ? (
         <TripCallout stored={stored} page="hub" onOpen={openEditor} />
       ) : null}
 
       <section className="country-hub">
-        <p className="hub-currency">{`${country.name} uses the ${country.currencyName} (${country.currency}).`}</p>
-
         <h2>Select a city</h2>
-        <p className="guide-note">
-          A price guide lists typical local prices so you can judge a quote
-          before you convert it.
-        </p>
         <nav aria-label="City price guides">
           <ul className="city-guides">
             {destinations.map((stop) => (

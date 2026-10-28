@@ -11,9 +11,11 @@ import { countries, country, placesForCountry, type CatalogueCountry } from './d
 import { readHomeCurrency, type HomeCurrency } from './features/converter/home-currency'
 import { clearPlaceRangeTranslations, fillPlaceRangeTranslations } from './features/place/range-translation'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from './features/trip/trip-storage'
+import { mountHomeMenu } from './home-city'
 import { useRates } from './hooks/useRates'
 
 registerSW({ immediate: true })
+mountHomeMenu()
 
 function currentPlace(): { country: string; value: string } | null {
   const slug = document.documentElement.dataset.country
