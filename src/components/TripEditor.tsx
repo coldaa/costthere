@@ -12,7 +12,8 @@ import {
   type ColombiaTrip,
   type NightStop,
 } from '../features/trip/colombia-trip'
-import { destinationsForCountry, todayInTripTz } from '../features/trip/itinerary'
+import { placesForCountry } from '../data/catalogue'
+import { todayInTripTz } from '../features/trip/today'
 
 type TripEditorProps = {
   baseline: ColombiaTrip
@@ -430,7 +431,7 @@ function AddCity({ stops, onAdd }: { stops: NightStop[]; onAdd: (stop: NightStop
   const [open, setOpen] = useState(false)
   const listId = useId()
   const taken = new Set<string>(stops.flatMap((stop) => (stop.kind === 'catalogue' ? [stop.slug] : [])))
-  const options = destinationsForCountry('colombia').filter((stop) => !taken.has(stop.id))
+  const options = placesForCountry('colombia').filter((place) => !taken.has(place.id))
 
   return (
     <div className="trip-field trip-add-city">

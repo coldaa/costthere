@@ -67,7 +67,17 @@ The converter has a home-currency preference. The pages stay in the destination 
 
 - [x] Add a home-currency preference on the converter. USD, GBP, EUR, CAD, and AUD. Browser language chooses the default, unrecognised locales and crawlers get USD, and a saved choice wins. Pages stay in the destination currency.
 
+## Improved SEO value
 
+- [ ] conduct keyword research and competitor research on [spendsanity.com https://www.seomonitor.com/ai-visibility/uk/domain/spendsanity.com](http://spendsanity.com)
+- [ ] answer questions on the page. we currently just have item and price range, which doesn't directly correlate to keywords or a question asked in a search engine or LLM
+- [ ] add more detail to items (e.g. what beers, what restaurants at each price bracket, where are the expensive areas)
+- [ ] organise items by category (food, transport, activities, accommodation)
+- [ ] consider breaking out items or categories into their own pages (e.g. /bogota/beer or /bogota/food-and-drink)
+
+## Reconsider flow
+
+we've got to a point where there's a converter, then trip creation, then price guide. Consider the actual JTBD and hierarchy of those jobs. At the moment if I arrive via "how much is a beer in Cartagena" I see a currency converter, then a prompt to create a trip (unclear why I need a trip), then the prices. Need to think about this in much more detail but I'd propose: Prices → Auto-convert to home currency → Explain cash calculator (how much to bring), budget tracking per stop and in-trip price helper benefits of the trip creation (needs building) → Extend converter to copy spendsanity's value score for a price
 
 ## Home city comparison
 
@@ -77,10 +87,10 @@ How much more/less expensive is the destination than the user's home city and is
 
 Add an income stream via affiliate links for relevant travel products and services.
 
-- [ ] ESIM affiliate links
-- [ ] Fee-free card affiliate
-- [ ] Flight affiliates
-- [ ] Trael money affiliate
+- [ ] ESIM affiliate links [https://www.airalo.com/m/resources/airalo-affiliate-program/](https://www.airalo.com/m/resources/airalo-affiliate-program/) [https://saily.com/affiliate/](https://saily.com/affiliate/)
+- [ ] Fee-free card affiliate [https://wise.com/gb/affiliate-program/](https://wise.com/gb/affiliate-program/)
+- [ ] Flight affiliates (first we'd need to support planning a future trip without dates, but a good way to extend budgeting to total trip budget inc. remaining amount needed to save and ideal moment to buy flights based on historic fluctuations)
+- [ ] Trael money affiliate [https://www.eurochange.co.uk/affiliate-programme](https://www.eurochange.co.uk/affiliate-programme)
 
 ## After a Colombia trip has sold
 

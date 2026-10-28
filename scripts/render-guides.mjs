@@ -729,14 +729,41 @@ export function tripShellHtml(indexHtml) {
   return `${indexHtml.slice(0, insertAt)}<meta name="robots" content="noindex">${indexHtml.slice(insertAt)}`
 }
 
-export function serveRewrites() {
+export function renderNotFound({ stylesheetHref }) {
+  return `<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#003893" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | CostThere</title>
+    <link rel="stylesheet" href="${escapeHtml(stylesheetHref)}" />
+  </head>
+  <body>
+    <main class="app-shell not-found">
+      <header class="masthead">
+        ${wordmarkHtml()}
+      </header>
+      <h1 class="place-title">This page isn't here.</h1>
+      <p>CostThere doesn't have a page at this address.</p>
+      <p><a href="/">Back to the start</a></p>
+    </main>
+  </body>
+</html>
+`
+}
+
+export function serveRewrites(slugs) {
+  const hubs = [...(slugs ?? loadCatalogue(repoRoot).countries.map((country) => country.slug))].sort((a, b) =>
+    a.localeCompare(b, 'en'),
+  )
   return [
-    { source: '/colombia', destination: '/index.html' },
-    { source: '/peru', destination: '/index.html' },
+    ...hubs.map((slug) => ({ source: `/${slug}`, destination: '/index.html' })),
     { source: '/trip', destination: '/trip/index.html' },
     { source: '/', destination: '/home.html' },
-    // Letters only: serve reapplies rules to the rewritten path, and a bare :country also matches index.html.
-    { source: '/:country([a-z]+)', destination: '/home.html' },
   ]
 }
 
@@ -771,6 +798,7 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
   fs.mkdirSync(path.join(dist, 'trip'), { recursive: true })
   fs.writeFileSync(path.join(dist, 'trip', 'index.html'), tripShellHtml(indexHtml))
 
+  fs.writeFileSync(path.join(dist, '404.html'), renderNotFound({ stylesheetHref }))
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), renderSitemap(catalogue, origin))
   fs.writeFileSync(path.join(dist, 'robots.txt'), renderRobots(origin))
   fs.writeFileSync(

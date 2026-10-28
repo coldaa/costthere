@@ -7,18 +7,18 @@ import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
 import { formatLocal } from '../features/converter/conversion'
 import { tripPath, type ColombiaTrip } from '../features/trip/colombia-trip'
-import { destinationsForCountry, type Country } from '../features/trip/itinerary'
+import { placesForCountry } from '../data/catalogue'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
 
-function currencyCopy(country: Country): string {
+function currencyCopy(country: string): string {
   return country === 'colombia'
     ? 'Colombia uses the Colombian peso (COP).'
     : 'Peru uses the Peruvian sol (PEN).'
 }
 
-export function CountryPage({ country }: { country: Country }) {
-  const destinations = destinationsForCountry(country)
+export function CountryPage({ country }: { country: string }) {
+  const destinations = placesForCountry(country)
   const rates = useRates()
   const currency = country === 'colombia' ? 'COP' : 'PEN'
   const averages = countryAverages(country)

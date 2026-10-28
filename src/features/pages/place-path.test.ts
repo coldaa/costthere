@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { countries } from '../../data/catalogue'
+import { countryHubPattern, isLandingPath } from '../../../scripts/surface.mjs'
 import { COUNTRY_HUB_PATH, PLACE_PAGE_PATH, STATIC_FILE_PATH, TRIP_PATH } from './place-path'
 
 describe('place page paths', () => {
@@ -16,7 +18,7 @@ describe('place page paths', () => {
     expect(PLACE_PAGE_PATH.test('/colombia/bogota/extra')).toBe(false)
   })
 
-  it('keeps /trip on the app shell and the landing page on everything else', () => {
+  it('keeps /trip on the app shell and the landing page on /', () => {
     expect(PLACE_PAGE_PATH.test('/trip')).toBe(false)
     expect(PLACE_PAGE_PATH.test('/trip?stops=bogota.2026-11-01.2026-11-04')).toBe(false)
     expect(PLACE_PAGE_PATH.test('/colombia/trip')).toBe(true)
@@ -28,12 +30,20 @@ describe('place page paths', () => {
     expect(COUNTRY_HUB_PATH.test('/trip')).toBe(false)
   })
 
-  it('matches the country hubs that stay on the app shell', () => {
-    expect(COUNTRY_HUB_PATH.test('/colombia')).toBe(true)
-    expect(COUNTRY_HUB_PATH.test('/peru/')).toBe(true)
+  it('matches the published country hubs and leaves unpublished paths as a 404', () => {
+    for (const country of countries()) {
+      expect(COUNTRY_HUB_PATH.test(`/${country.slug}`)).toBe(true)
+      expect(COUNTRY_HUB_PATH.test(`/${country.slug}/`)).toBe(true)
+      expect(isLandingPath(`/${country.slug}`)).toBe(false)
+    }
     expect(COUNTRY_HUB_PATH.test('/colombia?x=1')).toBe(true)
     expect(COUNTRY_HUB_PATH.test('/japan')).toBe(false)
     expect(COUNTRY_HUB_PATH.test('/colombia/bogota')).toBe(false)
+    expect(countryHubPattern(['japan']).test('/japan')).toBe(true)
+    expect(isLandingPath('/')).toBe(true)
+    expect(isLandingPath('/japan')).toBe(false)
+    expect(isLandingPath('/trip')).toBe(false)
+    expect(isLandingPath('/@react-refresh')).toBe(false)
   })
 
   it('matches static files so the service worker leaves them alone', () => {

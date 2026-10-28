@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { decodeTripSearch, tripPath } from '../features/trip/colombia-trip'
-import { destinationsForCountry } from '../features/trip/itinerary'
+import { placesForCountry } from '../data/catalogue'
 import { FALLBACK_RATES } from '../features/rates/fallback-rates'
 import { writeStoredTrip } from '../features/trip/trip-storage'
 import { CountryPage } from './CountryPage'
@@ -57,7 +57,7 @@ describe('CountryPage', () => {
   it('links every catalogue city so the hub can be crawled', () => {
     renderCountry('colombia')
 
-    for (const stop of destinationsForCountry('colombia')) {
+    for (const stop of placesForCountry('colombia')) {
       expect(screen.getByRole('link', { name: stop.name })).toHaveAttribute('href', `/colombia/${stop.id}`)
     }
   })

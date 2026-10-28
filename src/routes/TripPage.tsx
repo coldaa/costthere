@@ -16,7 +16,8 @@ import {
   tripPath,
   type ColombiaTrip,
 } from '../features/trip/colombia-trip'
-import { destinationsForCountry, todayInTripTz, type DestinationId, type ItineraryStop } from '../features/trip/itinerary'
+import { placesForCountry } from '../data/catalogue'
+import { todayInTripTz } from '../features/trip/today'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
 
@@ -25,7 +26,7 @@ export function TripPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [revision, setRevision] = useState(0)
   const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
-  const [picked, setPicked] = useState<{ signature: string; id: DestinationId } | null>(null)
+  const [picked, setPicked] = useState<{ signature: string; id: string } | null>(null)
   const stored = readStoredTrip()
   void revision
   const search = searchParams.toString() ? `?${searchParams.toString()}` : ''
@@ -137,7 +138,7 @@ export function TripPage() {
           </button>
           <p>Read a city guide</p>
           <ul className="city-guides">
-            {destinationsForCountry('colombia').map((stop) => (
+            {placesForCountry('colombia').map((stop) => (
               <li key={stop.id}>
                 <a href={`/colombia/${stop.id}`}>{stop.name}</a>
               </li>
@@ -197,9 +198,9 @@ export function TripPage() {
   )
 }
 
-function catalogueStops(trip: ColombiaTrip | null): ItineraryStop[] {
+function catalogueStops(trip: ColombiaTrip | null): Array<{ id: string; name: string }> {
   if (!trip) return []
-  const byId = new Map(destinationsForCountry('colombia').map((stop) => [stop.id, stop]))
+  const byId = new Map(placesForCountry('colombia').map((place) => [place.id, place]))
   return trip.stops.flatMap((stop) => {
     if (stop.kind !== 'catalogue') return []
     const match = byId.get(stop.slug)

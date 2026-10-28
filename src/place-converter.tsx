@@ -8,26 +8,26 @@ import { FreshnessBanner } from './components/FreshnessBanner'
 import { TripCallout } from './components/TripCallout'
 import { TripEditor } from './components/TripEditor'
 import type { LocalCurrency } from './features/converter/conversion'
-import { addCatalogueStop, tripPath, type CatalogueSlug, type ColombiaTrip } from './features/trip/colombia-trip'
-import { destinationsForCountry, type Country, type DestinationId } from './features/trip/itinerary'
+import { addCatalogueStop, tripPath, type ColombiaTrip } from './features/trip/colombia-trip'
+import { countries, placesForCountry } from './data/catalogue'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from './features/trip/trip-storage'
 import { useRates } from './hooks/useRates'
 
 registerSW({ immediate: true })
 
-function currentPlace(): { country: Country; value: DestinationId } | null {
+function currentPlace(): { country: string; value: string } | null {
   const country = document.documentElement.dataset.country
-  if (country !== 'colombia' && country !== 'peru') return null
+  if (!country || !countries().some((item) => item.slug === country)) return null
 
   const slug = document.getElementById('converter-root')?.dataset.place
-  const match = destinationsForCountry(country).find((stop) => stop.id === slug)
+  const match = placesForCountry(country).find((place) => place.id === slug)
   return match ? { country, value: match.id } : null
 }
 
 function PlaceConverter({ currency }: { currency: LocalCurrency }) {
   const rates = useRates()
   const place = currentPlace()
-  const colombia = place?.country === 'colombia' ? (place.value as CatalogueSlug) : null
+  const colombia = place?.country === 'colombia' ? place.value : null
   const stored = readStoredTrip()
   const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
 
@@ -57,7 +57,7 @@ function PlaceConverter({ currency }: { currency: LocalCurrency }) {
       {colombia ? <TripCallout stored={stored} page={colombia} onOpen={openEditor} /> : null}
       {place ? (
         <DestinationPicker
-          destinations={destinationsForCountry(place.country)}
+          destinations={placesForCountry(place.country)}
           value={place.value}
           onChange={() => {}}
           hrefFor={(id) => `/${place.country}/${id}`}

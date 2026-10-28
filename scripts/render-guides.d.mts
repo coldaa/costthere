@@ -28,3 +28,5 @@ export function renderPlacePage(options: {
   stylesheetHref: string
   converterTags: string
 }): string
+
+export function renderNotFound(options: { stylesheetHref: string }): string

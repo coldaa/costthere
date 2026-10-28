@@ -1,20 +1,11 @@
-import type { Country, DestinationId } from '../../features/trip/itinerary'
+import { publishedPlaces } from '../catalogue'
 import type { LocalCurrency } from '../../features/converter/conversion'
-import type { PriceGuide, PriceItem, PriceSource } from './types'
+import type { PriceGuide, PriceItem } from './types'
 
 export { CITY_ITEM_IDS, TREK_ITEM_IDS } from './types'
 export type { PriceGuide, PriceItem, PriceSource } from './types'
 
 const AVERAGE_ITEM_IDS = ['coffee', 'lunch', 'beer', 'dinner'] as const
-
-type PlaceFile = {
-  slug: string
-  name: string
-  kind: 'city' | 'trek'
-  reviewDate: string
-  items: PriceItem[]
-  sources: PriceSource[]
-}
 
 export type CountryAverage = {
   id: (typeof AVERAGE_ITEM_IDS)[number]
@@ -22,29 +13,16 @@ export type CountryAverage = {
   amount: number
 }
 
-const placeModules = import.meta.glob('../../../data/catalogue/places/*/*.json', {
-  eager: true,
-  import: 'default',
-}) as Record<string, PlaceFile>
-
 const GUIDES = new Map<string, PriceGuide>()
-const PLACES: Array<PlaceFile & { countrySlug: Country }> = []
+const PLACES = publishedPlaces()
 
-for (const [modulePath, place] of Object.entries(placeModules)) {
-  const countrySlug = modulePath.split('/').at(-2)
-  if (countrySlug !== 'colombia' && countrySlug !== 'peru') {
-    throw new Error(`Unknown country in ${modulePath}`)
-  }
-  if (GUIDES.has(place.slug)) {
-    throw new Error(`Duplicate price guide slug ${place.slug}`)
-  }
+for (const place of PLACES) {
   GUIDES.set(place.slug, {
     destinationId: place.slug,
     reviewDate: place.reviewDate,
     items: place.items,
     sources: place.sources,
   })
-  PLACES.push({ ...place, countrySlug })
 }
 
 export function dayTotal(
@@ -69,7 +47,7 @@ export function dayTotal(
   }
 }
 
-export function getGuide(destinationId: DestinationId): PriceGuide {
+export function getGuide(destinationId: string): PriceGuide {
   const guide = GUIDES.get(destinationId)
   if (!guide) {
     throw new Error(`Missing price guide for ${destinationId}`)
@@ -77,8 +55,8 @@ export function getGuide(destinationId: DestinationId): PriceGuide {
   return guide
 }
 
-export function countryAverages(country: Country): CountryAverage[] {
-  const cities = PLACES.filter((place) => place.countrySlug === country && place.kind === 'city')
+export function countryAverages(country: string): CountryAverage[] {
+  const cities = PLACES.filter((place) => place.country === country && place.kind === 'city')
   const currency: LocalCurrency = country === 'colombia' ? 'COP' : 'PEN'
 
   return AVERAGE_ITEM_IDS.map((id) => {

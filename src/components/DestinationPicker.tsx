@@ -1,11 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import type { DestinationId, ItineraryStop } from '../features/trip/itinerary'
+type PlaceOption = {
+  id: string
+  name: string
+}
 
 type DestinationPickerProps = {
-  destinations: ItineraryStop[]
-  value: DestinationId | null
-  onChange: (id: DestinationId) => void
-  hrefFor?: (id: DestinationId) => string
+  destinations: PlaceOption[]
+  value: string | null
+  onChange: (id: string) => void
+  hrefFor?: (id: string) => string
 }
 
 export function DestinationPicker({ destinations, value, onChange, hrefFor }: DestinationPickerProps) {

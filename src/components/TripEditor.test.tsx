@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { addDays, formatDay, formatDayName, type ColombiaTrip } from '../features/trip/colombia-trip'
-import { todayInTripTz } from '../features/trip/itinerary'
+import { todayInTripTz } from '../features/trip/today'
 import { TripEditor } from './TripEditor'
 
 const empty: ColombiaTrip = { v: 1, stops: [] }

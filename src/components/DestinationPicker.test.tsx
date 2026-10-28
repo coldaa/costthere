@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { destinationsForCountry } from '../features/trip/itinerary'
+import { placesForCountry } from '../data/catalogue'
 import { DestinationPicker } from './DestinationPicker'
 
 describe('DestinationPicker', () => {
@@ -11,7 +11,7 @@ describe('DestinationPicker', () => {
 
     render(
       <DestinationPicker
-        destinations={destinationsForCountry('colombia')}
+        destinations={placesForCountry('colombia')}
         value="bogota"
         onChange={onChange}
       />,
@@ -26,7 +26,7 @@ describe('DestinationPicker', () => {
   it('does not fall back to the first city when nothing is selected', () => {
     render(
       <DestinationPicker
-        destinations={destinationsForCountry('colombia')}
+        destinations={placesForCountry('colombia')}
         value={null}
         onChange={() => {}}
       />,

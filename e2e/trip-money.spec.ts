@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { addDays, formatDayName } from '../src/features/trip/colombia-trip'
-import { todayInTripTz } from '../src/features/trip/itinerary'
+import { todayInTripTz } from '../src/features/trip/today'
 
 const RATES = [
   { date: '2026-10-27', base: 'USD', quote: 'AUD', rate: 1.4241 },
@@ -97,10 +97,13 @@ test('home city menu opens a city page', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Prices in Lima' })).toBeVisible()
 })
 
-test('an unknown path shows the landing page', async ({ page }) => {
-  await page.goto('/japan')
+test('an unknown path is a 404', async ({ page }) => {
+  const response = await page.goto('/japan')
+  expect(response?.status()).toBe(404)
   await expect(page).toHaveURL(/\/japan$/)
-  await expect(page.getByRole('heading', { name: 'Know what things cost before you get there.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: "This page isn't here." })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Back to the start' })).toHaveAttribute('href', '/')
+  await expect(page.getByRole('heading', { name: 'Know what things cost before you get there.' })).toHaveCount(0)
 })
 
 test('opens Colombia and converts ten dollars', async ({ page }) => {

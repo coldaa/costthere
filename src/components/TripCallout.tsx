@@ -7,7 +7,8 @@ import {
   type CatalogueSlug,
   type ColombiaTrip,
 } from '../features/trip/colombia-trip'
-import { destinationsForCountry, todayInTripTz } from '../features/trip/itinerary'
+import { placesForCountry } from '../data/catalogue'
+import { todayInTripTz } from '../features/trip/today'
 import type { StoredTripRead } from '../features/trip/trip-storage'
 
 export const TRIP_BENEFITS =
@@ -81,5 +82,5 @@ function includesCity(trip: ColombiaTrip, slug: CatalogueSlug): boolean {
 }
 
 function cityName(slug: CatalogueSlug): string {
-  return destinationsForCountry('colombia').find((stop) => stop.id === slug)?.name ?? slug
+  return placesForCountry('colombia').find((place) => place.id === slug)?.name ?? slug
 }

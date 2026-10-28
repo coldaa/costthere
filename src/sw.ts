@@ -5,7 +5,7 @@ import { ExpirationPlugin } from 'workbox-expiration'
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching'
 import { NavigationRoute, registerRoute } from 'workbox-routing'
 import { NetworkFirst } from 'workbox-strategies'
-import { COUNTRY_HUB_PATH, PLACE_PAGE_PATH, STATIC_FILE_PATH, TRIP_PATH } from './features/pages/place-path'
+import { COUNTRY_HUB_PATH, LANDING_PATH, TRIP_PATH } from './features/pages/place-path'
 
 declare let self: ServiceWorkerGlobalScope
 
@@ -21,7 +21,7 @@ registerRoute(
 )
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL('/home.html'), {
-    denylist: [PLACE_PAGE_PATH, STATIC_FILE_PATH, COUNTRY_HUB_PATH, TRIP_PATH],
+    allowlist: [LANDING_PATH],
   }),
 )
 

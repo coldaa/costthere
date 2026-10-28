@@ -1,0 +1,139 @@
+# CostThere
+
+A phone-first guide to what things cost in the place you are, in that place's currency, with a converter beside it. Success is saying yes or no to a local price without converting it back first, and seeing which place the trip is in today.
+
+## Product
+
+**CostThere**:
+The product, at costthere.com. A companionable paper-guide for a phone, not a bank app and not a booking site.
+_Avoid_: Trip Money, currency converter, Wise, XE
+
+**Traveller**:
+The person using CostThere. They think in a home currency, they own the trip, and they do not write the prices.
+_Avoid_: user, account, customer, client
+
+**Owner**:
+Whoever holds a trip document: the link, or the kept copy on a phone. There is no account and no server record of who that is.
+_Avoid_: user, account, login
+
+## Places
+
+**Country**:
+A country we publish places for. Each country has one local currency and a hub of its places. Currently Colombia and Peru; more countries will be added.
+_Avoid_: destination country, market
+
+**Place**:
+A named location we publish a guide for. A place is a city or a trek, never both. The published places are the catalogue.
+_Avoid_: destination, location, attraction
+
+**City**:
+A place you stay in a town. Bogotá is a city; Salkantay Trek is not.
+_Avoid_: destination, stop (a stop is a stay on a trip, not the published place)
+
+**Trek**:
+A place that is a multi-day trail, not a town stay. Salkantay Trek and Colca Canyon are treks.
+_Avoid_: hike, tour, city
+
+**Catalogue**:
+The published set of countries and places. We write it. Travellers do not. It grows by publishing new places; an Other name is a request for a place, not a place until we publish it.
+_Avoid_: database, CMS, content library
+
+**Local currency**:
+The currency of the country a place is in. Pages state prices only in this currency. Currently COP and PEN.
+_Avoid_: destination currency, foreign currency, target currency
+
+## Prices
+
+**Price guide**:
+The sourced typical prices for one place, shown on that place's page. Not a live menu.
+_Avoid_: price list, cost of living, verified prices
+
+**Range**:
+The typical low and high for one item in local currency, plus a line of context for what that span means on the ground.
+_Avoid_: price, quote, live price
+
+**Item**:
+One thing a traveller judges, such as coffee, lunch, or a short taxi. Cities and treks use different item baskets.
+_Avoid_: SKU, product, category
+
+**Source**:
+A cited page the ranges were checked against.
+_Avoid_: reference, citation, verification
+
+**Sources-checked month**:
+The month the sources were last checked. Public copy says "sources checked {month}" or "snapshot reviewed". It does not say prices are verified or live.
+_Avoid_: verified, last updated, live, real-time
+
+**Country average**:
+A typical amount for one item across that country's city guides. Treks are not in the average.
+_Avoid_: mean price, national price
+
+## Converter
+
+**Converter**:
+The two-way amount tool that sits beside the guide. Local currency is the ground truth; home currency is the translation.
+_Avoid_: calculator, FX widget, exchange form
+
+**Home currency**:
+The currency the traveller thinks in. A preference on the converter, never a path segment and never a query string. Pages stay in local currency.
+_Avoid_: base currency, from currency, display currency
+
+**Rate**:
+A mid-market reference for converting between a home currency and a local currency. Cards, ATMs, and street exchanges will be worse. When the phone is offline, the last saved rate still converts.
+_Avoid_: live FX, bank rate, verified rate
+
+## Trip
+
+**Trip**:
+A document of stops and dates, sent as a link, not an account you log into. Recipients see the document in the link. Later edits are a new document to send again. A trip is currently one country, Colombia; other catalogue countries stay on the converter and cannot be a stop until that country is added to the trip.
+_Avoid_: itinerary, booking, holiday, account
+
+**Stop**:
+One stay on a trip: a catalogue place or an Other, with optional start and end dates. List order is the order the traveller set, not the order of the dates.
+_Avoid_: destination, waypoint, leg
+
+**Catalogue stop**:
+A stop that names a published place in the trip's country, so the trip can open that place's guide.
+_Avoid_: known city, destination stop
+
+**Other**:
+A stop the traveller named that is not in the catalogue. It has no guide and no page. A name that matches a published place in the trip's country must be added as that place, not as Other. A place in a country this trip does not cover cannot be Other.
+_Avoid_: custom place, unknown city, free text
+
+**Trip link**:
+The shareable URL of a trip document. Trip URLs are not indexed. Place pages are.
+_Avoid_: share URL, invite, booking link
+
+**Kept trip**:
+The copy this phone stored so pages in the trip's country can show the trip without opening the link. Keeping does not update anyone else's phone.
+_Avoid_: saved account, synced trip, login
+
+**Travel day**:
+A calendar day that is the end of one stop and the start of the next. Stops may share that day. They may not overlap any earlier day. On a travel day, the arriving stop is today's stop.
+_Avoid_: overlap, transfer day, buffer day
+
+**Today's stop**:
+The stop the trip is in on a given calendar day, in the trip timezone. Before the first dated stop it is the earliest; after the last it is the last; in a gap it stays on the previous stop; with no dates it is the first stop in list order.
+_Avoid_: current destination, selected city, active place
+
+**Nights**:
+How long a stop lasts: the count of calendar days from start to end, not including the end date. Two nights is the 19th to the 21st.
+_Avoid_: duration, days, length of stay
+
+## Surfaces
+
+**Landing page**:
+The unauthenticated home at `/`. It is not a country hub and not a trip.
+_Avoid_: homepage (when you mean the hub), marketing site
+
+**Country hub**:
+The page at `/{country}`. Converter, local currency, country averages, and links to that country's places. A saved trip does not pick a place here.
+_Avoid_: country page, destination home, index
+
+**Place page**:
+The one indexable URL per place, at `/{country}/{place}`. Prices in local currency. This is the page that can rank.
+_Avoid_: city URL, destination page, guide URL (the URL is the place page; the guide is the content)
+
+**Trip page**:
+The trip document at `/trip`. It is not indexed. It does not replace a place page.
+_Avoid_: itinerary page, planner

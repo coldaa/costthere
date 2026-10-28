@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig, type Plugin } from 'vitest/config'
-import { DEFAULT_SITE_URL, loadCatalogue, renderHomePage, renderPlacePage, repoRoot } from './scripts/render-guides.mjs'
+import { DEFAULT_SITE_URL, loadCatalogue, renderHomePage, renderNotFound, renderPlacePage, repoRoot } from './scripts/render-guides.mjs'
+import { isAppShellPath, isLandingPath, isViteAssetPath } from './scripts/surface.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -130,16 +131,23 @@ function landingPage(): Plugin {
           res.end(placePage)
           return
         }
-        if (!serveLanding(pathname)) return next()
-        res.statusCode = 200
+        if (isLandingPath(pathname)) {
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(
+            renderHomePage({
+              catalogue,
+              stylesheetHref: '/src/index.css',
+              siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
+            }),
+          )
+          return
+        }
+        const slugs = catalogue.countries.map((country) => country.slug)
+        if (isAppShellPath(pathname, slugs) || isViteAssetPath(pathname)) return next()
+        res.statusCode = 404
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.end(
-          renderHomePage({
-            catalogue,
-            stylesheetHref: '/src/index.css',
-            siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
-          }),
-        )
+        res.end(renderNotFound({ stylesheetHref: '/src/index.css' }))
       })
     },
   }
@@ -169,13 +177,4 @@ function placePageHtml(catalogue: ReturnType<typeof loadCatalogue>, pathname: st
     <script type="module" src="/@vite/client"></script>
     <script type="module" src="/src/place-converter.tsx"></script>`,
   })
-}
-
-function serveLanding(pathname: string) {
-  if (pathname === '/') return true
-  const match = pathname.match(/^\/([^/]+)\/?$/)
-  // Letters only: Vite internals such as /@react-refresh are one segment and
-  // must reach the app, matching serve.json's /:country([a-z]+) rewrite.
-  if (!match || !/^[a-z]+$/.test(match[1])) return false
-  return match[1] !== 'colombia' && match[1] !== 'peru' && match[1] !== 'trip'
 }

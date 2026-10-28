@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { HOME_CURRENCY_KEY, homeCurrencyName, readHomeCurrency } from '../../features/converter/home-currency'
-import { destinationsForCountry } from '../../features/trip/itinerary'
+import { placesForCountry } from '../catalogue'
 import { CITY_ITEM_IDS, TREK_ITEM_IDS } from './types'
 import {
   CITY_ITEM_IDS as SCRIPT_CITY_IDS,
   loadCatalogue,
   renderHomePage,
+  renderNotFound,
   renderPlacePage,
   renderSitemap,
   serveRewrites,
@@ -82,7 +83,7 @@ describe('city page renderer', () => {
     expect(locs.some((loc) => new URL(loc).pathname === '/trip')).toBe(false)
   })
 
-  it('marks the trip shell noindex and rewrites /trip before the landing catch-all', () => {
+  it('marks the trip shell noindex and rewrites hubs and /trip before the landing page', () => {
     const shell = tripShellHtml('<html><head><title>Trip Money</title></head><body></body></html>')
     expect(shell).toContain('name="robots" content="noindex"')
     expect(shell.indexOf('name="robots"')).toBeLessThan(shell.indexOf('<title>'))
@@ -90,9 +91,22 @@ describe('city page renderer', () => {
 
     const rewrites = serveRewrites()
     const trip = rewrites.find((rule) => rule.source === '/trip')
-    const landing = rewrites.find((rule) => rule.source === '/:country([a-z]+)')
+    const home = rewrites.find((rule) => rule.source === '/')
     expect(trip).toEqual({ source: '/trip', destination: '/trip/index.html' })
-    expect(rewrites.indexOf(trip)).toBeLessThan(rewrites.indexOf(landing))
+    expect(home).toEqual({ source: '/', destination: '/home.html' })
+    expect(rewrites.indexOf(trip)).toBeLessThan(rewrites.indexOf(home))
+    expect(rewrites.some((rule) => String(rule.source).includes(':country'))).toBe(false)
+    for (const country of loadCatalogue(root).countries) {
+      const hub = rewrites.find((rule) => rule.source === `/${country.slug}`)
+      expect(hub).toEqual({ source: `/${country.slug}`, destination: '/index.html' })
+      expect(rewrites.indexOf(hub)).toBeLessThan(rewrites.indexOf(trip))
+    }
+
+    const missing = renderNotFound({ stylesheetHref: '/assets/index.css' })
+    expect(missing).toContain('This page isn\'t here.')
+    expect(missing).toContain('name="robots" content="noindex"')
+    expect(missing).toContain('href="/"')
+    expect(missing).not.toContain('Know what things')
   })
 })
 
@@ -139,8 +153,8 @@ describe('home page', () => {
     expect(html).toContain('aria-haspopup="listbox"')
 
     const menu = html.slice(html.indexOf('id="home-city-menu"'), html.indexOf('See the Cartagena guide'))
-    const colombia = destinationsForCountry('colombia')
-    const peru = destinationsForCountry('peru')
+    const colombia = placesForCountry('colombia')
+    const peru = placesForCountry('peru')
     for (const stop of colombia) {
       expect(menu).toContain(`href="/colombia/${stop.id}"`)
       expect(menu).toContain(`>${stop.name}</a>`)
@@ -165,7 +179,7 @@ describe('home page', () => {
     expect(html.match(/<span data-home-currency>/g)).toHaveLength(2)
 
     for (const country of ['colombia', 'peru'] as const) {
-      for (const stop of destinationsForCountry(country)) {
+      for (const stop of placesForCountry(country)) {
         expect(html).toContain(`href="/${country}/${stop.id}"`)
       }
     }

@@ -6,11 +6,11 @@ product
 
 ## Users
 
-Travellers who think in pounds (and later other home currencies) and are standing in a Colombian or Peruvian city, or planning those dates from a phone. They are judging a menu, a taxi quote, or a night count, often outdoors or in a hostel, one-handed. They own the trip (dates and cities). They do not write the prices.
+Travellers who think in a home currency and are standing in a city we publish, or planning those dates from a phone. They are judging a menu, a taxi quote, or a night count, often outdoors or in a hostel, one-handed. They own the trip (dates and cities). They do not write the prices. Currently the published countries are Colombia and Peru.
 
 ## Product Purpose
 
-Trip Money is a phone-first guide to what things cost in the place you are, in that place's currency, with a converter beside it. A trip is a document of stops and dates in the URL, shareable with the people travelling together. Success is being able to say yes or no to a local price without converting it back to pounds first, and to see which city the trip is in today.
+CostThere is a phone-first guide to what things cost in the place you are, in that place's currency, with a converter beside it. A trip is a document of stops and dates in the URL, shareable with the people travelling together. Success is being able to say yes or no to a local price without converting it back to a home currency first, and to see which city the trip is in today.
 
 ## Brand Personality
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { destinationsForCountry, type DestinationId } from '../../features/trip/itinerary'
+import { placesForCountry } from '../catalogue'
 import { CARTAGENA_DAY, dayTotal as scriptDayTotal } from '../../../scripts/render-guides.mjs'
 import { CITY_ITEM_IDS, countryAverages, dayTotal, getGuide, TREK_ITEM_IDS } from './index'
 
-const CITY_DESTINATIONS: DestinationId[] = [
+const CITY_DESTINATIONS = [
   'bogota',
   'palomino',
   'cartagena',
@@ -15,14 +15,11 @@ const CITY_DESTINATIONS: DestinationId[] = [
   'lima',
 ]
 
-const TREK_DESTINATIONS: DestinationId[] = ['salkantay', 'colca']
+const TREK_DESTINATIONS = ['salkantay', 'colca']
 
 describe('price guides', () => {
-  it('covers every itinerary destination', () => {
-    const expected = [
-      ...destinationsForCountry('colombia'),
-      ...destinationsForCountry('peru'),
-    ].map((stop) => stop.id)
+  it('covers every published place', () => {
+    const expected = [...placesForCountry('colombia'), ...placesForCountry('peru')].map((place) => place.id)
 
     expect(expected.map((id) => getGuide(id).destinationId)).toEqual(expected)
   })
