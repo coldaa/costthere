@@ -57,15 +57,23 @@ The typical low and high for one item, stated in local currency, with the home-c
 _Avoid_: price, quote, live price
 
 **Band**:
-Budget, mid-range, or luxury for one item, published only where the prices actually differ. Each band has its own low and high in local currency, and a line on what that money buys. An item without that split has one range and no bands.
-_Avoid_: tier, level, price point
+Budget, mid-range, or luxury for one item: a real low and high in local currency, and a line on the kind of place and the area that money buys. A banded item always includes mid-range, and may include budget, luxury, or both. An item with no such split has one range and no bands, and a banded item has no separate range.
+_Avoid_: tier, level, price point, trip budget, verdict, venue list
 
 **Item**:
-One thing a traveller judges, such as a coffee, a lunch, a short taxi, or a named activity or meal. Cities and treks use different item baskets.
+One thing a traveller judges, such as a coffee, a lunch, a short taxi, or a named activity or meal. Cities and treks use different baskets, and a basket gains an item when travellers judge something it does not yet name.
 _Avoid_: SKU, product, category
 
+**Heading**:
+A label grouping items inside one guide. It is not a page and it has no URL.
+_Avoid_: category, section page
+
+**Answer**:
+The lede on a place page that has one: a few sentences stating the costs people search for there, in local currency. The trip page does not show it.
+_Avoid_: FAQ, intro
+
 **Source**:
-A cited page the ranges were checked against.
+A cited page the guide's prices were checked against.
 _Avoid_: reference, citation, verification
 
 **Sources-checked month**:
@@ -73,7 +81,7 @@ The month the sources were last checked. Public copy says "sources checked {mont
 _Avoid_: verified, last updated, live, real-time
 
 **Country average**:
-A typical amount for one item across that country's city guides. Treks are not in the average.
+A typical amount for one item across that country's city guides: the mid-range where the item has bands, otherwise the single range. Treks are not in the average.
 _Avoid_: mean price, national price
 
 ## Converter
@@ -139,9 +147,9 @@ The page at `/{country}`. Converter, local currency, country averages, and links
 _Avoid_: country page, destination home, index
 
 **Place page**:
-The indexable URL for one place, at `/{country}/{place}`, and the permanent home of its priced guide. Each range is in local currency, with the home-currency translation beside it. Items, bands, and named activities are not split onto an item URL or a category URL. Headings may group items on the page. A heading has no URL of its own.
+The indexable URL for one place, at `/{country}/{place}`, and the permanent home of its priced guide. Each range is in local currency, with the home-currency translation beside it. When the place has an answer, that answer is the lede. Items, bands, and named activities are not split onto an item URL or a category URL.
 _Avoid_: city URL, destination page, guide URL (the URL is the place page; the guide is the content)
 
 **Trip page**:
-The trip document at `/trip`. It is not indexed. It does not replace a place page.
+The trip document at `/trip`. It is not indexed. It does not replace a place page. The open catalogue stop shows that place's guide, including its bands and headings, and not its answer.
 _Avoid_: itinerary page, planner

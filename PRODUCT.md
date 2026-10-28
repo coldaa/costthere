@@ -27,10 +27,11 @@ Companionable, legible, unfussy. Warm parchment and a slightly wonky serif for a
 ## Design Principles
 
 - Judge the price where you are standing: local currency first, conversion second.
-- Phone first: one column, large targets, no desktop layout.
+- Phone first: one column, large targets. On a wide screen the place page column may be wider. It does not gain a second column.
 - Labels live on their values. A control is one object, not a caption floating beside a number.
 - The trip is a document you send, not an account you log into.
 - Do not pretend. Sources are checked in a month; prices are not "verified" or live.
+- A band is recognisable by its name. Colour does not score it: no red, amber, or green. Budget is plain paper, mid-range is the deeper parchment, and luxury is named in the display serif.
 
 ## Accessibility & Inclusion
 
