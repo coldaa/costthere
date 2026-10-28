@@ -15,6 +15,9 @@ import type { StoredTripRead } from '../features/trip/trip-storage'
 export const TRIP_BENEFITS =
   'Price guides and budgeting for every stop, ready to share with your travel buddies.'
 
+const PLACE_OFFER =
+  'Keep the Colombia guides on this phone and send them to the people going with you.'
+
 type TripCalloutProps = {
   stored: StoredTripRead
   page: 'hub' | CatalogueSlug
@@ -29,7 +32,9 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
   const viewing = Boolean(trip && page === 'hub')
   const title = !trip ? 'Plan a trip' : viewing ? 'View your trip' : `Trip: ${formatTripSpan(trip)}`
   const copy = !trip
-    ? TRIP_BENEFITS
+    ? page === 'hub'
+      ? TRIP_BENEFITS
+      : PLACE_OFFER
     : page !== 'hub' && !includesCity(trip, page)
       ? `Add ${cityName(page)} to your trip`
       : 'Edit cities and nights, then send it to the people going with you.'
