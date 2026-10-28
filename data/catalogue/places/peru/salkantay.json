@@ -2,7 +2,18 @@
   "slug": "salkantay",
   "name": "Salkantay Trek",
   "kind": "trek",
-  "reviewDate": "2026-09",
+  "reviewDate": "2026-10",
+  "answer": "A foreign adult Machu Picchu ticket is S/152, or S/163 with the 2026 conservation surcharge. An independent lunch in Aguas Calientes starts around S/10, and meals on an organised trek are usually included. A horse for a tough section is about S/80.",
+  "groups": [
+    {
+      "heading": "Eating and drinking",
+      "items": ["meal", "water", "snack"]
+    },
+    {
+      "heading": "Fees and kit",
+      "items": ["tip", "extra", "entrance", "rental"]
+    }
+  ],
   "items": [
     {
       "id": "meal",

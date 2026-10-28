@@ -95,6 +95,16 @@ describe('price guides', () => {
     expect(countryAverages('peru').find((item) => item.id === 'coffee')?.amount).toBe(11.25)
   })
 
+  it('leaves Salkantay trek items out of Peru country averages', () => {
+    expect(countryAverages('peru').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
+    expect(getGuide('salkantay').items.map((item) => item.id)).toEqual(
+      expect.arrayContaining(['meal', 'water', 'snack', 'tip', 'extra', 'entrance', 'rental']),
+    )
+    for (const id of ['meal', 'snack', 'tip', 'extra', 'entrance', 'rental']) {
+      expect(countryAverages('peru').some((item) => item.id === id)).toBe(false)
+    }
+  })
+
   it('adds a Cartagena day of coffee, lunch, two beers, a taxi, and dinner', () => {
     const items = getGuide('cartagena').items
     const total = dayTotal(items, CARTAGENA_DAY)
