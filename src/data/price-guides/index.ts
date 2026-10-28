@@ -21,7 +21,18 @@ for (const place of PLACES) {
     reviewDate: place.reviewDate,
     items: place.items,
     sources: place.sources,
+    answer: place.answer,
+    groups: place.groups,
   })
+}
+
+function pricedSpan(item: PriceItem): { low: number; high: number } {
+  if ('bands' in item) {
+    const mid = item.bands.find((band) => band.name === 'mid-range')
+    if (!mid) throw new Error(`Missing mid-range on ${item.id}`)
+    return mid
+  }
+  return item
 }
 
 export function dayTotal(
@@ -31,11 +42,12 @@ export function dayTotal(
   const rows = lines.map((line) => {
     const item = items.find((entry) => entry.id === line.id)
     if (!item) throw new Error(`Missing ${line.id}`)
+    const span = pricedSpan(item)
     return {
       id: line.id,
       label: line.label ?? item.label,
-      low: item.low * line.quantity,
-      high: item.high * line.quantity,
+      low: span.low * line.quantity,
+      high: span.high * line.quantity,
     }
   })
 
@@ -70,7 +82,10 @@ export function countryAverages(slug: string): CountryAverage[] {
       id,
       label: present[0].label,
       amount: averageAmount(
-        present.map((item) => (item.low + item.high) / 2),
+        present.map((item) => {
+          const span = pricedSpan(item)
+          return (span.low + span.high) / 2
+        }),
         published.minorUnits,
       ),
     }

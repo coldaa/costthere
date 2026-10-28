@@ -104,6 +104,50 @@ const bogotaTranslation: PlaceTranslation = {
   },
 }
 
+const cartagenaTranslation: PlaceTranslation = {
+  path: '/colombia/cartagena',
+  url: /\/colombia\/cartagena$/,
+  guide: 'Cartagena price guide',
+  localLabel: 'Colombian peso (COP)',
+  ranges: [
+    ['Coffee', 'COP 12,000 to 16,000', '£2.85 to £3.79'],
+    ['Casual lunch', 'COP 12,000 to 15,000', '£2.85 to £3.56'],
+    ['Casual lunch', 'COP 28,000 to 35,000', '£6.64 to £8.30'],
+    ['Local beer', 'COP 10,000 to 10,800', '£2.37 to £2.56'],
+    ['Bottled water', 'COP 2,000', '£0.47'],
+    ['Bottled water', 'COP 8,000 to 12,000', '£1.90 to £2.85'],
+    ['Short taxi', 'COP 15,000 to 19,312', '£3.56 to £4.58'],
+    ['City bus', 'COP 3,900 to 4,000', '£0.92 to £0.95'],
+    ['Typical dinner', 'COP 15,000 to 25,000', '£3.56 to £5.93'],
+    ['Typical dinner', 'COP 45,000 to 65,000', '£10.67 to £15.42'],
+    ['Typical dinner', 'COP 60,000 to 100,000', '£14.23 to £23.72'],
+  ],
+  currencyChange: [
+    {
+      label: 'Casual lunch',
+      local: 'COP 12,000 to 15,000',
+      dollars: 'US$3.80 to US$4.76',
+      pounds: '£2.85 to £3.56',
+    },
+    {
+      label: 'Coffee',
+      local: 'COP 12,000 to 16,000',
+      dollars: 'US$3.80 to US$5.07',
+      pounds: '£2.85 to £3.79',
+    },
+  ],
+  lastSaved: {
+    label: 'Casual lunch',
+    local: 'COP 12,000 to 15,000',
+    pounds: '£1.50 to £1.88',
+    bundledPounds: '£2.85 to £3.56',
+    typedLocal: '12000',
+    typedPounds: '1.50',
+    laterLocal: '15000',
+    laterPounds: '1.88',
+  },
+}
+
 const salkantayTranslation: PlaceTranslation = {
   path: '/peru/salkantay',
   url: /\/peru\/salkantay$/,
@@ -212,7 +256,7 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await expect(page.getByRole('option', { name: /Japan/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByRole('option', { name: /France/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByText('into dollars')).toBeVisible()
-  await expect(page.getByText('COP 81,000 to 206,000')).toBeVisible()
+  await expect(page.getByText('COP 120,000 to 156,912')).toBeVisible()
   expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
 })
 
@@ -271,7 +315,7 @@ test('home uses a saved home currency without another lookup', async ({ page }) 
 
 test('home city menu opens a city page', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('COP 81,000 to 206,000')).toBeVisible()
+  await expect(page.getByText('COP 120,000 to 156,912')).toBeVisible()
   await page.getByRole('button', { name: 'Cartagena' }).click()
   await page.getByRole('option', { name: 'Lima' }).click()
   await expect(page).toHaveURL(/\/peru\/lima$/)
@@ -296,7 +340,7 @@ test('opens Colombia and converts ten dollars', async ({ page }) => {
   await expect(page.getByText('Colombia uses the Colombian peso (COP).')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Select a city' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Average prices' })).toBeVisible()
-  await expect(page.getByText('COP 8,600')).toBeVisible()
+  await expect(page.getByText('COP 9,200')).toBeVisible()
   await expect(page.getByText(/Coffee/)).toBeVisible()
   await expect(page.getByText('Dates still point')).toHaveCount(0)
   await expect(page.getByText(/Rate from 27 Oct$/)).toBeVisible()
@@ -533,6 +577,44 @@ test('a kept trip on a trek offers editing and does not offer adding the trek', 
 
 test('a saved home currency sits beside both ends of each Bogotá range', async ({ page }) => {
   await expectSavedHomeRanges(page, bogotaTranslation)
+})
+
+test('a wide screen widens the place page and leaves the trip and the country hub narrow', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+  const page = await context.newPage()
+  await stubRates(page)
+
+  await page.goto('/colombia/cartagena')
+  const place = await page.locator('main').boundingBox()
+  expect(place?.width).toBeCloseTo(640, 0)
+  expect(place?.x).toBeCloseTo((1280 - (place?.width ?? 0)) / 2, 0)
+
+  await page.goto('/colombia')
+  const hub = await page.locator('main').boundingBox()
+  expect(hub?.width).toBeCloseTo(448, 0)
+
+  await page.goto('/trip?stops=cartagena')
+  const trip = await page.locator('main').boundingBox()
+  expect(trip?.width).toBeCloseTo(448, 0)
+
+  await page.setViewportSize({ width: 800, height: 900 })
+  await page.goto('/colombia/cartagena')
+  const phone = await page.locator('main').boundingBox()
+  expect(phone?.width).toBeCloseTo(448, 0)
+
+  await context.close()
+})
+
+test('a saved home currency sits beside both ends of a Cartagena band and a single range', async ({ page }) => {
+  await expectSavedHomeRanges(page, cartagenaTranslation)
+})
+
+test('changing home currency on Cartagena updates a band and a range and leaves the local amount', async ({ page }) => {
+  await expectHomeCurrencyChange(page, cartagenaTranslation)
+})
+
+test('Cartagena keeps a band translation from the last saved rate when the rate service is offline', async ({ page }) => {
+  await expectLastSavedRate(page, cartagenaTranslation)
 })
 
 test('changing home currency updates the translation and leaves the local range', async ({ page }) => {

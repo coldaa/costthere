@@ -10,12 +10,33 @@ export const CITY_ITEM_IDS = [
 
 export const TREK_ITEM_IDS = ['meal', 'water', 'snack', 'tip', 'extra'] as const
 
-export type PriceItem = {
+export type PriceBand = {
+  name: 'budget' | 'mid-range' | 'luxury'
+  low: number
+  high: number
+  buys: string
+}
+
+type PriceItemBase = {
   id: string
   label: string
+}
+
+export type RangedPriceItem = PriceItemBase & {
   low: number
   high: number
   context: string
+}
+
+export type BandedPriceItem = PriceItemBase & {
+  bands: PriceBand[]
+}
+
+export type PriceItem = RangedPriceItem | BandedPriceItem
+
+export type PriceGroup = {
+  heading: string
+  items: string[]
 }
 
 export type PriceSource = {
@@ -28,4 +49,6 @@ export type PriceGuide = {
   reviewDate: string
   items: PriceItem[]
   sources: PriceSource[]
+  answer?: string
+  groups?: PriceGroup[]
 }

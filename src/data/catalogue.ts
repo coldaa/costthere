@@ -26,6 +26,8 @@ type PlaceFile = {
   reviewDate: string
   items: PriceItem[]
   sources: PriceSource[]
+  answer?: string
+  groups?: { heading: string; items: string[] }[]
 }
 
 export type StoredPlace = PlaceFile & { country: string }

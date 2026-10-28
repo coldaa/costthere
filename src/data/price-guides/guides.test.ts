@@ -29,7 +29,7 @@ describe('price guides', () => {
       const guide = getGuide(id)
       const itemIds = guide.items.map((item) => item.id)
       expect(itemIds).toEqual(expect.arrayContaining([...CITY_ITEM_IDS]))
-      expect(guide.reviewDate).toBe('2026-09')
+      expect(guide.reviewDate).toBe(id === 'cartagena' ? '2026-10' : '2026-09')
       expect(guide.sources.length).toBeGreaterThan(0)
 
       for (const source of guide.sources) {
@@ -38,9 +38,13 @@ describe('price guides', () => {
       }
 
       for (const item of guide.items) {
-        expect(item.high).toBeGreaterThanOrEqual(item.low)
-        expect(item.low).toBeGreaterThan(0)
-        expect(item.context.length).toBeGreaterThan(12)
+        const priced = 'bands' in item && item.bands ? item.bands : [item]
+        for (const span of priced) {
+          expect(span.high).toBeGreaterThanOrEqual(span.low)
+          expect(span.low).toBeGreaterThan(0)
+          const line = 'buys' in span ? span.buys : span.context
+          expect(line.length).toBeGreaterThan(12)
+        }
       }
     }
   })
@@ -49,10 +53,16 @@ describe('price guides', () => {
     const coffee = countryAverages('colombia').find((item) => item.id === 'coffee')
     const peruCoffee = countryAverages('peru').find((item) => item.id === 'coffee')
 
+    const lunch = countryAverages('colombia').find((item) => item.id === 'lunch')
     expect(coffee).toEqual({
       id: 'coffee',
       label: 'Coffee',
-      amount: 8600,
+      amount: 9200,
+    })
+    expect(lunch).toEqual({
+      id: 'lunch',
+      label: 'Casual lunch',
+      amount: 18200,
     })
     expect(peruCoffee).toEqual({
       id: 'coffee',
@@ -69,8 +79,8 @@ describe('price guides', () => {
     const total = dayTotal(items, CARTAGENA_DAY)
 
     expect(total).toEqual(scriptDayTotal(items, CARTAGENA_DAY))
-    expect(total.low).toBe(81000)
-    expect(total.high).toBe(206000)
+    expect(total.low).toBe(120000)
+    expect(total.high).toBe(156912)
     expect(total.rows.find((row) => row.id === 'beer')?.label).toBe('Two local beers')
   })
 

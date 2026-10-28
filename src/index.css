@@ -122,6 +122,12 @@ a {
     max(1rem, env(safe-area-inset-left));
 }
 
+@media (min-width: 64rem) {
+  .place-shell {
+    width: min(40rem, 100%);
+  }
+}
+
 .home-shell {
   width: min(28rem, 100%);
   --home-bar-block: calc(max(0.65rem, env(safe-area-inset-top)) + 3.4rem);
@@ -1427,6 +1433,21 @@ a.home-country-option:hover {
   background: var(--surface-container-low);
 }
 
+.guide-list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.guide-band-mid {
+  background: var(--surface-container-high);
+}
+
+.guide-band-luxury .guide-row > span {
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 30, 'WONK' 1;
+}
+
 .guide-list li {
   padding: 1rem 1.15rem;
 }
@@ -1664,6 +1685,23 @@ a.home-country-option:hover {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
+}
+
+.guide h2 {
+  margin: 1.25rem 0.35rem 0.2rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--on-surface-variant);
+}
+
+.guide h3 {
+  margin: 0 0 0.15rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .country-hub h2 {

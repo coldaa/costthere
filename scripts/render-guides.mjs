@@ -94,8 +94,41 @@ export function validateCatalogue(catalogue) {
     }
 
     for (const item of place.items ?? []) {
+      if (item.bands) {
+        const beside = ['low', 'high', 'context'].filter((key) => item[key] != null)
+        if (beside.length > 0) errors.push(`${label} ${item.id} has a range beside its bands`)
+        if (item.bands.length === 1) errors.push(`${label} ${item.id} has one band`)
+        if (!item.bands.some((band) => band.name === 'mid-range')) {
+          errors.push(`${label} ${item.id} has bands without mid-range`)
+        }
+        const names = new Set()
+        for (const band of item.bands) {
+          if (!BAND_ORDER.includes(band.name) || names.has(band.name)) {
+            errors.push(`${label} ${item.id} has band ${band.name}`)
+          }
+          names.add(band.name)
+          if (!(band.low > 0) || !(band.high >= band.low)) errors.push(`${label} ${item.id} ${band.name} has a bad range`)
+          if ((band.buys ?? '').length <= 12) errors.push(`${label} ${item.id} ${band.name} needs more on what it buys`)
+        }
+        continue
+      }
       if (!(item.low > 0) || !(item.high >= item.low)) errors.push(`${label} ${item.id} has a bad range`)
       if ((item.context ?? '').length <= 12) errors.push(`${label} ${item.id} needs more context`)
+    }
+
+    if (place.groups) {
+      const seen = new Set()
+      for (const group of place.groups) {
+        if (!group.heading) errors.push(`${label} has a heading with no label`)
+        for (const id of group.items ?? []) {
+          if (seen.has(id)) errors.push(`${label} lists ${id} in more than one group`)
+          seen.add(id)
+          if (!(place.items ?? []).some((item) => item.id === id)) errors.push(`${label} group lists unknown ${id}`)
+        }
+      }
+      for (const item of place.items ?? []) {
+        if (!seen.has(item.id)) errors.push(`${label} leaves ${item.id} out of the groups`)
+      }
     }
 
     if ((place.sources ?? []).length === 0) errors.push(`${label} has no sources`)
@@ -156,15 +189,25 @@ const EURO_LANGUAGES = [
   'de', 'el', 'es', 'et', 'fi', 'fr', 'ga', 'hr', 'it', 'lt', 'lv', 'mt', 'nl', 'pt', 'sk', 'sl',
 ]
 
+function pricedSpan(item) {
+  if (item.bands) {
+    const mid = item.bands.find((band) => band.name === 'mid-range')
+    if (!mid) throw new Error(`Missing mid-range on ${item.id}`)
+    return mid
+  }
+  return item
+}
+
 export function dayTotal(items, lines) {
   const rows = lines.map((line) => {
     const item = items.find((entry) => entry.id === line.id)
     if (!item) throw new Error(`Missing ${line.id}`)
+    const span = pricedSpan(item)
     return {
       id: line.id,
       label: line.label ?? item.label,
-      low: item.low * line.quantity,
-      high: item.high * line.quantity,
+      low: span.low * line.quantity,
+      high: span.high * line.quantity,
     }
   })
 
@@ -240,6 +283,7 @@ export function placeHeading(place) {
 }
 
 export function placeLede(place, country) {
+  if (place.answer) return place.answer
   const where = place.kind === 'trek' ? 'for' : 'in'
   return `Typical prices ${where} ${place.name}, ${country.name}, sources checked ${reviewLabel(place.reviewDate)}.`
 }
@@ -262,6 +306,101 @@ export function converterTagsFromPlaceHtml(html) {
   return [...preloads, ...scripts].join('\n    ')
 }
 
+const BAND_ORDER = ['budget', 'mid-range', 'luxury']
+const BAND_LABEL = { budget: 'Budget', 'mid-range': 'Mid-range', luxury: 'Luxury' }
+
+function orderedBands(item) {
+  return BAND_ORDER.map((name) => item.bands.find((band) => band.name === name)).filter(Boolean)
+}
+
+function renderPriceRow(label, low, high, country) {
+  return `          <div class="guide-row" data-low="${low}" data-high="${high}">
+            <span>${escapeHtml(label)}</span>
+            <strong>${escapeHtml(formatRange(low, high, country))}</strong>
+          </div>`
+}
+
+function renderRangedItem(item, country) {
+  return `        <li>
+${renderPriceRow(item.label, item.low, item.high, country)}
+          <p>${escapeHtml(item.context)}</p>
+        </li>`
+}
+
+function renderBandedItem(item, country) {
+  const bands = orderedBands(item)
+    .map((band) => {
+      const tone = band.name === 'mid-range' ? 'mid' : band.name
+      return `          <li class="guide-band guide-band-${tone}">
+${renderPriceRow(BAND_LABEL[band.name], band.low, band.high, country)}
+            <p>${escapeHtml(band.buys)}</p>
+          </li>`
+    })
+    .join('\n')
+  return `        <li>
+          <h3>${escapeHtml(item.label)}</h3>
+          <ol>
+${bands}
+          </ol>
+        </li>`
+}
+
+function renderGuideItem(item, country) {
+  return item.bands ? renderBandedItem(item, country) : renderRangedItem(item, country)
+}
+
+export function guideItems(place) {
+  if (!place.groups?.length) return place.items
+  const byId = new Map(place.items.map((item) => [item.id, item]))
+  return place.groups.flatMap((group) => group.items.map((id) => byId.get(id)))
+}
+
+function renderGuideLists(place, country) {
+  const groups = place.groups ?? []
+  if (groups.length === 0) {
+    return `        <ol class="guide-list">
+${place.items.map((item) => renderGuideItem(item, country)).join('\n')}
+        </ol>`
+  }
+
+  const byId = new Map(place.items.map((item) => [item.id, item]))
+  return groups
+    .map((group) => {
+      const items = group.items.map((id) => byId.get(id))
+      return `        <h2>${escapeHtml(group.heading)}</h2>
+        <ol class="guide-list">
+${items.map((item) => renderGuideItem(item, country)).join('\n')}
+        </ol>`
+    })
+    .join('\n')
+}
+
+function offer(name, low, high, description, currency) {
+  return {
+    '@type': 'AggregateOffer',
+    name,
+    priceCurrency: currency,
+    lowPrice: low,
+    highPrice: high,
+    description,
+  }
+}
+
+function itemOffers(item, place, country) {
+  if (item.bands) {
+    return orderedBands(item).map((band) =>
+      offer(
+        `${item.label} (${BAND_LABEL[band.name]}) in ${place.name}`,
+        band.low,
+        band.high,
+        band.buys,
+        country.currency,
+      ),
+    )
+  }
+  return [offer(`${item.label} in ${place.name}`, item.low, item.high, item.context, country.currency)]
+}
+
 export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetHref, converterTags }) {
   const canonical = placeCanonical(place, siteUrl)
   const heading = placeHeading(place)
@@ -270,17 +409,7 @@ export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetH
   const checked = reviewLabel(place.reviewDate)
   const placeType = place.kind === 'trek' ? 'TouristAttraction' : 'City'
 
-  const items = place.items
-    .map(
-      (item) => `        <li>
-          <div class="guide-row">
-            <span>${escapeHtml(item.label)}</span>
-            <strong>${escapeHtml(formatRange(item.low, item.high, country))}</strong>
-          </div>
-          <p>${escapeHtml(item.context)}</p>
-        </li>`,
-    )
-    .join('\n')
+  const items = renderGuideLists(place, country)
 
   const sources = place.sources
     .map(
@@ -305,17 +434,10 @@ ${siblingLinks}
 
   const offers = {
     '@type': 'ItemList',
-    itemListElement: place.items.map((item, index) => ({
+    itemListElement: guideItems(place).flatMap((item) => itemOffers(item, place, country)).map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      item: {
-        '@type': 'AggregateOffer',
-        name: `${item.label} in ${place.name}`,
-        priceCurrency: country.currency,
-        lowPrice: item.low,
-        highPrice: item.high,
-        description: item.context,
-      },
+      item,
     })),
   }
 
@@ -369,7 +491,7 @@ ${siblingLinks}
     ${jsonLdScript(breadcrumbLd)}
   </head>
   <body>
-    <main class="app-shell">
+    <main class="app-shell place-shell">
       <header class="masthead">
         ${wordmarkHtml()}
       </header>
@@ -377,9 +499,7 @@ ${siblingLinks}
       <p class="guide-note">${escapeHtml(lede)}</p>
       <div id="place-picker"></div>
       <section class="guide" aria-label="${escapeHtml(place.name)} price guide">
-        <ol class="guide-list">
 ${items}
-        </ol>
         <p class="guide-note">Typical ranges, not a live menu.</p>
       </section>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>

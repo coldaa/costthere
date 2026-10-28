@@ -37,7 +37,7 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
       clearPlaceRangeTranslations()
       return
     }
-    fillPlaceRangeTranslations(homeCurrency, rates.snapshot, country, place.value)
+    fillPlaceRangeTranslations(homeCurrency, rates.snapshot, country)
   }, [country, homeCurrency, place, rates.snapshot])
   const colombia = place?.country === 'colombia' ? place.value : null
   const stored = readStoredTrip()
