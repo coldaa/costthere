@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -55,5 +56,61 @@ describe('TripPage', () => {
     const edit = screen.getByRole('button', { name: 'Edit trip' })
     expect(heading.nextElementSibling).toBe(edit)
     expect(screen.queryByRole('navigation', { name: 'Country' })).not.toBeInTheDocument()
+  })
+
+  it('shows Cartagena headings and bands on the open stop, and not the answer', () => {
+    renderTrip('/trip?stops=cartagena')
+
+    const guide = screen.getByRole('region', { name: 'cartagena price guide' })
+    expect(within(guide).getByRole('heading', { name: 'Food and drink' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Getting around' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Casual lunch' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Typical dinner' })).toBeVisible()
+    expect(within(guide).getByText('COP 12,000 to 15,000')).toBeVisible()
+    expect(within(guide).getByText('A set lunch in Getsemaní or around Bazurto.')).toBeVisible()
+    expect(within(guide).getByText('COP 28,000 to 35,000')).toBeVisible()
+    expect(within(guide).getByText('COP 60,000 to 100,000')).toBeVisible()
+    expect(within(guide).getByText('Luxury')).toBeVisible()
+    expect(within(guide).getByText('COP 4,000')).toBeVisible()
+    expect(within(guide).getByText('Official 2026 urban bus and buseta fare. A microbus is COP 3,900.')).toBeVisible()
+    expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
+    expect(guide.textContent?.indexOf('Budget')).toBeLessThan(guide.textContent?.indexOf('Mid-range') ?? -1)
+    expect(guide).not.toHaveTextContent(
+      'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls.',
+    )
+
+    const shell = readFileSync('src/index.css', 'utf8').match(/\.app-shell \{[^}]+\}/)?.[0] ?? ''
+    expect(shell).toContain('width: min(28rem, 100%)')
+    expect(shell).not.toContain('40rem')
+  })
+
+  it('shows Palomino headings and bands on the open stop, and not the answer', () => {
+    renderTrip('/trip?stops=palomino')
+
+    const guide = screen.getByRole('region', { name: 'palomino price guide' })
+    expect(within(guide).getByRole('heading', { name: 'Food and drink' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Getting around' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Local beer' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Typical dinner' })).toBeVisible()
+    expect(within(guide).getByText('COP 6,000')).toBeVisible()
+    expect(within(guide).getByText('A beer from a vendor on the beach.')).toBeVisible()
+    expect(within(guide).getAllByText('COP 10,000 to 15,000')).toHaveLength(1)
+    expect(within(guide).getByText('COP 2,000 to 15,000')).toBeVisible()
+    expect(within(guide).getByText('Coconut water on the beach at the low end; a fresh juice or cold coconut at a street stall costs more.')).toBeVisible()
+    expect(within(guide).getByText('COP 16,000 to 20,000')).toBeVisible()
+    expect(within(guide).getByText('COP 25,000 to 60,000')).toBeVisible()
+    expect(within(guide).getAllByText('Mid-range')).toHaveLength(2)
+    expect(within(guide).queryByText('Luxury')).not.toBeInTheDocument()
+    expect(within(guide).getByText('COP 10,000 to 20,000')).toBeVisible()
+    expect(within(guide).getByText('A shared taxi or minibus to Santa Marta, about 75 minutes to two and a half hours.')).toBeVisible()
+    expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
+    expect(guide.textContent?.indexOf('Budget')).toBeLessThan(guide.textContent?.indexOf('Mid-range') ?? -1)
+    expect(guide).not.toHaveTextContent(
+      'A set lunch in Palomino is COP 12,000 to 30,000 at a fonda or local restaurant.',
+    )
+
+    const shell = readFileSync('src/index.css', 'utf8').match(/\.app-shell \{[^}]+\}/)?.[0] ?? ''
+    expect(shell).toContain('width: min(28rem, 100%)')
+    expect(shell).not.toContain('40rem')
   })
 })

@@ -1,4 +1,4 @@
-import { publishedPlaces, type CatalogueCountry } from '../../data/catalogue'
+import type { CatalogueCountry } from '../../data/catalogue'
 import { formatHome, localToHome } from '../converter/conversion'
 import type { HomeCurrency } from '../converter/home-currency'
 import type { RateSnapshot } from '../rates/fallback-rates'
@@ -30,18 +30,17 @@ export function fillPlaceRangeTranslations(
   home: HomeCurrency,
   rates: RateSnapshot,
   country: CatalogueCountry,
-  placeSlug: string,
 ): void {
-  const place = publishedPlaces().find((item) => item.slug === placeSlug && item.country === country.slug)
   const guide = document.querySelector('section.guide')
-  if (!place || !guide) return
+  if (!guide) return
 
   for (const row of guide.querySelectorAll('.guide-row')) {
-    const label = row.querySelector(':scope > span')?.textContent
-    const item = place.items.find((entry) => entry.label === label)
+    if (!(row instanceof HTMLElement)) continue
+    const low = Number(row.dataset.low)
+    const high = Number(row.dataset.high)
     const strong = row.querySelector('strong')
-    if (!item || !(strong instanceof HTMLElement)) continue
-    const text = homeRangeText(item.low, item.high, country, rates, home)
+    if (!Number.isFinite(low) || !Number.isFinite(high) || !(strong instanceof HTMLElement)) continue
+    const text = homeRangeText(low, high, country, rates, home)
     const slot = text ? homeSlot(strong) : existingHomeRange(strong)
     if (!slot) continue
     if (text) slot.textContent = text

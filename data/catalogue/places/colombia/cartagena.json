@@ -2,61 +2,111 @@
   "slug": "cartagena",
   "name": "Cartagena",
   "kind": "city",
-  "reviewDate": "2026-09",
+  "reviewDate": "2026-10",
+  "answer": "A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 4,000. Dinner is COP 15,000 to 25,000 at a casual restaurant in Getsemaní, COP 45,000 to 65,000 at a mid-range restaurant in the Walled City or Getsemaní, and COP 60,000 to 100,000 at an upscale restaurant in the Walled City.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": ["coffee", "lunch", "beer", "water", "dinner"]
+    },
+    {
+      "heading": "Getting around",
+      "items": ["taxi", "transit"]
+    }
+  ],
   "items": [
     {
       "id": "coffee",
       "label": "Coffee",
-      "low": 6000,
+      "low": 12000,
       "high": 16000,
-      "context": "Cappuccino in the tourist core. A tinto outside the walls is far cheaper."
+      "context": "A regular cappuccino in the city."
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 15000,
-      "high": 30000,
-      "context": "Inexpensive local meal. Inside the walled city, expect the top of this range or more."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 12000,
+          "high": 15000,
+          "buys": "A set lunch in Getsemaní or around Bazurto."
+        },
+        {
+          "name": "mid-range",
+          "low": 28000,
+          "high": 35000,
+          "buys": "The same set lunch inside the walls."
+        }
+      ]
     },
     {
       "id": "beer",
       "label": "Local beer",
-      "low": 5000,
-      "high": 15000,
-      "context": "Draft or bottle in a normal bar. Beach clubs and Café del Mar cocktails are a different budget."
+      "low": 10000,
+      "high": 10800,
+      "context": "A pint of domestic draft in a restaurant."
     },
     {
       "id": "water",
       "label": "Bottled water",
-      "low": 2000,
-      "high": 6000,
-      "context": "Shop price at the low end; tourist cafés often triple it."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 2000,
+          "high": 2000,
+          "buys": "A 600 ml bottle from a corner tienda."
+        },
+        {
+          "name": "mid-range",
+          "low": 8000,
+          "high": 12000,
+          "buys": "The same 600 ml bottle in a restaurant."
+        }
+      ]
     },
     {
       "id": "taxi",
       "label": "Short taxi",
       "low": 15000,
-      "high": 30000,
-      "context": "Official taxi starts around COP 15,000. Use an app from the hotel rather than hailing on the street."
+      "high": 19312,
+      "context": "The standard tariff starts at COP 15,000, and a mile is about COP 19,300."
     },
     {
       "id": "transit",
       "label": "City bus",
-      "low": 3900,
+      "low": 4000,
       "high": 4000,
-      "context": "Official 2026 urban bus, buseta and microbus fares set by the city."
+      "context": "Official 2026 urban bus and buseta fare. A microbus is COP 3,900."
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 35000,
-      "high": 100000,
-      "context": "Getsemaní local spots at the low end. Centro Histórico restaurants routinely charge COP 50,000–100,000+."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 15000,
+          "high": 25000,
+          "buys": "A main at a casual local restaurant in Getsemaní."
+        },
+        {
+          "name": "mid-range",
+          "low": 45000,
+          "high": 65000,
+          "buys": "A main at a mid-range restaurant in the Walled City or Getsemaní."
+        },
+        {
+          "name": "luxury",
+          "low": 60000,
+          "high": 100000,
+          "buys": "A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop."
+        }
+      ]
     }
   ],
   "sources": [
     {
-      "title": "Numbeo Cartagena prices, August 2026",
+      "title": "Numbeo Cartagena prices, October 2026",
       "url": "https://www.numbeo.com/cost-of-living/in/Cartagena"
     },
     {
@@ -66,6 +116,14 @@
     {
       "title": "Colombia travel costs 2026, My Trip to Colombia",
       "url": "https://mytriptocolombia.com/budget-travel-cost-colombia/"
+    },
+    {
+      "title": "Cartagena daily costs 2026, TTDI",
+      "url": "https://ttdi.net/co/cartagena/cost-per-day/"
+    },
+    {
+      "title": "Cost of food in Cartagena, Two Travel",
+      "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
     }
   ]
 }

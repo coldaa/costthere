@@ -122,6 +122,12 @@ a {
     max(1rem, env(safe-area-inset-left));
 }
 
+@media (min-width: 64rem) {
+  .place-shell {
+    width: min(40rem, 100%);
+  }
+}
+
 .home-shell {
   width: min(28rem, 100%);
   --home-bar-block: calc(max(0.65rem, env(safe-area-inset-top)) + 3.4rem);
@@ -1427,12 +1433,75 @@ a.home-country-option:hover {
   background: var(--surface-container-low);
 }
 
-.guide-list li {
+.guide-list > li {
   padding: 1rem 1.15rem;
 }
 
-.guide-list li + li {
+.guide-list > li + li {
   border-top: 1px solid var(--outline-variant);
+}
+
+.guide-bands {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+}
+
+.guide-band {
+  min-width: 0;
+  padding: 1rem 0.75rem 1.1rem;
+  border-radius: var(--shape-sm);
+  background: var(--surface);
+}
+
+.guide-band .guide-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.guide-band .guide-row > span {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.guide-band .guide-row strong {
+  font-size: 0.86rem;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.guide-band .guide-figures {
+  align-items: flex-start;
+}
+
+.guide-band .guide-figures .range-home {
+  font-size: 0.72rem;
+}
+
+.guide-band p {
+  margin: 0.5rem 0 0;
+  color: var(--on-surface-variant);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.guide-band-mid {
+  background: var(--surface-container-high);
+}
+
+.guide-band-luxury .guide-row > span {
+  font-family: var(--display);
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--on-surface);
+  font-variation-settings: 'SOFT' 30, 'WONK' 1;
 }
 
 .guide-row {
@@ -1469,7 +1538,7 @@ a.home-country-option:hover {
   text-align: right;
 }
 
-.guide-list p {
+.guide-list > li > p {
   margin: 0.3rem 0 0;
   color: var(--on-surface-variant);
   font-size: 0.88rem;
@@ -1664,6 +1733,24 @@ a.home-country-option:hover {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
+}
+
+.guide h2 {
+  margin: 1.6rem 0.2rem 0.45rem;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--on-surface);
+  font-variation-settings: 'SOFT' 30, 'WONK' 1;
+}
+
+.guide h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .country-hub h2 {

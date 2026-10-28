@@ -35,6 +35,37 @@ describe('city page renderer', () => {
     }
     expect(() => validateCatalogue(nameless)).toThrow('Country peru is missing a currency name')
     expect(catalogue.places).toHaveLength(11)
+
+    const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
+    if (!cartagena) throw new Error('Cartagena missing from catalogue')
+    const rewrite = (items: typeof cartagena.items) =>
+      validateCatalogue({
+        ...catalogue,
+        places: catalogue.places.map((place) => (place.slug === 'cartagena' ? { ...place, items } : place)),
+      })
+    const lunch = cartagena.items.find((item) => item.id === 'lunch')
+    const dinner = cartagena.items.find((item) => item.id === 'dinner')
+    if (!lunch || !dinner || !('bands' in lunch) || !lunch.bands || !('bands' in dinner) || !dinner.bands) {
+      throw new Error('Cartagena lunch and dinner should be banded')
+    }
+
+    expect(() =>
+      rewrite(cartagena.items.map((item) => (item.id === 'lunch' ? { ...lunch, bands: [lunch.bands[0]] } : item))),
+    ).toThrow('colombia/cartagena lunch has one band')
+    expect(() =>
+      rewrite(
+        cartagena.items.map((item) =>
+          item.id === 'dinner' ? { ...dinner, bands: dinner.bands.filter((band) => band.name !== 'mid-range') } : item,
+        ),
+      ),
+    ).toThrow('colombia/cartagena dinner has bands without mid-range')
+    expect(() =>
+      rewrite(
+        cartagena.items.map((item) =>
+          item.id === 'lunch' ? { ...lunch, low: 12000, high: 35000, context: 'A summary that should not be published.' } : item,
+        ),
+      ),
+    ).toThrow('colombia/cartagena lunch has a range beside its bands')
   })
 
   it('writes Bogotá as local-currency HTML with one canonical URL', () => {
@@ -84,6 +115,423 @@ describe('city page renderer', () => {
     expect(html).toContain('src="/assets/place.js"')
     expect(html).toContain('https://static.cloudflareinsights.com/beacon.min.js')
     expect(html).toContain('98b8445304d143d4847d072365423f3a')
+  })
+
+  it('answers a Cartagena cost search in pesos and dates the check to October 2026', () => {
+    const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
+    if (!cartagena || !colombia) throw new Error('Cartagena missing from catalogue')
+    const siblings = catalogue.places.filter(
+      (place) => place.countrySlug === 'colombia' && place.slug !== 'cartagena',
+    )
+    const html = renderPlacePage({
+      place: cartagena,
+      country: colombia,
+      siblings,
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const answer =
+      'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 4,000. Dinner is COP 15,000 to 25,000 at a casual restaurant in Getsemaní, COP 45,000 to 65,000 at a mid-range restaurant in the Walled City or Getsemaní, and COP 60,000 to 100,000 at an upscale restaurant in the Walled City.'
+
+    expect(html).toContain('<title>Prices in Cartagena, Colombia (COP) | CostThere</title>')
+    expect(html).toContain(answer)
+    expect(html).toContain(`<meta name="description" content="${answer}" />`)
+    expect(html).toContain(`"description":"${answer}"`)
+    expect(html).toContain('Sources checked October 2026')
+    expect(html).not.toContain('Typical prices in Cartagena')
+    expect(html).not.toContain('sources checked September 2026.')
+  })
+
+  it('answers a Palomino cost search in pesos and dates the check to October 2026', () => {
+    const palomino = catalogue.places.find((place) => place.slug === 'palomino')
+    if (!palomino || !colombia) throw new Error('Palomino missing from catalogue')
+    const html = renderPlacePage({
+      place: palomino,
+      country: colombia,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const answer =
+      'A set lunch in Palomino is COP 12,000 to 30,000 at a fonda or local restaurant. A beer from a beach vendor is COP 6,000, and a beachfront restaurant charges COP 10,000 to 15,000. Dinner is COP 16,000 to 20,000 from a street stand and COP 25,000 to 60,000 at a mid-range restaurant. The shared taxi to Santa Marta is COP 10,000 to 20,000.'
+
+    expect(html).toContain('<title>Prices in Palomino, Colombia (COP) | CostThere</title>')
+    expect(html).toContain(answer)
+    expect(html).toContain(`<meta name="description" content="${answer}" />`)
+    expect(html).toContain(`"description":"${answer}"`)
+    expect(html).toContain('Sources checked October 2026')
+    expect(html).not.toContain('Typical prices in Palomino')
+    expect(html).not.toContain('sources checked September 2026.')
+    expect(html.toLowerCase()).not.toContain('verified')
+  })
+
+  it('groups Palomino under Food and drink and Getting around', () => {
+    const palomino = catalogue.places.find((place) => place.slug === 'palomino')
+    if (!palomino || !colombia) throw new Error('Palomino missing from catalogue')
+    const html = renderPlacePage({
+      place: palomino,
+      country: colombia,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const guide = html.slice(html.indexOf('Palomino price guide'), html.indexOf('id="converter-root"'))
+    const food = guide.indexOf('Food and drink')
+    const getting = guide.indexOf('Getting around')
+    expect(food).toBeGreaterThan(-1)
+    expect(getting).toBeGreaterThan(food)
+    expect(guide).not.toContain('href=')
+
+    let at = -1
+    for (const label of [
+      'Coffee',
+      'Casual lunch',
+      'Local beer',
+      'Water / coconut',
+      'Typical dinner',
+      'Mototaxi in town',
+      'Shared taxi to Santa Marta',
+    ]) {
+      const next = guide.indexOf(`>${label}<`)
+      expect(next).toBeGreaterThan(at)
+      at = next
+    }
+    expect(guide.indexOf('Food and drink')).toBeLessThan(guide.indexOf('>Coffee<'))
+    expect(guide.indexOf('>Typical dinner<')).toBeLessThan(guide.indexOf('Getting around'))
+    expect(guide.indexOf('Getting around')).toBeLessThan(guide.indexOf('>Mototaxi in town<'))
+  })
+
+  it('shows Palomino bands that stop at mid-range, one range where the price does not split, and one offer per band', () => {
+    const palomino = catalogue.places.find((place) => place.slug === 'palomino')
+    if (!palomino || !colombia) throw new Error('Palomino missing from catalogue')
+    const html = renderPlacePage({
+      place: palomino,
+      country: colombia,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const guide = html.slice(html.indexOf('Palomino price guide'), html.indexOf('id="converter-root"'))
+    const coffee = guide.slice(guide.indexOf('>Coffee<'), guide.indexOf('>Casual lunch<'))
+    const lunch = guide.slice(guide.indexOf('>Casual lunch<'), guide.indexOf('>Local beer<'))
+    const beer = guide.slice(guide.indexOf('>Local beer<'), guide.indexOf('>Water / coconut<'))
+    const water = guide.slice(guide.indexOf('>Water / coconut<'), guide.indexOf('>Typical dinner<'))
+    const dinner = guide.slice(guide.indexOf('>Typical dinner<'), guide.indexOf('>Mototaxi in town<'))
+    const taxi = guide.slice(guide.indexOf('>Mototaxi in town<'), guide.indexOf('>Shared taxi to Santa Marta<'))
+    const transit = guide.slice(guide.indexOf('>Shared taxi to Santa Marta<'))
+
+    expect(beer.indexOf('>Budget<')).toBeLessThan(beer.indexOf('>Mid-range<'))
+    expect(beer).toContain('COP 6,000')
+    expect(beer).toContain('A beer from a vendor on the beach.')
+    expect(beer).toContain('COP 10,000 to 15,000')
+    expect(beer).toContain('A domestic or imported beer at a beachfront restaurant.')
+    expect(beer).not.toContain('>Luxury<')
+    expect(beer).not.toContain('COP 5,000 to 12,000')
+
+    expect(dinner.indexOf('>Budget<')).toBeLessThan(dinner.indexOf('>Mid-range<'))
+    expect(dinner).toContain('COP 16,000 to 20,000')
+    expect(dinner).toContain('A casual plate from a stand on the Troncal del Caribe.')
+    expect(dinner).toContain('COP 25,000 to 60,000')
+    expect(dinner).toContain('A main at a mid-range restaurant in town.')
+    expect(dinner).not.toContain('>Luxury<')
+    expect(dinner).not.toContain('COP 16,000 to 60,000')
+    expect(dinner).not.toContain('COP 18,000 to 45,000')
+
+    expect(water).toContain('COP 2,000 to 15,000')
+    expect(water).toContain('Coconut water on the beach at the low end; a fresh juice or cold coconut at a street stall costs more.')
+    expect(water).not.toContain('>Budget<')
+    expect(water).not.toContain('>Mid-range<')
+    expect(water).not.toContain('>Luxury<')
+
+    expect(coffee).toContain('COP 3,000 to 12,000')
+    expect(coffee).toContain('Simple tinto or guesthouse coffee at the low end; beach-strip cafés charge tourist prices.')
+    expect(coffee).not.toContain('>Budget<')
+    expect(lunch).toContain('COP 12,000 to 30,000')
+    expect(lunch).toContain('A set lunch at a fonda or local restaurant: soup, a main, and a juice.')
+    expect(lunch).not.toContain('>Budget<')
+    expect(taxi).toContain('COP 2,000 to 5,000')
+    expect(taxi).toContain('A short mototaxi hop in the village. Palomino is walkable if you are not laden.')
+    expect(taxi).not.toContain('>Budget<')
+    expect(transit).toContain('COP 10,000 to 20,000')
+    expect(transit).toContain('A shared taxi or minibus to Santa Marta, about 75 minutes to two and a half hours.')
+    expect(transit).not.toContain('>Budget<')
+    expect(guide).not.toContain('>Luxury<')
+
+    expect(html.match(/"@type":"AggregateOffer"/g)).toHaveLength(9)
+    expect(html).toContain(
+      '"name":"Water / coconut in Palomino","priceCurrency":"COP","lowPrice":2000,"highPrice":15000,"description":"Coconut water on the beach at the low end; a fresh juice or cold coconut at a street stall costs more."',
+    )
+    expect(html).toContain(
+      '"name":"Local beer (Budget) in Palomino","priceCurrency":"COP","lowPrice":6000,"highPrice":6000,"description":"A beer from a vendor on the beach."',
+    )
+    expect(html).toContain(
+      '"name":"Local beer (Mid-range) in Palomino","priceCurrency":"COP","lowPrice":10000,"highPrice":15000,"description":"A domestic or imported beer at a beachfront restaurant."',
+    )
+    expect(html).toContain(
+      '"name":"Typical dinner (Mid-range) in Palomino","priceCurrency":"COP","lowPrice":25000,"highPrice":60000,"description":"A main at a mid-range restaurant in town."',
+    )
+    expect(html).toContain(
+      '"name":"Coffee in Palomino","priceCurrency":"COP","lowPrice":3000,"highPrice":12000,"description":"Simple tinto or guesthouse coffee at the low end; beach-strip cafés charge tourist prices."',
+    )
+    expect(html).not.toContain('(Luxury) in Palomino')
+    expect(html).toContain('https://colombiamove.com/blog/palomino-colombia-guide/')
+    expect(html).toContain('https://www.alohapalomino.com/es/post/costo-de-vida-en-palomino-para-n%C3%B3madas-digitales-2026-gu%C3%ADa-de-presupuesto-mensual')
+    expect(html).toContain('https://www.alohapalomino.com/es/post/comida-t%C3%ADpica-de-palomino-fritos-jugos-y-platos-coste%C3%B1os-2026')
+    expect(html).toContain('https://www.makaopalomino.com/_files/ugd/b183ce_2754287f044c48a89fea7af7c51660e2.pdf')
+  })
+
+  it('groups Cartagena under Food and drink and Getting around, and leaves Bogotá as a flat list', () => {
+    if (!bogota || !colombia) throw new Error('Bogotá missing from catalogue')
+    const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
+    if (!cartagena) throw new Error('Cartagena missing from catalogue')
+
+    const cartagenaHtml = renderPlacePage({
+      place: cartagena,
+      country: colombia,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const guide = cartagenaHtml.slice(
+      cartagenaHtml.indexOf('Cartagena price guide'),
+      cartagenaHtml.indexOf('id="converter-root"'),
+    )
+    const food = guide.indexOf('Food and drink')
+    const getting = guide.indexOf('Getting around')
+    expect(food).toBeGreaterThan(-1)
+    expect(getting).toBeGreaterThan(food)
+    expect(guide).not.toContain('href=')
+
+    let at = -1
+    for (const label of ['Coffee', 'Casual lunch', 'Local beer', 'Bottled water', 'Typical dinner', 'Short taxi', 'City bus']) {
+      const next = guide.indexOf(`>${label}<`)
+      expect(next).toBeGreaterThan(at)
+      at = next
+    }
+    expect(guide.indexOf('Food and drink')).toBeLessThan(guide.indexOf('>Coffee<'))
+    expect(guide.indexOf('Getting around')).toBeLessThan(guide.indexOf('>Short taxi<'))
+    expect(guide.indexOf('>Typical dinner<')).toBeLessThan(guide.indexOf('Getting around'))
+
+    const bogotaHtml = renderPlacePage({
+      place: bogota,
+      country: colombia,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const bogotaGuide = bogotaHtml.slice(
+      bogotaHtml.indexOf('Bogotá price guide'),
+      bogotaHtml.indexOf('id="converter-root"'),
+    )
+    expect(bogotaGuide).not.toContain('Food and drink')
+    expect(bogotaGuide).not.toContain('Getting around')
+    expect(bogotaGuide.indexOf('>Short taxi / app ride<')).toBeLessThan(bogotaGuide.indexOf('>Typical dinner<'))
+  })
+
+  it('shows Cartagena bands where the price splits, one range where it does not, and one offer per band', () => {
+    const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
+    if (!cartagena || !bogota || !colombia) throw new Error('Place missing from catalogue')
+    const html = renderPlacePage({
+      place: cartagena,
+      country: colombia,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const guide = html.slice(html.indexOf('Cartagena price guide'), html.indexOf('id="converter-root"'))
+    const lunch = guide.slice(guide.indexOf('>Casual lunch<'), guide.indexOf('>Local beer<'))
+    const dinner = guide.slice(guide.indexOf('>Typical dinner<'), guide.indexOf('>Short taxi<'))
+    const bus = guide.slice(guide.indexOf('>City bus<'))
+
+    expect(lunch.indexOf('>Budget<')).toBeLessThan(lunch.indexOf('>Mid-range<'))
+    expect(lunch).toContain('COP 12,000 to 15,000')
+    expect(lunch).toContain('A set lunch in Getsemaní or around Bazurto.')
+    expect(lunch).toContain('COP 28,000 to 35,000')
+    expect(lunch).toContain('The same set lunch inside the walls.')
+    expect(lunch).not.toContain('>Luxury<')
+    expect(lunch).not.toContain('COP 12,000 to 35,000')
+
+    expect(dinner.indexOf('>Budget<')).toBeLessThan(dinner.indexOf('>Mid-range<'))
+    expect(dinner.indexOf('>Mid-range<')).toBeLessThan(dinner.indexOf('>Luxury<'))
+    expect(dinner).toContain('COP 15,000 to 25,000')
+    expect(dinner).toContain('A main at a casual local restaurant in Getsemaní.')
+    expect(dinner).toContain('COP 45,000 to 65,000')
+    expect(dinner).toContain('A main at a mid-range restaurant in the Walled City or Getsemaní.')
+    expect(dinner).toContain('COP 60,000 to 100,000')
+    expect(dinner).toContain('A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop.')
+    expect(dinner).not.toContain('COP 15,000 to 100,000')
+
+    expect(bus).toContain('COP 4,000')
+    expect(bus).not.toContain('COP 3,900 to 4,000')
+    expect(bus).toContain('Official 2026 urban bus and buseta fare. A microbus is COP 3,900.')
+    expect(bus).not.toContain('>Budget<')
+    expect(guide).toContain('COP 12,000 to 16,000')
+    expect(guide).toContain('A regular cappuccino in the city.')
+    expect(guide).toContain('COP 10,000 to 10,800')
+    expect(guide).toContain('A pint of domestic draft in a restaurant.')
+    expect(guide).toContain('COP 2,000')
+    expect(guide).toContain('A 600 ml bottle from a corner tienda.')
+    expect(guide).toContain('COP 8,000 to 12,000')
+    expect(guide).toContain('The same 600 ml bottle in a restaurant.')
+    expect(guide).toContain('COP 15,000 to 19,312')
+
+    const offers = [...html.matchAll(/"@type":"AggregateOffer"/g)]
+    expect(offers).toHaveLength(11)
+    expect(html).toContain(
+      '"name":"Casual lunch (Budget) in Cartagena","priceCurrency":"COP","lowPrice":12000,"highPrice":15000,"description":"A set lunch in Getsemaní or around Bazurto."',
+    )
+    expect(html).toContain(
+      '"name":"Typical dinner (Luxury) in Cartagena","priceCurrency":"COP","lowPrice":60000,"highPrice":100000,"description":"A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop."',
+    )
+    expect(html).toContain(
+      '"name":"City bus in Cartagena","priceCurrency":"COP","lowPrice":4000,"highPrice":4000,"description":"Official 2026 urban bus and buseta fare. A microbus is COP 3,900."',
+    )
+    expect(html).toContain('https://ttdi.net/co/cartagena/cost-per-day/')
+    expect(html).toContain('https://two.travel/cartagena/cost-of-food-cartagena-colombia/')
+    expect(html).toContain('Numbeo Cartagena prices, October 2026')
+
+    const bogotaHtml = renderPlacePage({
+      place: bogota,
+      country: colombia,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    expect(bogotaHtml.match(/"@type":"AggregateOffer"/g)).toHaveLength(7)
+    expect(bogotaHtml).toContain('"name":"Casual lunch in Bogotá","priceCurrency":"COP","lowPrice":12000,"highPrice":22000')
+    expect(bogotaHtml).not.toContain('Mid-range')
+  })
+
+  it('answers a Salkantay cost search in soles and dates the check to October 2026', () => {
+    const salkantay = catalogue.places.find((place) => place.slug === 'salkantay')
+    const peru = catalogue.countries.find((country) => country.slug === 'peru')
+    if (!salkantay || !peru) throw new Error('Salkantay missing from catalogue')
+    const html = renderPlacePage({
+      place: salkantay,
+      country: peru,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const answer =
+      'A foreign adult Machu Picchu ticket is S/152, or S/163 with the 2026 conservation surcharge. An independent lunch in Aguas Calientes starts around S/10, and meals on an organised trek are usually included. A horse for a tough section is about S/80.'
+
+    expect(html).toContain('<title>Prices for Salkantay Trek, Peru (PEN) | CostThere</title>')
+    expect(html).toContain(answer)
+    expect(html).toContain(`<meta name="description" content="${answer}" />`)
+    expect(html).toContain(`<meta property="og:description" content="${answer}" />`)
+    expect(html).toContain(`"description":"${answer}"`)
+    expect(html).toContain('Sources checked October 2026')
+    expect(html).not.toContain('Typical prices for Salkantay Trek')
+    expect(html).not.toContain('sources checked September 2026.')
+    expect(html.toLowerCase()).not.toContain('verified')
+    expect(html.toLowerCase()).not.toContain('live price')
+  })
+
+  it('groups Salkantay under Eating and drinking and Fees and kit', () => {
+    const salkantay = catalogue.places.find((place) => place.slug === 'salkantay')
+    const peru = catalogue.countries.find((country) => country.slug === 'peru')
+    if (!salkantay || !peru) throw new Error('Salkantay missing from catalogue')
+    const html = renderPlacePage({
+      place: salkantay,
+      country: peru,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const guide = html.slice(html.indexOf('Salkantay Trek price guide'), html.indexOf('id="converter-root"'))
+    const eating = guide.indexOf('Eating and drinking')
+    const fees = guide.indexOf('Fees and kit')
+
+    expect(eating).toBeGreaterThan(-1)
+    expect(fees).toBeGreaterThan(eating)
+    expect(guide).not.toContain('href=')
+
+    let at = -1
+    for (const label of [
+      'Trail or Aguas Calientes meal',
+      'Bottled water on trail',
+      'Snacks / coca sweets',
+      'Tips for the crew',
+      'Horse for a tough section',
+      'Machu Picchu entrance',
+      'Sleeping bag and poles',
+    ]) {
+      const next = guide.indexOf(`>${label}<`)
+      expect(next).toBeGreaterThan(at)
+      at = next
+    }
+    expect(guide.indexOf('Eating and drinking')).toBeLessThan(guide.indexOf('>Trail or Aguas Calientes meal<'))
+    expect(guide.indexOf('Fees and kit')).toBeLessThan(guide.indexOf('>Tips for the crew<'))
+    expect(guide.indexOf('>Snacks / coca sweets<')).toBeLessThan(guide.indexOf('Fees and kit'))
+  })
+
+  it('keeps Salkantay posted fees and included meals as one range and one offer', () => {
+    const salkantay = catalogue.places.find((place) => place.slug === 'salkantay')
+    const peru = catalogue.countries.find((country) => country.slug === 'peru')
+    if (!salkantay || !peru) throw new Error('Salkantay missing from catalogue')
+    const html = renderPlacePage({
+      place: salkantay,
+      country: peru,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '<script type="module" src="/assets/place.js"></script>',
+    })
+    const guide = html.slice(html.indexOf('Salkantay Trek price guide'), html.indexOf('id="converter-root"'))
+    const meal = guide.slice(guide.indexOf('>Trail or Aguas Calientes meal<'), guide.indexOf('>Bottled water on trail<'))
+    const horse = guide.slice(guide.indexOf('>Horse for a tough section<'), guide.indexOf('>Machu Picchu entrance<'))
+    const entrance = guide.slice(guide.indexOf('>Machu Picchu entrance<'), guide.indexOf('>Sleeping bag and poles<'))
+    const rental = guide.slice(guide.indexOf('>Sleeping bag and poles<'))
+
+    expect(meal).toContain('S/ 10.00 to 40.00')
+    expect(meal).toContain('Meals on an organised trek are usually included.')
+    expect(meal).not.toContain('>Budget<')
+    expect(meal).not.toContain('>Mid-range<')
+    expect(meal).not.toContain('>Luxury<')
+
+    expect(horse).toContain('S/ 80.00')
+    expect(horse).not.toContain('S/ 80.00 to')
+    expect(horse).toContain('Emergency horse hire is often quoted around S/80.')
+    expect(horse).not.toContain('>Budget<')
+
+    expect(entrance).toContain('S/ 152.00 to 163.00')
+    expect(entrance).toContain('Foreign adult ticket is S/152, plus an 11-sol conservation surcharge in 2026.')
+    expect(entrance).not.toContain('>Budget<')
+    expect(entrance).not.toContain('>Mid-range<')
+    expect(entrance).not.toContain('S/ 152.00 to 200.00')
+
+    expect(rental).toContain('S/ 90.00 to 130.00')
+    expect(rental).toContain('Typical combined rental is about US$25–35 if your package does not include them.')
+    expect(rental).not.toContain('>Budget<')
+
+    expect(guide).not.toContain('>Budget<')
+    expect(guide).not.toContain('>Mid-range<')
+    expect(guide).not.toContain('>Luxury<')
+
+    expect(html.match(/"@type":"AggregateOffer"/g)).toHaveLength(7)
+    expect(html).toContain(
+      '"name":"Trail or Aguas Calientes meal in Salkantay Trek","priceCurrency":"PEN","lowPrice":10,"highPrice":40,"description":"Meals on an organised trek are usually included. Independent lunches in Aguas Calientes start around S/10 and climb fast."',
+    )
+    expect(html).toContain(
+      '"name":"Horse for a tough section in Salkantay Trek","priceCurrency":"PEN","lowPrice":80,"highPrice":80,"description":"Emergency horse hire is often quoted around S/80. Confirm with the guide before you need it."',
+    )
+    expect(html).toContain(
+      '"name":"Machu Picchu entrance in Salkantay Trek","priceCurrency":"PEN","lowPrice":152,"highPrice":163,"description":"Foreign adult ticket is S/152, plus an 11-sol conservation surcharge in 2026. Circuits with Huayna Picchu cost more."',
+    )
+    expect(html).not.toContain('(Budget)')
+    expect(html).not.toContain('(Mid-range)')
+    expect(html).not.toContain('(Luxury)')
   })
 
   it('lists each country hub and place once in the sitemap, with no currency variant', () => {
@@ -162,7 +610,7 @@ describe('home page', () => {
     expect(html).not.toContain('href="/japan"')
     expect(html).not.toContain('href="/france"')
     expect(html).not.toContain('Plan the whole trip')
-    expect(html).toContain('COP 81,000 to 206,000')
+    expect(html).toContain('COP 120,000 to 156,912')
     expect(html).toContain('Two local beers')
     expect(html).toContain('A day in')
     expect(html).toContain('id="home-city-menu"')
@@ -193,7 +641,8 @@ describe('home page', () => {
     expect(html).not.toContain('Peru</a>, in soles')
     expect(html).not.toContain('Pick a country to start')
     expect(html.indexOf('Works offline')).toBeLessThan(html.indexOf('A day in'))
-    expect(html).toContain('Eat in Getsemaní')
+    expect(html).toContain('This day is priced from the mid-range, including lunch inside the walls. <a href="/colombia/cartagena">See the Cartagena guide</a>')
+    expect(html).not.toContain('Eat in Getsemaní')
     expect(html).toContain('href="/colombia"')
     expect(html).toContain('href="/peru"')
     expect(html).toContain('href="/colombia/cartagena"')
