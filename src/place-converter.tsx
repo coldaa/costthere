@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
@@ -9,6 +9,8 @@ import { TripCallout } from './components/TripCallout'
 import { TripEditor } from './components/TripEditor'
 import { addCatalogueStop, tripPath, type ColombiaTrip } from './features/trip/colombia-trip'
 import { countries, country, placesForCountry, type CatalogueCountry } from './data/catalogue'
+import { readHomeCurrency, type HomeCurrency } from './features/converter/home-currency'
+import { clearPlaceRangeTranslations, fillPlaceRangeTranslations } from './features/place/range-translation'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from './features/trip/trip-storage'
 import { useRates } from './hooks/useRates'
 
@@ -26,6 +28,18 @@ function currentPlace(): { country: string; value: string } | null {
 function PlaceConverter({ country }: { country: CatalogueCountry }) {
   const rates = useRates()
   const place = currentPlace()
+  const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
+    readHomeCurrency(window.localStorage, navigator.language),
+  )
+
+  useEffect(() => {
+    if (!place) return
+    if (!rates.snapshot) {
+      clearPlaceRangeTranslations()
+      return
+    }
+    fillPlaceRangeTranslations(homeCurrency, rates.snapshot, country, place.value)
+  }, [country, homeCurrency, place, rates.snapshot])
   const colombia = place?.country === 'colombia' ? place.value : null
   const stored = readStoredTrip()
   const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
@@ -51,7 +65,12 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
   return (
     <>
       <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
-      <Converter key={country.slug} rates={rates.snapshot} country={country} />
+      <Converter
+        key={country.slug}
+        rates={rates.snapshot}
+        country={country}
+        onHomeCurrencyChange={setHomeCurrency}
+      />
       <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
       {colombia ? <TripCallout stored={stored} page={colombia} onOpen={openEditor} /> : null}
       {place ? (

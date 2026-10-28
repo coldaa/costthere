@@ -14,6 +14,7 @@ import type { RateSnapshot } from '../features/rates/fallback-rates'
 type ConverterProps = {
   rates: RateSnapshot | null
   country: CatalogueCountry
+  onHomeCurrencyChange?: (currency: HomeCurrency) => void
 }
 
 function idleAmount(value: number, decimals: number): string {
@@ -23,7 +24,7 @@ function idleAmount(value: number, decimals: number): string {
   }).format(value)
 }
 
-export function Converter({ rates, country }: ConverterProps) {
+export function Converter({ rates, country, onHomeCurrencyChange }: ConverterProps) {
   const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
     readHomeCurrency(window.localStorage, navigator.language),
   )
@@ -55,6 +56,7 @@ export function Converter({ rates, country }: ConverterProps) {
       setSource('local')
     }
     setHomeCurrency(next)
+    onHomeCurrencyChange?.(next)
   }
 
   const localValue = source === 'home' ? localFromHome(home, homeCurrency) : local

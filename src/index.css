@@ -1431,6 +1431,20 @@ a.home-country-option:hover {
   font-variation-settings: 'SOFT' 20, 'WONK' 0;
 }
 
+.guide-figures {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+
+.guide-figures .range-home {
+  color: var(--on-surface-variant);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
 .guide-list p {
   margin: 0.3rem 0 0;
   color: var(--on-surface-variant);
