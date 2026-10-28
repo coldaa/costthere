@@ -171,11 +171,17 @@ describe('home page', () => {
       expect(menu).toContain(`>${stop.name}</a>`)
     }
     expect(menu.indexOf('Bogotá')).toBeLessThan(menu.indexOf('Lima'))
+    expect(menu.indexOf('Medellín')).toBeLessThan(menu.indexOf('Palomino'))
+    expect(menu.indexOf('Arequipa')).toBeLessThan(menu.indexOf('Cusco'))
     expect(menu).toContain('aria-selected="true">Cartagena</a>')
     expect(html).toContain('class="home-menu-trigger"')
     expect(html).toContain('href="/trip">My Trips</a>')
     expect(html).toContain('href="/colombia">Colombia prices</a>')
     expect(html).toContain('href="/peru">Peru prices</a>')
+    expect(html).toContain('<h3><a href="/colombia">Colombia</a></h3>')
+    expect(html).toContain('<h3><a href="/peru">Peru</a></h3>')
+    expect(html).not.toContain('Colombia</a>, in pesos')
+    expect(html).not.toContain('Peru</a>, in soles')
     expect(html).not.toContain('Pick a country to start')
     expect(html.indexOf('Works offline')).toBeLessThan(html.indexOf('A day in'))
     expect(html).toContain('Eat in Getsemaní')
@@ -197,6 +203,52 @@ describe('home page', () => {
     for (const currency of ['USD', 'GBP', 'EUR', 'CAD', 'AUD'] as const) {
       expect(currencyScript).toContain(homeCurrencyName(currency))
     }
+  })
+
+  it('lists a published country and place that are not on any handwritten landing list', () => {
+    const page = renderHomePage({
+      catalogue: {
+        countries: [
+          {
+            slug: 'japan',
+            name: 'Japan',
+            iso: 'JP',
+            currency: 'JPY',
+            currencyName: 'Japanese yen',
+            symbol: '¥',
+            minorUnits: 0,
+            timezone: 'Asia/Tokyo',
+          },
+          ...catalogue.countries,
+        ],
+        places: [
+          ...catalogue.places,
+          { slug: 'santa-marta', name: 'Santa Marta', countrySlug: 'colombia' },
+          { slug: 'tokyo', name: 'Tokyo', countrySlug: 'japan' },
+        ],
+      },
+      stylesheetHref: '/assets/index.css',
+      siteUrl: 'https://costthere.com',
+    })
+
+    expect(page).toContain('href="/colombia/santa-marta">Santa Marta</a>')
+    expect(page).toContain('href="/japan">Japan prices</a>')
+    expect(page).toContain('href="/japan/tokyo">Tokyo</a>')
+    expect(page).toContain('<h3><a href="/japan">Japan</a></h3>')
+
+    const colombiaPrices = page.indexOf('href="/colombia">Colombia prices</a>')
+    const japanPrices = page.indexOf('href="/japan">Japan prices</a>')
+    const peruPrices = page.indexOf('href="/peru">Peru prices</a>')
+    expect(colombiaPrices).toBeGreaterThan(-1)
+    expect(colombiaPrices).toBeLessThan(japanPrices)
+    expect(japanPrices).toBeLessThan(peruPrices)
+
+    const picker = page.slice(page.indexOf('id="home-country-menu"'), page.indexOf('id="saved-trip"'))
+    expect(picker).toContain('home-country-option--japan')
+    expect(picker).toContain('Coming soon')
+    expect(picker).not.toContain('href="/japan"')
+    expect(picker).toContain('href="/colombia" role="option"')
+    expect(picker).toContain('href="/peru" role="option"')
   })
 
   it('gives each price cloud a local amount and a slot for the home currency', () => {

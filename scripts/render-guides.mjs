@@ -139,20 +139,6 @@ export const CARTAGENA_DAY = [
   { id: 'dinner', quantity: 1 },
 ]
 
-const PLACE_ORDER = [
-  'bogota',
-  'palomino',
-  'cartagena',
-  'salento',
-  'medellin',
-  'cusco',
-  'salkantay',
-  'arequipa',
-  'colca',
-  'huacachina',
-  'lima',
-]
-
 const HOME_CURRENCY_NAMES = {
   USD: 'dollars',
   GBP: 'pounds',
@@ -225,15 +211,14 @@ function homeCurrencyScript() {
 })();`
 }
 
+function orderedCountries(countries) {
+  return [...countries].sort((a, b) => a.name.localeCompare(b.name, 'en'))
+}
+
 function orderedPlaces(places, countrySlug) {
   return places
     .filter((place) => place.countrySlug === countrySlug)
-    .sort((a, b) => {
-      const left = PLACE_ORDER.indexOf(a.slug)
-      const right = PLACE_ORDER.indexOf(b.slug)
-      if (left < 0 || right < 0) throw new Error(`No home page order for ${left < 0 ? a.slug : b.slug}`)
-      return left - right
-    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 }
 
 export function formatRange(low, high, country) {
@@ -580,6 +565,7 @@ export function renderHomePage({ catalogue, stylesheetHref, siteUrl, tripScriptH
   const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
   if (!colombia || !cartagena) throw new Error('Cartagena is missing from the catalogue')
 
+  const countries = orderedCountries(catalogue.countries)
   const day = dayTotal(cartagena.items, CARTAGENA_DAY)
   const rows = day.rows
     .map(
@@ -588,20 +574,35 @@ export function renderHomePage({ catalogue, stylesheetHref, siteUrl, tripScriptH
     )
     .join('\n')
   const total = formatRange(day.low, day.high, colombia)
-  const placeList = (countrySlug) =>
-    orderedPlaces(catalogue.places, countrySlug)
-      .map(
-        (place) =>
-          `            <li><a href="/${escapeHtml(countrySlug)}/${escapeHtml(place.slug)}">${escapeHtml(place.name)}</a></li>`,
-      )
-      .join('\n')
-  const cityOptions = ['colombia', 'peru']
-    .flatMap((countrySlug) =>
-      orderedPlaces(catalogue.places, countrySlug).map((place) => {
+  const mastheadCountries = countries
+    .map(
+      (item) =>
+        `            <a href="/${escapeHtml(item.slug)}">${escapeHtml(item.name)} prices</a>`,
+    )
+    .join('\n')
+  const cityOptions = countries
+    .flatMap((item) =>
+      orderedPlaces(catalogue.places, item.slug).map((place) => {
         const selected = place.slug === 'cartagena' ? ' aria-selected="true"' : ''
-        return `            <li><a href="/${escapeHtml(countrySlug)}/${escapeHtml(place.slug)}" role="option"${selected}>${escapeHtml(place.name)}</a></li>`
+        return `            <li><a href="/${escapeHtml(item.slug)}/${escapeHtml(place.slug)}" role="option"${selected}>${escapeHtml(place.name)}</a></li>`
       }),
     )
+    .join('\n')
+  const catalogueSections = countries
+    .map((item) => {
+      const links = orderedPlaces(catalogue.places, item.slug)
+        .map(
+          (place) =>
+            `            <li><a href="/${escapeHtml(item.slug)}/${escapeHtml(place.slug)}">${escapeHtml(place.name)}</a></li>`,
+        )
+        .join('\n')
+      return `          <section>
+            <h3><a href="/${escapeHtml(item.slug)}">${escapeHtml(item.name)}</a></h3>
+            <ul class="city-guides">
+${links}
+            </ul>
+          </section>`
+    })
     .join('\n')
 
   const description =
@@ -628,8 +629,7 @@ export function renderHomePage({ catalogue, stylesheetHref, siteUrl, tripScriptH
           <button type="button" class="home-menu-trigger" aria-expanded="false" aria-controls="home-menu-panel">Menu</button>
           <nav id="home-menu-panel" class="home-menu-panel" aria-label="Menu" hidden>
             <a href="/trip">My Trips</a>
-            <a href="/colombia">Colombia prices</a>
-            <a href="/peru">Peru prices</a>
+${mastheadCountries}
           </nav>
         </div>
       </header>
@@ -668,18 +668,7 @@ ${rows}
 
       <div class="home-catalogue">
         <div class="home-catalogue-grid">
-          <section>
-            <h3><a href="/colombia">Colombia</a>, in pesos</h3>
-            <ul class="city-guides">
-${placeList('colombia')}
-            </ul>
-          </section>
-          <section>
-            <h3><a href="/peru">Peru</a>, in soles</h3>
-            <ul class="city-guides">
-${placeList('peru')}
-            </ul>
-          </section>
+${catalogueSections}
         </div>
       </div>
     </main>
