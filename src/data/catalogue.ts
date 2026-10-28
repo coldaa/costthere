@@ -30,15 +30,72 @@ type PlaceFile = {
 
 export type StoredPlace = PlaceFile & { country: string }
 
-const countryModules = import.meta.glob('../../data/catalogue/countries/*.json', {
-  eager: true,
-  import: 'default',
-}) as Record<string, CountryFile>
+// Vite replaces these calls while bundling. Playwright loads the same module in
+// Node, where import.meta.glob is absent, so the catch reads the JSON files.
+const countryModules = loadCatalogueModules<CountryFile>(
+  () =>
+    import.meta.glob('../../data/catalogue/countries/*.json', {
+      eager: true,
+      import: 'default',
+    }) as Record<string, CountryFile>,
+  'countries',
+)
 
-const placeModules = import.meta.glob('../../data/catalogue/places/*/*.json', {
-  eager: true,
-  import: 'default',
-}) as Record<string, PlaceFile>
+const placeModules = loadCatalogueModules<PlaceFile>(
+  () =>
+    import.meta.glob('../../data/catalogue/places/*/*.json', {
+      eager: true,
+      import: 'default',
+    }) as Record<string, PlaceFile>,
+  'places',
+)
+
+type DirentLike = { name: string; isDirectory: () => boolean }
+
+type NodeFs = {
+  readdirSync: (dir: string, options: { withFileTypes: true }) => DirentLike[]
+  readFileSync: (file: string, encoding: 'utf8') => string
+}
+
+type NodePath = {
+  join: (...parts: string[]) => string
+  sep: string
+}
+
+function loadCatalogueModules<T>(bundled: () => Record<string, T>, dir: string): Record<string, T> {
+  try {
+    return bundled()
+  } catch (error) {
+    // Vite inlines the glob and sets PROD, so this branch is absent from the client bundle.
+    // Playwright loads the module in Node, where the glob call throws.
+    if (import.meta.env?.PROD) throw error
+    return readCatalogueDir<T>(dir)
+  }
+}
+
+function readCatalogueDir<T>(dir: string): Record<string, T> {
+  const proc = (globalThis as { process?: { cwd?: () => string; getBuiltinModule?: (id: string) => unknown } })
+    .process
+  const fs = proc?.getBuiltinModule?.('node:fs') as NodeFs | undefined
+  const path = proc?.getBuiltinModule?.('node:path') as NodePath | undefined
+  const root = proc?.cwd?.()
+  if (!fs || !path || !root) throw new Error('Catalogue JSON is not available in this runtime')
+
+  const found: Record<string, T> = {}
+  const walk = (current: string) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name)
+      if (entry.isDirectory()) {
+        walk(full)
+        continue
+      }
+      if (!entry.name.endsWith('.json')) continue
+      found[full.split(path.sep).join('/')] = JSON.parse(fs.readFileSync(full, 'utf8')) as T
+    }
+  }
+  walk(path.join(root, 'data/catalogue', dir))
+  return found
+}
 
 const COUNTRIES: CatalogueCountry[] = Object.values(countryModules)
   .map((country) => ({

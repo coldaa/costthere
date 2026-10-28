@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Browser, type Page } from '@playwright/test'
 import { addDays, formatDayName } from '../src/features/trip/colombia-trip'
 import { country } from '../src/data/catalogue'
 import { todayInCountryTz } from '../src/features/trip/today'
@@ -18,10 +18,187 @@ const RATES = [
 ]
 
 test.beforeEach(async ({ page }) => {
+  await stubRates(page)
+})
+
+async function stubRates(page: Page) {
   await page.route('https://api.frankfurter.dev/**', async (route) => {
     await route.fulfill({ json: RATES })
   })
-})
+}
+
+async function openPlace(browser: Browser, locale: string, path: string, homeCurrency?: string) {
+  const context = await browser.newContext({ locale, viewport: { width: 412, height: 915 } })
+  if (homeCurrency) {
+    await context.addInitScript((currency) => {
+      localStorage.setItem('trip-money-home-currency', currency)
+    }, homeCurrency)
+  }
+  const page = await context.newPage()
+  await stubRates(page)
+  await page.goto(path)
+  return { context, page }
+}
+
+const LAST_SAVED_RATES = [
+  { date: '2026-10-01', base: 'USD', quote: 'AUD', rate: 1.5 },
+  { date: '2026-10-01', base: 'USD', quote: 'CAD', rate: 1.2 },
+  { date: '2026-10-01', base: 'USD', quote: 'COP', rate: 4000 },
+  { date: '2026-10-01', base: 'USD', quote: 'EUR', rate: 0.8 },
+  { date: '2026-10-01', base: 'USD', quote: 'GBP', rate: 0.5 },
+  { date: '2026-10-01', base: 'USD', quote: 'JPY', rate: 150 },
+  { date: '2026-10-01', base: 'USD', quote: 'PEN', rate: 4 },
+  { date: '2026-10-01', base: 'USD', quote: 'VND', rate: 25000 },
+]
+
+type PlaceTranslation = {
+  path: string
+  url: RegExp
+  guide: string
+  localLabel: string
+  ranges: readonly (readonly [string, string, string])[]
+  currencyChange: readonly { label: string; local: string; dollars: string; pounds: string }[]
+  lastSaved: {
+    label: string
+    local: string
+    pounds: string
+    bundledPounds: string
+    typedLocal: string
+    typedPounds: string
+    laterLocal: string
+    laterPounds: string
+  }
+}
+
+const bogotaTranslation: PlaceTranslation = {
+  path: '/colombia/bogota',
+  url: /\/colombia\/bogota$/,
+  guide: 'Bogotá price guide',
+  localLabel: 'Colombian peso (COP)',
+  ranges: [
+    ['Coffee', 'COP 2,000 to 15,000', '£0.47 to £3.56'],
+    ['Casual lunch', 'COP 12,000 to 22,000', '£2.85 to £5.22'],
+    ['Local beer', 'COP 4,000 to 15,000', '£0.95 to £3.56'],
+    ['Bottled water', 'COP 2,000 to 4,000', '£0.47 to £0.95'],
+    ['Short taxi / app ride', 'COP 10,000 to 35,000', '£2.37 to £8.30'],
+    ['TransMilenio / SITP', 'COP 3,100 to 3,550', '£0.74 to £0.84'],
+    ['Typical dinner', 'COP 25,000 to 80,000', '£5.93 to £18.97'],
+  ],
+  currencyChange: [
+    {
+      label: 'Casual lunch',
+      local: 'COP 12,000 to 22,000',
+      dollars: 'US$3.80 to US$6.97',
+      pounds: '£2.85 to £5.22',
+    },
+  ],
+  lastSaved: {
+    label: 'Casual lunch',
+    local: 'COP 12,000 to 22,000',
+    pounds: '£1.50 to £2.75',
+    bundledPounds: '£2.85 to £5.22',
+    typedLocal: '12000',
+    typedPounds: '1.50',
+    laterLocal: '22000',
+    laterPounds: '2.75',
+  },
+}
+
+const salkantayTranslation: PlaceTranslation = {
+  path: '/peru/salkantay',
+  url: /\/peru\/salkantay$/,
+  guide: 'Salkantay Trek price guide',
+  localLabel: 'Peruvian sol (PEN)',
+  ranges: [
+    ['Trail or Aguas Calientes meal', 'S/ 10.00 to 40.00', '£2.17 to £8.69'],
+    ['Bottled water on trail', 'S/ 5.00 to 10.00', '£1.09 to £2.17'],
+    ['Snacks / coca sweets', 'S/ 5.00 to 15.00', '£1.09 to £3.26'],
+    ['Tips for the crew', 'S/ 150.00 to 230.00', '£32.57 to £49.94'],
+    ['Horse for a tough section', 'S/ 80.00', '£17.37'],
+    ['Machu Picchu entrance', 'S/ 152.00 to 163.00', '£33.01 to £35.39'],
+    ['Sleeping bag and poles', 'S/ 90.00 to 130.00', '£19.54 to £28.23'],
+  ],
+  currencyChange: [
+    {
+      label: 'Trail or Aguas Calientes meal',
+      local: 'S/ 10.00 to 40.00',
+      dollars: 'US$2.90 to US$11.61',
+      pounds: '£2.17 to £8.69',
+    },
+    { label: 'Horse for a tough section', local: 'S/ 80.00', dollars: 'US$23.22', pounds: '£17.37' },
+  ],
+  lastSaved: {
+    label: 'Trail or Aguas Calientes meal',
+    local: 'S/ 10.00 to 40.00',
+    pounds: '£1.25 to £5.00',
+    bundledPounds: '£2.17 to £8.69',
+    typedLocal: '10',
+    typedPounds: '1.25',
+    laterLocal: '40',
+    laterPounds: '5.00',
+  },
+}
+
+async function expectSavedHomeRanges(page: Page, place: PlaceTranslation) {
+  await page.addInitScript(() => {
+    localStorage.setItem('trip-money-home-currency', 'GBP')
+  })
+  await page.goto(place.path)
+  await expect(page).toHaveURL(place.url)
+  const guide = page.getByRole('region', { name: place.guide })
+  for (const [label, local, home] of place.ranges) {
+    const item = guide.getByRole('listitem').filter({ hasText: label })
+    await expect(item.getByText(local, { exact: true })).toBeVisible()
+    await expect(item.getByText(home, { exact: true })).toBeVisible()
+  }
+}
+
+async function expectHomeCurrencyChange(page: Page, place: PlaceTranslation) {
+  await page.goto(place.path)
+  const guide = page.getByRole('region', { name: place.guide })
+  const rows = place.currencyChange.map((line) => ({
+    line,
+    item: guide.getByRole('listitem').filter({ hasText: line.label }),
+  }))
+  for (const { line, item } of rows) {
+    await expect(item.getByText(line.local, { exact: true })).toBeVisible()
+    await expect(item.getByText(line.dollars, { exact: true })).toBeVisible()
+  }
+
+  await page.getByLabel('Home currency').selectOption('GBP')
+
+  await expect(page).toHaveURL(place.url)
+  for (const { line, item } of rows) {
+    await expect(item.getByText(line.local, { exact: true })).toBeVisible()
+    await expect(item.getByText(line.pounds, { exact: true })).toBeVisible()
+    await expect(item.getByText(line.dollars)).toHaveCount(0)
+  }
+}
+
+async function expectLastSavedRate(page: Page, place: PlaceTranslation) {
+  await page.route('https://api.frankfurter.dev/**', async (route) => {
+    await route.fulfill({ json: LAST_SAVED_RATES })
+  })
+  await page.addInitScript(() => {
+    localStorage.setItem('trip-money-home-currency', 'GBP')
+  })
+
+  await page.goto(place.path)
+  const line = place.lastSaved
+  const item = page.getByRole('region', { name: place.guide }).getByRole('listitem').filter({ hasText: line.label })
+  await expect(item.getByText(line.pounds, { exact: true })).toBeVisible()
+  await page.getByLabel(place.localLabel).fill(line.typedLocal)
+  await expect(page.getByLabel('Pound sterling (GBP)')).toHaveValue(line.typedPounds)
+
+  await page.route('https://api.frankfurter.dev/**', (route) => route.abort())
+  await page.reload()
+
+  await expect(item.getByText(line.local, { exact: true })).toBeVisible()
+  await expect(item.getByText(line.pounds, { exact: true })).toBeVisible()
+  await expect(item.getByText(line.bundledPounds)).toHaveCount(0)
+  await page.getByLabel(place.localLabel).fill(line.laterLocal)
+  await expect(page.getByLabel('Pound sterling (GBP)')).toHaveValue(line.laterPounds)
+}
 
 test('home explains the guides and names dollars until a currency is saved', async ({ page }) => {
   const requests: string[] = []
@@ -181,6 +358,310 @@ test('a saved trip is reachable from home and Colombia', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Country' })).toHaveCount(0)
 })
 
+test('Bogotá shows the price guide before the converter and the trip callout', async ({ page }) => {
+  await page.goto('/colombia/bogota')
+  const picker = page.getByRole('button', { name: /Price guide/ })
+  const guide = page.getByRole('region', { name: 'Bogotá price guide' })
+  const converter = page.getByRole('region', { name: 'Currency converter' })
+  const callout = page.getByRole('button', { name: 'Plan a trip' })
+  const sources = page.getByRole('region', { name: 'Sources' })
+  await expect(picker).toBeVisible()
+  await expect(guide).toBeVisible()
+  await expect(converter).toBeVisible()
+  await expect(callout).toBeVisible()
+  await expect(sources).toBeVisible()
+  await expect(converter.getByText(/Rate from/)).toBeVisible()
+  await expect(converter.getByText(/Cards, ATMs/)).toBeVisible()
+
+  const pickerTop = await picker.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const converterTop = await converter.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const calloutTop = await callout.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const sourcesTop = await sources.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  expect(pickerTop).toBeLessThan(guideTop)
+  expect(guideTop).toBeLessThan(converterTop)
+  expect(converterTop).toBeLessThan(calloutTop)
+  expect(calloutTop).toBeLessThan(sourcesTop)
+})
+
+test('Salkantay Trek shows the price guide before the converter', async ({ page }) => {
+  await page.goto('/peru/salkantay')
+  const guide = page.getByRole('region', { name: 'Salkantay Trek price guide' })
+  const converter = page.getByLabel('Peruvian sol (PEN)')
+  await expect(guide.getByText('S/ 10.00 to 40.00', { exact: true })).toBeVisible()
+  await expect(guide.getByText('S/ 80.00', { exact: true })).toBeVisible()
+  await expect(converter).toBeVisible()
+
+  const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const converterTop = await converter.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  expect(guideTop).toBeLessThan(converterTop)
+  await expect(page.getByText(/budgeting/i)).toHaveCount(0)
+})
+
+test('a kept trip that omits Cartagena can add it after the guide', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'trip-money.colombia-trip.v1',
+      JSON.stringify({
+        v: 1,
+        stops: [{ kind: 'catalogue', slug: 'bogota', start: '2026-11-01', end: '2026-11-04' }],
+      }),
+    )
+  })
+
+  await page.goto('/colombia/cartagena')
+  const guide = page.getByRole('region', { name: 'Cartagena price guide' })
+  const callout = page.getByRole('button', { name: 'Trip: 1 Nov 2026 to 4 Nov 2026' })
+  await expect(callout).toContainText('Add Cartagena to your trip')
+  const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const calloutTop = await callout.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  expect(guideTop).toBeLessThan(calloutTop)
+
+  await callout.click()
+  const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+  await expect(dialog.getByText('Cartagena', { exact: true })).toBeVisible()
+  await expect(dialog.getByText('Bogotá', { exact: true })).toBeVisible()
+})
+
+test('a kept trip that includes Cartagena can be edited after the guide', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'trip-money.colombia-trip.v1',
+      JSON.stringify({
+        v: 1,
+        stops: [{ kind: 'catalogue', slug: 'cartagena', start: '2026-11-01', end: '2026-11-04' }],
+      }),
+    )
+  })
+
+  await page.goto('/colombia/cartagena')
+  const guide = page.getByRole('region', { name: 'Cartagena price guide' })
+  const callout = page.getByRole('button', { name: 'Trip: 1 Nov 2026 to 4 Nov 2026' })
+  await expect(callout).toContainText('Edit cities and nights, then send it to the people going with you.')
+  const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const calloutTop = await callout.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  expect(guideTop).toBeLessThan(calloutTop)
+
+  await callout.click()
+  const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+  await expect(dialog.getByText('Cartagena', { exact: true })).toBeVisible()
+})
+
+test('a further place still shows its full guide', async ({ page }) => {
+  await page.goto('/colombia/bogota')
+  await expect(page.getByRole('region', { name: 'Bogotá price guide' }).getByText('COP 12,000 to 22,000', { exact: true })).toBeVisible()
+
+  await page.goto('/colombia/palomino')
+  const guide = page.getByRole('region', { name: 'Palomino price guide' })
+  await expect(guide.getByText('Coffee', { exact: true })).toBeVisible()
+  await expect(guide.getByText('COP 3,000 to 12,000', { exact: true })).toBeVisible()
+  await expect(guide.getByText('Casual lunch', { exact: true })).toBeVisible()
+  await expect(guide.getByText('COP 12,000 to 18,000', { exact: true })).toBeVisible()
+  await expect(guide.getByText('Mototaxi in town', { exact: true })).toBeVisible()
+  await expect(guide.getByText('Shared taxi to Santa Marta', { exact: true })).toBeVisible()
+  await expect(guide.getByText('Typical dinner', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Sources' }).getByText('Sources checked September 2026')).toBeVisible()
+})
+
+test('with no kept trip, Bogotá offers keeping and sending the Colombia guides', async ({ page }) => {
+  await page.goto('/colombia/bogota')
+  const callout = page.getByRole('button', { name: 'Plan a trip' })
+  await expect(callout).toContainText('Keep the Colombia guides on this phone and send them to the people going with you.')
+  await expect(callout).not.toContainText(/budgeting/i)
+})
+
+test('with no kept trip, a trek and a Peru city offer keeping the Colombia guides after the converter', async ({
+  page,
+}) => {
+  const places = [
+    ['/peru/salkantay', 'Salkantay Trek price guide'],
+    ['/peru/lima', 'Lima price guide'],
+  ] as const
+
+  for (const [path, guideName] of places) {
+    await page.goto(path)
+    const guide = page.getByRole('region', { name: guideName })
+    const converter = page.getByLabel('Peruvian sol (PEN)')
+    const callout = page.getByRole('button', { name: 'Plan a trip' })
+    await expect(guide).toBeVisible()
+    await expect(converter).toBeVisible()
+    await expect(callout).toContainText(
+      'Keep the Colombia guides on this phone and send them to the people going with you.',
+    )
+    await expect(callout).not.toContainText(/budgeting/i)
+
+    const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+    const converterTop = await converter.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+    const calloutTop = await callout.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+    expect(guideTop).toBeLessThan(converterTop)
+    expect(converterTop).toBeLessThan(calloutTop)
+
+    await callout.click()
+    const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole('heading', { name: 'Colombia', exact: true })).toBeVisible()
+    await expect(dialog.getByText('Salkantay Trek', { exact: true })).toHaveCount(0)
+    await expect(dialog.getByText('Lima', { exact: true })).toHaveCount(0)
+  }
+})
+
+test('a kept trip on a trek offers editing and does not offer adding the trek', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'trip-money.colombia-trip.v1',
+      JSON.stringify({
+        v: 1,
+        stops: [{ kind: 'catalogue', slug: 'bogota', start: '2026-11-01', end: '2026-11-04' }],
+      }),
+    )
+  })
+
+  await page.goto('/peru/salkantay')
+  const guide = page.getByRole('region', { name: 'Salkantay Trek price guide' })
+  const callout = page.getByRole('button', { name: 'Trip: 1 Nov 2026 to 4 Nov 2026' })
+  await expect(callout).toContainText('Edit cities and nights, then send it to the people going with you.')
+  await expect(callout).not.toContainText(/Add /)
+  const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  const calloutTop = await callout.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+  expect(guideTop).toBeLessThan(calloutTop)
+
+  await callout.click()
+  const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+  await expect(dialog.getByText('Bogotá', { exact: true })).toBeVisible()
+  await expect(dialog.getByText('Salkantay Trek', { exact: true })).toHaveCount(0)
+})
+
+test('a saved home currency sits beside both ends of each Bogotá range', async ({ page }) => {
+  await expectSavedHomeRanges(page, bogotaTranslation)
+})
+
+test('changing home currency updates the translation and leaves the local range', async ({ page }) => {
+  await expectHomeCurrencyChange(page, bogotaTranslation)
+})
+
+test('an offline place page keeps the translation from the last saved rate', async ({ page }) => {
+  await expectLastSavedRate(page, bogotaTranslation)
+})
+
+test('a place page translates from the bundled rate when the rate list is empty', async ({ page }) => {
+  await page.route('https://api.frankfurter.dev/**', async (route) => {
+    await route.fulfill({ json: [] })
+  })
+
+  await page.goto('/colombia/bogota')
+  await expect(page.getByText('Saved snapshot · Rate from 27 Oct')).toBeVisible()
+  await expect(page.getByText('No exchange rate yet')).toHaveCount(0)
+
+  const guide = page.getByRole('region', { name: 'Bogotá price guide' })
+  const lunch = guide.getByRole('listitem').filter({ hasText: 'Casual lunch' })
+  await expect(lunch.getByText('COP 12,000 to 22,000', { exact: true })).toBeVisible()
+  await expect(lunch.getByText('US$3.80 to US$6.97', { exact: true })).toBeVisible()
+  await expect(guide.getByText('COP 25,000 to 80,000', { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
+})
+
+test('with no saved home currency the translation follows the language, and an unrecognised language uses dollars', async ({
+  browser,
+}) => {
+  const cases = [
+    ['en-US', 'US$3.80 to US$6.97'],
+    ['en-GB', '£2.85 to £5.22'],
+    ['fr-FR', '€3.40 to €6.22'],
+    ['en-CA', 'CA$5.33 to CA$9.77'],
+    ['en-AU', 'A$5.42 to A$9.93'],
+    ['ja-JP', 'US$3.80 to US$6.97'],
+  ] as const
+
+  for (const [locale, home] of cases) {
+    const { context, page } = await openPlace(browser, locale, '/colombia/bogota')
+    try {
+      const lunch = page
+        .getByRole('region', { name: 'Bogotá price guide' })
+        .getByRole('listitem')
+        .filter({ hasText: 'Casual lunch' })
+      await expect(lunch.getByText('COP 12,000 to 22,000', { exact: true }), locale).toBeVisible()
+      await expect(lunch.getByText(home, { exact: true }), locale).toBeVisible()
+    } finally {
+      await context.close()
+    }
+  }
+})
+
+test('a saved home currency wins over the language default', async ({ browser }) => {
+  const { context, page } = await openPlace(browser, 'en-GB', '/colombia/bogota', 'EUR')
+  try {
+    const lunch = page
+      .getByRole('region', { name: 'Bogotá price guide' })
+      .getByRole('listitem')
+      .filter({ hasText: 'Casual lunch' })
+    await expect(lunch.getByText('COP 12,000 to 22,000', { exact: true })).toBeVisible()
+    await expect(lunch.getByText('€3.40 to €6.22', { exact: true })).toBeVisible()
+    await expect(lunch.getByText('£2.85 to £5.22')).toHaveCount(0)
+    await expect(page).toHaveURL(/\/colombia\/bogota$/)
+  } finally {
+    await context.close()
+  }
+})
+
+test('a saved home currency sits beside both ends of each Salkantay range', async ({ page }) => {
+  await expectSavedHomeRanges(page, salkantayTranslation)
+})
+
+test('changing home currency on a trek updates the translation and leaves the local range', async ({ page }) => {
+  await expectHomeCurrencyChange(page, salkantayTranslation)
+})
+
+test('Salkantay keeps the translation from the last saved rate when the rate service is offline', async ({ page }) => {
+  await expectLastSavedRate(page, salkantayTranslation)
+})
+
+test('Salkantay translates from the bundled rate when the rate list is empty', async ({ page }) => {
+  await page.route('https://api.frankfurter.dev/**', async (route) => {
+    await route.fulfill({ json: [] })
+  })
+
+  await page.goto('/peru/salkantay')
+  await expect(page.getByText('Saved snapshot · Rate from 27 Oct')).toBeVisible()
+  await expect(page.getByText('No exchange rate yet')).toHaveCount(0)
+  const guide = page.getByRole('region', { name: 'Salkantay Trek price guide' })
+  const meal = guide.getByRole('listitem').filter({ hasText: 'Trail or Aguas Calientes meal' })
+  await expect(meal.getByText('S/ 10.00 to 40.00', { exact: true })).toBeVisible()
+  await expect(meal.getByText('US$2.90 to US$11.61', { exact: true })).toBeVisible()
+  await expect(guide.getByText('S/ 80.00', { exact: true })).toBeVisible()
+  await expect(guide.getByText('US$23.22', { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Peruvian sol (PEN)')).toHaveValue('34.45')
+})
+
+test('the published place page and the sitemap stay free of a home currency', async ({ request }) => {
+  const bogota = await request.get('/colombia/bogota')
+  expect(bogota.url()).toMatch(/\/colombia\/bogota$/)
+  const bogotaHtml = await bogota.text()
+  expect(bogotaHtml).toContain('COP 12,000 to 22,000')
+  expect(bogotaHtml).not.toContain('US$3.80')
+  expect(bogotaHtml).not.toContain('£2.85')
+  expect(bogotaHtml).not.toContain('?currency')
+
+  const trek = await request.get('/peru/salkantay')
+  expect(trek.url()).toMatch(/\/peru\/salkantay$/)
+  const trekHtml = await trek.text()
+  expect(trekHtml).toContain('S/ 10.00 to 40.00')
+  expect(trekHtml).toContain('S/ 80.00')
+  expect(trekHtml).not.toContain('US$2.90')
+  expect(trekHtml).not.toContain('£2.17')
+  expect(trekHtml).not.toContain('?currency')
+
+  const sitemap = await request.get('/sitemap.xml')
+  expect(sitemap.ok()).toBeTruthy()
+  const xml = await sitemap.text()
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
+  expect(locs).toContain('https://costthere.com/colombia/bogota')
+  expect(locs).toContain('https://costthere.com/peru/salkantay')
+  expect(locs.some((loc) => loc.includes('?'))).toBe(false)
+  expect(locs.some((loc) => loc.toLowerCase().includes('gbp'))).toBe(false)
+  expect(locs.some((loc) => /\/(usd|gbp|eur|cad|aud)(\/|$)/i.test(loc))).toBe(false)
+  expect(sitemap.url()).not.toContain('currency')
+})
+
 test('Bogotá page converts beside its price guide', async ({ page }) => {
   await page.goto('/colombia/bogota')
   await expect(page.getByRole('heading', { name: 'Prices in Bogotá' })).toBeVisible()
@@ -249,7 +730,9 @@ test('a shared link opens Bogotá for the day you set', async ({ page, browser, 
   expect(await bogotaDoc.text()).not.toContain('noindex')
 
   await page.goto('/colombia/bogota')
-  await expect(page.getByText('Price guides and budgeting for every stop')).toBeVisible()
+  await expect(
+    page.getByText('Keep the Colombia guides on this phone and send them to the people going with you.'),
+  ).toBeVisible()
   await page.getByRole('button', { name: 'Plan a trip' }).click()
   const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
   await expect(dialog.getByRole('button', { name: 'Select start' })).toBeVisible()

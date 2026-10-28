@@ -1255,6 +1255,30 @@ a.home-country-option:hover {
   margin: 0 0.35rem 1.35rem;
 }
 
+.converter-notes {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.15rem 0.7rem 0.45rem;
+}
+
+.converter-notes .freshness,
+.converter-notes .freshness-live,
+.converter-notes .freshness-updating,
+.converter-notes .freshness-offline,
+.converter-notes .freshness-unavailable {
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--on-surface-variant);
+  white-space: normal;
+}
+
+.converter-notes .rate-caveat {
+  margin: 0;
+}
+
 .destination-picker {
   position: relative;
   margin: 0 0 1rem;
@@ -1429,6 +1453,20 @@ a.home-country-option:hover {
   font-variant-numeric: tabular-nums;
   text-align: right;
   font-variation-settings: 'SOFT' 20, 'WONK' 0;
+}
+
+.guide-figures {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+
+.guide-figures .range-home {
+  color: var(--on-surface-variant);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .guide-list p {
@@ -1637,9 +1675,22 @@ a.home-country-option:hover {
   padding-left: 1.45rem;
 }
 
+.place-sources {
+  margin-top: 2.25rem;
+}
+
+.place-sources .guide-note {
+  margin-top: 0;
+}
+
 .sources {
   margin: 0;
   padding-left: 1.45rem;
+}
+
+.place-sources .sources {
+  margin: 0.35rem 0.35rem 0;
+  padding-left: 1.1rem;
 }
 
 .sources a {

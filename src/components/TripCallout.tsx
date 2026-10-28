@@ -15,6 +15,9 @@ import type { StoredTripRead } from '../features/trip/trip-storage'
 export const TRIP_BENEFITS =
   'Price guides and budgeting for every stop, ready to share with your travel buddies.'
 
+const PLACE_OFFER =
+  'Keep the Colombia guides on this phone and send them to the people going with you.'
+
 type TripCalloutProps = {
   stored: StoredTripRead
   page: 'hub' | CatalogueSlug
@@ -25,13 +28,16 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
   const titleId = useId()
   const copyId = useId()
   const trip = stored.state === 'ok' ? stored.trip : null
-  const missing = Boolean(trip && page !== 'hub' && !includesCity(trip, page))
+  const stop = colombiaCatalogueStop(page)
+  const missing = Boolean(trip && stop && !includesCity(trip, stop))
   const viewing = Boolean(trip && page === 'hub')
   const title = !trip ? 'Plan a trip' : viewing ? 'View your trip' : `Trip: ${formatTripSpan(trip)}`
   const copy = !trip
-    ? TRIP_BENEFITS
-    : page !== 'hub' && !includesCity(trip, page)
-      ? `Add ${cityName(page)} to your trip`
+    ? page === 'hub'
+      ? TRIP_BENEFITS
+      : PLACE_OFFER
+    : missing && stop
+      ? `Add ${cityName(stop)} to your trip`
       : 'Edit cities and nights, then send it to the people going with you.'
   const today = trip ? cityForDate(trip, todayInCountryTz(colombiaCountry)) : null
   const prompt = {
@@ -76,6 +82,11 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
       ) : null}
     </div>
   )
+}
+
+function colombiaCatalogueStop(page: 'hub' | CatalogueSlug): CatalogueSlug | null {
+  if (page === 'hub') return null
+  return placesForCountry('colombia').some((place) => place.id === page) ? page : null
 }
 
 function includesCity(trip: ColombiaTrip, slug: CatalogueSlug): boolean {

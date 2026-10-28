@@ -1,3 +1,4 @@
+import { formatHome } from '../converter/conversion'
 import { readHomeCurrency, type HomeCurrency } from '../converter/home-currency'
 import { FALLBACK_RATES, type RateSnapshot } from '../rates/fallback-rates'
 
@@ -18,13 +19,7 @@ export function formatCloudHome(
   const fromPerUsd = perUsd(rates, from)
   if (fromPerUsd === 0) return null
   const value = Math.round(((amount * perUsd(rates, home)) / fromPerUsd) * 100) / 100
-  const formatted = new Intl.NumberFormat('en-GB', {
-    style: 'currency',
-    currency: home,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value)
-  return `= ${formatted}`
+  return `= ${formatHome(value, home)}`
 }
 
 export function fillCloudHomes(root: ParentNode, home: HomeCurrency, rates: RateSnapshot): void {

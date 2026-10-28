@@ -39,13 +39,17 @@ export function parseAmount(input: string): number | null {
   return Number.isFinite(value) ? value : null
 }
 
-export function formatGbp(value: number): string {
+export function formatHome(value: number, home: HomeCurrency): string {
   return new Intl.NumberFormat('en-GB', {
     style: 'currency',
-    currency: 'GBP',
+    currency: home,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(value)
+}
+
+export function formatGbp(value: number): string {
+  return formatHome(value, 'GBP')
 }
 
 export function formatLocal(value: number, country: CatalogueCountry): string {
