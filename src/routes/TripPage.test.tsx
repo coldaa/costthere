@@ -83,4 +83,32 @@ describe('TripPage', () => {
     expect(shell).toContain('width: min(28rem, 100%)')
     expect(shell).not.toContain('40rem')
   })
+
+  it('shows Palomino headings and bands on the open stop, and not the answer', () => {
+    renderTrip('/trip?stops=palomino')
+
+    const guide = screen.getByRole('region', { name: 'palomino price guide' })
+    expect(within(guide).getByRole('heading', { name: 'Food and drink' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Getting around' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Local beer' })).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Typical dinner' })).toBeVisible()
+    expect(within(guide).getByText('COP 6,000')).toBeVisible()
+    expect(within(guide).getByText('A beer from a vendor on the beach.')).toBeVisible()
+    expect(within(guide).getAllByText('COP 10,000 to 15,000')).toHaveLength(2)
+    expect(within(guide).getByText('COP 16,000 to 20,000')).toBeVisible()
+    expect(within(guide).getByText('COP 25,000 to 60,000')).toBeVisible()
+    expect(within(guide).getAllByText('Mid-range')).toHaveLength(3)
+    expect(within(guide).queryByText('Luxury')).not.toBeInTheDocument()
+    expect(within(guide).getByText('COP 10,000 to 20,000')).toBeVisible()
+    expect(within(guide).getByText('A shared taxi or minibus to Santa Marta, about 75 minutes to two and a half hours.')).toBeVisible()
+    expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
+    expect(guide.textContent?.indexOf('Budget')).toBeLessThan(guide.textContent?.indexOf('Mid-range') ?? -1)
+    expect(guide).not.toHaveTextContent(
+      'A set lunch in Palomino is COP 12,000 to 30,000 at a fonda or local restaurant.',
+    )
+
+    const shell = readFileSync('src/index.css', 'utf8').match(/\.app-shell \{[^}]+\}/)?.[0] ?? ''
+    expect(shell).toContain('width: min(28rem, 100%)')
+    expect(shell).not.toContain('40rem')
+  })
 })

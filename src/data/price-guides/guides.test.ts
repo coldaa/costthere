@@ -29,7 +29,7 @@ describe('price guides', () => {
       const guide = getGuide(id)
       const itemIds = guide.items.map((item) => item.id)
       expect(itemIds).toEqual(expect.arrayContaining([...CITY_ITEM_IDS]))
-      expect(guide.reviewDate).toBe(id === 'cartagena' ? '2026-10' : '2026-09')
+      expect(guide.reviewDate).toBe(id === 'cartagena' || id === 'palomino' ? '2026-10' : '2026-09')
       expect(guide.sources.length).toBeGreaterThan(0)
 
       for (const source of guide.sources) {
@@ -62,7 +62,7 @@ describe('price guides', () => {
     expect(lunch).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 18200,
+      amount: 19400,
     })
     expect(peruCoffee).toEqual({
       id: 'coffee',
@@ -72,6 +72,27 @@ describe('price guides', () => {
     expect(countryAverages('colombia').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
     expect(() => countryAverages('japan')).toThrow('Unknown country japan')
+  })
+
+  it('counts a banded Palomino beer and dinner at mid-range, and leaves treks out', () => {
+    const colombia = countryAverages('colombia')
+    expect(colombia.find((item) => item.id === 'beer')).toEqual({
+      id: 'beer',
+      label: 'Local beer',
+      amount: 9780,
+    })
+    expect(colombia.find((item) => item.id === 'dinner')).toEqual({
+      id: 'dinner',
+      label: 'Typical dinner',
+      amount: 45300,
+    })
+    expect(colombia.find((item) => item.id === 'lunch')).toEqual({
+      id: 'lunch',
+      label: 'Casual lunch',
+      amount: 19400,
+    })
+    expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
+    expect(countryAverages('peru').find((item) => item.id === 'coffee')?.amount).toBe(11.25)
   })
 
   it('adds a Cartagena day of coffee, lunch, two beers, a taxi, and dinner', () => {
