@@ -132,7 +132,7 @@ describe('city page renderer', () => {
       converterTags: '<script type="module" src="/assets/place.js"></script>',
     })
     const answer =
-      'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 3,900 to 4,000. Dinner runs from COP 15,000 for a casual main to COP 100,000 at an upscale restaurant in the Walled City.'
+      'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 3,900 to 4,000. Dinner is COP 15,000 to 25,000 at a casual restaurant in Getsemaní, COP 45,000 to 65,000 at a mid-range restaurant in the Walled City or Getsemaní, and COP 60,000 to 100,000 at an upscale restaurant in the Walled City.'
 
     expect(html).toContain('<title>Prices in Cartagena, Colombia (COP) | CostThere</title>')
     expect(html).toContain(answer)
@@ -241,11 +241,10 @@ describe('city page renderer', () => {
     expect(dinner).not.toContain('COP 16,000 to 60,000')
     expect(dinner).not.toContain('COP 18,000 to 45,000')
 
-    expect(water.indexOf('>Budget<')).toBeLessThan(water.indexOf('>Mid-range<'))
-    expect(water).toContain('COP 2,000 to 5,000')
-    expect(water).toContain('Coconut water on the beach, or a fresh juice nearby.')
-    expect(water).toContain('COP 10,000 to 15,000')
-    expect(water).toContain('A fresh juice or cold coconut at a street stall.')
+    expect(water).toContain('COP 2,000 to 15,000')
+    expect(water).toContain('Coconut water on the beach at the low end; a fresh juice or cold coconut at a street stall costs more.')
+    expect(water).not.toContain('>Budget<')
+    expect(water).not.toContain('>Mid-range<')
     expect(water).not.toContain('>Luxury<')
 
     expect(coffee).toContain('COP 3,000 to 12,000')
@@ -262,7 +261,10 @@ describe('city page renderer', () => {
     expect(transit).not.toContain('>Budget<')
     expect(guide).not.toContain('>Luxury<')
 
-    expect(html.match(/"@type":"AggregateOffer"/g)).toHaveLength(10)
+    expect(html.match(/"@type":"AggregateOffer"/g)).toHaveLength(9)
+    expect(html).toContain(
+      '"name":"Water / coconut in Palomino","priceCurrency":"COP","lowPrice":2000,"highPrice":15000,"description":"Coconut water on the beach at the low end; a fresh juice or cold coconut at a street stall costs more."',
+    )
     expect(html).toContain(
       '"name":"Local beer (Budget) in Palomino","priceCurrency":"COP","lowPrice":6000,"highPrice":6000,"description":"A beer from a vendor on the beach."',
     )
@@ -359,7 +361,7 @@ describe('city page renderer', () => {
     expect(dinner.indexOf('>Budget<')).toBeLessThan(dinner.indexOf('>Mid-range<'))
     expect(dinner.indexOf('>Mid-range<')).toBeLessThan(dinner.indexOf('>Luxury<'))
     expect(dinner).toContain('COP 15,000 to 25,000')
-    expect(dinner).toContain('A main at a casual local restaurant.')
+    expect(dinner).toContain('A main at a casual local restaurant in Getsemaní.')
     expect(dinner).toContain('COP 45,000 to 65,000')
     expect(dinner).toContain('A main at a mid-range restaurant in the Walled City or Getsemaní.')
     expect(dinner).toContain('COP 60,000 to 100,000')
@@ -638,7 +640,8 @@ describe('home page', () => {
     expect(html).not.toContain('Peru</a>, in soles')
     expect(html).not.toContain('Pick a country to start')
     expect(html.indexOf('Works offline')).toBeLessThan(html.indexOf('A day in'))
-    expect(html).toContain('Eat in Getsemaní')
+    expect(html).toContain('This day is priced from the mid-range, including lunch inside the walls. <a href="/colombia/cartagena">See the Cartagena guide</a>')
+    expect(html).not.toContain('Eat in Getsemaní')
     expect(html).toContain('href="/colombia"')
     expect(html).toContain('href="/peru"')
     expect(html).toContain('href="/colombia/cartagena"')

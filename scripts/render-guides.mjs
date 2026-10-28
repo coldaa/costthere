@@ -786,7 +786,7 @@ ${cityOptions}
 ${rows}
           </dl>
           <p class="receipt-total"><span>About</span> <strong>${escapeHtml(total)} a day</strong></p>
-          <p>Eat in Getsemaní and you'll find places near the bottom of that range. Eat inside the walls and you'll find the top. <a href="/colombia/cartagena">See the Cartagena guide</a></p>
+          <p>This day is priced from the mid-range, including lunch inside the walls. <a href="/colombia/cartagena">See the Cartagena guide</a></p>
         </section>
       </div>
 

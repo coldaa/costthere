@@ -3,7 +3,7 @@
   "name": "Cartagena",
   "kind": "city",
   "reviewDate": "2026-10",
-  "answer": "A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 3,900 to 4,000. Dinner runs from COP 15,000 for a casual main to COP 100,000 at an upscale restaurant in the Walled City.",
+  "answer": "A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 3,900 to 4,000. Dinner is COP 15,000 to 25,000 at a casual restaurant in Getsemaní, COP 45,000 to 65,000 at a mid-range restaurant in the Walled City or Getsemaní, and COP 60,000 to 100,000 at an upscale restaurant in the Walled City.",
   "groups": [
     {
       "heading": "Food and drink",
@@ -87,7 +87,7 @@
           "name": "budget",
           "low": 15000,
           "high": 25000,
-          "buys": "A main at a casual local restaurant."
+          "buys": "A main at a casual local restaurant in Getsemaní."
         },
         {
           "name": "mid-range",

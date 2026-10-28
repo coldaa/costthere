@@ -57,7 +57,7 @@ The typical low and high for one item, stated in local currency, with the home-c
 _Avoid_: price, quote, live price
 
 **Band**:
-Budget, mid-range, or luxury for one item: a real low and high in local currency, and a line on the kind of place and the area that money buys. A banded item always includes mid-range, and may include budget, luxury, or both. An item with no such split has one range and no bands, and a banded item has no separate range.
+Budget, mid-range, or luxury for one item: a real low and high in local currency, and a line on the kind of place and the area that money buys. A banded item is mid-range plus at least one of budget or luxury. One band is not a band: a single typical price stays one range, and a banded item has no separate range.
 _Avoid_: tier, level, price point, trip budget, verdict, venue list
 
 **Item**:

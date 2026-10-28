@@ -50,20 +50,9 @@
     {
       "id": "water",
       "label": "Water / coconut",
-      "bands": [
-        {
-          "name": "budget",
-          "low": 2000,
-          "high": 5000,
-          "buys": "Coconut water on the beach, or a fresh juice nearby."
-        },
-        {
-          "name": "mid-range",
-          "low": 10000,
-          "high": 15000,
-          "buys": "A fresh juice or cold coconut at a street stall."
-        }
-      ]
+      "low": 2000,
+      "high": 15000,
+      "context": "Coconut water on the beach at the low end; a fresh juice or cold coconut at a street stall costs more."
     },
     {
       "id": "taxi",
