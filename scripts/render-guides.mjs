@@ -355,6 +355,16 @@ export function reviewLabel(reviewDate) {
   return month ? `${month} ${match[1]}` : reviewDate
 }
 
+function joinSourceTitles(titles) {
+  if (titles.length === 2) return `${titles[0]} and ${titles[1]}`
+  return `${titles.slice(0, -1).join(', ')}, and ${titles[titles.length - 1]}`
+}
+
+function verifiedSentence(place) {
+  const source = joinSourceTitles(place.sources.map((entry) => entry.title))
+  return `Verified against ${source}, sources checked ${reviewLabel(place.reviewDate)}.`
+}
+
 export function placeHeading(place) {
   return place.kind === 'trek' ? `Prices for ${place.name}` : `Prices in ${place.name}`
 }
@@ -487,7 +497,6 @@ export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetH
   const heading = placeHeading(place)
   const lede = placeLede(place, country)
   const title = `${heading}, ${country.name} (${country.currency}) | CostThere`
-  const checked = reviewLabel(place.reviewDate)
   const placeType = place.kind === 'trek' ? 'TouristAttraction' : 'City'
 
   const items = renderGuideLists(place, country)
@@ -591,7 +600,7 @@ ${items}
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
 ${siblingNav}
       <section class="place-sources" aria-label="Sources">
-        <p class="guide-note">Sources checked ${escapeHtml(checked)}.</p>
+        <p class="guide-note">${escapeHtml(verifiedSentence(place))}</p>
         <ul class="sources">
 ${sources}
         </ul>

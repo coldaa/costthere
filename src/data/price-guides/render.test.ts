@@ -99,7 +99,16 @@ describe('city page renderer', () => {
     expect(html).toContain('https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/')
     expect(html).toContain('"priceCurrency":"COP"')
     expect(html).toContain('"lowPrice":12000')
-    expect(html).toContain('Sources checked September 2026')
+    const sourcesNote = html.slice(html.indexOf('aria-label="Sources"'), html.indexOf('<ul class="sources">'))
+    expect(sourcesNote).toContain(
+      'Verified against Cost of living in Bogotá 2026, Ruta Colombia, Numbeo Bogotá prices, September 2026, and Colombia Magico cost of living, June 2026, sources checked September 2026.',
+    )
+    expect(sourcesNote.toLowerCase()).not.toContain('live')
+    expect(sourcesNote.toLowerCase()).not.toContain('charged')
+    expect(html.split('Verified against').length - 1).toBe(1)
+    expect(html).toContain('<p class="guide-note">Typical ranges, not a live menu.</p>')
+    expect(html.toLowerCase()).not.toContain('live price')
+    expect(html.toLowerCase()).not.toContain('will be charged')
     const pickerAt = html.indexOf('id="place-picker"')
     const guideAt = html.indexOf('class="guide"')
     const converterAt = html.indexOf('id="converter-root"')
@@ -109,7 +118,6 @@ describe('city page renderer', () => {
     expect(guideAt).toBeLessThan(converterAt)
     expect(sourcesAt).toBeGreaterThan(converterAt)
     expect(html.indexOf('class="sources"')).toBeGreaterThan(sourcesAt)
-    expect(html.toLowerCase()).not.toContain('verified')
     expect(html).not.toContain('?currency')
     expect(html).not.toContain('id="root"')
     expect(html).toContain('href="/colombia/cartagena"')
@@ -148,9 +156,13 @@ describe('city page renderer', () => {
     expect(html).toContain(`"description":"${answer}"`)
     const body = html.slice(html.indexOf('<body>'))
     expect(body.indexOf(answer)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
-    expect(html).toContain('Sources checked October 2026')
+    expect(html).toContain(
+      'Verified against Numbeo Cartagena prices, October 2026, Cartagena official bus fares, January 2026, Colombia travel costs 2026, My Trip to Colombia, Cartagena daily costs 2026, TTDI, and Cost of food in Cartagena, Two Travel, sources checked October 2026.',
+    )
     expect(html).not.toContain('Typical prices in Cartagena')
     expect(html).not.toContain('sources checked September 2026.')
+    expect(html.toLowerCase()).not.toContain('live price')
+    expect(html.toLowerCase()).not.toContain('will be charged')
   })
 
   it('answers a Palomino cost search in pesos and dates the check to October 2026', () => {
@@ -171,10 +183,13 @@ describe('city page renderer', () => {
     expect(html).toContain(answer)
     expect(html).toContain(`<meta name="description" content="${answer}" />`)
     expect(html).toContain(`"description":"${answer}"`)
-    expect(html).toContain('Sources checked October 2026')
+    expect(html).toContain(
+      'Verified against Palomino Colombia guide, Colombia Move, Colombia Magico cost of living, June 2026, Palomino cost of living 2026, Aloha Palomino, Palomino food prices 2026, Aloha Palomino, and Makao Palomino drinks menu, sources checked October 2026.',
+    )
     expect(html).not.toContain('Typical prices in Palomino')
     expect(html).not.toContain('sources checked September 2026.')
-    expect(html.toLowerCase()).not.toContain('verified')
+    expect(html.toLowerCase()).not.toContain('live price')
+    expect(html.toLowerCase()).not.toContain('will be charged')
   })
 
   it('groups Palomino under Food and drink and Getting around', () => {
@@ -440,11 +455,13 @@ describe('city page renderer', () => {
     expect(html).toContain(`<meta name="description" content="${answer}" />`)
     expect(html).toContain(`<meta property="og:description" content="${answer}" />`)
     expect(html).toContain(`"description":"${answer}"`)
-    expect(html).toContain('Sources checked October 2026')
+    expect(html).toContain(
+      'Verified against Salkantay trek price guide 2026, Ali Peru Treks and Peru trip cost 2026, Journey Machu Picchu, sources checked October 2026.',
+    )
     expect(html).not.toContain('Typical prices for Salkantay Trek')
     expect(html).not.toContain('sources checked September 2026.')
-    expect(html.toLowerCase()).not.toContain('verified')
     expect(html.toLowerCase()).not.toContain('live price')
+    expect(html.toLowerCase()).not.toContain('will be charged')
   })
 
   it('groups Salkantay under Eating and drinking and Fees and kit', () => {
