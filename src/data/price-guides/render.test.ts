@@ -404,6 +404,17 @@ describe('city page renderer', () => {
     expect(beer).not.toContain('>Luxury<')
     expect(beer).not.toContain('COP 3,500 to 18,000')
 
+    const water = guide.slice(guide.indexOf('>Bottled water<'), guide.indexOf('>Typical dinner<'))
+    expect(water.indexOf('>Budget<')).toBeLessThan(water.indexOf('>Mid-range<'))
+    expect(water).toContain('COP 3,495 to 5,100')
+    expect(water).toContain('A 1.5 litre bottle from a neighbourhood shop.')
+    expect(water).toContain('COP 6,000 to 9,421')
+    expect(water).toContain('A small restaurant bottle.')
+    expect(water).not.toContain('>Luxury<')
+    expect(water).not.toContain('COP 3,495 to 9,421')
+    expect(water).not.toContain('A small restaurant bottle, not a shop litre.')
+    expect(water).not.toContain('A 600 ml bottle from a corner tienda.')
+
     expect(dinner.indexOf('>Budget<')).toBeLessThan(dinner.indexOf('>Mid-range<'))
     expect(dinner.indexOf('>Mid-range<')).toBeLessThan(dinner.indexOf('>Luxury<'))
     expect(dinner).toContain('COP 15,000 to 25,000')
@@ -417,13 +428,10 @@ describe('city page renderer', () => {
     expect(bus).toContain('COP 3,900 to 4,000')
     expect(bus).toContain('Official 2026 urban bus and buseta fare. A microbus is the low end of this span.')
     expect(bus).not.toContain('>Budget<')
-    expect(guide).toContain('COP 6,000 to 9,421')
-    expect(guide).toContain('A small restaurant bottle, not a shop litre.')
-    expect(guide).not.toContain('A 600 ml bottle from a corner tienda.')
     expect(guide).toContain('COP 12,250 to 18,300')
 
     const offers = [...html.matchAll(/"@type":"AggregateOffer"/g)]
-    expect(offers).toHaveLength(12)
+    expect(offers).toHaveLength(13)
     expect(html).toContain(
       '"name":"Coffee (Budget) in Cartagena","priceCurrency":"COP","lowPrice":3000,"highPrice":6000,"description":"A coffee in a neighbourhood spot, where residents buy it."',
     )
@@ -435,6 +443,12 @@ describe('city page renderer', () => {
     )
     expect(html).toContain(
       '"name":"Local beer (Budget) in Cartagena","priceCurrency":"COP","lowPrice":3500,"highPrice":6000,"description":"A bottle of Águila or Club Colombia from a neighbourhood tienda."',
+    )
+    expect(html).toContain(
+      '"name":"Bottled water (Budget) in Cartagena","priceCurrency":"COP","lowPrice":3495,"highPrice":5100,"description":"A 1.5 litre bottle from a neighbourhood shop."',
+    )
+    expect(html).toContain(
+      '"name":"Bottled water (Mid-range) in Cartagena","priceCurrency":"COP","lowPrice":6000,"highPrice":9421,"description":"A small restaurant bottle."',
     )
     expect(html).toContain(
       '"name":"Typical dinner (Luxury) in Cartagena","priceCurrency":"COP","lowPrice":60000,"highPrice":100000,"description":"A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop."',

@@ -61,9 +61,20 @@
     {
       "id": "water",
       "label": "Bottled water",
-      "low": 6000,
-      "high": 9421,
-      "context": "A small restaurant bottle, not a shop litre."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 3495,
+          "high": 5100,
+          "buys": "A 1.5 litre bottle from a neighbourhood shop."
+        },
+        {
+          "name": "mid-range",
+          "low": 6000,
+          "high": 9421,
+          "buys": "A small restaurant bottle."
+        }
+      ]
     },
     {
       "id": "taxi",

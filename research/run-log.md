@@ -87,3 +87,12 @@ Range: 15000 to 100000
 Source: Cost of food in Cartagena, Two Travel
 https://two.travel/cartagena/cost-of-food-cartagena-colombia/
 Quoted line: The average cost of a meal at a mid-range restaurant in Cartagena ranges from 45,000 to 65,000 COP per person for a main course
+
+A person accepted the shop bottle as the budget band after review.
+
+Bottled water
+Range: 3495 to 9421
+Source: Numbeo Cartagena prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Cartagena
+Quoted line: Bottled Water (12 oz) | Col$7,307.15 | 6,000.00-9,421.44
+Person review: budget band 3495 to 5100 is a 1.5 litre bottle from a neighbourhood shop, not a restaurant or tourist area. Mid-range stays the 12 oz restaurant bottle. The checker flag for 1800 does not apply to the shop band.
