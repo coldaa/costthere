@@ -46,7 +46,7 @@ In cases where we cant find reputable price sources, we can explore: Using voice
 
 From [product-proposal.md](product-proposal.md). A later purchase, after the free trip exists. £5 for a Colombia trip with the buyer's own dates and a subset of the catalogue cities. One payment covers the people on that trip.
 
-City pages stay free and indexable. The converter stays free, including the last saved rate when the phone is offline. Offline use and date-following belong to the paid trip, and they are not what gets withheld from the free converter. Pages and emails say "sources checked {month}". They do not say the prices have been verified.
+City pages stay free and indexable. The converter stays free, including the last saved rate when the phone is offline. Offline use and date-following belong to the paid trip, and they are not what gets withheld from the free converter. Pages and emails say "Verified against {source}, sources checked {month}" for a price the checker has accepted. They do not say the price is live, or that a traveller will be charged it.
 
 The free trip spec already shares a link and follows dates with no payment. What remains free, and what the £5 unlocks, needs a decision before this is built.
 

@@ -16,7 +16,7 @@ City pages stay free and indexable. The converter stays free, including the last
 
 A later purchase of £5 for a trip unlocks the rest of that trip's guides, following the dates automatically, and a link the rest of the group can open. One payment covers the people on that trip. Offline use and date-following are part of the paid trip, and they are not the thing being withheld from the free converter.
 
-City pages and emails say "sources checked {month}". They do not say the prices have been verified. The home page can say that each figure is checked against a source and that the figures are verified again as they change.
+City pages and emails say "Verified against {source}, sources checked {month}" for a price the checker has accepted. They do not say the price is live, or that a traveller will be charged it.
 
 ## Acquisition
 
@@ -32,9 +32,9 @@ Publishing a new place is a pull request. The existing production build turns th
 
 ## Research pipeline
 
-Cursor Automations in this repo will later research one city per run. The prompts live in git. A checker accepts a number only when it can re-fetch the quoted line from the source. Each run appends a log so the accept rate is visible. Automation memory stays off. Grok Bot mail can start a run while this is being proved. The workflow stays on the Cursor subscription: no separate orchestrator, and no separate model API.
+A run researches one place. The prompts live in git. Firecrawl searches and scrapes. SerpAPI reads the featured snippet and the AI overview and compares each with the scraped price. Those pages are not scraped. A researcher drafts the place. A checker accepts a number only when it can re-fetch the quoted line from the source, and neither the snippet nor the overview contradicts it beyond the conflict multiple. That multiple starts at 2 and is a single value in the git-stored checker prompt. A price the checker does not accept is flagged for a person, and the pull request still opens. A price that is merged is verified, whether the checker or a person accepted it. A failing answer, a brief claim with no quoted line, and a band shape the catalogue validator rejects are left out of the file and flagged in the description. Each run appends a log so the accept rate is visible. Automation memory stays off. The pull request description lists each item's range, the source, and the quoted line. There is no separate orchestrator and no separate model API. Convex is not the backend for this pipeline. Grok Bot mail can start a run while this is being proved.
 
-A guide is published when the checker passes. Conflicts and thin sources wait. These eleven places are the set used to judge the pipeline before it creates a new country.
+These eleven places are the set used to judge the pipeline before it creates a new country.
 
 ## This increment
 

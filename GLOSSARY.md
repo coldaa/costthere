@@ -5,8 +5,8 @@ A phone-first guide to what a trip will cost before the traveller arrives, in th
 ## Product
 
 **CostThere**:
-The product, at costthere.com. A companionable paper-guide for a phone, not a bank app and not a booking site.
-_Avoid_: Trip Money, currency converter, Wise, XE
+The product, at costthere.com. A phone-first guide the traveller reads to judge a local price. It is not a bank app and not a booking site.
+_Avoid_: Trip Money, currency converter, Wise, XE, paper guide
 
 **Traveller**:
 The person using CostThere. They think in a home currency, they own the trip, and they do not write the prices.
@@ -69,20 +69,36 @@ A label grouping items inside one guide. It is not a page and it has no URL.
 _Avoid_: category, section page
 
 **Answer**:
-The lede on a place page that has one: a few sentences stating the costs people search for there, in local currency. The trip page does not show it.
-_Avoid_: FAQ, intro
+The lede on a place page that has one: a few sentences on how expensive that place is for a tourist, in local currency. It does not repeat the lows and highs printed in the guide. The trip page does not show it.
+_Avoid_: FAQ, intro, price list
+
+**Brief**:
+Sourced sentences on a place page about tourism in that place: how prevalent it is in the local economy, and how many tourists visit. It is not the answer. The trip page does not show it.
+_Avoid_: background, overview, about
+
+**Comparison**:
+The block on a place page that states the country average and the cheapest city. It is calculated from the catalogue. The trip page does not show it.
+_Avoid_: ranking, league table
 
 **Source**:
 A cited page the guide's prices were checked against.
 _Avoid_: reference, citation, verification
 
 **Sources-checked month**:
-The month the sources were last checked. Public copy says "sources checked {month}" or "snapshot reviewed". It does not say prices are verified or live.
-_Avoid_: verified, last updated, live, real-time
+The month the sources were last checked. Public copy for a price in the catalogue says "Verified against {source}, sources checked {month}". It does not say the price is live, or that a traveller will be charged it.
+_Avoid_: live, real-time, last updated
+
+**Verified price**:
+A price in the catalogue. The checker may have accepted it, or a person may have merged it after a flag. The page does not distinguish.
+_Avoid_: live price, guaranteed price
 
 **Country average**:
 A typical amount for one item across that country's city guides: the mid-range where the item has bands, otherwise the single range. Treks are not in the average.
 _Avoid_: mean price, national price
+
+**Cheapest city**:
+The city in a country with the lowest sum of the coffee, lunch, beer, and dinner midpoints. A midpoint is the middle of the mid-range where the item has bands, otherwise the middle of the single range. Treks are excluded. Cities on the same sum are all the cheapest.
+_Avoid_: cheapest place, budget city
 
 ## Converter
 
@@ -147,9 +163,27 @@ The page at `/{country}`. Converter, local currency, country averages, and links
 _Avoid_: country page, destination home, index
 
 **Place page**:
-The indexable URL for one place, at `/{country}/{place}`, and the permanent home of its priced guide. Each range is in local currency, with the home-currency translation beside it. When the place has an answer, that answer is the lede. Items, bands, and named activities are not split onto an item URL or a category URL.
+The indexable URL for one place, at `/{country}/{place}`, and the permanent home of its priced guide. Each range is in local currency, with the home-currency translation beside it. When the place has an answer, that answer is the lede, followed by the comparison, the brief, a short orientation, and the guide. Items, bands, and named activities are not split onto an item URL or a category URL.
 _Avoid_: city URL, destination page, guide URL (the URL is the place page; the guide is the content)
 
+**Orientation**:
+A short note on every place page saying what the page is for and how to use the guide and the converter. The place name is filled in. The note follows the same pattern on every place.
+_Avoid_: FAQ, help page
+
 **Trip page**:
-The trip document at `/trip`. It is not indexed. It does not replace a place page. The open catalogue stop shows that place's guide, including its bands and headings, and not its answer.
+The trip document at `/trip`. It is not indexed. It does not replace a place page. The open catalogue stop shows that place's guide, including its bands and headings, and not its answer, comparison, or brief.
 _Avoid_: itinerary page, planner
+
+## Research
+
+**Researcher**:
+The step that gathers sources and drafts one place's answer, brief, and price guide.
+_Avoid_: agent, scraper, writer
+
+**Checker**:
+The step that accepts a price when it can re-fetch the quoted line from the source, and neither a featured snippet nor an AI overview for the same item contradicts it massively. Those search results are not fetched again. A price that passes can be merged without a flag. A price that fails is flagged for a person, and the place can still be proposed.
+_Avoid_: verifier
+
+**Flagged price**:
+A drafted price the checker did not accept, marked for a person to review in the pull request. If it is merged, it is a verified price.
+_Avoid_: rejected price, blocked price
