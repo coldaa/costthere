@@ -30,7 +30,7 @@ Companionable, legible, unfussy. Warm parchment and a slightly wonky serif for a
 - Phone first: one column, large targets. On a wide screen the place page column may be wider. It does not gain a second column.
 - Labels live on their values. A control is one object, not a caption floating beside a number.
 - The trip is a document you send, not an account you log into.
-- Do not pretend. Sources are checked in a month; prices are not "verified" or live.
+- Do not pretend. A catalogue price says it was verified against its source, in the month the sources were checked. It is not live, and it is not what the traveller will be charged.
 - A band is recognisable by its name. Colour does not score it: no red, amber, or green. Budget is plain paper, mid-range is the deeper parchment, and luxury is named in the display serif.
 
 ## Accessibility & Inclusion

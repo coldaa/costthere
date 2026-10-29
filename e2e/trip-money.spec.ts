@@ -505,7 +505,11 @@ test('a further place still shows its full guide', async ({ page }) => {
   await expect(guide.getByText('Mototaxi in town', { exact: true })).toBeVisible()
   await expect(guide.getByText('Shared taxi to Santa Marta', { exact: true })).toBeVisible()
   await expect(guide.getByText('Typical dinner', { exact: true })).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Sources' }).getByText('Sources checked September 2026')).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'Sources' }).getByText(
+      'Verified against Palomino Colombia guide, Colombia Move, Colombia Magico cost of living, June 2026, Palomino cost of living 2026, Aloha Palomino, Palomino food prices 2026, Aloha Palomino, and Makao Palomino drinks menu, sources checked October 2026.',
+    ),
+  ).toBeVisible()
 })
 
 test('with no kept trip, Bogotá offers keeping and sending the Colombia guides', async ({ page }) => {
@@ -783,7 +787,11 @@ test('serves Bogotá prices in the HTML without the app shell', async ({ request
   expect(html).toContain('COP 12,000 to 22,000')
   expect(html).not.toContain('Casual lunch is COP 12,000 to 22,000')
   expect(html).toContain('https://costthere.com/colombia/bogota')
-  expect(html.toLowerCase()).not.toContain('verified')
+  expect(html).toContain(
+    'Verified against Cost of living in Bogotá 2026, Ruta Colombia, Numbeo Bogotá prices, September 2026, and Colombia Magico cost of living, June 2026, sources checked September 2026.',
+  )
+  expect(html.toLowerCase()).not.toContain('live price')
+  expect(html.toLowerCase()).not.toContain('will be charged')
   expect(html).not.toContain('id="root"')
 })
 
