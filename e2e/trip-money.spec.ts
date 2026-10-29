@@ -580,14 +580,14 @@ test('a saved home currency sits beside both ends of each Bogotá range', async 
   await expectSavedHomeRanges(page, bogotaTranslation)
 })
 
-test('a wide screen widens the place page and leaves the trip and the country hub narrow', async ({ browser }) => {
+test('a wide screen widens the place page and the trip, and leaves the country hub narrow', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
   const page = await context.newPage()
   await stubRates(page)
 
   await page.goto('/colombia/cartagena')
   const place = await page.locator('main').boundingBox()
-  expect(place?.width).toBeCloseTo(640, 0)
+  expect(place?.width).toBeCloseTo(960, 0)
   expect(place?.x).toBeCloseTo((1280 - (place?.width ?? 0)) / 2, 0)
 
   await page.goto('/colombia')
@@ -596,7 +596,7 @@ test('a wide screen widens the place page and leaves the trip and the country hu
 
   await page.goto('/trip?stops=cartagena')
   const trip = await page.locator('main').boundingBox()
-  expect(trip?.width).toBeCloseTo(448, 0)
+  expect(trip?.width).toBeCloseTo(960, 0)
 
   await page.setViewportSize({ width: 800, height: 900 })
   await page.goto('/colombia/cartagena')

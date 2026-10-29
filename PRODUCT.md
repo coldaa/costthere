@@ -14,7 +14,7 @@ CostThere is a phone-first guide to what things cost in the place you are, in th
 
 ## Brand Personality
 
-Companionable, legible, unfussy. Warm parchment and a slightly wonky serif for amounts and place names, a hyperlegible sans for everything you have to read in a hurry. It should feel like a well-made paper guide in your pocket, not a bank app and not a holiday brochure.
+Companionable, legible, unfussy. A slightly wonky serif for amounts and place names, a hyperlegible sans for everything you have to read in a hurry. It is a guide the traveller reads on a phone, not a bank app and not a holiday brochure.
 
 ## Anti-references
 
@@ -27,11 +27,11 @@ Companionable, legible, unfussy. Warm parchment and a slightly wonky serif for a
 ## Design Principles
 
 - Judge the price where you are standing: local currency first, conversion second.
-- Phone first: one column, large targets. On a wide screen the place page column may be wider. It does not gain a second column.
+- Phone first: one column, large targets. Below 64rem the column is 28rem. From 64rem the place page and the trip page column is 60rem. It does not gain a second column.
 - Labels live on their values. A control is one object, not a caption floating beside a number.
 - The trip is a document you send, not an account you log into.
 - Do not pretend. Sources are checked in a month; prices are not "verified" or live.
-- A band is recognisable by its name. Colour does not score it: no red, amber, or green. Budget is plain paper, mid-range is the deeper parchment, and luxury is named in the display serif.
+- A band is recognised by its name and its colour. Budget is blue, mid-range is green, and luxury is purple. The card is white, with that colour on the border and the band name. Amounts stay in the normal text colour. The colour names the band. It does not say whether a price is fair.
 
 ## Accessibility & Inclusion
 

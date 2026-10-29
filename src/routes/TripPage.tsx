@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Converter } from '../components/Converter'
 import { DestinationPicker } from '../components/DestinationPicker'
@@ -20,10 +20,15 @@ import {
 import { placesForCountry } from '../data/catalogue'
 import { todayInCountryTz } from '../features/trip/today'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
+import { readHomeCurrency, type HomeCurrency } from '../features/converter/home-currency'
+import { clearPlaceRangeTranslations, fillPlaceRangeTranslations } from '../features/place/range-translation'
 import { useRates } from '../hooks/useRates'
 
 export function TripPage() {
   const rates = useRates()
+  const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
+    readHomeCurrency(window.localStorage, navigator.language),
+  )
   const [searchParams, setSearchParams] = useSearchParams()
   const [revision, setRevision] = useState(0)
   const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
@@ -63,6 +68,16 @@ export function TripPage() {
     }
   }, [])
 
+  const guideName = selected ? placesForCountry('colombia').find((place) => place.id === selected)?.name : undefined
+
+  useEffect(() => {
+    if (!selected || !rates.snapshot) {
+      clearPlaceRangeTranslations()
+      return
+    }
+    fillPlaceRangeTranslations(homeCurrency, rates.snapshot, colombiaCountry)
+  }, [homeCurrency, rates.snapshot, selected])
+
   function save(next: ColombiaTrip) {
     if (opened.state === 'ready' && opened.kept) {
       if (next.stops.length === 0) clearStoredTrip()
@@ -98,7 +113,7 @@ export function TripPage() {
   const differentSaved = stored.state === 'ok' && trip !== null && !opened.kept && encodeTrip(stored.trip) !== encodeTrip(trip)
 
   return (
-    <main className="app-shell">
+    <main className="app-shell guide-column">
       <header className="masthead">
         <Wordmark />
         <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
@@ -177,7 +192,12 @@ export function TripPage() {
         </button>
       )}
 
-      <Converter key={colombiaCountry.slug} rates={rates.snapshot} country={colombiaCountry} />
+      <Converter
+        key={colombiaCountry.slug}
+        rates={rates.snapshot}
+        country={colombiaCountry}
+        onHomeCurrencyChange={setHomeCurrency}
+      />
       <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
 
       {todayStop?.kind === 'other' ? (
@@ -190,7 +210,9 @@ export function TripPage() {
           onChange={(id) => setPicked({ signature, id })}
         />
       ) : null}
-      {selected ? <PriceGuideList guide={getGuide(selected)} country={colombiaCountry} /> : null}
+      {selected && guideName ? (
+        <PriceGuideList guide={getGuide(selected)} country={colombiaCountry} name={guideName} />
+      ) : null}
 
       {editor ? (
         <TripEditor baseline={editor.baseline} draft={editor.draft} onSave={save} onCancel={() => setEditor(null)} />

@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { HOME_CURRENCY_KEY } from '../features/converter/home-currency'
 import { FALLBACK_RATES } from '../features/rates/fallback-rates'
 import { TripPage } from './TripPage'
 
@@ -59,9 +60,10 @@ describe('TripPage', () => {
   })
 
   it('shows Cartagena headings and bands on the open stop, and not the answer', () => {
+    localStorage.setItem(HOME_CURRENCY_KEY, 'GBP')
     renderTrip('/trip?stops=cartagena')
 
-    const guide = screen.getByRole('region', { name: 'cartagena price guide' })
+    const guide = screen.getByRole('region', { name: 'Cartagena price guide' })
     expect(within(guide).getByRole('heading', { name: 'Food and drink' })).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Getting around' })).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Casual lunch' })).toBeVisible()
@@ -73,6 +75,10 @@ describe('TripPage', () => {
     expect(within(guide).getByText('Luxury')).toBeVisible()
     expect(within(guide).getByText('COP 4,000')).toBeVisible()
     expect(within(guide).getByText('Official 2026 urban bus and buseta fare. A microbus is COP 3,900.')).toBeVisible()
+    expect(within(guide).getAllByText('No luxury band for this item in Cartagena').length).toBeGreaterThan(0)
+    expect(within(guide).getByText('Typical ranges, not a live menu.')).toBeVisible()
+    expect(within(guide).getByText('£2.85 to £3.56')).toBeVisible()
+    expect(guide).not.toHaveTextContent('Snapshot reviewed')
     expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
     expect(guide.textContent?.indexOf('Budget')).toBeLessThan(guide.textContent?.indexOf('Mid-range') ?? -1)
     expect(guide).not.toHaveTextContent(
@@ -87,7 +93,7 @@ describe('TripPage', () => {
   it('shows Palomino headings and bands on the open stop, and not the answer', () => {
     renderTrip('/trip?stops=palomino')
 
-    const guide = screen.getByRole('region', { name: 'palomino price guide' })
+    const guide = screen.getByRole('region', { name: 'Palomino price guide' })
     expect(within(guide).getByRole('heading', { name: 'Food and drink' })).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Getting around' })).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Local beer' })).toBeVisible()
@@ -101,6 +107,8 @@ describe('TripPage', () => {
     expect(within(guide).getByText('COP 25,000 to 60,000')).toBeVisible()
     expect(within(guide).getAllByText('Mid-range')).toHaveLength(2)
     expect(within(guide).queryByText('Luxury')).not.toBeInTheDocument()
+    expect(within(guide).getAllByText('No luxury band for this item in Palomino').length).toBeGreaterThan(0)
+    expect(within(guide).getByText('Typical ranges, not a live menu.')).toBeVisible()
     expect(within(guide).getByText('COP 10,000 to 20,000')).toBeVisible()
     expect(within(guide).getByText('A shared taxi or minibus to Santa Marta, about 75 minutes to two and a half hours.')).toBeVisible()
     expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
