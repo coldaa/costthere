@@ -1045,10 +1045,12 @@ describe('research outcome', () => {
     expect(JSON.stringify(result.catalogue)).not.toContain('The port received about two million visitors in 2024.')
   })
 
-  it('still accepts the committed catalogue when Cartagena repeats guide figures in its answer', () => {
+  it('still accepts the committed catalogue after Cartagena is drafted without repeating guide figures', () => {
     const catalogue = loadCatalogue(repoRoot)
     const cartagena = catalogue.places.find((place: { slug: string }) => place.slug === 'cartagena')
-    expect(cartagena.answer).toContain('COP 12,000 to 15,000')
+    expect(cartagena.answer).toContain('Cartagena is the dearest city in Colombia for a tourist.')
+    expect(cartagena.answer).not.toContain('COP 12,000 to 15,000')
+    expect(cartagena.brief).toContain('5.5 million passengers')
     expect(() => validateCatalogue(catalogue)).not.toThrow()
   })
 })

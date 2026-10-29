@@ -3,17 +3,6 @@
   "name": "Cartagena",
   "kind": "city",
   "reviewDate": "2026-10",
-  "answer": "A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 4,000. Dinner is COP 15,000 to 25,000 at a casual restaurant in Getsemaní, COP 45,000 to 65,000 at a mid-range restaurant in the Walled City or Getsemaní, and COP 60,000 to 100,000 at an upscale restaurant in the Walled City.",
-  "groups": [
-    {
-      "heading": "Food and drink",
-      "items": ["coffee", "lunch", "beer", "water", "dinner"]
-    },
-    {
-      "heading": "Getting around",
-      "items": ["taxi", "transit"]
-    }
-  ],
   "items": [
     {
       "id": "coffee",
@@ -25,59 +14,48 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "bands": [
-        {
-          "name": "budget",
-          "low": 12000,
-          "high": 15000,
-          "buys": "A set lunch in Getsemaní or around Bazurto."
-        },
-        {
-          "name": "mid-range",
-          "low": 28000,
-          "high": 35000,
-          "buys": "The same set lunch inside the walls."
-        }
-      ]
+      "low": 10000,
+      "high": 15000,
+      "context": "A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink."
     },
     {
       "id": "beer",
       "label": "Local beer",
-      "low": 10000,
-      "high": 10800,
-      "context": "A pint of domestic draft in a restaurant."
-    },
-    {
-      "id": "water",
-      "label": "Bottled water",
       "bands": [
         {
           "name": "budget",
-          "low": 2000,
-          "high": 2000,
-          "buys": "A 600 ml bottle from a corner tienda."
+          "low": 3500,
+          "high": 6000,
+          "buys": "A bottle of Águila or Club Colombia from a neighbourhood tienda."
         },
         {
           "name": "mid-range",
-          "low": 8000,
-          "high": 12000,
-          "buys": "The same 600 ml bottle in a restaurant."
+          "low": 10000,
+          "high": 18000,
+          "buys": "The same beers in a tourist bar."
         }
       ]
     },
     {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 6000,
+      "high": 9421,
+      "context": "A small restaurant bottle, not a shop litre."
+    },
+    {
       "id": "taxi",
       "label": "Short taxi",
-      "low": 15000,
-      "high": 19312,
-      "context": "The standard tariff starts at COP 15,000, and a mile is about COP 19,300."
+      "low": 12250,
+      "high": 18300,
+      "context": "The 2026 city-set minimum for a one-neighbourhood hop. Bocagrande to Manga is the top of this span."
     },
     {
       "id": "transit",
       "label": "City bus",
-      "low": 4000,
+      "low": 3900,
       "high": 4000,
-      "context": "Official 2026 urban bus and buseta fare. A microbus is COP 3,900."
+      "context": "Official 2026 urban bus and buseta fare. A microbus is the low end of this span."
     },
     {
       "id": "dinner",
@@ -114,16 +92,49 @@
       "url": "https://www.cartagena.gov.co/noticias/estas-son-nuevas-tarifas-transporte-publico-colectivo-cartagena"
     },
     {
-      "title": "Colombia travel costs 2026, My Trip to Colombia",
-      "url": "https://mytriptocolombia.com/budget-travel-cost-colombia/"
-    },
-    {
-      "title": "Cartagena daily costs 2026, TTDI",
-      "url": "https://ttdi.net/co/cartagena/cost-per-day/"
-    },
-    {
       "title": "Cost of food in Cartagena, Two Travel",
       "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
+    },
+    {
+      "title": "How much is a beer in Cartagena, SpendSanity",
+      "url": "https://spendsanity.com/colombia/cartagena/beer"
+    },
+    {
+      "title": "Taxi prices in Cartagena, Cartagena Explorer",
+      "url": "https://www.cartagenaexplorer.com/prices-taxis-cartagena-colombia/"
+    },
+    {
+      "title": "How much a trip to Cartagena costs, Blue Apple Beach",
+      "url": "https://www.blueapplebeach.com/blog/how-much-does-a-trip-to-cartagena-cost"
+    },
+    {
+      "title": "Cartagena tourism statistics, Road Genius",
+      "url": "https://roadgenius.com/statistics/tourism/colombia/cartagena/"
+    },
+    {
+      "title": "Corpoturismo 2025 visitor balance, El Universal",
+      "url": "https://www.eluniversal.com.co/cartagena/2025/12/26/corpoturismo-presenta-balance-2025-55-millones-de-visitantes-en-cartagena/"
+    }
+  ],
+  "answer": "Cartagena is the dearest city in Colombia for a tourist. The Walled City and Getsemaní charge more for the same plate than a neighbourhood table, and a tourist bar can charge several times a tienda beer. Day-to-day eating and getting around still cost tens of thousands of pesos rather than hundreds of thousands, so it is expensive by Colombian standards and cheap by Caribbean-resort ones.",
+  "brief": "Tourism is the city's visitor economy: Corpoturismo counted 5.5 million passengers into Cartagena by November 2025, arriving by air, land, and cruise. It is Colombia's main cruise port, taking about 97% of the country's cruise-passenger arrivals.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
     }
   ]
 }

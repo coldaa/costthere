@@ -367,7 +367,7 @@ describe('Cartagena run', () => {
     const currentAnswer = 'A tourist pays more in Cartagena than in a small town.'
 
     expect(sentences).toEqual([
-      'The country average is COP 9,200 for coffee, COP 19,400 for lunch, COP 9,780 for beer, and COP 45,300 for dinner.',
+      'The country average is COP 9,200 for coffee, COP 15,600 for lunch, COP 10,500 for beer, and COP 45,300 for dinner.',
       'Salento is the cheapest city.',
     ])
 

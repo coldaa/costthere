@@ -64,20 +64,26 @@ describe('TripPage', () => {
     const guide = screen.getByRole('region', { name: 'cartagena price guide' })
     expect(within(guide).getByRole('heading', { name: 'Food and drink' })).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Getting around' })).toBeVisible()
-    expect(within(guide).getByRole('heading', { name: 'Casual lunch' })).toBeVisible()
+    expect(within(guide).getByText('Casual lunch')).toBeVisible()
+    expect(within(guide).getByRole('heading', { name: 'Local beer' })).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Typical dinner' })).toBeVisible()
-    expect(within(guide).getByText('COP 12,000 to 15,000')).toBeVisible()
-    expect(within(guide).getByText('A set lunch in Getsemaní or around Bazurto.')).toBeVisible()
-    expect(within(guide).getByText('COP 28,000 to 35,000')).toBeVisible()
+    expect(within(guide).getByText('COP 10,000 to 15,000')).toBeVisible()
+    expect(
+      within(guide).getByText(
+        'A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink.',
+      ),
+    ).toBeVisible()
+    expect(within(guide).getByText('COP 3,500 to 6,000')).toBeVisible()
+    expect(within(guide).getByText('A bottle of Águila or Club Colombia from a neighbourhood tienda.')).toBeVisible()
     expect(within(guide).getByText('COP 60,000 to 100,000')).toBeVisible()
     expect(within(guide).getByText('Luxury')).toBeVisible()
-    expect(within(guide).getByText('COP 4,000')).toBeVisible()
-    expect(within(guide).getByText('Official 2026 urban bus and buseta fare. A microbus is COP 3,900.')).toBeVisible()
+    expect(within(guide).getByText('COP 3,900 to 4,000')).toBeVisible()
+    expect(
+      within(guide).getByText('Official 2026 urban bus and buseta fare. A microbus is the low end of this span.'),
+    ).toBeVisible()
     expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
     expect(guide.textContent?.indexOf('Budget')).toBeLessThan(guide.textContent?.indexOf('Mid-range') ?? -1)
-    expect(guide).not.toHaveTextContent(
-      'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls.',
-    )
+    expect(guide).not.toHaveTextContent('Cartagena is the dearest city in Colombia for a tourist.')
     expect(screen.queryByRole('region', { name: 'Comparison' })).not.toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Brief' })).not.toBeInTheDocument()
 
