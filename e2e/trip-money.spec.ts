@@ -503,7 +503,7 @@ test('a further place still shows its full guide', async ({ page }) => {
   await expect(guide.getByText('Coffee', { exact: true })).toBeVisible()
   await expect(guide.getByText('COP 3,000 to 12,000', { exact: true })).toBeVisible()
   await expect(guide.getByText('Casual lunch', { exact: true })).toBeVisible()
-  await expect(guide.getByText('COP 12,000 to 18,000', { exact: true })).toBeVisible()
+  await expect(guide.getByText('COP 12,000 to 30,000', { exact: true })).toBeVisible()
   await expect(guide.getByText('Mototaxi in town', { exact: true })).toBeVisible()
   await expect(guide.getByText('Shared taxi to Santa Marta', { exact: true })).toBeVisible()
   await expect(guide.getByText('Typical dinner', { exact: true })).toBeVisible()
@@ -586,14 +586,14 @@ test('a saved home currency sits beside both ends of each Bogotá range', async 
   await expectSavedHomeRanges(page, bogotaTranslation)
 })
 
-test('a wide screen widens the place page and leaves the trip and the country hub narrow', async ({ browser }) => {
+test('a wide screen widens the place page and the trip, and leaves the country hub narrow', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
   const page = await context.newPage()
   await stubRates(page)
 
   await page.goto('/colombia/cartagena')
   const place = await page.locator('main').boundingBox()
-  expect(place?.width).toBeCloseTo(640, 0)
+  expect(place?.width).toBeCloseTo(960, 0)
   expect(place?.x).toBeCloseTo((1280 - (place?.width ?? 0)) / 2, 0)
 
   await page.goto('/colombia')
@@ -602,7 +602,7 @@ test('a wide screen widens the place page and leaves the trip and the country hu
 
   await page.goto('/trip?stops=cartagena')
   const trip = await page.locator('main').boundingBox()
-  expect(trip?.width).toBeCloseTo(448, 0)
+  expect(trip?.width).toBeCloseTo(960, 0)
 
   await page.setViewportSize({ width: 800, height: 900 })
   await page.goto('/colombia/cartagena')

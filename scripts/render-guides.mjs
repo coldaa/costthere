@@ -1,6 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { escapeHtml, formatAmount, formatRange, renderGuideSection } from './guide-html.mjs'
+
+export { escapeHtml, formatAmount, formatRange, renderGuideSection }
 
 export const DEFAULT_SITE_URL = 'https://costthere.com'
 
@@ -143,25 +146,8 @@ export function validateCatalogue(catalogue) {
   }
 }
 
-export function escapeHtml(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
-}
-
 function wordmarkHtml(tag = 'p') {
   return `<${tag} class="wordmark"><a href="/"><img class="marque" src="/logo-mark.png" alt="" width="32" height="32" /><span>CostThere</span></a></${tag}>`
-}
-
-export function formatAmount(value, country) {
-  const formatted = new Intl.NumberFormat('en-GB', {
-    minimumFractionDigits: country.minorUnits,
-    maximumFractionDigits: country.minorUnits,
-  }).format(value)
-  return `${country.symbol} ${formatted}`
 }
 
 export const CARTAGENA_DAY = [
@@ -341,13 +327,6 @@ function orderedPlaces(places, countrySlug) {
     .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 }
 
-export function formatRange(low, high, country) {
-  if (low === high) return formatAmount(low, country)
-  const highText = formatAmount(high, country)
-  const prefix = `${country.symbol} `
-  return `${formatAmount(low, country)} to ${highText.startsWith(prefix) ? highText.slice(prefix.length) : highText}`
-}
-
 export function reviewLabel(reviewDate) {
   const match = /^(\d{4})-(\d{2})$/.exec(reviewDate)
   if (!match) return reviewDate
@@ -400,66 +379,10 @@ function orderedBands(item) {
   return BAND_ORDER.map((name) => item.bands.find((band) => band.name === name)).filter(Boolean)
 }
 
-function renderPriceRow(label, low, high, country) {
-  return `          <div class="guide-row" data-low="${low}" data-high="${high}">
-            <span>${escapeHtml(label)}</span>
-            <strong>${escapeHtml(formatRange(low, high, country))}</strong>
-          </div>`
-}
-
-function renderRangedItem(item, country) {
-  return `        <li>
-${renderPriceRow(item.label, item.low, item.high, country)}
-          <p>${escapeHtml(item.context)}</p>
-        </li>`
-}
-
-function renderBandedItem(item, country) {
-  const bands = orderedBands(item)
-    .map((band) => {
-      const tone = band.name === 'mid-range' ? 'mid' : band.name
-      return `          <li class="guide-band guide-band-${tone}">
-${renderPriceRow(BAND_LABEL[band.name], band.low, band.high, country)}
-            <p>${escapeHtml(band.buys)}</p>
-          </li>`
-    })
-    .join('\n')
-  return `        <li>
-          <h3>${escapeHtml(item.label)}</h3>
-          <ol class="guide-bands">
-${bands}
-          </ol>
-        </li>`
-}
-
-function renderGuideItem(item, country) {
-  return item.bands ? renderBandedItem(item, country) : renderRangedItem(item, country)
-}
-
 export function guideItems(place) {
   if (!place.groups?.length) return place.items
   const byId = new Map(place.items.map((item) => [item.id, item]))
   return place.groups.flatMap((group) => group.items.map((id) => byId.get(id)))
-}
-
-function renderGuideLists(place, country) {
-  const groups = place.groups ?? []
-  if (groups.length === 0) {
-    return `        <ol class="guide-list">
-${place.items.map((item) => renderGuideItem(item, country)).join('\n')}
-        </ol>`
-  }
-
-  const byId = new Map(place.items.map((item) => [item.id, item]))
-  return groups
-    .map((group) => {
-      const items = group.items.map((id) => byId.get(id))
-      return `        <h2>${escapeHtml(group.heading)}</h2>
-        <ol class="guide-list">
-${items.map((item) => renderGuideItem(item, country)).join('\n')}
-        </ol>`
-    })
-    .join('\n')
 }
 
 function offer(name, low, high, description, currency) {
@@ -498,8 +421,6 @@ export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetH
   const lede = placeLede(place, country)
   const title = `${heading}, ${country.name} (${country.currency}) | CostThere`
   const placeType = place.kind === 'trek' ? 'TouristAttraction' : 'City'
-
-  const items = renderGuideLists(place, country)
 
   const sources = place.sources
     .map(
@@ -581,7 +502,7 @@ ${siblingLinks}
     ${jsonLdScript(breadcrumbLd)}
   </head>
   <body>
-    <main class="app-shell place-shell">
+    <main class="app-shell place-shell guide-column">
       <header class="masthead home-masthead">
         ${wordmarkHtml()}
 ${homeMenuHtml(catalogue.countries)}
@@ -592,10 +513,7 @@ ${renderComparison(place, country, comparisonCities)}
 ${renderBrief(place)}
       <p class="guide-note">${escapeHtml(orientationSentence(place, country))}</p>
       <div id="place-picker"></div>
-      <section class="guide" aria-label="${escapeHtml(place.name)} price guide">
-${items}
-        <p class="guide-note">Typical ranges, not a live menu.</p>
-      </section>
+${renderGuideSection(place, country)}
       <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
 ${siblingNav}

@@ -1,0 +1,8 @@
+export function renderGuideSection(
+  place: {
+    name: string
+    items: readonly unknown[]
+    groups?: readonly { heading: string; items: readonly string[] }[]
+  },
+  country: { symbol: string; minorUnits: number },
+): string
