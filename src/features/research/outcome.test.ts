@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { loadCatalogue, repoRoot, validateCatalogue } from '../../../scripts/render-guides.mjs'
 import { researchOutcome } from './outcome'
 
 const source = {
@@ -457,6 +458,599 @@ describe('research outcome', () => {
     expect(result.description).toContain('24001')
     expect(result.catalogue.items).toEqual(place.items)
   })
+
+  it('keeps the current answer when the drafted answer repeats a printed low or high', () => {
+    const draftedAnswer = 'A set lunch is COP 12,000 to 15,000'
+    const currentAnswer = currentCartagenaAnswer()
+    const place = {
+      ...coffeePlace(),
+      answer: draftedAnswer,
+      items: [
+        {
+          id: 'lunch',
+          label: 'Casual lunch',
+          low: 12000,
+          high: 15000,
+          context: 'A set lunch in a local restaurant.',
+        },
+      ],
+    }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'lunch',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+      ],
+      searchPrices: [{ itemId: 'lunch', featuredSnippet: 13000, aiOverview: 'no price' }],
+      currentAnswer,
+    })
+
+    expect(result.catalogue.answer).toBe(currentAnswer)
+    expect(result.catalogue.answer).not.toBe(draftedAnswer)
+    expect(JSON.stringify(result.catalogue)).not.toContain(draftedAnswer)
+    expect(result.description).toContain(draftedAnswer)
+    expect(result.description).toContain('Flagged for review. The drafted answer repeats a low or a high from the guide.')
+    expect(result.flaggedPrices).toEqual([])
+    expect(result.catalogue.items).toEqual(place.items)
+    expect(result.log).toContain('Accepted 1 of 1')
+  })
+
+  it('keeps a drafted answer when a longer number only contains a guide endpoint', () => {
+    const draftedAnswer = 'A long taxi ride came to COP 112000.'
+    const place = {
+      ...coffeePlace(),
+      answer: draftedAnswer,
+      items: [
+        {
+          id: 'lunch',
+          label: 'Casual lunch',
+          low: 12000,
+          high: 15000,
+          context: 'A set lunch in a local restaurant.',
+        },
+      ],
+    }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'lunch',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+      ],
+      searchPrices: [{ itemId: 'lunch', featuredSnippet: 13000, aiOverview: 'no price' }],
+      currentAnswer: currentCartagenaAnswer(),
+    })
+
+    expect(result.catalogue.answer).toBe(draftedAnswer)
+    expect(result.description).not.toContain('repeats a low or a high')
+  })
+
+  it('keeps the current answer when the drafted answer repeats a band low or high', () => {
+    const draftedAnswer = 'A bottle of water is COP 12,000 in a restaurant.'
+    const currentAnswer = currentCartagenaAnswer()
+    const place = { ...bandedWaterPlace(), answer: draftedAnswer }
+
+    const result = researchOutcome({
+      place,
+      quotes: [waterQuote()],
+      searchPrices: [{ itemId: 'water', featuredSnippet: 8000, aiOverview: 'no price' }],
+      currentAnswer,
+    })
+
+    expect(result.catalogue.answer).toBe(currentAnswer)
+    expect(JSON.stringify(result.catalogue)).not.toContain(draftedAnswer)
+    expect(result.description).toContain(draftedAnswer)
+    expect(result.description).toContain('Flagged for review. The drafted answer repeats a low or a high from the guide.')
+    expect(result.catalogue.items).toEqual(place.items)
+  })
+
+  it('keeps the current answer when the drafted answer restates the comparison', () => {
+    const draftedAnswer = 'Salento is the cheapest city. A tourist still spends more in Cartagena.'
+    const currentAnswer = currentCartagenaAnswer()
+    const place = { ...coffeePlace(), answer: draftedAnswer }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+      ],
+      searchPrices: [{ itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' }],
+      comparison: ['The country average is COP 9,000 for coffee.', 'Salento is the cheapest city.'],
+      currentAnswer,
+    })
+
+    expect(result.catalogue.answer).toBe(currentAnswer)
+    expect(JSON.stringify(result.catalogue)).not.toContain(draftedAnswer)
+    expect(result.description).toContain(draftedAnswer)
+    expect(result.description).toContain('Flagged for review. The drafted answer restates the comparison.')
+    expect(result.catalogue.items).toEqual(place.items)
+    expect(result.flaggedPrices).toEqual([])
+  })
+
+  it('writes a drafted answer that does not repeat a guide endpoint or a comparison sentence', () => {
+    const draftedAnswer = 'Cartagena costs more than a small town for a tourist.'
+    const place = { ...coffeePlace(), answer: draftedAnswer }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+      ],
+      searchPrices: [{ itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' }],
+      comparison: ['Salento is the cheapest city.'],
+      currentAnswer: currentCartagenaAnswer(),
+    })
+
+    expect(result.catalogue.answer).toBe(draftedAnswer)
+    expect(result.description).not.toContain('The drafted answer')
+    expect(result.flaggedPrices).toEqual([])
+  })
+
+  it('omits the answer when the drafted answer fails and no current answer was supplied', () => {
+    const draftedAnswer = 'A set lunch is COP 12,000 to 15,000'
+    const place = {
+      ...coffeePlace(),
+      answer: draftedAnswer,
+      items: [
+        {
+          id: 'lunch',
+          label: 'Casual lunch',
+          low: 12000,
+          high: 15000,
+          context: 'A set lunch in a local restaurant.',
+        },
+      ],
+    }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'lunch',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+      ],
+      searchPrices: [{ itemId: 'lunch', featuredSnippet: 13000, aiOverview: 'no price' }],
+    })
+
+    expect(result.catalogue).not.toHaveProperty('answer')
+    expect(JSON.stringify(result.catalogue)).not.toContain(draftedAnswer)
+    expect(result.description).toContain(draftedAnswer)
+    expect(result.catalogue.items).toEqual(place.items)
+  })
+
+  it('writes a brief from claims that each have a quoted line, and keeps those quotes off the place', () => {
+    const place = coffeePlace()
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+      ],
+      searchPrices: [{ itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' }],
+      brief: [
+        {
+          text: 'Tourism employs one worker in five.',
+          quotedLine: 'One worker in five in the historic centre depends on visitors.',
+        },
+        {
+          text: 'About two million people visit in a year.',
+          quotedLine: 'The port received about two million visitors in 2024.',
+        },
+      ],
+    })
+
+    expect(result.catalogue.brief).toBe(
+      'Tourism employs one worker in five. About two million people visit in a year.',
+    )
+    expect(result.description).toContain('One worker in five in the historic centre depends on visitors.')
+    expect(result.description).toContain('The port received about two million visitors in 2024.')
+    expect(JSON.stringify(result.catalogue)).not.toContain(
+      'One worker in five in the historic centre depends on visitors.',
+    )
+    expect(JSON.stringify(result.catalogue)).not.toContain('The port received about two million visitors in 2024.')
+    expect(JSON.stringify(result.catalogue)).not.toContain('quotedLine')
+    expect(result.catalogue.items).toEqual(place.items)
+  })
+
+  it('omits the brief and flags a claim that has no quoted line', () => {
+    const unsourced = 'Tourism employs one worker in five.'
+    const place = coffeePlace()
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+      ],
+      searchPrices: [{ itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' }],
+      brief: [
+        { text: unsourced },
+        {
+          text: 'About two million people visit in a year.',
+          quotedLine: 'The port received about two million visitors in 2024.',
+        },
+      ],
+    })
+
+    expect(result.catalogue).not.toHaveProperty('brief')
+    expect(JSON.stringify(result.catalogue)).not.toContain(unsourced)
+    expect(JSON.stringify(result.catalogue)).not.toContain('About two million people visit in a year.')
+    expect(JSON.stringify(result.catalogue)).not.toContain('The port received about two million visitors in 2024.')
+    expect(result.description).toContain('Flagged for review. The brief claim has no quoted line.')
+    expect(result.description).toContain(unsourced)
+    expect(result.catalogue.items).toEqual(place.items)
+    expect(result.flaggedPrices).toEqual([])
+    expect(result.log).toContain('Accepted 1 of 1')
+  })
+
+  it('keeps the current item when the draft has one band, and does not count that band as accepted', () => {
+    const currentLunch = {
+      id: 'lunch',
+      label: 'Casual lunch',
+      low: 18000,
+      high: 24000,
+      context: 'A set lunch in a local restaurant.',
+    }
+    const place = {
+      ...coffeePlace(),
+      items: [
+        ...coffeePlace().items,
+        {
+          id: 'lunch',
+          label: 'Casual lunch',
+          bands: [
+            {
+              name: 'mid-range' as const,
+              low: 12000,
+              high: 15000,
+              buys: 'A set lunch in a local restaurant.',
+            },
+          ],
+        },
+      ],
+    }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+        {
+          itemId: 'lunch',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine: 'A set lunch in Getsemaní was listed at COP 14000.',
+          refetched: true,
+        },
+      ],
+      searchPrices: [
+        { itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' },
+        { itemId: 'lunch', featuredSnippet: 13000, aiOverview: 'no price' },
+      ],
+      currentItems: [currentLunch],
+    })
+
+    expect(result.catalogue.items).toEqual([...coffeePlace().items, currentLunch])
+    expect(result.description).toContain('lunch has one band')
+    expect(result.flaggedPrices).toEqual([])
+    expect(result.log).toContain('Accepted 1 of 2')
+  })
+
+  it('keeps the current item when the draft has bands without mid-range', () => {
+    const currentLunch = {
+      id: 'lunch',
+      label: 'Casual lunch',
+      low: 18000,
+      high: 24000,
+      context: 'A set lunch in a local restaurant.',
+    }
+    const place = {
+      ...coffeePlace(),
+      items: [
+        ...coffeePlace().items,
+        {
+          id: 'lunch',
+          label: 'Casual lunch',
+          bands: [
+            {
+              name: 'budget' as const,
+              low: 8000,
+              high: 10000,
+              buys: 'A set lunch from a street fonda.',
+            },
+            {
+              name: 'luxury' as const,
+              low: 40000,
+              high: 60000,
+              buys: 'A tasting menu in the Walled City.',
+            },
+          ],
+        },
+      ],
+    }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+        {
+          itemId: 'lunch',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine: 'A set lunch in Getsemaní was listed at COP 14000.',
+          refetched: true,
+        },
+      ],
+      searchPrices: [
+        { itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' },
+        { itemId: 'lunch', featuredSnippet: 20000, aiOverview: 'no price' },
+      ],
+      currentItems: [currentLunch],
+    })
+
+    expect(result.catalogue.items).toEqual([...coffeePlace().items, currentLunch])
+    expect(result.description).toContain('lunch has bands without mid-range')
+    expect(result.flaggedPrices).toEqual([])
+    expect(result.log).toContain('Accepted 1 of 2')
+  })
+
+  it('keeps the current item when the draft has a range beside its bands', () => {
+    const currentLunch = {
+      id: 'lunch',
+      label: 'Casual lunch',
+      low: 18000,
+      high: 24000,
+      context: 'A set lunch in a local restaurant.',
+    }
+    const place = {
+      ...coffeePlace(),
+      items: [
+        ...coffeePlace().items,
+        {
+          id: 'lunch',
+          label: 'Casual lunch',
+          low: 12000,
+          high: 35000,
+          context: 'A set lunch across the old city.',
+          bands: [
+            {
+              name: 'budget' as const,
+              low: 12000,
+              high: 15000,
+              buys: 'A set lunch in Getsemaní or around Bazurto.',
+            },
+            {
+              name: 'mid-range' as const,
+              low: 28000,
+              high: 35000,
+              buys: 'The same set lunch inside the walls.',
+            },
+          ],
+        },
+      ],
+    }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+        {
+          itemId: 'lunch',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine: 'A set lunch in Getsemaní was listed at COP 14000.',
+          refetched: true,
+        },
+      ],
+      searchPrices: [
+        { itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' },
+        { itemId: 'lunch', featuredSnippet: 20000, aiOverview: 'no price' },
+      ],
+      currentItems: [currentLunch],
+    })
+
+    expect(result.catalogue.items).toEqual([...coffeePlace().items, currentLunch])
+    expect(result.description).toContain('lunch has a range beside its bands')
+    expect(result.flaggedPrices).toEqual([])
+    expect(result.log).toContain('Accepted 1 of 2')
+  })
+
+  it('returns a full city basket that passes the catalogue validator when an illegal band is replaced', () => {
+    const currentLunch = cityRange('lunch', 'Casual lunch', 18000, 24000)
+    const coffee = cityRange('coffee', 'Coffee', 10000, 16000)
+    const beer = cityRange('beer', 'Local beer', 9000, 11000)
+    const water = cityRange('water', 'Bottled water', 2000, 5000)
+    const taxi = cityRange('taxi', 'Short taxi', 15000, 19000)
+    const transit = cityRange('transit', 'City bus', 4000, 4000)
+    const dinner = cityRange('dinner', 'Dinner', 20000, 40000)
+    const draftedLunch = {
+      id: 'lunch',
+      label: 'Casual lunch',
+      bands: [
+        {
+          name: 'mid-range' as const,
+          low: 12000,
+          high: 15000,
+          buys: 'A set lunch in a local restaurant.',
+        },
+      ],
+    }
+    const place = {
+      ...coffeePlace(),
+      items: [coffee, draftedLunch, beer, water, taxi, transit, dinner],
+    }
+    const snippets = [
+      ['coffee', 14000],
+      ['lunch', 13000],
+      ['beer', 10000],
+      ['water', 3000],
+      ['taxi', 17000],
+      ['transit', 4000],
+      ['dinner', 30000],
+    ] as const
+
+    const result = researchOutcome({
+      place,
+      quotes: snippets.map(([itemId]) => ({
+        itemId,
+        sourceTitle: source.title,
+        sourceUrl: source.url,
+        quotedLine: `${itemId} was listed in the October check.`,
+        refetched: true,
+      })),
+      searchPrices: snippets.map(([itemId, featuredSnippet]) => ({
+        itemId,
+        featuredSnippet,
+        aiOverview: 'no price' as const,
+      })),
+      currentItems: [currentLunch],
+    })
+
+    expect(result.catalogue.items).toEqual([coffee, currentLunch, beer, water, taxi, transit, dinner])
+    expect(result.description).toContain('lunch has one band')
+    expect(result.log).toContain('Accepted 6 of 7')
+    expect(() =>
+      validateCatalogue({
+        countries: [colombiaCountry()],
+        places: [{ ...result.catalogue, countrySlug: 'colombia' }],
+      }),
+    ).not.toThrow()
+  })
+
+  it('returns a passing price together with a failing answer, an unsourced brief, and an illegal band', () => {
+    const draftedAnswer = 'A set lunch is COP 12,000 to 15,000'
+    const unsourced = 'Tourism employs one worker in five.'
+    const currentAnswer = currentCartagenaAnswer()
+    const coffee = cityRange('coffee', 'Coffee', 10000, 16000)
+    const currentLunch = cityRange('lunch', 'Casual lunch', 18000, 24000)
+    const place = {
+      ...coffeePlace(),
+      answer: draftedAnswer,
+      items: [
+        coffee,
+        {
+          id: 'lunch',
+          label: 'Casual lunch',
+          bands: [
+            {
+              name: 'mid-range' as const,
+              low: 12000,
+              high: 15000,
+              buys: 'A set lunch in a local restaurant.',
+            },
+          ],
+        },
+      ],
+    }
+
+    const result = researchOutcome({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+        {
+          itemId: 'lunch',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine: 'A set lunch in Getsemaní was listed at COP 14000.',
+          refetched: true,
+        },
+      ],
+      searchPrices: [
+        { itemId: 'coffee', featuredSnippet: 14000, aiOverview: 'no price' },
+        { itemId: 'lunch', featuredSnippet: 13000, aiOverview: 'no price' },
+      ],
+      comparison: ['Salento is the cheapest city.'],
+      currentAnswer,
+      currentItems: [currentLunch],
+      brief: [
+        { text: unsourced },
+        {
+          text: 'About two million people visit in a year.',
+          quotedLine: 'The port received about two million visitors in 2024.',
+        },
+      ],
+    })
+
+    expect(result.catalogue.items).toEqual([coffee, currentLunch])
+    expect(result.catalogue.answer).toBe(currentAnswer)
+    expect(result.catalogue).not.toHaveProperty('brief')
+    expect(result.flaggedPrices).toEqual([])
+    expect(result.log).toContain('Accepted 1 of 2')
+    expect(result.description).toContain(draftedAnswer)
+    expect(result.description).toContain('repeats a low or a high')
+    expect(result.description).toContain('The brief claim has no quoted line.')
+    expect(result.description).toContain(unsourced)
+    expect(result.description).toContain('lunch has one band')
+    expect(JSON.stringify(result.catalogue)).not.toContain(draftedAnswer)
+    expect(JSON.stringify(result.catalogue)).not.toContain(unsourced)
+    expect(JSON.stringify(result.catalogue)).not.toContain('The port received about two million visitors in 2024.')
+  })
+
+  it('still accepts the committed catalogue when Cartagena repeats guide figures in its answer', () => {
+    const catalogue = loadCatalogue(repoRoot)
+    const cartagena = catalogue.places.find((place: { slug: string }) => place.slug === 'cartagena')
+    expect(cartagena.answer).toContain('COP 12,000 to 15,000')
+    expect(() => validateCatalogue(catalogue)).not.toThrow()
+  })
 })
 
 const waterQuoteLine = 'A 600 ml bottle of water was listed at COP 8000.'
@@ -495,4 +1089,37 @@ function waterQuote() {
     quotedLine: waterQuoteLine,
     refetched: true,
   }
+}
+
+function cityRange(id: string, label: string, low: number, high: number) {
+  return {
+    id,
+    label,
+    low,
+    high,
+    context: `A typical ${label.toLowerCase()} for a tourist in the city.`,
+  }
+}
+
+function colombiaCountry() {
+  return {
+    slug: 'colombia',
+    name: 'Colombia',
+    iso: 'CO',
+    currency: 'COP',
+    currencyName: 'Colombian peso',
+    symbol: 'COP',
+    minorUnits: 0,
+    timezone: 'America/Bogota',
+  }
+}
+
+function currentCartagenaAnswer(): string {
+  const path = join(
+    dirname(fileURLToPath(import.meta.url)),
+    '../../../data/catalogue/places/colombia/cartagena.json',
+  )
+  const place = JSON.parse(readFileSync(path, 'utf8'))
+  if (typeof place.answer !== 'string') throw new Error('Cartagena is missing its answer')
+  return place.answer
 }

@@ -1,15 +1,30 @@
 import committedCheckerPrompt from '../../../research/checker-prompt.md?raw'
-import type { PriceItem, PriceSource } from '../../data/price-guides/types'
+import type { PriceBand, PriceItem, PriceSource } from '../../data/price-guides/types'
+
+export type DraftedItem = {
+  id: string
+  label: string
+  low?: number
+  high?: number
+  context?: string
+  bands?: PriceBand[]
+}
 
 export type DraftedPlace = {
   slug: string
   name: string
   kind: 'city' | 'trek'
   reviewDate: string
-  items: PriceItem[]
+  items: DraftedItem[]
   sources: PriceSource[]
   answer?: string
+  brief?: string
   groups?: { heading: string; items: string[] }[]
+}
+
+export type BriefClaim = {
+  text: string
+  quotedLine?: string
 }
 
 export type ReFetchedQuote = {
@@ -50,6 +65,10 @@ export function researchOutcome(input: {
   quotes: ReFetchedQuote[]
   searchPrices: ItemSearchPrices[]
   prompt?: string
+  currentAnswer?: string
+  comparison?: string[]
+  brief?: BriefClaim[]
+  currentItems?: PriceItem[]
 }): ResearchOutcome {
   const flaggedPrices: FlaggedPrice[] = []
   const described: string[] = []
@@ -84,12 +103,26 @@ export function researchOutcome(input: {
       isSmallerDisagreement(entry.price, span.low, span.high, conflictMultiple),
     )
     described.push(itemDescription(record, conflictingPrices, quote.refetched))
+    const bandReason = illegalBandReason(item)
+    if (bandReason) described.push(`Flagged for review. ${item.id} ${bandReason}.`)
     logged.push(itemLog(record, disagreements, conflictingPrices, quote.refetched))
   }
 
-  const accepted = input.place.items.length - flaggedPrices.length
+  const accepted = input.place.items.filter(
+    (item) => !illegalBandReason(item) && !flaggedPrices.some((price) => price.itemId === item.id),
+  ).length
+  const answerFlag = failingAnswerFlag(input.place, input.comparison ?? [])
+  if (answerFlag) described.push(answerFlag)
+  const answer = answerFlag ? input.currentAnswer : input.place.answer
+  const brief = sourcedBrief(input.brief)
+  described.push(...brief.notes)
   return {
-    catalogue: cataloguePlace(input.place),
+    catalogue: cataloguePlace(
+      input.place,
+      answer,
+      brief.text,
+      catalogueItems(input.place.items, input.currentItems),
+    ),
     flaggedPrices,
     description: described.join('\n\n'),
     log: [`Accepted ${accepted} of ${input.place.items.length}.`, ...logged].join('\n\n'),
@@ -141,14 +174,14 @@ type StatedPrice = {
   price: number
 }
 
-function draftedSpan(item: PriceItem): { low: number; high: number } {
-  if ('bands' in item) {
+function draftedSpan(item: DraftedItem): { low: number; high: number } {
+  if (item.bands && item.bands.length > 0) {
     return {
       low: Math.min(...item.bands.map((band) => band.low)),
       high: Math.max(...item.bands.map((band) => band.high)),
     }
   }
-  return { low: item.low, high: item.high }
+  return { low: item.low ?? 0, high: item.high ?? 0 }
 }
 
 function itemRecord(label: string, low: number, high: number, quote: ReFetchedQuote): string[] {
@@ -191,23 +224,96 @@ function itemLog(
   return lines.join('\n')
 }
 
-function cataloguePlace(place: DraftedPlace): DraftedPlace {
+function failingAnswerFlag(place: DraftedPlace, comparison: string[]): string | null {
+  const draft = place.answer
+  if (!draft) return null
+  if (repeatsGuideEndpoint(draft, place.items)) {
+    return `Flagged for review. The drafted answer repeats a low or a high from the guide.\n${draft}`
+  }
+  if (comparison.some((sentence) => sentence.length > 0 && draft.includes(sentence))) {
+    return `Flagged for review. The drafted answer restates the comparison.\n${draft}`
+  }
+  return null
+}
+
+function repeatsGuideEndpoint(answer: string, items: DraftedItem[]): boolean {
+  const present = numbersIn(answer)
+  return guideEndpoints(items).some((endpoint) => present.includes(endpoint))
+}
+
+function guideEndpoints(items: DraftedItem[]): number[] {
+  const endpoints: number[] = []
+  for (const item of items) {
+    if (item.bands) {
+      for (const band of item.bands) endpoints.push(band.low, band.high)
+    }
+    if (item.low != null) endpoints.push(item.low)
+    if (item.high != null) endpoints.push(item.high)
+  }
+  return endpoints
+}
+
+function numbersIn(text: string): number[] {
+  const matches = text.matchAll(/(?<!\d)(?:\d{1,3}(?:,\d{3})+|\d+)(?!\d)/g)
+  return [...matches].map((match) => Number(match[0].replaceAll(',', '')))
+}
+
+function sourcedBrief(claims: BriefClaim[] | undefined): { text?: string; notes: string[] } {
+  if (!claims?.length) return { notes: [] }
+  const unsourced = claims.filter((claim) => !claim.quotedLine?.trim())
+  if (unsourced.length > 0) {
+    return {
+      notes: unsourced.map(
+        (claim) => `Flagged for review. The brief claim has no quoted line.\n${claim.text}`,
+      ),
+    }
+  }
+  return {
+    text: claims.map((claim) => claim.text).join(' '),
+    notes: claims.map((claim) => `Quoted line: ${claim.quotedLine}`),
+  }
+}
+
+function illegalBandReason(item: DraftedItem): string | null {
+  if (!item.bands) return null
+  if (item.low != null || item.high != null || item.context != null) return 'has a range beside its bands'
+  if (item.bands.length === 1) return 'has one band'
+  if (!item.bands.some((band) => band.name === 'mid-range')) return 'has bands without mid-range'
+  return null
+}
+
+function catalogueItems(items: DraftedItem[], currentItems: PriceItem[] | undefined): PriceItem[] {
+  return items.flatMap((item) => {
+    if (!illegalBandReason(item)) return [catalogueItem(item)]
+    const current = currentItems?.find((candidate) => candidate.id === item.id)
+    if (current && !illegalBandReason(current)) return [catalogueItem(current)]
+    return []
+  })
+}
+
+function cataloguePlace(
+  place: DraftedPlace,
+  answer: string | undefined,
+  brief: string | undefined,
+  items: PriceItem[],
+): DraftedPlace {
   return {
     slug: place.slug,
     name: place.name,
     kind: place.kind,
     reviewDate: place.reviewDate,
-    items: place.items.map(catalogueItem),
+    items,
     sources: place.sources.map((source) => ({ title: source.title, url: source.url })),
-    ...(place.answer ? { answer: place.answer } : {}),
+    ...(answer ? { answer } : {}),
+    ...(brief ? { brief } : {}),
     ...(place.groups
       ? { groups: place.groups.map((group) => ({ heading: group.heading, items: [...group.items] })) }
       : {}),
   }
 }
 
-function catalogueItem(item: PriceItem): PriceItem {
-  if ('bands' in item) {
+function catalogueItem(item: DraftedItem): PriceItem {
+  if (item.bands) {
     return {
       id: item.id,
       label: item.label,
@@ -223,8 +329,8 @@ function catalogueItem(item: PriceItem): PriceItem {
   return {
     id: item.id,
     label: item.label,
-    low: item.low,
-    high: item.high,
-    context: item.context,
+    low: item.low ?? 0,
+    high: item.high ?? 0,
+    context: item.context ?? '',
   }
 }
