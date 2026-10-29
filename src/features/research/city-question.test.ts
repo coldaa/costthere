@@ -1,0 +1,97 @@
+import { describe, expect, it } from 'vitest'
+import { cityQuestion } from './city-question'
+
+describe('city question', () => {
+  it('asks the same question for Cartagena and Bogotá, with only the place name changed', () => {
+    const cartagena = cityQuestion('Cartagena')
+    const bogota = cityQuestion('Bogotá')
+
+    expect(cartagena).toContain('Cartagena')
+    expect(bogota).toContain('Bogotá')
+    expect(cartagena).not.toContain('Bogotá')
+    expect(cartagena).not.toContain('Bogota')
+    expect(cartagena).not.toContain('{{place}}')
+    expect(bogota).not.toContain('{{place}}')
+    expect(cartagena.replaceAll('Cartagena', '')).not.toBe('')
+    expect(cartagena.replaceAll('Cartagena', 'PLACE')).toBe(bogota.replaceAll('Bogotá', 'PLACE'))
+  })
+
+  it('asks for an answer on how expensive the place is for a tourist, in local currency', () => {
+    const question = cityQuestion('Cartagena')
+
+    expect(question).toContain('How expensive is Cartagena for a tourist, in local currency?')
+    expect(question).toContain('Write the answer in a few sentences.')
+    expect(question).toContain('That draft will become the answer.')
+    expect(question).toContain(
+      'The answer must not be a list of the lows and highs that will be printed in the guide.',
+    )
+  })
+
+  it('asks for a brief on tourism in the local economy, with a quoted line on each claim', () => {
+    const question = cityQuestion('Cartagena')
+
+    expect(question).toContain(
+      'How prevalent is tourism in the local economy of Cartagena, and how many tourists visit in a year?',
+    )
+    expect(question).toContain('Each claim needs a quoted line from a source.')
+    expect(question).toContain('That draft will become the brief.')
+  })
+
+  it('asks for every city-basket item with a range, a source title, a source URL, and a quoted line', () => {
+    const question = cityQuestion('Cartagena')
+
+    expect(question).toContain(
+      'For each of these items, give a range in local currency, a source title, a source URL, and a quoted line:',
+    )
+    expect(question).toContain('- coffee')
+    expect(question).toContain('- lunch')
+    expect(question).toContain('- beer')
+    expect(question).toContain('- water')
+    expect(question).toContain('- a short taxi')
+    expect(question).toContain('- transit')
+    expect(question).toContain('- dinner')
+  })
+
+  it('puts a beer name on the local beer item, not on a new item or a list of bars', () => {
+    const question = cityQuestion('Cartagena')
+
+    expect(question).toContain(
+      'Name the beer on the local beer item: on the context line, or on a band\'s buys line when the item is banded.',
+    )
+    expect(question).toContain('The beer does not become a new item or a list of bars.')
+  })
+
+  it('keeps a single typical price as one range, and bands coffee or local beer only when a source supports the split', () => {
+    const question = cityQuestion('Cartagena')
+
+    expect(question).toContain(
+      'Coffee or local beer gains a band only when a source supports mid-range plus at least one of budget or luxury.',
+    )
+    expect(question).toContain('A single typical price stays one range.')
+    expect(question).toContain('One band is not a band.')
+  })
+
+  it('asks for the answer, the brief, and the seven items, and leaves the comparison to the build', () => {
+    const question = cityQuestion('Cartagena')
+
+    expect(question).toContain('Return the answer, the brief, and those seven items.')
+    expect(question).toContain(
+      'The build adds the comparison, the cheapest city, and the orientation. Do not draft them.',
+    )
+
+    const asked = question.split('The build adds')[0]
+    expect(asked).not.toContain('comparison')
+    expect(asked).not.toContain('cheapest city')
+    expect(asked).not.toContain('orientation')
+  })
+
+  it('does not ask for the trek basket', () => {
+    const question = cityQuestion('Cartagena')
+
+    expect(question).not.toMatch(/\bmeal\b/)
+    expect(question).not.toContain('water on a trek')
+    expect(question).not.toMatch(/\bsnack\b/)
+    expect(question).not.toMatch(/\btip\b/)
+    expect(question).not.toMatch(/\bextra\b/)
+  })
+})
