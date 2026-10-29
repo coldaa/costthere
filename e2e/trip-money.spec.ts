@@ -110,8 +110,10 @@ const cartagenaTranslation: PlaceTranslation = {
   guide: 'Cartagena price guide',
   localLabel: 'Colombian peso (COP)',
   ranges: [
-    ['Coffee', 'COP 12,000 to 16,000', '£2.85 to £3.79'],
+    ['Coffee', 'COP 3,000 to 6,000', '£0.71 to £1.42'],
+    ['Coffee', 'COP 8,000 to 15,000', '£1.90 to £3.56'],
     ['Casual lunch', 'COP 10,000 to 15,000', '£2.37 to £3.56'],
+    ['Casual lunch', 'COP 28,000 to 35,000', '£6.64 to £8.30'],
     ['Local beer', 'COP 3,500 to 6,000', '£0.83 to £1.42'],
     ['Local beer', 'COP 10,000 to 18,000', '£2.37 to £4.27'],
     ['Bottled water', 'COP 6,000 to 9,421', '£1.42 to £2.23'],
@@ -130,9 +132,9 @@ const cartagenaTranslation: PlaceTranslation = {
     },
     {
       label: 'Coffee',
-      local: 'COP 12,000 to 16,000',
-      dollars: 'US$3.80 to US$5.07',
-      pounds: '£2.85 to £3.79',
+      local: 'COP 8,000 to 15,000',
+      dollars: 'US$2.54 to US$4.76',
+      pounds: '£1.90 to £3.56',
     },
   ],
   lastSaved: {
@@ -255,7 +257,7 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await expect(page.getByRole('option', { name: /Japan/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByRole('option', { name: /France/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByText('into dollars')).toBeVisible()
-  await expect(page.getByText('COP 99,250 to 150,300')).toBeVisible()
+  await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
   expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
 })
 
@@ -314,7 +316,7 @@ test('home uses a saved home currency without another lookup', async ({ page }) 
 
 test('home city menu opens a city page', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('COP 99,250 to 150,300')).toBeVisible()
+  await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
   await page.getByRole('button', { name: 'Cartagena' }).click()
   await page.getByRole('option', { name: 'Lima' }).click()
   await expect(page).toHaveURL(/\/peru\/lima$/)
@@ -340,7 +342,7 @@ test('opens Colombia and converts ten dollars', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Currency converter' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Select a city' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Average prices' })).toBeVisible()
-  await expect(page.getByText('COP 9,200')).toBeVisible()
+  await expect(page.getByText('COP 8,700')).toBeVisible()
   await expect(page.getByText(/Coffee/)).toBeVisible()
   await expect(page.getByText('Dates still point')).toHaveCount(0)
   await expect(page.getByText(/Rate from 27 Oct$/)).toBeVisible()

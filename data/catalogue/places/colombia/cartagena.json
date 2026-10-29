@@ -7,16 +7,38 @@
     {
       "id": "coffee",
       "label": "Coffee",
-      "low": 12000,
-      "high": 16000,
-      "context": "A regular cappuccino in the city."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 3000,
+          "high": 6000,
+          "buys": "A coffee in a neighbourhood spot, where residents buy it."
+        },
+        {
+          "name": "mid-range",
+          "low": 8000,
+          "high": 15000,
+          "buys": "A coffee in a tourist-area café."
+        }
+      ]
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 10000,
-      "high": 15000,
-      "context": "A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 10000,
+          "high": 15000,
+          "buys": "A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink."
+        },
+        {
+          "name": "mid-range",
+          "low": 28000,
+          "high": 35000,
+          "buys": "A set lunch inside the walls."
+        }
+      ]
     },
     {
       "id": "beer",
@@ -98,6 +120,14 @@
     {
       "title": "How much is a beer in Cartagena, SpendSanity",
       "url": "https://spendsanity.com/colombia/cartagena/beer"
+    },
+    {
+      "title": "How much is coffee in Cartagena, SpendSanity",
+      "url": "https://spendsanity.com/colombia/cartagena/coffee"
+    },
+    {
+      "title": "Best restaurants in Cartagena, Cartagena Guide",
+      "url": "https://thecartagena.guide/best-restaurants-cartagena/"
     },
     {
       "title": "Taxi prices in Cartagena, Cartagena Explorer",

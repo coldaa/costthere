@@ -57,12 +57,12 @@ describe('price guides', () => {
     expect(coffee).toEqual({
       id: 'coffee',
       label: 'Coffee',
-      amount: 9200,
+      amount: 8700,
     })
     expect(lunch).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 15600,
+      amount: 19400,
     })
     expect(peruCoffee).toEqual({
       id: 'coffee',
@@ -89,7 +89,7 @@ describe('price guides', () => {
     expect(colombia.find((item) => item.id === 'lunch')).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 15600,
+      amount: 19400,
     })
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
     expect(countryAverages('peru').find((item) => item.id === 'coffee')?.amount).toBe(11.25)
@@ -110,8 +110,8 @@ describe('price guides', () => {
     const total = dayTotal(items, CARTAGENA_DAY)
 
     expect(total).toEqual(scriptDayTotal(items, CARTAGENA_DAY))
-    expect(total.low).toBe(99250)
-    expect(total.high).toBe(150300)
+    expect(total.low).toBe(113250)
+    expect(total.high).toBe(169300)
     expect(total.rows.find((row) => row.id === 'beer')?.label).toBe('Two local beers')
   })
 

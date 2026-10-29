@@ -157,7 +157,7 @@ describe('city page renderer', () => {
     const body = html.slice(html.indexOf('<body>'))
     expect(body.indexOf(answer)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
     expect(html).toContain(
-      'Verified against Numbeo Cartagena prices, October 2026, Cartagena official bus fares, January 2026, Cost of food in Cartagena, Two Travel, How much is a beer in Cartagena, SpendSanity, Taxi prices in Cartagena, Cartagena Explorer, How much a trip to Cartagena costs, Blue Apple Beach, Cartagena tourism statistics, Road Genius, and Corpoturismo 2025 visitor balance, El Universal, sources checked October 2026.',
+      'Verified against Numbeo Cartagena prices, October 2026, Cartagena official bus fares, January 2026, Cost of food in Cartagena, Two Travel, How much is a beer in Cartagena, SpendSanity, How much is coffee in Cartagena, SpendSanity, Best restaurants in Cartagena, Cartagena Guide, Taxi prices in Cartagena, Cartagena Explorer, How much a trip to Cartagena costs, Blue Apple Beach, Cartagena tourism statistics, Road Genius, and Corpoturismo 2025 visitor balance, El Universal, sources checked October 2026.',
     )
     expect(html).not.toContain('Typical prices in Cartagena')
     expect(html).not.toContain('sources checked September 2026.')
@@ -371,17 +371,29 @@ describe('city page renderer', () => {
       converterTags: '<script type="module" src="/assets/place.js"></script>',
     })
     const guide = html.slice(html.indexOf('Cartagena price guide'), html.indexOf('id="converter-root"'))
+    const coffee = guide.slice(guide.indexOf('>Coffee<'), guide.indexOf('>Casual lunch<'))
     const lunch = guide.slice(guide.indexOf('>Casual lunch<'), guide.indexOf('>Local beer<'))
     const dinner = guide.slice(guide.indexOf('>Typical dinner<'), guide.indexOf('>Short taxi<'))
     const bus = guide.slice(guide.indexOf('>City bus<'))
 
-    expect(lunch).not.toContain('>Budget<')
-    expect(lunch).not.toContain('>Mid-range<')
+    expect(coffee.indexOf('>Budget<')).toBeLessThan(coffee.indexOf('>Mid-range<'))
+    expect(coffee).toContain('COP 3,000 to 6,000')
+    expect(coffee).toContain('A coffee in a neighbourhood spot, where residents buy it.')
+    expect(coffee).toContain('COP 8,000 to 15,000')
+    expect(coffee).toContain('A coffee in a tourist-area café.')
+    expect(coffee).not.toContain('>Luxury<')
+    expect(coffee).not.toContain('A regular cappuccino in the city.')
+    expect(coffee).not.toContain('COP 3,000 to 15,000')
+
+    expect(lunch.indexOf('>Budget<')).toBeLessThan(lunch.indexOf('>Mid-range<'))
     expect(lunch).toContain('COP 10,000 to 15,000')
     expect(lunch).toContain(
       'A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink.',
     )
-    expect(lunch).not.toContain('COP 28,000 to 35,000')
+    expect(lunch).toContain('COP 28,000 to 35,000')
+    expect(lunch).toContain('A set lunch inside the walls.')
+    expect(lunch).not.toContain('>Luxury<')
+    expect(lunch).not.toContain('COP 10,000 to 35,000')
 
     const beer = guide.slice(guide.indexOf('>Local beer<'), guide.indexOf('>Bottled water<'))
     expect(beer.indexOf('>Budget<')).toBeLessThan(beer.indexOf('>Mid-range<'))
@@ -405,17 +417,21 @@ describe('city page renderer', () => {
     expect(bus).toContain('COP 3,900 to 4,000')
     expect(bus).toContain('Official 2026 urban bus and buseta fare. A microbus is the low end of this span.')
     expect(bus).not.toContain('>Budget<')
-    expect(guide).toContain('COP 12,000 to 16,000')
-    expect(guide).toContain('A regular cappuccino in the city.')
     expect(guide).toContain('COP 6,000 to 9,421')
     expect(guide).toContain('A small restaurant bottle, not a shop litre.')
     expect(guide).not.toContain('A 600 ml bottle from a corner tienda.')
     expect(guide).toContain('COP 12,250 to 18,300')
 
     const offers = [...html.matchAll(/"@type":"AggregateOffer"/g)]
-    expect(offers).toHaveLength(10)
+    expect(offers).toHaveLength(12)
     expect(html).toContain(
-      '"name":"Casual lunch in Cartagena","priceCurrency":"COP","lowPrice":10000,"highPrice":15000,"description":"A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink."',
+      '"name":"Coffee (Budget) in Cartagena","priceCurrency":"COP","lowPrice":3000,"highPrice":6000,"description":"A coffee in a neighbourhood spot, where residents buy it."',
+    )
+    expect(html).toContain(
+      '"name":"Casual lunch (Budget) in Cartagena","priceCurrency":"COP","lowPrice":10000,"highPrice":15000,"description":"A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink."',
+    )
+    expect(html).toContain(
+      '"name":"Casual lunch (Mid-range) in Cartagena","priceCurrency":"COP","lowPrice":28000,"highPrice":35000,"description":"A set lunch inside the walls."',
     )
     expect(html).toContain(
       '"name":"Local beer (Budget) in Cartagena","priceCurrency":"COP","lowPrice":3500,"highPrice":6000,"description":"A bottle of Águila or Club Colombia from a neighbourhood tienda."',
@@ -429,6 +445,8 @@ describe('city page renderer', () => {
     expect(html).not.toContain('https://ttdi.net/co/cartagena/cost-per-day/')
     expect(html).toContain('https://two.travel/cartagena/cost-of-food-cartagena-colombia/')
     expect(html).toContain('https://spendsanity.com/colombia/cartagena/beer')
+    expect(html).toContain('https://spendsanity.com/colombia/cartagena/coffee')
+    expect(html).toContain('https://thecartagena.guide/best-restaurants-cartagena/')
     expect(html).toContain('Numbeo Cartagena prices, October 2026')
 
     const bogotaHtml = renderPlacePage({
@@ -580,7 +598,7 @@ describe('city page renderer', () => {
     expect(html).toContain(`<meta property="og:description" content="${lede}" />`)
     expect(html).toContain(`"description":"${lede}"`)
     expect(region(body, 'Comparison')).toContain(
-      'The country average is COP 9,200 for coffee, COP 15,600 for lunch, COP 10,500 for beer, and COP 45,300 for dinner.',
+      'The country average is COP 8,700 for coffee, COP 19,400 for lunch, COP 10,500 for beer, and COP 45,300 for dinner.',
     )
     expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
     expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('id="place-picker"'))
@@ -809,7 +827,7 @@ describe('home page', () => {
     expect(html).toContain('Coffee')
     expect(html).toContain('Paris')
     expect(html).toContain('Bogotá')
-    expect(html).toContain('COP 9,200')
+    expect(html).toContain('COP 8,700')
     expect(html).toContain('draw roughly the right amount of cash')
     expect(html).toContain('Add your dates and the cities you\'re visiting')
     expect(html).toContain('Send one link and everyone on the trip sees the same cities')
@@ -826,7 +844,7 @@ describe('home page', () => {
     expect(html).not.toContain('href="/japan"')
     expect(html).not.toContain('href="/france"')
     expect(html).not.toContain('Plan the whole trip')
-    expect(html).toContain('COP 99,250 to 150,300')
+    expect(html).toContain('COP 113,250 to 169,300')
     expect(html).toContain('Two local beers')
     expect(html).toContain('A day in')
     expect(html).toContain('id="home-city-menu"')
@@ -927,13 +945,13 @@ describe('home page', () => {
 
   it('gives each price cloud a local amount and a slot for the home currency', () => {
     expect(html).toContain('data-cloud-amount="4" data-cloud-currency="EUR"')
-    expect(html).toContain('data-cloud-amount="9200" data-cloud-currency="COP"')
+    expect(html).toContain('data-cloud-amount="8700" data-cloud-currency="COP"')
     expect(html).toContain('data-cloud-amount="8" data-cloud-currency="PEN"')
     expect(html).toContain('data-cloud-amount="15000" data-cloud-currency="COP"')
     expect(html).toContain('data-cloud-amount="45000" data-cloud-currency="VND"')
     expect(html).toContain('data-cloud-amount="180" data-cloud-currency="JPY"')
     expect(html).toContain('class="price-cloud-local">€4</span>')
-    expect(html).toContain('class="price-cloud-local">COP 9,200</span>')
+    expect(html).toContain('class="price-cloud-local">COP 8,700</span>')
     expect(html.match(/class="price-cloud-home"/g)).toHaveLength(6)
   })
 

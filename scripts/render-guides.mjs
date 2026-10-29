@@ -735,7 +735,7 @@ ${cards.join('\n')}
 function priceCloudsHtml() {
   const clouds = [
     ['coffee-paris', 'near', '☕', 'Coffee', 'Paris', '€4', '4', 'EUR'],
-    ['coffee-bogota', 'near', '☕', 'Coffee', 'Bogotá', 'COP 9,200', '9200', 'COP'],
+    ['coffee-bogota', 'near', '☕', 'Coffee', 'Bogotá', 'COP 8,700', '8700', 'COP'],
     ['beer', 'far', '🍺', 'Beer', 'Cusco', 'S/8', '8', 'PEN'],
     ['taxi', 'far', '🚕', 'Taxi', 'Cartagena', 'COP 15,000', '15000', 'COP'],
     ['pho', 'far', '🍜', 'Pho', 'Hanoi', '₫45,000', '45000', 'VND'],

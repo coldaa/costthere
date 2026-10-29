@@ -67,12 +67,16 @@ describe('TripPage', () => {
     expect(within(guide).getByText('Casual lunch')).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Local beer' })).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Typical dinner' })).toBeVisible()
+    expect(within(guide).getByText('COP 3,000 to 6,000')).toBeVisible()
+    expect(within(guide).getByText('A coffee in a neighbourhood spot, where residents buy it.')).toBeVisible()
     expect(within(guide).getByText('COP 10,000 to 15,000')).toBeVisible()
     expect(
       within(guide).getByText(
         'A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink.',
       ),
     ).toBeVisible()
+    expect(within(guide).getByText('COP 28,000 to 35,000')).toBeVisible()
+    expect(within(guide).getByText('A set lunch inside the walls.')).toBeVisible()
     expect(within(guide).getByText('COP 3,500 to 6,000')).toBeVisible()
     expect(within(guide).getByText('A bottle of Águila or Club Colombia from a neighbourhood tienda.')).toBeVisible()
     expect(within(guide).getByText('COP 60,000 to 100,000')).toBeVisible()
