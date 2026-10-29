@@ -146,6 +146,8 @@ describe('city page renderer', () => {
     expect(html).toContain(answer)
     expect(html).toContain(`<meta name="description" content="${answer}" />`)
     expect(html).toContain(`"description":"${answer}"`)
+    const body = html.slice(html.indexOf('<body>'))
+    expect(body.indexOf(answer)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
     expect(html).toContain('Sources checked October 2026')
     expect(html).not.toContain('Typical prices in Cartagena')
     expect(html).not.toContain('sources checked September 2026.')
@@ -542,6 +544,176 @@ describe('city page renderer', () => {
     expect(html).not.toContain('(Luxury)')
   })
 
+  it('states the country average for coffee, lunch, beer, and dinner in local currency', () => {
+    if (!bogota || !colombia) throw new Error('Bogotá missing from catalogue')
+    const html = renderPublished(bogota)
+    const body = html.slice(html.indexOf('<body>'))
+    const lede = 'Typical prices in Bogotá, Colombia, sources checked September 2026.'
+
+    expect(html).toContain(`<meta name="description" content="${lede}" />`)
+    expect(html).toContain(`<meta property="og:description" content="${lede}" />`)
+    expect(html).toContain(`"description":"${lede}"`)
+    expect(region(body, 'Comparison')).toContain(
+      'The country average is COP 9,200 for coffee, COP 19,400 for lunch, COP 9,780 for beer, and COP 45,300 for dinner.',
+    )
+    expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
+    expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('id="place-picker"'))
+    expect(body.indexOf('id="place-picker"')).toBeLessThan(body.indexOf('class="guide"'))
+
+    const lima = catalogue.places.find((place) => place.slug === 'lima')
+    if (!lima) throw new Error('Lima missing from catalogue')
+    expect(region(renderPublished(lima), 'Comparison')).toContain(
+      'The country average is S/ 11.25 for coffee,',
+    )
+  })
+
+  it('names the cheapest city, and links to it only from a dearer city', () => {
+    const salento = catalogue.places.find((place) => place.slug === 'salento')
+    const arequipa = catalogue.places.find((place) => place.slug === 'arequipa')
+    const lima = catalogue.places.find((place) => place.slug === 'lima')
+    if (!bogota || !salento || !arequipa || !lima) throw new Error('Cheapest city fixture missing from catalogue')
+
+    const salentoComparison = region(renderPublished(salento), 'Comparison')
+    expect(salentoComparison).toContain('Salento is the cheapest city.')
+    expect(salentoComparison).not.toContain('href="/colombia/salento"')
+
+    const bogotaComparison = region(renderPublished(bogota), 'Comparison')
+    expect(bogotaComparison).toContain('<a href="/colombia/salento">Salento</a> is the cheapest city.')
+    expect(bogotaComparison).not.toContain('href="/colombia/bogota"')
+
+    const arequipaComparison = region(renderPublished(arequipa), 'Comparison')
+    expect(arequipaComparison).toContain('Arequipa is the cheapest city.')
+    expect(arequipaComparison).not.toContain('href="/peru/arequipa"')
+
+    expect(region(renderPublished(lima), 'Comparison')).toContain(
+      '<a href="/peru/arequipa">Arequipa</a> is the cheapest city.',
+    )
+  })
+
+  it('links every city on a tied cheapest sum, and not the page itself', () => {
+    if (!bogota) throw new Error('Bogotá missing from catalogue')
+    const priced = (id: string, amount: number) => ({
+      id,
+      label: id,
+      low: amount,
+      high: amount,
+      context: 'Fixture range for the comparison.',
+    })
+    const city = (slug: string, name: string, amounts: [number, number, number, number]) => ({
+      ...bogota,
+      slug,
+      name,
+      kind: 'city' as const,
+      countrySlug: 'colombia',
+      items: (['coffee', 'lunch', 'beer', 'dinner'] as const).map((id, index) => priced(id, amounts[index])),
+    })
+    const alpha = city('alpha', 'Alpha', [1, 2, 3, 4])
+    const beta = city('beta', 'Beta', [4, 3, 2, 1])
+    const gamma = city('gamma', 'Gamma', [10, 10, 10, 10])
+    const cities = [alpha, beta, gamma]
+
+    const alphaComparison = region(renderPublished(alpha, { cities }), 'Comparison')
+    expect(alphaComparison).toContain('Alpha and <a href="/colombia/beta">Beta</a> are the cheapest cities.')
+    expect(alphaComparison).not.toContain('href="/colombia/alpha"')
+
+    const betaComparison = region(renderPublished(beta, { cities }), 'Comparison')
+    expect(betaComparison).toContain('<a href="/colombia/alpha">Alpha</a> and Beta are the cheapest cities.')
+    expect(betaComparison).not.toContain('href="/colombia/beta"')
+
+    const gammaComparison = region(renderPublished(gamma, { cities }), 'Comparison')
+    expect(gammaComparison).toContain(
+      '<a href="/colombia/alpha">Alpha</a> and <a href="/colombia/beta">Beta</a> are the cheapest cities.',
+    )
+    expect(gammaComparison).not.toContain('href="/colombia/gamma"')
+  })
+
+  it('leaves a trek out of the comparison', () => {
+    const salkantay = catalogue.places.find((place) => place.slug === 'salkantay')
+    if (!salkantay || !bogota) throw new Error('Salkantay missing from catalogue')
+    const html = renderPublished(salkantay)
+    expect(html).not.toContain('aria-label="Comparison"')
+    expect(html).not.toContain('the cheapest city')
+
+    const priced = (id: string, amount: number) => ({
+      id,
+      label: id,
+      low: amount,
+      high: amount,
+      context: 'Fixture range for the comparison.',
+    })
+    const items = (amount: number) =>
+      (['coffee', 'lunch', 'beer', 'dinner'] as const).map((id) => priced(id, amount))
+    const trek = {
+      ...salkantay,
+      slug: 'cheap-trek',
+      name: 'Cheap Trek',
+      kind: 'trek' as const,
+      countrySlug: 'colombia',
+      items: items(1),
+    }
+    const dearer = {
+      ...bogota,
+      slug: 'dearer',
+      name: 'Dearer',
+      kind: 'city' as const,
+      countrySlug: 'colombia',
+      items: items(10),
+    }
+    const comparison = region(renderPublished(dearer, { cities: [trek, dearer] }), 'Comparison')
+    expect(comparison).toContain('Dearer is the cheapest city.')
+    expect(comparison).not.toContain('Cheap Trek')
+  })
+
+  it('gives every place page the same orientation', () => {
+    if (!bogota) throw new Error('Bogotá missing from catalogue')
+    const sentence = (place: string, currencyName: string) =>
+      `Use this page to judge a price in ${place}. The guide is a typical range in ${currencyName}, and the converter puts an amount into your home currency.`
+
+    const bogotaHtml = renderPublished(bogota)
+    const bogotaBody = bogotaHtml.slice(bogotaHtml.indexOf('<body>'))
+    const bogotaOrientation = sentence('Bogotá', 'Colombian peso')
+    expect(bogotaBody).toContain(bogotaOrientation)
+    expect(bogotaBody.indexOf('aria-label="Comparison"')).toBeLessThan(bogotaBody.indexOf(bogotaOrientation))
+    expect(bogotaBody.indexOf(bogotaOrientation)).toBeLessThan(bogotaBody.indexOf('id="place-picker"'))
+
+    const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
+    if (!cartagena) throw new Error('Cartagena missing from catalogue')
+    const cartagenaOrientation = sentence('Cartagena', 'Colombian peso')
+    expect(renderPublished(cartagena)).toContain(cartagenaOrientation)
+    expect(cartagenaOrientation.replace('Cartagena', 'Bogotá')).toBe(bogotaOrientation)
+
+    const salkantay = catalogue.places.find((place) => place.slug === 'salkantay')
+    if (!salkantay?.answer) throw new Error('Salkantay missing from catalogue')
+    const salkantayHtml = renderPublished(salkantay)
+    const salkantayBody = salkantayHtml.slice(salkantayHtml.indexOf('<body>'))
+    const salkantayOrientation = sentence('Salkantay Trek', 'Peruvian sol')
+    expect(salkantayBody).toContain(salkantayOrientation)
+    expect(salkantayBody.indexOf(salkantay.answer)).toBeLessThan(salkantayBody.indexOf(salkantayOrientation))
+    expect(salkantayBody.indexOf(salkantayOrientation)).toBeLessThan(salkantayBody.indexOf('id="place-picker"'))
+  })
+
+  it('shows a brief between the comparison and the orientation when the place has one', () => {
+    if (!bogota) throw new Error('Bogotá missing from catalogue')
+    expect(catalogue.places.every((place) => place.brief == null)).toBe(true)
+    expect(renderPublished(bogota)).not.toContain('aria-label="Brief"')
+
+    const brief = 'A fixture brief sits on this place.'
+    const html = renderPublished({ ...bogota, brief })
+    const body = html.slice(html.indexOf('<body>'))
+    const lede = 'Typical prices in Bogotá, Colombia, sources checked September 2026.'
+    expect(region(body, 'Brief')).toContain(brief)
+    expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
+    expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('aria-label="Brief"'))
+    expect(body.indexOf('aria-label="Brief"')).toBeLessThan(body.indexOf('Use this page to judge a price in Bogotá.'))
+    expect(body.indexOf('Use this page to judge a price in Bogotá.')).toBeLessThan(body.indexOf('id="place-picker"'))
+    expect(body.indexOf('id="place-picker"')).toBeLessThan(body.indexOf('class="guide"'))
+    expect(body.indexOf('class="guide"')).toBeLessThan(body.indexOf('id="converter-root"'))
+    expect(html).toContain(
+      '<meta name="description" content="Typical prices in Bogotá, Colombia, sources checked September 2026." />',
+    )
+    expect(catalogue.places.every((place) => place.brief == null)).toBe(true)
+  })
+
   it('lists each country hub and place once in the sitemap, with no currency variant', () => {
     const xml = renderSitemap(catalogue, 'https://trip-money.up.railway.app')
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
@@ -739,6 +911,35 @@ describe('home page', () => {
     expect(shownCurrency(html, 'en-GB', 'COP')).toEqual(['pounds', 'pounds'])
   })
 })
+
+function renderPublished(
+  place: { slug: string; countrySlug: string },
+  extras: Record<string, unknown> = {},
+) {
+  const catalogue = loadCatalogue(root)
+  const country = catalogue.countries.find((item) => item.slug === place.countrySlug)
+  if (!country) throw new Error(`${place.countrySlug} missing from catalogue`)
+  const siblings = catalogue.places.filter(
+    (item) => item.countrySlug === place.countrySlug && item.slug !== place.slug,
+  )
+  return renderPlacePage({
+    place,
+    country,
+    siblings,
+    siteUrl: 'https://costthere.com',
+    stylesheetHref: '/assets/index.css',
+    converterTags: '<script type="module" src="/assets/place.js"></script>',
+    ...extras,
+  })
+}
+
+function region(html: string, name: string) {
+  const start = html.indexOf(`aria-label="${name}"`)
+  expect(start).toBeGreaterThan(-1)
+  const end = html.indexOf('</section>', start)
+  expect(end).toBeGreaterThan(start)
+  return html.slice(start, end)
+}
 
 function shownCurrency(html: string, locale: string, saved?: string) {
   localStorage.clear()

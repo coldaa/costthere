@@ -78,6 +78,8 @@ describe('TripPage', () => {
     expect(guide).not.toHaveTextContent(
       'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls.',
     )
+    expect(screen.queryByRole('region', { name: 'Comparison' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Brief' })).not.toBeInTheDocument()
 
     const shell = readFileSync('src/index.css', 'utf8').match(/\.app-shell \{[^}]+\}/)?.[0] ?? ''
     expect(shell).toContain('width: min(28rem, 100%)')
