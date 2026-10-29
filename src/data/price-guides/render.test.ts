@@ -44,15 +44,15 @@ describe('city page renderer', () => {
         ...catalogue,
         places: catalogue.places.map((place) => (place.slug === 'cartagena' ? { ...place, items } : place)),
       })
-    const lunch = cartagena.items.find((item) => item.id === 'lunch')
+    const beer = cartagena.items.find((item) => item.id === 'beer')
     const dinner = cartagena.items.find((item) => item.id === 'dinner')
-    if (!lunch || !dinner || !('bands' in lunch) || !lunch.bands || !('bands' in dinner) || !dinner.bands) {
-      throw new Error('Cartagena lunch and dinner should be banded')
+    if (!beer || !dinner || !('bands' in beer) || !beer.bands || !('bands' in dinner) || !dinner.bands) {
+      throw new Error('Cartagena beer and dinner should be banded')
     }
 
     expect(() =>
-      rewrite(cartagena.items.map((item) => (item.id === 'lunch' ? { ...lunch, bands: [lunch.bands[0]] } : item))),
-    ).toThrow('colombia/cartagena lunch has one band')
+      rewrite(cartagena.items.map((item) => (item.id === 'beer' ? { ...beer, bands: [beer.bands[0]] } : item))),
+    ).toThrow('colombia/cartagena beer has one band')
     expect(() =>
       rewrite(
         cartagena.items.map((item) =>
@@ -63,10 +63,10 @@ describe('city page renderer', () => {
     expect(() =>
       rewrite(
         cartagena.items.map((item) =>
-          item.id === 'lunch' ? { ...lunch, low: 12000, high: 35000, context: 'A summary that should not be published.' } : item,
+          item.id === 'beer' ? { ...beer, low: 3500, high: 18000, context: 'A summary that should not be published.' } : item,
         ),
       ),
-    ).toThrow('colombia/cartagena lunch has a range beside its bands')
+    ).toThrow('colombia/cartagena beer has a range beside its bands')
   })
 
   it('writes Bogotá as local-currency HTML with one canonical URL', () => {
@@ -100,7 +100,16 @@ describe('city page renderer', () => {
     expect(html).toContain('https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/')
     expect(html).toContain('"priceCurrency":"COP"')
     expect(html).toContain('"lowPrice":12000')
-    expect(html).toContain('Sources checked September 2026')
+    const sourcesNote = html.slice(html.indexOf('aria-label="Sources"'), html.indexOf('<ul class="sources">'))
+    expect(sourcesNote).toContain(
+      'Verified against Cost of living in Bogotá 2026, Ruta Colombia, Numbeo Bogotá prices, September 2026, and Colombia Magico cost of living, June 2026, sources checked September 2026.',
+    )
+    expect(sourcesNote.toLowerCase()).not.toContain('live')
+    expect(sourcesNote.toLowerCase()).not.toContain('charged')
+    expect(html.split('Verified against').length - 1).toBe(1)
+    expect(html).toContain('<p class="guide-note">Typical ranges, not a live menu.</p>')
+    expect(html.toLowerCase()).not.toContain('live price')
+    expect(html.toLowerCase()).not.toContain('will be charged')
     const pickerAt = html.indexOf('id="place-picker"')
     const guideAt = html.indexOf('class="guide"')
     const converterAt = html.indexOf('id="converter-root"')
@@ -110,7 +119,6 @@ describe('city page renderer', () => {
     expect(guideAt).toBeLessThan(converterAt)
     expect(sourcesAt).toBeGreaterThan(converterAt)
     expect(html.indexOf('class="sources"')).toBeGreaterThan(sourcesAt)
-    expect(html.toLowerCase()).not.toContain('verified')
     expect(html).not.toContain('?currency')
     expect(html).not.toContain('id="root"')
     expect(html).toContain('href="/colombia/cartagena"')
@@ -141,15 +149,21 @@ describe('city page renderer', () => {
       converterTags: '<script type="module" src="/assets/place.js"></script>',
     })
     const answer =
-      'A set lunch in Cartagena is COP 12,000 to 15,000 in Getsemaní and COP 28,000 to 35,000 inside the walls. A domestic draft is COP 10,000 to 10,800, and the city bus is COP 4,000. Dinner is COP 15,000 to 25,000 at a casual restaurant in Getsemaní, COP 45,000 to 65,000 at a mid-range restaurant in the Walled City or Getsemaní, and COP 60,000 to 100,000 at an upscale restaurant in the Walled City.'
+      'Cartagena is the dearest city in Colombia for a tourist. The Walled City and Getsemaní charge more for the same plate than a neighbourhood table, and a tourist bar can charge several times a tienda beer. Day-to-day eating and getting around still cost tens of thousands of pesos rather than hundreds of thousands, so it is expensive by Colombian standards and cheap by Caribbean-resort ones.'
 
     expect(html).toContain('<title>Prices in Cartagena, Colombia (COP) | CostThere</title>')
     expect(html).toContain(answer)
     expect(html).toContain(`<meta name="description" content="${answer}" />`)
     expect(html).toContain(`"description":"${answer}"`)
-    expect(html).toContain('Sources checked October 2026')
+    const body = html.slice(html.indexOf('<body>'))
+    expect(body.indexOf(answer)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
+    expect(html).toContain(
+      'Verified against Numbeo Cartagena prices, October 2026, Cartagena official bus fares, January 2026, Cost of food in Cartagena, Two Travel, How much is a beer in Cartagena, SpendSanity, How much is coffee in Cartagena, SpendSanity, Best restaurants in Cartagena, Cartagena Guide, Taxi prices in Cartagena, Cartagena Explorer, How much a trip to Cartagena costs, Blue Apple Beach, Cartagena tourism statistics, Road Genius, and Corpoturismo 2025 visitor balance, El Universal, sources checked October 2026.',
+    )
     expect(html).not.toContain('Typical prices in Cartagena')
     expect(html).not.toContain('sources checked September 2026.')
+    expect(html.toLowerCase()).not.toContain('live price')
+    expect(html.toLowerCase()).not.toContain('will be charged')
   })
 
   it('answers a Palomino cost search in pesos and dates the check to October 2026', () => {
@@ -170,10 +184,13 @@ describe('city page renderer', () => {
     expect(html).toContain(answer)
     expect(html).toContain(`<meta name="description" content="${answer}" />`)
     expect(html).toContain(`"description":"${answer}"`)
-    expect(html).toContain('Sources checked October 2026')
+    expect(html).toContain(
+      'Verified against Palomino Colombia guide, Colombia Move, Colombia Magico cost of living, June 2026, Palomino cost of living 2026, Aloha Palomino, Palomino food prices 2026, Aloha Palomino, and Makao Palomino drinks menu, sources checked October 2026.',
+    )
     expect(html).not.toContain('Typical prices in Palomino')
     expect(html).not.toContain('sources checked September 2026.')
-    expect(html.toLowerCase()).not.toContain('verified')
+    expect(html.toLowerCase()).not.toContain('live price')
+    expect(html.toLowerCase()).not.toContain('will be charged')
   })
 
   it('groups Palomino under Food and drink and Getting around', () => {
@@ -365,29 +382,63 @@ describe('city page renderer', () => {
       converterTags: '<script type="module" src="/assets/place.js"></script>',
     })
     const guide = html.slice(html.indexOf('Cartagena price guide'), html.indexOf('id="converter-root"'))
+    const coffee = guide.slice(guide.indexOf('>Coffee<'), guide.indexOf('>Casual lunch<'))
     const lunch = guide.slice(guide.indexOf('>Casual lunch<'), guide.indexOf('>Local beer<'))
     const dinner = guide.slice(guide.indexOf('>Typical dinner<'), guide.indexOf('>Short taxi<'))
     const bus = guide.slice(guide.indexOf('>City bus<'))
 
+    expect(coffee.indexOf('>Budget<')).toBeLessThan(coffee.indexOf('>Mid-range<'))
+    expect(coffee).toContain('COP 3,000 to 6,000')
+    expect(coffee).toContain('A coffee in a neighbourhood spot, where residents buy it.')
+    expect(coffee).toContain('COP 8,000 to 15,000')
+    expect(coffee).toContain('A coffee in a tourist-area café.')
+    expect(coffee.indexOf('>Mid-range<')).toBeLessThan(coffee.indexOf('No luxury band for this item in Cartagena'))
+    expect(coffee).not.toContain('>Luxury<')
+    expect(coffee).not.toContain('A regular cappuccino in the city.')
+    expect(coffee).not.toContain('COP 3,000 to 15,000')
+
     expect(lunch.indexOf('>Budget<')).toBeLessThan(lunch.indexOf('>Mid-range<'))
-    expect(lunch).toContain('COP 12,000 to 15,000')
-    expect(lunch).toContain('A set lunch in Getsemaní or around Bazurto.')
+    expect(lunch).toContain('COP 10,000 to 15,000')
+    expect(lunch).toContain(
+      'A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink.',
+    )
     expect(lunch).toContain('COP 28,000 to 35,000')
-    expect(lunch).toContain('The same set lunch inside the walls.')
+    expect(lunch).toContain('A set lunch inside the walls.')
     expect(lunch.indexOf('>Mid-range<')).toBeLessThan(lunch.indexOf('No luxury band for this item in Cartagena'))
     expect(lunch).not.toContain('>Luxury<')
-    expect(lunch).not.toContain('COP 12,000 to 35,000')
-    const lunchMissing = lunch.slice(lunch.indexOf('The same set lunch inside the walls.'))
+    expect(lunch).not.toContain('COP 10,000 to 35,000')
+    const lunchMissing = lunch.slice(lunch.indexOf('A set lunch inside the walls.'))
     expect(lunchMissing).not.toContain('COP')
     expect(lunchMissing).not.toMatch(/<a[\s>]/)
     expect(lunchMissing).not.toMatch(/<button/)
     expect(lunch).not.toContain('<svg')
 
+    const beer = guide.slice(guide.indexOf('>Local beer<'), guide.indexOf('>Bottled water<'))
+    expect(beer.indexOf('>Budget<')).toBeLessThan(beer.indexOf('>Mid-range<'))
+    expect(beer).toContain('COP 3,500 to 6,000')
+    expect(beer).toContain('A bottle of Águila or Club Colombia from a neighbourhood tienda.')
+    expect(beer).toContain('COP 10,000 to 18,000')
+    expect(beer).toContain('The same beers in a tourist bar.')
+    expect(beer.indexOf('>Mid-range<')).toBeLessThan(beer.indexOf('No luxury band for this item in Cartagena'))
+    expect(beer).not.toContain('>Luxury<')
+    expect(beer).not.toContain('COP 3,500 to 18,000')
+    const beerMissing = beer.slice(beer.indexOf('The same beers in a tourist bar.'))
+    expect(beerMissing).not.toContain('COP')
+    expect(beerMissing).not.toMatch(/<a[\s>]/)
+    expect(beerMissing).not.toMatch(/<button/)
+
     const water = guide.slice(guide.indexOf('>Bottled water<'), guide.indexOf('>Typical dinner<'))
     expect(water.indexOf('>Budget<')).toBeLessThan(water.indexOf('>Mid-range<'))
+    expect(water).toContain('COP 3,495 to 5,100')
+    expect(water).toContain('A 1.5 litre bottle from a neighbourhood shop.')
+    expect(water).toContain('COP 6,000 to 9,421')
+    expect(water).toContain('A small restaurant bottle.')
     expect(water.indexOf('>Mid-range<')).toBeLessThan(water.indexOf('No luxury band for this item in Cartagena'))
     expect(water).not.toContain('>Luxury<')
-    const waterMissing = water.slice(water.indexOf('The same 600 ml bottle in a restaurant.'))
+    expect(water).not.toContain('COP 3,495 to 9,421')
+    expect(water).not.toContain('A small restaurant bottle, not a shop litre.')
+    expect(water).not.toContain('A 600 ml bottle from a corner tienda.')
+    const waterMissing = water.slice(water.indexOf('A small restaurant bottle.'))
     expect(waterMissing).not.toContain('COP')
     expect(waterMissing).not.toMatch(/<a[\s>]/)
     expect(waterMissing).not.toMatch(/<button/)
@@ -412,39 +463,48 @@ describe('city page renderer', () => {
     const converterAt = html.indexOf('id="converter-root"')
     const sourcesAt = html.indexOf('aria-label="Sources"')
     const lede = html.slice(html.indexOf('class="place-title"'), pickerAt)
-    expect(lede).toContain('A set lunch in Cartagena is COP 12,000 to 15,000')
+    expect(lede).toContain('Cartagena is the dearest city in Colombia for a tourist.')
     expect(pickerAt).toBeLessThan(guideAt)
     expect(guideAt).toBeLessThan(noteAt)
     expect(noteAt).toBeLessThan(converterAt)
     expect(sourcesAt).toBeGreaterThan(converterAt)
 
-    expect(bus).toContain('COP 4,000')
-    expect(bus).not.toContain('COP 3,900 to 4,000')
-    expect(bus).toContain('Official 2026 urban bus and buseta fare. A microbus is COP 3,900.')
+    expect(bus).toContain('COP 3,900 to 4,000')
+    expect(bus).toContain('Official 2026 urban bus and buseta fare. A microbus is the low end of this span.')
     expect(bus).not.toContain('>Budget<')
-    expect(guide).toContain('COP 12,000 to 16,000')
-    expect(guide).toContain('A regular cappuccino in the city.')
-    expect(guide).toContain('COP 10,000 to 10,800')
-    expect(guide).toContain('A pint of domestic draft in a restaurant.')
-    expect(guide).toContain('COP 2,000')
-    expect(guide).toContain('A 600 ml bottle from a corner tienda.')
-    expect(guide).toContain('COP 8,000 to 12,000')
-    expect(guide).toContain('The same 600 ml bottle in a restaurant.')
-    expect(guide).toContain('COP 15,000 to 19,312')
+    expect(guide).toContain('COP 12,250 to 18,300')
 
     const offers = [...html.matchAll(/"@type":"AggregateOffer"/g)]
-    expect(offers).toHaveLength(11)
+    expect(offers).toHaveLength(13)
     expect(html).toContain(
-      '"name":"Casual lunch (Budget) in Cartagena","priceCurrency":"COP","lowPrice":12000,"highPrice":15000,"description":"A set lunch in Getsemaní or around Bazurto."',
+      '"name":"Coffee (Budget) in Cartagena","priceCurrency":"COP","lowPrice":3000,"highPrice":6000,"description":"A coffee in a neighbourhood spot, where residents buy it."',
+    )
+    expect(html).toContain(
+      '"name":"Casual lunch (Budget) in Cartagena","priceCurrency":"COP","lowPrice":10000,"highPrice":15000,"description":"A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink."',
+    )
+    expect(html).toContain(
+      '"name":"Casual lunch (Mid-range) in Cartagena","priceCurrency":"COP","lowPrice":28000,"highPrice":35000,"description":"A set lunch inside the walls."',
+    )
+    expect(html).toContain(
+      '"name":"Local beer (Budget) in Cartagena","priceCurrency":"COP","lowPrice":3500,"highPrice":6000,"description":"A bottle of Águila or Club Colombia from a neighbourhood tienda."',
+    )
+    expect(html).toContain(
+      '"name":"Bottled water (Budget) in Cartagena","priceCurrency":"COP","lowPrice":3495,"highPrice":5100,"description":"A 1.5 litre bottle from a neighbourhood shop."',
+    )
+    expect(html).toContain(
+      '"name":"Bottled water (Mid-range) in Cartagena","priceCurrency":"COP","lowPrice":6000,"highPrice":9421,"description":"A small restaurant bottle."',
     )
     expect(html).toContain(
       '"name":"Typical dinner (Luxury) in Cartagena","priceCurrency":"COP","lowPrice":60000,"highPrice":100000,"description":"A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop."',
     )
     expect(html).toContain(
-      '"name":"City bus in Cartagena","priceCurrency":"COP","lowPrice":4000,"highPrice":4000,"description":"Official 2026 urban bus and buseta fare. A microbus is COP 3,900."',
+      '"name":"City bus in Cartagena","priceCurrency":"COP","lowPrice":3900,"highPrice":4000,"description":"Official 2026 urban bus and buseta fare. A microbus is the low end of this span."',
     )
-    expect(html).toContain('https://ttdi.net/co/cartagena/cost-per-day/')
+    expect(html).not.toContain('https://ttdi.net/co/cartagena/cost-per-day/')
     expect(html).toContain('https://two.travel/cartagena/cost-of-food-cartagena-colombia/')
+    expect(html).toContain('https://spendsanity.com/colombia/cartagena/beer')
+    expect(html).toContain('https://spendsanity.com/colombia/cartagena/coffee')
+    expect(html).toContain('https://thecartagena.guide/best-restaurants-cartagena/')
     expect(html).toContain('Numbeo Cartagena prices, October 2026')
 
     const bogotaHtml = renderPlacePage({
@@ -461,15 +521,12 @@ describe('city page renderer', () => {
     const bogotaGuide = bogotaHtml.slice(bogotaHtml.indexOf('Bogotá price guide'), bogotaHtml.indexOf('id="converter-root"'))
     expect(bogotaGuide).not.toContain('No luxury band')
     expect(bogotaGuide).not.toContain('No budget band')
-    const beer = guide.slice(guide.indexOf('>Local beer<'), guide.indexOf('>Bottled water<'))
     expect(beer.match(/Local beer/g)).toHaveLength(1)
-    expect(beer).toContain('A pint of domestic draft in a restaurant.')
-    expect(beer).not.toContain('No luxury band')
-    expect(beer).not.toContain('No budget band')
     const taxi = guide.slice(guide.indexOf('>Short taxi<'), guide.indexOf('>City bus<'))
     expect(taxi.match(/Short taxi/g)).toHaveLength(1)
-    expect(taxi).toContain('The standard tariff starts at COP 15,000, and a mile is about COP 19,300.')
+    expect(taxi).toContain('The 2026 city-set minimum for a one-neighbourhood hop. Bocagrande to Manga is the top of this span.')
     expect(taxi).not.toContain('>Budget<')
+    expect(taxi).not.toContain('No luxury band')
   })
 
   it('shows a muted card when a banded item has no budget band', () => {
@@ -535,11 +592,13 @@ describe('city page renderer', () => {
     expect(html).toContain(`<meta name="description" content="${answer}" />`)
     expect(html).toContain(`<meta property="og:description" content="${answer}" />`)
     expect(html).toContain(`"description":"${answer}"`)
-    expect(html).toContain('Sources checked October 2026')
+    expect(html).toContain(
+      'Verified against Salkantay trek price guide 2026, Ali Peru Treks and Peru trip cost 2026, Journey Machu Picchu, sources checked October 2026.',
+    )
     expect(html).not.toContain('Typical prices for Salkantay Trek')
     expect(html).not.toContain('sources checked September 2026.')
-    expect(html.toLowerCase()).not.toContain('verified')
     expect(html.toLowerCase()).not.toContain('live price')
+    expect(html.toLowerCase()).not.toContain('will be charged')
   })
 
   it('groups Salkantay under Eating and drinking and Fees and kit', () => {
@@ -641,6 +700,186 @@ describe('city page renderer', () => {
     expect(html).not.toContain('(Luxury)')
   })
 
+  it('states the country average for coffee, lunch, beer, and dinner in local currency', () => {
+    if (!bogota || !colombia) throw new Error('Bogotá missing from catalogue')
+    const html = renderPublished(bogota)
+    const body = html.slice(html.indexOf('<body>'))
+    const lede = 'Typical prices in Bogotá, Colombia, sources checked September 2026.'
+
+    expect(html).toContain(`<meta name="description" content="${lede}" />`)
+    expect(html).toContain(`<meta property="og:description" content="${lede}" />`)
+    expect(html).toContain(`"description":"${lede}"`)
+    expect(region(body, 'Comparison')).toContain(
+      'The country average is COP 8,700 for coffee, COP 19,400 for lunch, COP 10,500 for beer, and COP 45,300 for dinner.',
+    )
+    expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
+    expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('id="place-picker"'))
+    expect(body.indexOf('id="place-picker"')).toBeLessThan(body.indexOf('class="guide"'))
+
+    const lima = catalogue.places.find((place) => place.slug === 'lima')
+    if (!lima) throw new Error('Lima missing from catalogue')
+    expect(region(renderPublished(lima), 'Comparison')).toContain(
+      'The country average is S/ 11.25 for coffee,',
+    )
+  })
+
+  it('names the cheapest city, and links to it only from a dearer city', () => {
+    const salento = catalogue.places.find((place) => place.slug === 'salento')
+    const arequipa = catalogue.places.find((place) => place.slug === 'arequipa')
+    const lima = catalogue.places.find((place) => place.slug === 'lima')
+    if (!bogota || !salento || !arequipa || !lima) throw new Error('Cheapest city fixture missing from catalogue')
+
+    const salentoComparison = region(renderPublished(salento), 'Comparison')
+    expect(salentoComparison).toContain('Salento is the cheapest city.')
+    expect(salentoComparison).not.toContain('href="/colombia/salento"')
+
+    const bogotaComparison = region(renderPublished(bogota), 'Comparison')
+    expect(bogotaComparison).toContain('<a href="/colombia/salento">Salento</a> is the cheapest city.')
+    expect(bogotaComparison).not.toContain('href="/colombia/bogota"')
+
+    const arequipaComparison = region(renderPublished(arequipa), 'Comparison')
+    expect(arequipaComparison).toContain('Arequipa is the cheapest city.')
+    expect(arequipaComparison).not.toContain('href="/peru/arequipa"')
+
+    expect(region(renderPublished(lima), 'Comparison')).toContain(
+      '<a href="/peru/arequipa">Arequipa</a> is the cheapest city.',
+    )
+  })
+
+  it('links every city on a tied cheapest sum, and not the page itself', () => {
+    if (!bogota) throw new Error('Bogotá missing from catalogue')
+    const priced = (id: string, amount: number) => ({
+      id,
+      label: id,
+      low: amount,
+      high: amount,
+      context: 'Fixture range for the comparison.',
+    })
+    const city = (slug: string, name: string, amounts: [number, number, number, number]) => ({
+      ...bogota,
+      slug,
+      name,
+      kind: 'city' as const,
+      countrySlug: 'colombia',
+      items: (['coffee', 'lunch', 'beer', 'dinner'] as const).map((id, index) => priced(id, amounts[index])),
+    })
+    const alpha = city('alpha', 'Alpha', [1, 2, 3, 4])
+    const beta = city('beta', 'Beta', [4, 3, 2, 1])
+    const gamma = city('gamma', 'Gamma', [10, 10, 10, 10])
+    const cities = [alpha, beta, gamma]
+
+    const alphaComparison = region(renderPublished(alpha, { cities }), 'Comparison')
+    expect(alphaComparison).toContain('Alpha and <a href="/colombia/beta">Beta</a> are the cheapest cities.')
+    expect(alphaComparison).not.toContain('href="/colombia/alpha"')
+
+    const betaComparison = region(renderPublished(beta, { cities }), 'Comparison')
+    expect(betaComparison).toContain('<a href="/colombia/alpha">Alpha</a> and Beta are the cheapest cities.')
+    expect(betaComparison).not.toContain('href="/colombia/beta"')
+
+    const gammaComparison = region(renderPublished(gamma, { cities }), 'Comparison')
+    expect(gammaComparison).toContain(
+      '<a href="/colombia/alpha">Alpha</a> and <a href="/colombia/beta">Beta</a> are the cheapest cities.',
+    )
+    expect(gammaComparison).not.toContain('href="/colombia/gamma"')
+  })
+
+  it('leaves a trek out of the comparison', () => {
+    const salkantay = catalogue.places.find((place) => place.slug === 'salkantay')
+    if (!salkantay || !bogota) throw new Error('Salkantay missing from catalogue')
+    const html = renderPublished(salkantay)
+    expect(html).not.toContain('aria-label="Comparison"')
+    expect(html).not.toContain('the cheapest city')
+
+    const priced = (id: string, amount: number) => ({
+      id,
+      label: id,
+      low: amount,
+      high: amount,
+      context: 'Fixture range for the comparison.',
+    })
+    const items = (amount: number) =>
+      (['coffee', 'lunch', 'beer', 'dinner'] as const).map((id) => priced(id, amount))
+    const trek = {
+      ...salkantay,
+      slug: 'cheap-trek',
+      name: 'Cheap Trek',
+      kind: 'trek' as const,
+      countrySlug: 'colombia',
+      items: items(1),
+    }
+    const dearer = {
+      ...bogota,
+      slug: 'dearer',
+      name: 'Dearer',
+      kind: 'city' as const,
+      countrySlug: 'colombia',
+      items: items(10),
+    }
+    const comparison = region(renderPublished(dearer, { cities: [trek, dearer] }), 'Comparison')
+    expect(comparison).toContain('Dearer is the cheapest city.')
+    expect(comparison).not.toContain('Cheap Trek')
+  })
+
+  it('gives every place page the same orientation', () => {
+    if (!bogota) throw new Error('Bogotá missing from catalogue')
+    const sentence = (place: string, currencyName: string) =>
+      `Use this page to judge a price in ${place}. The guide is a typical range in ${currencyName}, and the converter puts an amount into your home currency.`
+
+    const bogotaHtml = renderPublished(bogota)
+    const bogotaBody = bogotaHtml.slice(bogotaHtml.indexOf('<body>'))
+    const bogotaOrientation = sentence('Bogotá', 'Colombian peso')
+    expect(bogotaBody).toContain(bogotaOrientation)
+    expect(bogotaBody.indexOf('aria-label="Comparison"')).toBeLessThan(bogotaBody.indexOf(bogotaOrientation))
+    expect(bogotaBody.indexOf(bogotaOrientation)).toBeLessThan(bogotaBody.indexOf('id="place-picker"'))
+
+    const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
+    if (!cartagena) throw new Error('Cartagena missing from catalogue')
+    const cartagenaOrientation = sentence('Cartagena', 'Colombian peso')
+    expect(renderPublished(cartagena)).toContain(cartagenaOrientation)
+    expect(cartagenaOrientation.replace('Cartagena', 'Bogotá')).toBe(bogotaOrientation)
+
+    const salkantay = catalogue.places.find((place) => place.slug === 'salkantay')
+    if (!salkantay?.answer) throw new Error('Salkantay missing from catalogue')
+    const salkantayHtml = renderPublished(salkantay)
+    const salkantayBody = salkantayHtml.slice(salkantayHtml.indexOf('<body>'))
+    const salkantayOrientation = sentence('Salkantay Trek', 'Peruvian sol')
+    expect(salkantayBody).toContain(salkantayOrientation)
+    expect(salkantayBody.indexOf(salkantay.answer)).toBeLessThan(salkantayBody.indexOf(salkantayOrientation))
+    expect(salkantayBody.indexOf(salkantayOrientation)).toBeLessThan(salkantayBody.indexOf('id="place-picker"'))
+  })
+
+  it('shows a brief between the comparison and the orientation when the place has one', () => {
+    if (!bogota) throw new Error('Bogotá missing from catalogue')
+    const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
+    if (!cartagena?.brief) throw new Error('Cartagena missing a brief from the catalogue')
+    expect(bogota.brief).toBeUndefined()
+    expect(renderPublished(bogota)).not.toContain('aria-label="Brief"')
+
+    const cartagenaBody = renderPublished(cartagena).slice(renderPublished(cartagena).indexOf('<body>'))
+    expect(region(cartagenaBody, 'Brief')).toContain('5.5 million passengers')
+    expect(region(cartagenaBody, 'Brief')).toContain('main cruise port')
+    expect(cartagenaBody.indexOf('aria-label="Comparison"')).toBeLessThan(cartagenaBody.indexOf('aria-label="Brief"'))
+    expect(cartagenaBody.indexOf('aria-label="Brief"')).toBeLessThan(
+      cartagenaBody.indexOf('Use this page to judge a price in Cartagena.'),
+    )
+
+    const brief = 'A fixture brief sits on this place.'
+    const html = renderPublished({ ...bogota, brief })
+    const body = html.slice(html.indexOf('<body>'))
+    const lede = 'Typical prices in Bogotá, Colombia, sources checked September 2026.'
+    expect(region(body, 'Brief')).toContain(brief)
+    expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
+    expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('aria-label="Brief"'))
+    expect(body.indexOf('aria-label="Brief"')).toBeLessThan(body.indexOf('Use this page to judge a price in Bogotá.'))
+    expect(body.indexOf('Use this page to judge a price in Bogotá.')).toBeLessThan(body.indexOf('id="place-picker"'))
+    expect(body.indexOf('id="place-picker"')).toBeLessThan(body.indexOf('class="guide"'))
+    expect(body.indexOf('class="guide"')).toBeLessThan(body.indexOf('id="converter-root"'))
+    expect(html).toContain(
+      '<meta name="description" content="Typical prices in Bogotá, Colombia, sources checked September 2026." />',
+    )
+    expect(bogota.brief).toBeUndefined()
+  })
+
   it('lists each country hub and place once in the sitemap, with no currency variant', () => {
     const xml = renderSitemap(catalogue, 'https://trip-money.up.railway.app')
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
@@ -700,7 +939,7 @@ describe('home page', () => {
     expect(html).toContain('Coffee')
     expect(html).toContain('Paris')
     expect(html).toContain('Bogotá')
-    expect(html).toContain('COP 9,200')
+    expect(html).toContain('COP 8,700')
     expect(html).toContain('draw roughly the right amount of cash')
     expect(html).toContain('Add your dates and the cities you\'re visiting')
     expect(html).toContain('Send one link and everyone on the trip sees the same cities')
@@ -717,7 +956,7 @@ describe('home page', () => {
     expect(html).not.toContain('href="/japan"')
     expect(html).not.toContain('href="/france"')
     expect(html).not.toContain('Plan the whole trip')
-    expect(html).toContain('COP 120,000 to 156,912')
+    expect(html).toContain('COP 113,250 to 169,300')
     expect(html).toContain('Two local beers')
     expect(html).toContain('A day in')
     expect(html).toContain('id="home-city-menu"')
@@ -818,13 +1057,13 @@ describe('home page', () => {
 
   it('gives each price cloud a local amount and a slot for the home currency', () => {
     expect(html).toContain('data-cloud-amount="4" data-cloud-currency="EUR"')
-    expect(html).toContain('data-cloud-amount="9200" data-cloud-currency="COP"')
+    expect(html).toContain('data-cloud-amount="8700" data-cloud-currency="COP"')
     expect(html).toContain('data-cloud-amount="8" data-cloud-currency="PEN"')
     expect(html).toContain('data-cloud-amount="15000" data-cloud-currency="COP"')
     expect(html).toContain('data-cloud-amount="45000" data-cloud-currency="VND"')
     expect(html).toContain('data-cloud-amount="180" data-cloud-currency="JPY"')
     expect(html).toContain('class="price-cloud-local">€4</span>')
-    expect(html).toContain('class="price-cloud-local">COP 9,200</span>')
+    expect(html).toContain('class="price-cloud-local">COP 8,700</span>')
     expect(html.match(/class="price-cloud-home"/g)).toHaveLength(6)
   })
 
@@ -838,6 +1077,35 @@ describe('home page', () => {
     expect(shownCurrency(html, 'en-GB', 'COP')).toEqual(['pounds', 'pounds'])
   })
 })
+
+function renderPublished(
+  place: { slug: string; countrySlug: string },
+  extras: Record<string, unknown> = {},
+) {
+  const catalogue = loadCatalogue(root)
+  const country = catalogue.countries.find((item) => item.slug === place.countrySlug)
+  if (!country) throw new Error(`${place.countrySlug} missing from catalogue`)
+  const siblings = catalogue.places.filter(
+    (item) => item.countrySlug === place.countrySlug && item.slug !== place.slug,
+  )
+  return renderPlacePage({
+    place,
+    country,
+    siblings,
+    siteUrl: 'https://costthere.com',
+    stylesheetHref: '/assets/index.css',
+    converterTags: '<script type="module" src="/assets/place.js"></script>',
+    ...extras,
+  })
+}
+
+function region(html: string, name: string) {
+  const start = html.indexOf(`aria-label="${name}"`)
+  expect(start).toBeGreaterThan(-1)
+  const end = html.indexOf('</section>', start)
+  expect(end).toBeGreaterThan(start)
+  return html.slice(start, end)
+}
 
 function shownCurrency(html: string, locale: string, saved?: string) {
   localStorage.clear()

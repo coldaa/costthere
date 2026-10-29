@@ -51,7 +51,7 @@ describe('CountryPage', () => {
     expect(
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
     ).toEqual(['Currency converter', 'Select a city', 'Average prices'])
-    expect(screen.getByText('COP 9,200')).toBeVisible()
+    expect(screen.getByText('COP 8,700')).toBeVisible()
     expect(screen.queryByText(/to 14,000/)).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Price guide/ })).not.toBeInTheDocument()
     expect(screen.queryByText('TransMilenio / SITP')).not.toBeInTheDocument()

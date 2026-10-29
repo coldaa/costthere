@@ -1,0 +1,98 @@
+Accepted 7 of 7.
+
+Coffee
+Range: 12000 to 16000
+Source: Numbeo Cartagena prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Cartagena
+Quoted line: Cappuccino (Regular Size) | Col$14,000.00 | 12,000.00-16,000.00
+Smaller disagreement: AI overview states 6900. The scraped range still stands.
+
+Casual lunch
+Range: 10000 to 15000
+Source: Cost of food in Cartagena, Two Travel
+https://two.travel/cartagena/cost-of-food-cartagena-colombia/
+Quoted line: Local markets and small neighborhood eateries, called fondas, also serve menú del día for 10,000 to 15,000 COP
+
+Local beer
+Range: 3500 to 18000
+Source: How much is a beer in Cartagena, SpendSanity
+https://spendsanity.com/colombia/cartagena/beer
+Quoted line: Beer in Cartagena costs COP 3500–6000 where residents buy it, and COP 10000–18000 in the parts of the city built around visitors.
+
+Bottled water
+Range: 6000 to 9421
+Source: Numbeo Cartagena prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Cartagena
+Quoted line: Bottled Water (12 oz) | Col$7,307.15 | 6,000.00-9,421.44
+
+Short taxi
+Range: 12250 to 18300
+Source: Taxi prices in Cartagena, Cartagena Explorer
+https://www.cartagenaexplorer.com/prices-taxis-cartagena-colombia/
+Quoted line: Speaking of minimums: the minimum taxi fare for 2026 is set at $12,250 Colombian Pesos (COP).
+
+City bus
+Range: 3900 to 4000
+Source: Cartagena official bus fares, January 2026
+https://www.cartagena.gov.co/noticias/estas-son-nuevas-tarifas-transporte-publico-colectivo-cartagena
+Quoted line: Buses de servicio básico de lunes a domingo - $4.000
+
+Typical dinner
+Range: 15000 to 100000
+Source: Cost of food in Cartagena, Two Travel
+https://two.travel/cartagena/cost-of-food-cartagena-colombia/
+Quoted line: The average cost of a meal at a mid-range restaurant in Cartagena ranges from 45,000 to 65,000 COP per person for a main course
+
+Accepted 6 of 7.
+
+Coffee
+Range: 3000 to 15000
+Source: How much is coffee in Cartagena, SpendSanity
+https://spendsanity.com/colombia/cartagena/coffee
+Quoted line: Coffee in Cartagena costs COP 3000–6000 where residents buy it, and COP 8000–15000 in the parts of the city built around visitors.
+
+Casual lunch
+Range: 10000 to 35000
+Source: Best restaurants in Cartagena, Cartagena Guide
+https://thecartagena.guide/best-restaurants-cartagena/
+Quoted line: Set lunch ( _menú del día_) COP 28,000 to 35,000
+
+Local beer
+Range: 3500 to 18000
+Source: How much is a beer in Cartagena, SpendSanity
+https://spendsanity.com/colombia/cartagena/beer
+Quoted line: Beer in Cartagena costs COP 3500–6000 where residents buy it, and COP 10000–18000 in the parts of the city built around visitors.
+
+Bottled water
+Range: 6000 to 9421
+Source: Numbeo Cartagena prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Cartagena
+Quoted line: Bottled Water (12 oz) | Col$7,307.15 | 6,000.00-9,421.44
+Flagged price: conflicting price 1800.
+
+Short taxi
+Range: 12250 to 18300
+Source: Taxi prices in Cartagena, Cartagena Explorer
+https://www.cartagenaexplorer.com/prices-taxis-cartagena-colombia/
+Quoted line: Speaking of minimums: the minimum taxi fare for 2026 is set at $12,250 Colombian Pesos (COP).
+
+City bus
+Range: 3900 to 4000
+Source: Cartagena official bus fares, January 2026
+https://www.cartagena.gov.co/noticias/estas-son-nuevas-tarifas-transporte-publico-colectivo-cartagena
+Quoted line: Buses de servicio básico de lunes a domingo - $4.000
+
+Typical dinner
+Range: 15000 to 100000
+Source: Cost of food in Cartagena, Two Travel
+https://two.travel/cartagena/cost-of-food-cartagena-colombia/
+Quoted line: The average cost of a meal at a mid-range restaurant in Cartagena ranges from 45,000 to 65,000 COP per person for a main course
+
+A person accepted the shop bottle as the budget band after review.
+
+Bottled water
+Range: 3495 to 9421
+Source: Numbeo Cartagena prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Cartagena
+Quoted line: Bottled Water (12 oz) | Col$7,307.15 | 6,000.00-9,421.44
+Person review: budget band 3495 to 5100 is a 1.5 litre bottle from a neighbourhood shop, not a restaurant or tourist area. Mid-range stays the 12 oz restaurant bottle. The checker flag for 1800 does not apply to the shop band.

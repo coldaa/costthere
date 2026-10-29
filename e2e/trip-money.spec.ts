@@ -110,14 +110,16 @@ const cartagenaTranslation: PlaceTranslation = {
   guide: 'Cartagena price guide',
   localLabel: 'Colombian peso (COP)',
   ranges: [
-    ['Coffee', 'COP 12,000 to 16,000', '£2.85 to £3.79'],
-    ['Casual lunch', 'COP 12,000 to 15,000', '£2.85 to £3.56'],
+    ['Coffee', 'COP 3,000 to 6,000', '£0.71 to £1.42'],
+    ['Coffee', 'COP 8,000 to 15,000', '£1.90 to £3.56'],
+    ['Casual lunch', 'COP 10,000 to 15,000', '£2.37 to £3.56'],
     ['Casual lunch', 'COP 28,000 to 35,000', '£6.64 to £8.30'],
-    ['Local beer', 'COP 10,000 to 10,800', '£2.37 to £2.56'],
-    ['Bottled water', 'COP 2,000', '£0.47'],
-    ['Bottled water', 'COP 8,000 to 12,000', '£1.90 to £2.85'],
-    ['Short taxi', 'COP 15,000 to 19,312', '£3.56 to £4.58'],
-    ['City bus', 'COP 4,000', '£0.95'],
+    ['Local beer', 'COP 3,500 to 6,000', '£0.83 to £1.42'],
+    ['Local beer', 'COP 10,000 to 18,000', '£2.37 to £4.27'],
+    ['Bottled water', 'COP 3,495 to 5,100', '£0.83 to £1.21'],
+    ['Bottled water', 'COP 6,000 to 9,421', '£1.42 to £2.23'],
+    ['Short taxi', 'COP 12,250 to 18,300', '£2.91 to £4.34'],
+    ['City bus', 'COP 3,900 to 4,000', '£0.92 to £0.95'],
     ['Typical dinner', 'COP 15,000 to 25,000', '£3.56 to £5.93'],
     ['Typical dinner', 'COP 45,000 to 65,000', '£10.67 to £15.42'],
     ['Typical dinner', 'COP 60,000 to 100,000', '£14.23 to £23.72'],
@@ -125,24 +127,24 @@ const cartagenaTranslation: PlaceTranslation = {
   currencyChange: [
     {
       label: 'Casual lunch',
-      local: 'COP 12,000 to 15,000',
-      dollars: 'US$3.80 to US$4.76',
-      pounds: '£2.85 to £3.56',
+      local: 'COP 10,000 to 15,000',
+      dollars: 'US$3.17 to US$4.76',
+      pounds: '£2.37 to £3.56',
     },
     {
       label: 'Coffee',
-      local: 'COP 12,000 to 16,000',
-      dollars: 'US$3.80 to US$5.07',
-      pounds: '£2.85 to £3.79',
+      local: 'COP 8,000 to 15,000',
+      dollars: 'US$2.54 to US$4.76',
+      pounds: '£1.90 to £3.56',
     },
   ],
   lastSaved: {
     label: 'Casual lunch',
-    local: 'COP 12,000 to 15,000',
-    pounds: '£1.50 to £1.88',
-    bundledPounds: '£2.85 to £3.56',
-    typedLocal: '12000',
-    typedPounds: '1.50',
+    local: 'COP 10,000 to 15,000',
+    pounds: '£1.25 to £1.88',
+    bundledPounds: '£2.37 to £3.56',
+    typedLocal: '10000',
+    typedPounds: '1.25',
     laterLocal: '15000',
     laterPounds: '1.88',
   },
@@ -256,7 +258,7 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await expect(page.getByRole('option', { name: /Japan/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByRole('option', { name: /France/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByText('into dollars')).toBeVisible()
-  await expect(page.getByText('COP 120,000 to 156,912')).toBeVisible()
+  await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
   expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
 })
 
@@ -315,7 +317,7 @@ test('home uses a saved home currency without another lookup', async ({ page }) 
 
 test('home city menu opens a city page', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('COP 120,000 to 156,912')).toBeVisible()
+  await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
   await page.getByRole('button', { name: 'Cartagena' }).click()
   await page.getByRole('option', { name: 'Lima' }).click()
   await expect(page).toHaveURL(/\/peru\/lima$/)
@@ -341,7 +343,7 @@ test('opens Colombia and converts ten dollars', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Currency converter' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Select a city' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Average prices' })).toBeVisible()
-  await expect(page.getByText('COP 9,200')).toBeVisible()
+  await expect(page.getByText('COP 8,700')).toBeVisible()
   await expect(page.getByText(/Coffee/)).toBeVisible()
   await expect(page.getByText('Dates still point')).toHaveCount(0)
   await expect(page.getByText(/Rate from 27 Oct$/)).toBeVisible()
@@ -501,11 +503,15 @@ test('a further place still shows its full guide', async ({ page }) => {
   await expect(guide.getByText('Coffee', { exact: true })).toBeVisible()
   await expect(guide.getByText('COP 3,000 to 12,000', { exact: true })).toBeVisible()
   await expect(guide.getByText('Casual lunch', { exact: true })).toBeVisible()
-  await expect(guide.getByText('COP 12,000 to 18,000', { exact: true })).toBeVisible()
+  await expect(guide.getByText('COP 12,000 to 30,000', { exact: true })).toBeVisible()
   await expect(guide.getByText('Mototaxi in town', { exact: true })).toBeVisible()
   await expect(guide.getByText('Shared taxi to Santa Marta', { exact: true })).toBeVisible()
   await expect(guide.getByText('Typical dinner', { exact: true })).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Sources' }).getByText('Sources checked September 2026')).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'Sources' }).getByText(
+      'Verified against Palomino Colombia guide, Colombia Move, Colombia Magico cost of living, June 2026, Palomino cost of living 2026, Aloha Palomino, Palomino food prices 2026, Aloha Palomino, and Makao Palomino drinks menu, sources checked October 2026.',
+    ),
+  ).toBeVisible()
 })
 
 test('with no kept trip, Bogotá offers keeping and sending the Colombia guides', async ({ page }) => {
@@ -783,7 +789,11 @@ test('serves Bogotá prices in the HTML without the app shell', async ({ request
   expect(html).toContain('COP 12,000 to 22,000')
   expect(html).not.toContain('Casual lunch is COP 12,000 to 22,000')
   expect(html).toContain('https://costthere.com/colombia/bogota')
-  expect(html.toLowerCase()).not.toContain('verified')
+  expect(html).toContain(
+    'Verified against Cost of living in Bogotá 2026, Ruta Colombia, Numbeo Bogotá prices, September 2026, and Colombia Magico cost of living, June 2026, sources checked September 2026.',
+  )
+  expect(html.toLowerCase()).not.toContain('live price')
+  expect(html.toLowerCase()).not.toContain('will be charged')
   expect(html).not.toContain('id="root"')
 })
 

@@ -27,6 +27,7 @@ type PlaceFile = {
   items: PriceItem[]
   sources: PriceSource[]
   answer?: string
+  brief?: string
   groups?: { heading: string; items: string[] }[]
 }
 

@@ -184,6 +184,83 @@ function pricedSpan(item) {
   return item
 }
 
+const COMPARE_ITEM_IDS = ['coffee', 'lunch', 'beer', 'dinner']
+
+function midpoint(item) {
+  const span = pricedSpan(item)
+  return (span.low + span.high) / 2
+}
+
+function roundTo(value, decimals) {
+  const factor = 10 ** decimals
+  return Math.round(value * factor) / factor
+}
+
+function joinWithAnd(parts) {
+  if (parts.length <= 1) return parts.join('')
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`
+  return `${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}`
+}
+
+function countryAverageSentence(cities, country) {
+  const parts = COMPARE_ITEM_IDS.map((id) => {
+    const amounts = cities.map((city) => {
+      const item = (city.items ?? []).find((entry) => entry.id === id)
+      if (!item) throw new Error(`Missing ${id} in ${city.slug}`)
+      return midpoint(item)
+    })
+    const mean = amounts.reduce((sum, value) => sum + value, 0) / amounts.length
+    return `${formatAmount(roundTo(mean, country.minorUnits), country)} for ${id}`
+  })
+  return `The country average is ${joinWithAnd(parts)}.`
+}
+
+function citySum(city) {
+  return COMPARE_ITEM_IDS.reduce((total, id) => {
+    const item = (city.items ?? []).find((entry) => entry.id === id)
+    if (!item) throw new Error(`Missing ${id} in ${city.slug}`)
+    return total + midpoint(item)
+  }, 0)
+}
+
+function cheapestCities(cities) {
+  const lowest = Math.min(...cities.map((city) => citySum(city)))
+  return cities
+    .filter((city) => citySum(city) === lowest)
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+}
+
+function cityLabel(city, place) {
+  const name = escapeHtml(city.name)
+  if (city.slug === place.slug && city.countrySlug === place.countrySlug) return name
+  return `<a href="/${escapeHtml(city.countrySlug)}/${escapeHtml(city.slug)}">${name}</a>`
+}
+
+function cheapestSentence(cities, place) {
+  const verb = cities.length === 1 ? 'is' : 'are'
+  const noun = cities.length === 1 ? 'city' : 'cities'
+  return `${joinWithAnd(cities.map((city) => cityLabel(city, place)))} ${verb} the cheapest ${noun}.`
+}
+
+function renderBrief(place) {
+  if (!place.brief) return ''
+  return `      <section aria-label="Brief">
+        <p class="guide-note">${escapeHtml(place.brief)}</p>
+      </section>`
+}
+
+function orientationSentence(place, country) {
+  return `Use this page to judge a price in ${place.name}. The guide is a typical range in ${country.currencyName}, and the converter puts an amount into your home currency.`
+}
+
+function renderComparison(place, country, cities) {
+  if (place.kind === 'trek' || cities.length === 0) return ''
+  return `      <section aria-label="Comparison">
+        <p class="guide-note">${escapeHtml(countryAverageSentence(cities, country))}</p>
+        <p class="guide-note">${cheapestSentence(cheapestCities(cities), place)}</p>
+      </section>`
+}
+
 export function dayTotal(items, lines) {
   const rows = lines.map((line) => {
     const item = items.find((entry) => entry.id === line.id)
@@ -257,6 +334,16 @@ export function reviewLabel(reviewDate) {
   return month ? `${month} ${match[1]}` : reviewDate
 }
 
+function joinSourceTitles(titles) {
+  if (titles.length === 2) return `${titles[0]} and ${titles[1]}`
+  return `${titles.slice(0, -1).join(', ')}, and ${titles[titles.length - 1]}`
+}
+
+function verifiedSentence(place) {
+  const source = joinSourceTitles(place.sources.map((entry) => entry.title))
+  return `Verified against ${source}, sources checked ${reviewLabel(place.reviewDate)}.`
+}
+
 export function placeHeading(place) {
   return place.kind === 'trek' ? `Prices for ${place.name}` : `Prices in ${place.name}`
 }
@@ -324,12 +411,15 @@ function itemOffers(item, place, country) {
   return [offer(`${item.label} in ${place.name}`, item.low, item.high, item.context, country.currency)]
 }
 
-export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetHref, converterTags }) {
+export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetHref, converterTags, cities }) {
+  const catalogue = loadCatalogue(repoRoot)
+  const comparisonCities = (cities ?? catalogue.places.filter((entry) => entry.countrySlug === country.slug)).filter(
+    (entry) => entry.kind === 'city',
+  )
   const canonical = placeCanonical(place, siteUrl)
   const heading = placeHeading(place)
   const lede = placeLede(place, country)
   const title = `${heading}, ${country.name} (${country.currency}) | CostThere`
-  const checked = reviewLabel(place.reviewDate)
   const placeType = place.kind === 'trek' ? 'TouristAttraction' : 'City'
 
   const sources = place.sources
@@ -415,17 +505,20 @@ ${siblingLinks}
     <main class="app-shell place-shell guide-column">
       <header class="masthead home-masthead">
         ${wordmarkHtml()}
-${homeMenuHtml(loadCatalogue(repoRoot).countries)}
+${homeMenuHtml(catalogue.countries)}
       </header>
       <h1 class="place-title">${escapeHtml(heading)}</h1>
       <p class="guide-note">${escapeHtml(lede)}</p>
+${renderComparison(place, country, comparisonCities)}
+${renderBrief(place)}
+      <p class="guide-note">${escapeHtml(orientationSentence(place, country))}</p>
       <div id="place-picker"></div>
 ${renderGuideSection(place, country)}
       <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
 ${siblingNav}
       <section class="place-sources" aria-label="Sources">
-        <p class="guide-note">Sources checked ${escapeHtml(checked)}.</p>
+        <p class="guide-note">${escapeHtml(verifiedSentence(place))}</p>
         <ul class="sources">
 ${sources}
         </ul>
@@ -560,7 +653,7 @@ ${cards.join('\n')}
 function priceCloudsHtml() {
   const clouds = [
     ['coffee-paris', 'near', '☕', 'Coffee', 'Paris', '€4', '4', 'EUR'],
-    ['coffee-bogota', 'near', '☕', 'Coffee', 'Bogotá', 'COP 9,200', '9200', 'COP'],
+    ['coffee-bogota', 'near', '☕', 'Coffee', 'Bogotá', 'COP 8,700', '8700', 'COP'],
     ['beer', 'far', '🍺', 'Beer', 'Cusco', 'S/8', '8', 'PEN'],
     ['taxi', 'far', '🚕', 'Taxi', 'Cartagena', 'COP 15,000', '15000', 'COP'],
     ['pho', 'far', '🍜', 'Pho', 'Hanoi', '₫45,000', '45000', 'VND'],
