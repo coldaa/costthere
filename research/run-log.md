@@ -96,3 +96,47 @@ Source: Numbeo Cartagena prices, October 2026
 https://www.numbeo.com/cost-of-living/in/Cartagena
 Quoted line: Bottled Water (12 oz) | Col$7,307.15 | 6,000.00-9,421.44
 Person review: budget band 3495 to 5100 is a 1.5 litre bottle from a neighbourhood shop, not a restaurant or tourist area. Mid-range stays the 12 oz restaurant bottle. The checker flag for 1800 does not apply to the shop band.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 8 to 15
+Source: Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line: a coffee runs 8 to 15 soles
+
+Casual lunch
+Range: 12 to 20
+Source: Peru travel costs 2026, The Peru Guides
+https://www.theperuguides.com/practical/peru-travel-costs/
+Quoted line: A set lunch (menú del día) at a local comedor in Cusco or Lima: approximately S/12–S/20 (USD 3–USD 5) for soup, main, and juice as of 2026.
+
+Local beer
+Range: 5 to 15
+Source: How much is a beer in Peru, The Andean Post
+https://cobble.post.edu.pe/
+Quoted line: | Cusco - Historic Center | S/.5.00-6.00 | S/.10.00-15.00 | S/.12.00-20.00 | Highest tourist markup; altitude increases all costs |
+
+Bottled water
+Range: 2 to 4
+Source: Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line: a bottle of water costs 2 to 4 soles
+
+Short taxi
+Range: 5 to 10
+Source: Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line: A short taxi ride within the historic center costs about 5 to 10 soles.
+
+Combi / colectivo
+Range: 1 to 1
+Source: How to get around Cusco, Ticket Machu Picchu
+https://www.ticketmachupicchu.com/get-around-cusco/
+Quoted line: All buses are spacious and have a uniform fare of 1 sol (0.30 US dollars)
+
+Typical dinner
+Range: 35 to 65
+Source: Peru travel costs 2026, The Peru Guides
+https://www.theperuguides.com/practical/peru-travel-costs/
+Quoted line: Mid-range restaurant mains in Cusco: approximately S/35–S/65 per person as of 2026.
