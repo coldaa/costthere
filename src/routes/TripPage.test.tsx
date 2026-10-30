@@ -86,7 +86,7 @@ describe('TripPage', () => {
     expect(within(guide).getByText('COP 6,000 to 9,421')).toBeVisible()
     expect(within(guide).getByText('A small restaurant bottle.')).toBeVisible()
     expect(within(guide).getByText('COP 60,000 to 100,000')).toBeVisible()
-    expect(within(guide).getByText('Luxury')).toBeVisible()
+    expect(within(guide).getAllByText('Luxury')).toHaveLength(5)
     expect(within(guide).getByText('COP 3,900 to 4,000')).toBeVisible()
     expect(
       within(guide).getByText('Official 2026 urban bus and buseta fare. A microbus is the low end of this span.'),
@@ -122,7 +122,7 @@ describe('TripPage', () => {
     expect(within(guide).getByText('COP 16,000 to 20,000')).toBeVisible()
     expect(within(guide).getByText('COP 25,000 to 60,000')).toBeVisible()
     expect(within(guide).getAllByText('Mid-range')).toHaveLength(2)
-    expect(within(guide).queryByText('Luxury')).not.toBeInTheDocument()
+    expect(within(guide).getAllByText('Luxury')).toHaveLength(2)
     expect(within(guide).getAllByText('No luxury band for this item in Palomino').length).toBeGreaterThan(0)
     expect(within(guide).getByText('Typical ranges, not a live menu.')).toBeVisible()
     expect(within(guide).getByText('COP 10,000 to 20,000')).toBeVisible()

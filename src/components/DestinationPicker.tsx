@@ -9,9 +9,18 @@ type DestinationPickerProps = {
   value: string | null
   onChange: (id: string) => void
   hrefFor?: (id: string) => string
+  label?: string
+  flag?: 'colombia' | 'peru'
 }
 
-export function DestinationPicker({ destinations, value, onChange, hrefFor }: DestinationPickerProps) {
+export function DestinationPicker({
+  destinations,
+  value,
+  onChange,
+  hrefFor,
+  label = 'Price guide',
+  flag,
+}: DestinationPickerProps) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const labelId = useId()
@@ -44,18 +53,21 @@ export function DestinationPicker({ destinations, value, onChange, hrefFor }: De
     <div className="destination-picker" ref={rootRef}>
       <button
         type="button"
-        className="destination-trigger"
+        className={flag ? 'destination-trigger destination-trigger-place' : 'destination-trigger'}
         aria-labelledby={`${labelId} ${valueId}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((current) => !current)}
       >
-        <span id={labelId} className="field-label">
-          Price guide
-        </span>
-        <span id={valueId} className="destination-value">
-          {selected?.name ?? 'Choose a guide'}
+        {flag ? <span className={`destination-flag destination-flag-${flag}`} aria-hidden="true" /> : null}
+        <span className="destination-copy">
+          <span id={labelId} className="field-label">
+            {label}
+          </span>
+          <span id={valueId} className="destination-value">
+            {selected?.name ?? 'Choose a guide'}
+          </span>
         </span>
       </button>
       {open ? (

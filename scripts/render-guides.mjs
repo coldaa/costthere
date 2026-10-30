@@ -242,6 +242,36 @@ function cheapestSentence(cities, place) {
   return `${joinWithAnd(cities.map((city) => cityLabel(city, place)))} ${verb} the cheapest ${noun}.`
 }
 
+function placeIntroScript() {
+  return `<script>
+(function () {
+  var root = document.querySelector('.place-intro')
+  if (!root) return
+  var body = document.getElementById('place-intro')
+  var button = root.querySelector('.place-intro-toggle')
+  if (!body || !button) return
+  var raw = getComputedStyle(root).getPropertyValue('--intro-clip').trim()
+  var amount = parseFloat(raw)
+  var clip = 100
+  if (isFinite(amount)) {
+    clip = raw.slice(-3) === 'rem' ? amount * parseFloat(getComputedStyle(document.documentElement).fontSize) : amount
+  }
+  if (!(body.scrollHeight > clip + 12)) {
+    root.classList.remove('is-collapsed')
+    return
+  }
+  button.hidden = false
+  button.addEventListener('click', function () {
+    var open = !root.classList.contains('is-open')
+    root.classList.toggle('is-open', open)
+    root.classList.toggle('is-collapsed', !open)
+    button.setAttribute('aria-expanded', open ? 'true' : 'false')
+    button.textContent = open ? 'Show less' : 'Show more'
+  })
+})()
+</script>`
+}
+
 function renderBrief(place) {
   if (!place.brief) return ''
   return `      <section aria-label="Brief">
@@ -508,10 +538,16 @@ ${siblingLinks}
 ${homeMenuHtml(catalogue.countries)}
       </header>
       <h1 class="place-title">${escapeHtml(heading)}</h1>
-      <p class="guide-note">${escapeHtml(lede)}</p>
+      <div class="place-intro is-collapsed">
+        <div class="place-intro-body" id="place-intro">
+          <p class="guide-note">${escapeHtml(lede)}</p>
 ${renderComparison(place, country, comparisonCities)}
 ${renderBrief(place)}
-      <p class="guide-note">${escapeHtml(orientationSentence(place, country))}</p>
+          <p class="guide-note">${escapeHtml(orientationSentence(place, country))}</p>
+        </div>
+        <button type="button" class="place-intro-toggle" hidden aria-expanded="false" aria-controls="place-intro">Show more</button>
+      </div>
+      ${placeIntroScript()}
       <div id="place-picker"></div>
 ${renderGuideSection(place, country)}
       <h2>Currency converter</h2>

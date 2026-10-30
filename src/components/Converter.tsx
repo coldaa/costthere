@@ -16,6 +16,7 @@ type ConverterProps = {
   country: CatalogueCountry
   onHomeCurrencyChange?: (currency: HomeCurrency) => void
   footer?: ReactNode
+  variant?: 'stacked' | 'place'
 }
 
 function idleAmount(value: number, decimals: number): string {
@@ -25,7 +26,7 @@ function idleAmount(value: number, decimals: number): string {
   }).format(value)
 }
 
-export function Converter({ rates, country, onHomeCurrencyChange, footer }: ConverterProps) {
+export function Converter({ rates, country, onHomeCurrencyChange, footer, variant = 'stacked' }: ConverterProps) {
   const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
     readHomeCurrency(window.localStorage, navigator.language),
   )
@@ -62,55 +63,78 @@ export function Converter({ rates, country, onHomeCurrencyChange, footer }: Conv
 
   const localValue = source === 'home' ? localFromHome(home, homeCurrency) : local
   const homeValue = source === 'local' ? homeFromLocal(local, homeCurrency) : home
+  const unitLocal = rates ? localFromHome('1', homeCurrency) : ''
+  const unitRate = variant === 'place' && unitLocal ? `1 ${homeCurrency} = ${unitLocal} ${country.currency}` : ''
+
+  const localField = (
+    <label className="field field-amount">
+      <span className="field-label">{localLabel}</span>
+      <input
+        inputMode="decimal"
+        enterKeyHint="done"
+        autoComplete="off"
+        value={localValue}
+        onChange={(event) => {
+          setSource('local')
+          setLocal(event.target.value)
+        }}
+        aria-label={localLabel}
+      />
+    </label>
+  )
+  const homeField = (
+    <div className="field field-amount field-home">
+      <div className="home-currency-control">
+        <span className="home-currency-sizer" aria-hidden="true">
+          {homeLabel}
+        </span>
+        <select
+          className="home-currency"
+          aria-label="Home currency"
+          value={homeCurrency}
+          onChange={(event) => changeHomeCurrency(event.target.value)}
+        >
+          {HOME_CURRENCIES.map((code) => (
+            <option key={code} value={code}>
+              {HOME_CURRENCY_LABELS[code]}
+            </option>
+          ))}
+        </select>
+        <span className="home-currency-chevron" aria-hidden="true" />
+      </div>
+      <input
+        inputMode="decimal"
+        enterKeyHint="done"
+        autoComplete="off"
+        value={homeValue}
+        onChange={(event) => {
+          setSource('home')
+          setHome(event.target.value)
+        }}
+        aria-label={homeLabel}
+      />
+    </div>
+  )
+  const fields =
+    variant === 'place' ? (
+      <div className="converter-fields">
+        {localField}
+        {homeField}
+        <span className="converter-equals" aria-hidden="true">
+          =
+        </span>
+      </div>
+    ) : (
+      <>
+        {localField}
+        {homeField}
+      </>
+    )
 
   return (
-    <section className="converter" aria-label="Currency converter">
-      <label className="field field-amount">
-        <span className="field-label">{localLabel}</span>
-        <input
-          inputMode="decimal"
-          enterKeyHint="done"
-          autoComplete="off"
-          value={localValue}
-          onChange={(event) => {
-            setSource('local')
-            setLocal(event.target.value)
-          }}
-          aria-label={localLabel}
-        />
-      </label>
-
-      <div className="field field-amount field-home">
-        <div className="home-currency-control">
-          <span className="home-currency-sizer" aria-hidden="true">
-            {homeLabel}
-          </span>
-          <select
-            className="home-currency"
-            aria-label="Home currency"
-            value={homeCurrency}
-            onChange={(event) => changeHomeCurrency(event.target.value)}
-          >
-            {HOME_CURRENCIES.map((code) => (
-              <option key={code} value={code}>
-                {HOME_CURRENCY_LABELS[code]}
-              </option>
-            ))}
-          </select>
-          <span className="home-currency-chevron" aria-hidden="true" />
-        </div>
-        <input
-          inputMode="decimal"
-          enterKeyHint="done"
-          autoComplete="off"
-          value={homeValue}
-          onChange={(event) => {
-            setSource('home')
-            setHome(event.target.value)
-          }}
-          aria-label={homeLabel}
-        />
-      </div>
+    <section className={variant === 'place' ? 'converter converter-place' : 'converter'} aria-label="Currency converter">
+      {fields}
+      {unitRate ? <p className="converter-unit">{unitRate}</p> : null}
       {footer}
     </section>
   )

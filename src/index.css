@@ -126,6 +126,17 @@ a {
   --band-budget: #1a4b8c;
   --band-mid: #135c28;
   --band-luxury: #5c2d82;
+  --card: oklch(0.995 0.012 98);
+  --card-shadow:
+    0 1px 2px oklch(0.28 0.08 264 / 0.05),
+    0 8px 20px oklch(0.28 0.08 264 / 0.07);
+}
+
+html[data-country='peru'] .guide-column {
+  --card: oklch(0.995 0.008 20);
+  --card-shadow:
+    0 1px 2px oklch(0.28 0.08 26 / 0.05),
+    0 8px 20px oklch(0.28 0.08 26 / 0.07);
 }
 
 @media (min-width: 64rem) {
@@ -1524,7 +1535,7 @@ a.home-country-option:hover {
 
 .guide-column .guide-band {
   height: 100%;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--outline-variant);
 }
 
@@ -1534,7 +1545,7 @@ a.home-country-option:hover {
 
 .guide-column .guide-band-mid {
   border-color: var(--band-mid);
-  background: #fff;
+  background: var(--card);
 }
 
 .guide-column .guide-band-luxury {
@@ -1543,7 +1554,7 @@ a.home-country-option:hover {
 
 .guide-column .guide-band-missing {
   border-color: var(--outline-variant);
-  background: #fff;
+  background: var(--card);
 }
 
 .guide-column .guide-band .guide-row > span {
@@ -1621,7 +1632,7 @@ a.home-country-option:hover {
 }
 
 .guide-column .guide-range-card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--outline-variant);
   border-radius: var(--shape-sm);
   padding: 1rem 1.15rem 1.1rem;
@@ -2699,5 +2710,434 @@ a.home-country-option:hover {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
+  }
+}
+
+.place-shell .place-title {
+  margin: 0.85rem 0 1.05rem;
+  max-width: 12ch;
+  font-size: clamp(2.45rem, 8vw, 3.15rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.place-shell > h2:has(+ #converter-root) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.place-intro {
+  --intro-clip: 6.5rem;
+  margin: 0.2rem 0 1.15rem;
+}
+
+.place-intro .guide-note {
+  margin: 0 0 0.8rem;
+  max-width: 65ch;
+  color: var(--on-surface);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.place-intro .guide-note:last-child {
+  margin-bottom: 0;
+}
+
+.place-intro.is-collapsed:not(.is-open):has(.place-intro-toggle:not([hidden])) .place-intro-body {
+  max-height: var(--intro-clip);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent);
+  mask-image: linear-gradient(to bottom, #000 38%, transparent);
+}
+
+.place-intro-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0.1rem 0 0;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.place-intro-toggle[hidden] {
+  display: none;
+}
+
+.place-intro-toggle:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .place-intro-toggle:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+}
+
+.destination-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.destination-trigger-place {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 4.85rem;
+  border-radius: 1.15rem;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.destination-trigger-place .destination-copy {
+  flex: 1;
+  width: auto;
+}
+
+.destination-trigger-place .destination-value {
+  font-size: 1.35rem;
+}
+
+.destination-flag {
+  width: 1.7rem;
+  height: 1.15rem;
+  flex: none;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px oklch(0.28 0.08 264 / 0.16);
+}
+
+.destination-flag-colombia {
+  background: linear-gradient(#fcd116 0 50%, #003893 50% 75%, #ce1126 75%);
+}
+
+.destination-flag-peru {
+  background: linear-gradient(90deg, #d91023 0 33%, #fff 33% 67%, #d91023 67%);
+}
+
+.guide-column .guide-bands {
+  gap: 0.75rem;
+}
+
+.guide-column .guide-band {
+  display: flex;
+  align-items: center;
+  min-height: 7.5rem;
+  padding: 1.35rem 1.25rem;
+  border: 0;
+  border-radius: 1.15rem;
+  box-shadow: var(--card-shadow);
+}
+
+.guide-column .guide-band-missing {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  min-height: 6.25rem;
+}
+
+.guide-column .guide-band-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'name amount'
+    'copy copy';
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.75rem;
+  width: 100%;
+}
+
+.guide-column .guide-band-layout > * {
+  min-width: 0;
+}
+
+.guide-band-name {
+  grid-area: name;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.guide-column .guide-band-budget .guide-band-name {
+  color: var(--band-budget);
+}
+
+.guide-column .guide-band-mid .guide-band-name {
+  color: var(--band-mid);
+}
+
+.guide-column .guide-band-luxury .guide-band-name {
+  color: var(--band-luxury);
+}
+
+.guide-column .guide-band .guide-row {
+  display: block;
+  grid-area: amount;
+}
+
+.guide-column .guide-band .guide-figures {
+  align-items: flex-start;
+}
+
+.guide-column .guide-band .guide-row strong {
+  font-size: 1.2rem;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.guide-column .guide-band .range-home {
+  color: var(--on-surface-variant);
+  font-size: 0.82rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.guide-column .guide-band-layout > p {
+  grid-area: copy;
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.guide-column .guide h3.guide-item-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+}
+
+.guide-item-mark {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.guide-column .guide-range-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 0.7rem;
+  min-height: 7.5rem;
+  padding: 1.35rem 1.25rem;
+  border-radius: 1.15rem;
+  box-shadow: var(--card-shadow);
+}
+
+.guide-column .guide-range-card > p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.guide-column .guide-range .guide-row strong {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 64rem) {
+  .guide-column .guide-band {
+    align-items: stretch;
+    min-height: 12rem;
+  }
+
+  .guide-column .guide-band-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'name'
+      'amount'
+      'copy';
+    align-items: start;
+    align-content: start;
+    row-gap: 0.45rem;
+  }
+
+  .guide-column .guide-band-missing {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 0;
+  }
+
+  .guide-column .guide-band-missing .guide-band-name {
+    grid-area: auto;
+  }
+
+  .guide-column .guide-band-missing p {
+    display: grid;
+    align-content: center;
+  }
+
+  .guide-column .guide-range-card {
+    max-width: none;
+  }
+}
+
+.converter-place {
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  padding: 0.7rem;
+  border-radius: 1.25rem;
+  background: var(--primary-container);
+  box-shadow: var(--card-shadow);
+}
+
+.converter-fields {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.converter-equals {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  translate: -50% -50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--card, oklch(0.995 0.012 98));
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+  box-shadow: 0 0 0 3px var(--primary-container);
+}
+
+.converter-place .field-amount,
+.converter-place .field-amount:first-child {
+  min-width: 0;
+  min-height: 0;
+  padding: 0.45rem 0.7rem 0.35rem;
+  border-radius: 0.9rem;
+  background: var(--card, oklch(0.995 0.012 98));
+}
+
+.converter-place .converter-fields .field-amount:first-child {
+  padding-right: 1.4rem;
+}
+
+.converter-place .converter-fields .field-home {
+  padding-left: 1.5rem;
+}
+
+.converter-place .field-amount:first-child .field-label,
+.converter-place .field-label {
+  color: var(--on-surface-variant);
+  opacity: 1;
+}
+
+.converter-place .field input {
+  min-height: 2rem;
+  color: var(--on-surface);
+  font-size: clamp(1.4rem, 5vw, 1.8rem);
+}
+
+.converter-place .converter-fields .field-home input {
+  padding-left: 0.55rem;
+}
+
+.converter-place .converter-unit,
+.converter-place .converter-notes {
+  grid-column: 1 / -1;
+}
+
+.converter-place .converter-unit {
+  margin: 0.05rem 0 0;
+  text-align: center;
+  color: var(--on-primary-container);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.converter-place .converter-notes {
+  padding-top: 0;
+}
+
+.converter-place .converter-notes .freshness,
+.converter-place .converter-notes .freshness-updating,
+.converter-place .converter-notes .freshness-offline,
+.converter-place .converter-notes .freshness-unavailable,
+.converter-place .converter-notes .rate-caveat {
+  color: var(--on-primary-container);
+}
+
+.converter-place .converter-notes .freshness-live {
+  color: var(--on-live-container);
+  font-weight: 700;
+}
+
+.trip-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.25rem 2.75rem 1.25rem 1.15rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.15rem;
+  background: oklch(0.995 0.012 98);
+  box-shadow:
+    0 1px 2px oklch(0.28 0.08 264 / 0.05),
+    0 8px 20px oklch(0.28 0.08 264 / 0.07);
+}
+
+html[data-country='peru'] .trip-prompt {
+  background: oklch(0.995 0.008 20);
+  box-shadow:
+    0 1px 2px oklch(0.28 0.08 26 / 0.05),
+    0 8px 20px oklch(0.28 0.08 26 / 0.07);
+}
+
+.trip-prompt-text {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.trip-prompt-title {
+  text-wrap: balance;
+}
+
+.trip-prompt-mark {
+  width: 1.65rem;
+  height: 1.65rem;
+  flex: none;
+  color: var(--on-surface);
+}
+
+.trip-prompt-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.trip-prompt:active {
+  background: var(--surface-container);
+}
+
+@media (hover: hover) {
+  .destination-trigger-place:hover,
+  .trip-prompt:hover {
+    box-shadow:
+      0 1px 2px oklch(0.28 0.08 264 / 0.06),
+      0 14px 28px oklch(0.28 0.08 264 / 0.12);
   }
 }
