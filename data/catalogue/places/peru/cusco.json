@@ -2,66 +2,136 @@
   "slug": "cusco",
   "name": "Cusco",
   "kind": "city",
-  "reviewDate": "2026-09",
+  "reviewDate": "2026-10",
   "items": [
     {
       "id": "coffee",
       "label": "Coffee",
       "low": 8,
-      "high": 18,
-      "context": "Plaza-facing cafés sit at the top. Side-street cups are closer to S/8–12."
+      "high": 15,
+      "context": "Plaza-facing cafés sit at the top. A side-street cup is closer to the low end."
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 12,
-      "high": 30,
-      "context": "Menú del día away from the plaza. Tourist restaurants jump to S/35–50."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 10,
+          "high": 20,
+          "buys": "A local restaurant lunch menu: soup, a main, and juice."
+        },
+        {
+          "name": "mid-range",
+          "low": 50,
+          "high": 90,
+          "buys": "A meal at a tourist restaurant."
+        }
+      ]
     },
     {
       "id": "beer",
       "label": "Local beer",
-      "low": 8,
-      "high": 18,
-      "context": "Shop bottles at the low end; historic-centre bars toward S/15–18."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 5,
+          "high": 6,
+          "buys": "A grande of Cusqueña from a side-street bodega."
+        },
+        {
+          "name": "mid-range",
+          "low": 10,
+          "high": 15,
+          "buys": "A grande of Cusqueña at a historic-centre restaurant or bar."
+        }
+      ]
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2,
       "high": 4,
-      "context": "1.5 L from a shop. Buy extras here before the trek."
+      "context": "A shop bottle. Buy extras here before the trek."
     },
     {
       "id": "taxi",
       "label": "Short taxi",
-      "low": 8,
-      "high": 18,
-      "context": "In-city hops are often a flat S/10–15. Airport to centre is more like S/30–40."
+      "low": 5,
+      "high": 10,
+      "context": "A hop within the historic centre. Airport to centre is a different fare."
     },
     {
       "id": "transit",
       "label": "Combi / colectivo",
       "low": 1,
-      "high": 3,
+      "high": 1,
       "context": "Local minibus rides inside the city. Sacred Valley vans are a separate fare."
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 25,
-      "high": 65,
-      "context": "Local restaurants S/25–40. Mid-range tourist mains around S/35–65."
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 35,
+          "high": 70,
+          "buys": "A main at a tourist-facing restaurant."
+        },
+        {
+          "name": "luxury",
+          "low": 100,
+          "high": 180,
+          "buys": "A dinner at MAP Café or Chicha por Gastón Acurio, including drinks."
+        }
+      ]
     }
   ],
   "sources": [
     {
-      "title": "Peru travel costs 2026, The Peru Guides",
-      "url": "https://www.theperuguides.com/practical/peru-travel-costs/"
+      "title": "Currency and cash in Cusco, Rainbow Mountain Peru",
+      "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
     },
     {
-      "title": "How to Peru city price comparison, 2026",
-      "url": "https://howtoperu.com/answers/how-does-the-cost-of-travel-in-peru-compare-to-other-popular-countries/"
+      "title": "Best restaurants in Cusco 2026, Yapa Explorers",
+      "url": "https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/"
+    },
+    {
+      "title": "How much is a beer in Peru, The Andean Post",
+      "url": "https://cobble.post.edu.pe/"
+    },
+    {
+      "title": "How to get around Cusco, Ticket Machu Picchu",
+      "url": "https://www.ticketmachupicchu.com/get-around-cusco/"
+    },
+    {
+      "title": "Peru tourism statistics, The Peru Guides",
+      "url": "https://www.theperuguides.com/practical/peru-tourism-statistics/"
+    },
+    {
+      "title": "Cusco region tourism statistics, Road Genius",
+      "url": "https://roadgenius.com/statistics/tourism/peru/cusco/"
+    }
+  ],
+  "answer": "Cusco is a tourist city at altitude, and plaza-facing cafés and restaurants charge more than a side-street comedor. Day-to-day eating and getting around still cost a handful of soles rather than a restaurant bill, so a visitor who leaves the Plaza de Armas eats and moves cheaply by Andean-city standards. The Machu Picchu train and ticket sit outside this day-to-day spend.",
+  "brief": "Tourism is the region's visitor economy: it represents about 25–30% of regional GDP. It may account for over 40% of formal employment in the city. The Cusco region recorded 3.74 million visitors in 2025.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
     }
   ]
 }
