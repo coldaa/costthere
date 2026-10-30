@@ -24,7 +24,7 @@ describe('Cusco place page', () => {
     expect(html).toContain(`<meta name="description" content="${answer}" />`)
     expect(html).toContain(`"description":"${answer}"`)
     expect(html).toContain(
-      'Verified against Currency and cash in Cusco, Rainbow Mountain Peru, Peru travel costs 2026, The Peru Guides, How much is a beer in Peru, The Andean Post, How to get around Cusco, Ticket Machu Picchu, Peru tourism statistics, The Peru Guides, and Cusco region tourism statistics, Road Genius, sources checked October 2026.',
+      'Verified against Currency and cash in Cusco, Rainbow Mountain Peru, Best restaurants in Cusco 2026, Yapa Explorers, How much is a beer in Peru, The Andean Post, How to get around Cusco, Ticket Machu Picchu, Peru tourism statistics, The Peru Guides, and Cusco region tourism statistics, Road Genius, sources checked October 2026.',
     )
     expect(html).not.toContain('Typical prices in Cusco')
     expect(html).not.toContain('sources checked September 2026.')
@@ -69,7 +69,7 @@ describe('Cusco place page', () => {
     expect(guide.indexOf('Getting around')).toBeLessThan(guide.indexOf('>Short taxi<'))
   })
 
-  it('shows Cusco bands for beer, one range where the price does not split, and names Cusqueña', () => {
+  it('shows Cusco bands where the price splits, one range where it does not, and names Cusqueña', () => {
     const cusco = catalogue.places.find((place) => place.slug === 'cusco')
     if (!cusco || !peru) throw new Error('Cusco missing from catalogue')
     const html = renderPlacePage({
@@ -105,15 +105,25 @@ describe('Cusco place page', () => {
     expect(coffee).toContain('S/ 8.00 to 15.00')
     expect(coffee).toContain('Plaza-facing cafés sit at the top. A side-street cup is closer to the low end.')
     expect(coffee).not.toContain('>Budget<')
-    expect(lunch).toContain('S/ 12.00 to 20.00')
-    expect(lunch).toContain('A menú del día at a local comedor: soup, a main, and juice.')
-    expect(lunch).not.toContain('>Budget<')
+    expect(lunch.indexOf('>Budget<')).toBeLessThan(lunch.indexOf('>Mid-range<'))
+    expect(lunch).toContain('S/ 10.00 to 20.00')
+    expect(lunch).toContain('A local restaurant lunch menu: soup, a main, and juice.')
+    expect(lunch).toContain('S/ 50.00 to 90.00')
+    expect(lunch).toContain('A meal at a tourist restaurant.')
+    expect(lunch.indexOf('>Mid-range<')).toBeLessThan(lunch.indexOf('No luxury band for this item in Cusco'))
+    expect(lunch).not.toContain('>Luxury<')
+    expect(lunch).not.toContain('S/ 10.00 to 90.00')
     expect(water).toContain('S/ 2.00 to 4.00')
     expect(water).toContain('A shop bottle. Buy extras here before the trek.')
     expect(water).not.toContain('>Budget<')
-    expect(dinner).toContain('S/ 35.00 to 65.00')
-    expect(dinner).toContain('A mid-range restaurant main. Plaza tourist spots sit at the top of this span.')
-    expect(dinner).not.toContain('>Budget<')
+    expect(dinner).toContain('No budget band for this item in Cusco')
+    expect(dinner.indexOf('No budget band for this item in Cusco')).toBeLessThan(dinner.indexOf('>Mid-range<'))
+    expect(dinner.indexOf('>Mid-range<')).toBeLessThan(dinner.indexOf('>Luxury<'))
+    expect(dinner).toContain('S/ 35.00 to 70.00')
+    expect(dinner).toContain('A main at a tourist-facing restaurant.')
+    expect(dinner).toContain('S/ 100.00 to 180.00')
+    expect(dinner).toContain('A dinner at MAP Café or Chicha por Gastón Acurio, including drinks.')
+    expect(dinner).not.toContain('S/ 35.00 to 180.00')
     expect(taxi).toContain('S/ 5.00 to 10.00')
     expect(taxi).toContain('A hop within the historic centre. Airport to centre is a different fare.')
     expect(taxi).not.toContain('>Budget<')
@@ -121,10 +131,9 @@ describe('Cusco place page', () => {
     expect(transit).not.toContain('S/ 1.00 to')
     expect(transit).toContain('Local minibus rides inside the city. Sacred Valley vans are a separate fare.')
     expect(transit).not.toContain('>Budget<')
-    expect(guide).not.toContain('>Luxury<')
     expect(guide).not.toContain('COP')
 
-    expect(html.match(/"@type":"AggregateOffer"/g)).toHaveLength(8)
+    expect(html.match(/"@type":"AggregateOffer"/g)).toHaveLength(10)
     expect(html).toContain(
       '"name":"Coffee in Cusco","priceCurrency":"PEN","lowPrice":8,"highPrice":15,"description":"Plaza-facing cafés sit at the top. A side-street cup is closer to the low end."',
     )
@@ -135,22 +144,30 @@ describe('Cusco place page', () => {
       '"name":"Local beer (Mid-range) in Cusco","priceCurrency":"PEN","lowPrice":10,"highPrice":15,"description":"A grande of Cusqueña at a historic-centre restaurant or bar."',
     )
     expect(html).toContain(
-      '"name":"Casual lunch in Cusco","priceCurrency":"PEN","lowPrice":12,"highPrice":20,"description":"A menú del día at a local comedor: soup, a main, and juice."',
+      '"name":"Casual lunch (Budget) in Cusco","priceCurrency":"PEN","lowPrice":10,"highPrice":20,"description":"A local restaurant lunch menu: soup, a main, and juice."',
     )
     expect(html).toContain(
-      '"name":"Typical dinner in Cusco","priceCurrency":"PEN","lowPrice":35,"highPrice":65,"description":"A mid-range restaurant main. Plaza tourist spots sit at the top of this span."',
+      '"name":"Casual lunch (Mid-range) in Cusco","priceCurrency":"PEN","lowPrice":50,"highPrice":90,"description":"A meal at a tourist restaurant."',
+    )
+    expect(html).toContain(
+      '"name":"Typical dinner (Mid-range) in Cusco","priceCurrency":"PEN","lowPrice":35,"highPrice":70,"description":"A main at a tourist-facing restaurant."',
+    )
+    expect(html).toContain(
+      '"name":"Typical dinner (Luxury) in Cusco","priceCurrency":"PEN","lowPrice":100,"highPrice":180,"description":"A dinner at MAP Café or Chicha por Gastón Acurio, including drinks."',
     )
     expect(html).toContain(
       '"name":"Combi / colectivo in Cusco","priceCurrency":"PEN","lowPrice":1,"highPrice":1,"description":"Local minibus rides inside the city. Sacred Valley vans are a separate fare."',
     )
-    expect(html).not.toContain('(Luxury) in Cusco')
     expect(html).toContain(
       'https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/',
     )
-    expect(html).toContain('https://www.theperuguides.com/practical/peru-travel-costs/')
+    expect(html).toContain(
+      'https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/',
+    )
     expect(html).toContain('https://cobble.post.edu.pe/')
     expect(html).toContain('https://www.ticketmachupicchu.com/get-around-cusco/')
     expect(html).toContain('https://www.theperuguides.com/practical/peru-tourism-statistics/')
     expect(html).toContain('https://roadgenius.com/statistics/tourism/peru/cusco/')
+    expect(html).not.toContain('https://www.theperuguides.com/practical/peru-travel-costs/')
   })
 })

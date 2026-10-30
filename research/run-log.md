@@ -140,3 +140,47 @@ Range: 35 to 65
 Source: Peru travel costs 2026, The Peru Guides
 https://www.theperuguides.com/practical/peru-travel-costs/
 Quoted line: Mid-range restaurant mains in Cusco: approximately S/35–S/65 per person as of 2026.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 8 to 15
+Source: Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line: a coffee runs 8 to 15 soles
+
+Casual lunch
+Range: 10 to 90
+Source: Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line: A local restaurant lunch menu runs about 10 to 20 soles. Meanwhile, a tourist restaurant meal runs 50 to 90 soles.
+
+Local beer
+Range: 5 to 15
+Source: How much is a beer in Peru, The Andean Post
+https://cobble.post.edu.pe/
+Quoted line: | Cusco - Historic Center | S/.5.00-6.00 | S/.10.00-15.00 | S/.12.00-20.00 | Highest tourist markup; altitude increases all costs |
+
+Bottled water
+Range: 2 to 4
+Source: Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line: a bottle of water costs 2 to 4 soles
+
+Short taxi
+Range: 5 to 10
+Source: Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line: A short taxi ride within the historic center costs about 5 to 10 soles.
+
+Combi / colectivo
+Range: 1 to 1
+Source: How to get around Cusco, Ticket Machu Picchu
+https://www.ticketmachupicchu.com/get-around-cusco/
+Quoted line: All buses are spacious and have a uniform fare of 1 sol (0.30 US dollars)
+
+Typical dinner
+Range: 35 to 180
+Source: Best restaurants in Cusco 2026, Yapa Explorers
+https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/
+Quoted line: A main course at a mid-range tourist-facing restaurant: S/35–70 ($9–18 USD). A full dinner at MAP Café or Chicha por Gastón Acurio: S/100–180 per person including drinks ($26–47 USD).

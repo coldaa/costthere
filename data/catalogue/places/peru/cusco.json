@@ -14,9 +14,20 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 12,
-      "high": 20,
-      "context": "A menú del día at a local comedor: soup, a main, and juice."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 10,
+          "high": 20,
+          "buys": "A local restaurant lunch menu: soup, a main, and juice."
+        },
+        {
+          "name": "mid-range",
+          "low": 50,
+          "high": 90,
+          "buys": "A meal at a tourist restaurant."
+        }
+      ]
     },
     {
       "id": "beer",
@@ -60,9 +71,20 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 35,
-      "high": 65,
-      "context": "A mid-range restaurant main. Plaza tourist spots sit at the top of this span."
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 35,
+          "high": 70,
+          "buys": "A main at a tourist-facing restaurant."
+        },
+        {
+          "name": "luxury",
+          "low": 100,
+          "high": 180,
+          "buys": "A dinner at MAP Café or Chicha por Gastón Acurio, including drinks."
+        }
+      ]
     }
   ],
   "sources": [
@@ -71,8 +93,8 @@
       "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
     },
     {
-      "title": "Peru travel costs 2026, The Peru Guides",
-      "url": "https://www.theperuguides.com/practical/peru-travel-costs/"
+      "title": "Best restaurants in Cusco 2026, Yapa Explorers",
+      "url": "https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/"
     },
     {
       "title": "How much is a beer in Peru, The Andean Post",
