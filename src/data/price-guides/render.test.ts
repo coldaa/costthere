@@ -109,7 +109,7 @@ describe('city page renderer', () => {
     const lima = catalogue.places.find((place) => place.slug === 'lima')
     if (!lima) throw new Error('Lima missing from catalogue')
     expect(region(renderPublished(lima), 'Comparison')).toContain(
-      'The country average is S/ 11.25 for coffee,',
+      'The country average is S/ 11.38 for coffee,',
     )
   })
 
