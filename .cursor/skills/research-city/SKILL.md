@@ -25,9 +25,11 @@ Read `research/city-question.md` and `research/checker-prompt.md`. Write a JSON 
 }
 ```
 
+The place page ranks on unique copy: the answer, the brief, and each band's buys line. Band coffee, lunch, beer, water, and dinner when a source supports mid-range plus budget or luxury. Posted taxi and transit fares stay one range. A shop-versus-bar or menú-versus-sit-down split belongs on bands, not buried in a context line.
+
 Every city-basket item has a source URL and a quoted line. The quoted line contains that item's low and high, including each band. A range with no URL is not checked.
 
-Done when every item in the draft has a `sourceUrl` and a `quotedLine` that contains its amounts.
+Done when every item in the draft has a `sourceUrl` and a `quotedLine` that contains its amounts, and every food-and-drink split the sources support is a band with its own buys line.
 
 ## 2. Run
 
