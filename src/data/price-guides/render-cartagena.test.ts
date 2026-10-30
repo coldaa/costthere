@@ -70,6 +70,14 @@ describe('Cartagena place page', () => {
     expect(guide.indexOf('Food and drink')).toBeLessThan(guide.indexOf('>Coffee<'))
     expect(guide.indexOf('Getting around')).toBeLessThan(guide.indexOf('>Short taxi<'))
     expect(guide.indexOf('>Typical dinner<')).toBeLessThan(guide.indexOf('Getting around'))
+    expect(guide.indexOf('src="/coffee.png"')).toBeGreaterThan(-1)
+    expect(guide.indexOf('src="/coffee.png"')).toBeLessThan(guide.indexOf('>Coffee<'))
+    expect(guide.indexOf('src="/lunch.png"')).toBeLessThan(guide.indexOf('>Casual lunch<'))
+    expect(guide.indexOf('src="/beer.png"')).toBeLessThan(guide.indexOf('>Local beer<'))
+    expect(guide.indexOf('src="/water.png"')).toBeLessThan(guide.indexOf('>Bottled water<'))
+    expect(guide.indexOf('src="/dinner.png"')).toBeLessThan(guide.indexOf('>Typical dinner<'))
+    expect(guide.indexOf('src="/taxi.png"')).toBeLessThan(guide.indexOf('>Short taxi<'))
+    expect(guide.indexOf('src="/bus.png"')).toBeLessThan(guide.indexOf('>City bus<'))
 
     const bogotaHtml = renderPlacePage({
       place: bogota,

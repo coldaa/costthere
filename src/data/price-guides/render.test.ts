@@ -455,6 +455,11 @@ describe('home page', () => {
     expect(html).toContain('class="price-cloud-local">€4</span>')
     expect(html).toContain('class="price-cloud-local">COP 8,700</span>')
     expect(html.match(/class="price-cloud-home"/g)).toHaveLength(6)
+    expect(html).toContain('src="/coffee.png"')
+    expect(html).toContain('src="/beer.png"')
+    expect(html).toContain('src="/taxi.png"')
+    expect(html).toContain('🍜')
+    expect(html).toContain('🍙')
   })
 
   it('swaps the prerendered dollars for the saved or local home currency', () => {

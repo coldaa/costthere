@@ -337,14 +337,26 @@ a.home-country-option:hover {
 }
 
 .price-cloud-emoji {
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2.35rem;
+  height: 2.35rem;
   display: grid;
   place-items: center;
+  overflow: hidden;
   border-radius: var(--shape-sm);
   background: var(--surface);
   font-size: 1.25rem;
   line-height: 1;
+}
+
+.price-cloud-emoji img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.price-cloud-emoji:has(img) {
+  background: transparent;
 }
 
 .price-cloud-copy {
@@ -2926,8 +2938,23 @@ a.home-country-option:hover {
 }
 
 .guide-item-mark {
+  flex: none;
   font-size: 1.15rem;
   line-height: 1;
+}
+
+.guide-item-mark:has(img) {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.guide-item-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .guide-column .guide-range-card {
@@ -3117,16 +3144,19 @@ html[data-country='peru'] .trip-prompt {
 }
 
 .trip-prompt-mark {
-  width: 1.65rem;
-  height: 1.65rem;
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
   flex: none;
   color: var(--on-surface);
 }
 
-.trip-prompt-mark svg {
+.trip-prompt-mark img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 
 .trip-prompt:active {

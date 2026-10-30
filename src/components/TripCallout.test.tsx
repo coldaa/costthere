@@ -19,6 +19,7 @@ describe('TripCallout', () => {
     expect(card).toHaveAttribute('href', tripPath(trip))
     expect(screen.getByText('1 Nov 2026 to 8 Nov 2026')).toBeVisible()
     expect(screen.getByText('Bogotá, Santa Marta')).toBeVisible()
+    expect(card.querySelector('img')).toHaveAttribute('src', '/plan-trip.png')
     expect(screen.queryByRole('button', { name: 'View your trip' })).not.toBeInTheDocument()
   })
 
