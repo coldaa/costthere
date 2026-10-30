@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "research": "node scripts/place-run.mjs",
     "start": "serve dist -l ${PORT:-3000}"
   },
   "dependencies": {

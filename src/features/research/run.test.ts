@@ -4,13 +4,19 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   appendRunLog,
-  cartagenaComparisonSentences,
+  closesLines,
+  comparisonSentences,
+  firecrawlInvocation,
+  itemsMissingSourceUrl,
   loadEnvFile,
-  publishCartagenaRun,
-  writeCartagenaPlace,
-} from '../../../scripts/cartagena-run.mjs'
+  publishPlaceRun,
+  readRunArgs,
+  resolveCountry,
+  sourceUrlsToScrape,
+  writePlace,
+} from '../../../scripts/place-run.mjs'
 import { reFetchedQuote, searchPricesFromPayload } from './parse'
-import { cartagenaRun } from './run'
+import { placeRun } from './run'
 
 const source = {
   title: 'Numbeo Cartagena prices, October 2026',
@@ -41,7 +47,7 @@ function draftedCartagena() {
 describe('Cartagena run', () => {
   it('returns the catalogue fields, the pull request description, and the log for a re-fetched quote inside the range', () => {
     const place = draftedCartagena()
-    const result = cartagenaRun({
+    const result = placeRun({
       place,
       quotes: [
         {
@@ -74,7 +80,7 @@ describe('Cartagena run', () => {
     const currentAnswer = 'A tourist pays more in Cartagena than in a small town.'
     const place = { ...draftedCartagena(), answer: draftedAnswer }
 
-    const result = cartagenaRun({
+    const result = placeRun({
       place,
       quotes: [
         {
@@ -125,7 +131,7 @@ describe('Cartagena run', () => {
       ],
     }
 
-    const result = cartagenaRun({
+    const result = placeRun({
       place,
       quotes: [
         {
@@ -161,26 +167,27 @@ describe('Cartagena run', () => {
     expect(result.log).toContain('Accepted 1 of 2')
   })
 
-  it('publishes Cartagena only', () => {
+  it('publishes the drafted place', () => {
     const place = { ...draftedCartagena(), slug: 'bogota', name: 'Bogotá' }
 
-    expect(() =>
-      cartagenaRun({
-        place,
-        quotes: [
-          {
-            itemId: 'coffee',
-            sourceTitle: source.title,
-            sourceUrl: source.url,
-            quotedLine,
-            refetched: true,
-          },
-        ],
-        searchPrices: [{ itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' }],
-        currentPlace: { items: place.items },
-        comparison: [],
-      }),
-    ).toThrow('This run publishes Cartagena only')
+    const result = placeRun({
+      place,
+      quotes: [
+        {
+          itemId: 'coffee',
+          sourceTitle: source.title,
+          sourceUrl: source.url,
+          quotedLine,
+          refetched: true,
+        },
+      ],
+      searchPrices: [{ itemId: 'coffee', featuredSnippet: 15000, aiOverview: 'no price' }],
+      currentPlace: { items: place.items },
+      comparison: [],
+    })
+
+    expect(result.catalogue.slug).toBe('bogota')
+    expect(result.catalogue.name).toBe('Bogotá')
   })
 
   it('leaves API keys out of the catalogue, the description, and the log', () => {
@@ -192,7 +199,7 @@ describe('Cartagena run', () => {
     process.env.FIRECRAWL_API_KEY = firecrawlKey
 
     try {
-      const result = cartagenaRun({
+      const result = placeRun({
         place: draftedCartagena(),
         quotes: [
           {
@@ -229,7 +236,7 @@ describe('Cartagena run', () => {
     ]
     const place = { ...draftedCartagena(), items }
 
-    const result = cartagenaRun({
+    const result = placeRun({
       place,
       quotes: items.map((item) => ({
         itemId: item.id,
@@ -295,15 +302,18 @@ describe('Cartagena run', () => {
       sources: [source],
     }
 
-    writeCartagenaPlace(root, catalogue)
+    writePlace(root, 'colombia', catalogue)
+    writePlace(root, 'colombia', { ...catalogue, slug: 'medellin', name: 'Medellín' })
 
     expect(JSON.parse(readFileSync(join(root, 'data/catalogue/places/colombia/cartagena.json'), 'utf8'))).toEqual(
       catalogue,
     )
+    expect(JSON.parse(readFileSync(join(root, 'data/catalogue/places/colombia/medellin.json'), 'utf8')).slug).toBe(
+      'medellin',
+    )
     expect(readFileSync(bogota, 'utf8')).toBe('{"slug":"bogota"}\n')
     expect(readFileSync(lima, 'utf8')).toBe('{"slug":"lima"}\n')
     expect(existsSync(join(root, 'data/catalogue/places/colombia/palomino.json'))).toBe(false)
-    expect(existsSync(join(root, 'data/catalogue/places/colombia/medellin.json'))).toBe(false)
     expect(existsSync(join(root, 'data/catalogue/places/colombia/salento.json'))).toBe(false)
   })
 
@@ -320,7 +330,8 @@ describe('Cartagena run', () => {
     }
 
     expect(() =>
-      publishCartagenaRun({
+      publishPlaceRun({
+        countrySlug: 'colombia',
         root,
         logPath,
         env: {},
@@ -346,7 +357,8 @@ describe('Cartagena run', () => {
       sources: [source],
     }
 
-    publishCartagenaRun({
+    publishPlaceRun({
+      countrySlug: 'colombia',
       root,
       logPath,
       env: { SERPAPI_API_KEY: key },
@@ -362,7 +374,7 @@ describe('Cartagena run', () => {
   })
 
   it('passes the place page comparison into the outcome', () => {
-    const sentences = cartagenaComparisonSentences()
+    const sentences = comparisonSentences('colombia', 'cartagena')
     const draftedAnswer = 'Salento is the cheapest city. A tourist still pays more on the coast.'
     const currentAnswer = 'A tourist pays more in Cartagena than in a small town.'
 
@@ -371,7 +383,7 @@ describe('Cartagena run', () => {
       'Salento is the cheapest city.',
     ])
 
-    const result = cartagenaRun({
+    const result = placeRun({
       place: { ...draftedCartagena(), answer: draftedAnswer },
       quotes: [
         {
@@ -413,7 +425,7 @@ describe('Cartagena run', () => {
         text_blocks: [{ snippet: 'Neighbourhoods differ, and this overview states no price.' }],
       },
     })
-    const result = cartagenaRun({
+    const result = placeRun({
       place: draftedCartagena(),
       quotes: [quote],
       searchPrices: [{ itemId: 'coffee', ...prices }],
@@ -424,7 +436,8 @@ describe('Cartagena run', () => {
     const logPath = join(root, 'research', 'run-log.md')
     const key = 'serp-test-key-cartagena-17'
 
-    publishCartagenaRun({
+    publishPlaceRun({
+      countrySlug: 'colombia',
       root,
       logPath,
       env: { SERPAPI_API_KEY: key },
@@ -456,6 +469,33 @@ describe('Cartagena run', () => {
     expect(env.SERPAPI_API_KEY).toBe('from-file')
     expect(env.ALREADY_SET).toBe('from-process')
     expect(JSON.stringify(env)).not.toContain('commented-out')
+  })
+
+  it('refuses an item with no source URL, scrapes each URL once, and names the issues the run closes', () => {
+    const items = [{ id: 'coffee' }, { id: 'water' }]
+    const quotes = [
+      { itemId: 'coffee', sourceUrl: 'https://example.com/coffee' },
+      { itemId: 'coffee', sourceUrl: 'https://example.com/coffee' },
+    ]
+
+    expect(itemsMissingSourceUrl(items, quotes)).toEqual(['water'])
+    expect(sourceUrlsToScrape(quotes)).toEqual(['https://example.com/coffee'])
+    expect(firecrawlInvocation(['scrape', 'https://example.com/coffee'], {})).toEqual({
+      command: 'firecrawl',
+      args: ['scrape', 'https://example.com/coffee'],
+    })
+    expect(closesLines([17, 10])).toEqual(['Closes #17', 'Closes #10'])
+    expect(readRunArgs(['draft.json', '--closes', '12,16'])).toEqual({ draftPath: 'draft.json', closes: [12, 16] })
+  })
+
+  it('finds the country from the catalogue when the draft names a published place', () => {
+    const catalogue = {
+      countries: [{ slug: 'peru', iso: 'PE', name: 'Peru', currency: 'PEN' }],
+      places: [{ slug: 'lima', countrySlug: 'peru' }],
+    }
+
+    expect(resolveCountry(catalogue, { placeSlug: 'lima' }).iso).toBe('PE')
+    expect(() => resolveCountry(catalogue, { placeSlug: 'cusco' })).toThrow('countrySlug')
   })
 })
 

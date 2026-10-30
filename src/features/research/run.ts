@@ -9,7 +9,7 @@ import {
   type ResearchOutcome,
 } from './outcome'
 
-export function cartagenaRun(input: {
+export function placeRun(input: {
   place: DraftedPlace
   quotes: ReFetchedQuote[]
   searchPrices: ItemSearchPrices[]
@@ -17,12 +17,11 @@ export function cartagenaRun(input: {
   comparison: string[]
   brief?: BriefClaim[]
 }): ResearchOutcome {
-  const question = cityQuestion('Cartagena')
-  if (
-    input.place.slug !== 'cartagena' ||
-    !question.includes(`How expensive is ${input.place.name} for a tourist, in local currency?`)
-  ) {
-    throw new Error('This run publishes Cartagena only')
+  const name = input.place.name.trim()
+  if (!name) throw new Error('The draft needs a place name')
+  const question = cityQuestion(name)
+  if (!question.includes(`How expensive is ${name} for a tourist, in local currency?`)) {
+    throw new Error(`The city question did not name ${name}`)
   }
 
   return researchOutcome({

@@ -11,3 +11,7 @@ The five canonical triage roles use matching label names: `needs-triage`, `needs
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### Research run
+
+A research run is a branch in the checkout that is open. See `.cursor/skills/research-city/SKILL.md`.
