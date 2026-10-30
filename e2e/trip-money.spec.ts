@@ -350,7 +350,7 @@ test('opens Colombia and converts ten dollars', async ({ page }) => {
   await page.getByRole('link', { name: 'Palomino' }).click()
   await expect(page).toHaveURL(/\/colombia\/palomino$/)
   await expect(page.getByRole('heading', { name: 'Prices in Palomino' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Price guide Palomino' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Prices in Palomino' })).toBeVisible()
   await page.getByLabel('Colombian peso (COP)').fill('20000')
   await expect(page.getByLabel('US dollars (USD)')).toHaveValue('6.34')
 })
@@ -407,7 +407,7 @@ test('a saved trip is reachable from home and Colombia', async ({ page }) => {
 
 test('Bogotá shows the price guide before the converter and the trip callout', async ({ page }) => {
   await page.goto('/colombia/bogota')
-  const picker = page.getByRole('button', { name: /Price guide/ })
+  const picker = page.getByRole('button', { name: /Prices in/ })
   const guide = page.getByRole('region', { name: 'Bogotá price guide' })
   const converter = page.getByRole('region', { name: 'Currency converter' })
   const callout = page.getByRole('button', { name: 'Plan a trip' })
@@ -758,7 +758,7 @@ test('Bogotá page converts beside its price guide', async ({ page }) => {
   await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
   await page.getByLabel('US dollars (USD)').fill('20')
   await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('63,088')
-  await page.getByRole('button', { name: 'Price guide Bogotá' }).click()
+  await page.getByRole('button', { name: 'Prices in Bogotá' }).click()
   await page.getByRole('option', { name: 'Cartagena' }).click()
   await expect(page).toHaveURL(/\/colombia\/cartagena$/)
   await expect(page.getByRole('heading', { name: 'Prices in Cartagena' })).toBeVisible()

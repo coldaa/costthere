@@ -67,6 +67,7 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
     <>
       <Converter
         key={country.slug}
+        variant="place"
         rates={rates.snapshot}
         country={country}
         onHomeCurrencyChange={setHomeCurrency}
@@ -96,6 +97,8 @@ if (pickerMount && placeForPicker) {
       value={placeForPicker.value}
       onChange={() => {}}
       hrefFor={(id) => `/${placeForPicker.country}/${id}`}
+      label="Prices in"
+      flag={placeForPicker.country === 'peru' ? 'peru' : 'colombia'}
     />,
   )
 }

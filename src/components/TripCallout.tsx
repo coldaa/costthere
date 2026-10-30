@@ -46,17 +46,32 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
     'aria-describedby': copyId,
   } as const
 
+  const promptBody = (
+    <>
+      <TripMark />
+      <span className="trip-prompt-text">
+        <span id={titleId} className="trip-prompt-title">
+          {title}
+        </span>
+        <span id={copyId} className="trip-prompt-copy">
+          {viewing && trip ? (
+            <>
+              <span>{formatTripSpan(trip)}</span>
+              <span>{formatTripCities(trip)}</span>
+            </>
+          ) : (
+            copy
+          )}
+        </span>
+      </span>
+    </>
+  )
+
   return (
     <div className="trip-callout">
       {viewing && trip ? (
         <a {...prompt} href={tripPath(trip)}>
-          <span id={titleId} className="trip-prompt-title">
-            {title}
-          </span>
-          <span id={copyId} className="trip-prompt-copy">
-            <span>{formatTripSpan(trip)}</span>
-            <span>{formatTripCities(trip)}</span>
-          </span>
+          {promptBody}
         </a>
       ) : (
         <button
@@ -64,12 +79,7 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
           {...prompt}
           onClick={() => onOpen(trip ? (missing ? 'add' : 'edit') : 'start')}
         >
-          <span id={titleId} className="trip-prompt-title">
-            {title}
-          </span>
-          <span id={copyId} className="trip-prompt-copy">
-            {copy}
-          </span>
+          {promptBody}
         </button>
       )}
       {today?.kind === 'catalogue' && page !== today.slug ? (
@@ -81,6 +91,19 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
         <p className="trip-today">{`Today is ${today.name}. There's no price guide for it.`}</p>
       ) : null}
     </div>
+  )
+}
+
+function TripMark() {
+  return (
+    <span className="trip-prompt-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="8.5" cy="8" r="2.2" />
+        <circle cx="16" cy="9" r="1.7" />
+        <path d="M3.8 18.2c.5-2.5 2.3-3.9 4.7-3.9s4.2 1.4 4.7 3.9" />
+        <path d="M13.2 14.7c1.3-.4 2.6-.3 3.7.6.7.6 1.3 1.6 1.5 2.9" />
+      </svg>
+    </span>
   )
 }
 

@@ -24,6 +24,22 @@ export function formatRange(low, high, country) {
 
 const BAND_ORDER = ['budget', 'mid-range', 'luxury']
 const BAND_LABEL = { budget: 'Budget', 'mid-range': 'Mid-range', luxury: 'Luxury' }
+const ITEM_EMOJI = {
+  coffee: '☕',
+  lunch: '🍛',
+  meal: '🍛',
+  beer: '🍺',
+  water: '💧',
+  springs: '💧',
+  dinner: '🍽️',
+  taxi: '🚕',
+  transit: '🚌',
+  snack: '🍪',
+  tip: '🪙',
+  extra: '✨',
+  entrance: '🎟️',
+  rental: '🎒',
+}
 
 function renderAmount(low, high, country) {
   return `          <div class="guide-row" data-low="${low}" data-high="${high}">
@@ -34,19 +50,14 @@ function renderAmount(low, high, country) {
           </div>`
 }
 
-function renderPriceRow(label, low, high, country) {
-  return `          <div class="guide-row" data-low="${low}" data-high="${high}">
-            <span>${escapeHtml(label)}</span>
-            <div class="guide-figures">
-              <strong>${escapeHtml(formatRange(low, high, country))}</strong>
-              <span class="range-home"></span>
-            </div>
-          </div>`
+function itemTitle(item) {
+  const emoji = ITEM_EMOJI[item.id] ?? '•'
+  return `          <h3 class="guide-item-title"><span class="guide-item-mark" aria-hidden="true">${emoji}</span><span>${escapeHtml(item.label)}</span></h3>`
 }
 
 function renderRangedItem(item, country) {
   return `        <li class="guide-range">
-          <h3>${escapeHtml(item.label)}</h3>
+${itemTitle(item)}
           <div class="guide-range-card">
 ${renderAmount(item.low, item.high, country)}
             <p>${escapeHtml(item.context)}</p>
@@ -57,14 +68,23 @@ ${renderAmount(item.low, item.high, country)}
 function renderBandCard(band, country) {
   const tone = band.name === 'mid-range' ? 'mid' : band.name
   return `          <li class="guide-band guide-band-${tone}">
-${renderPriceRow(BAND_LABEL[band.name], band.low, band.high, country)}
-            <p>${escapeHtml(band.buys)}</p>
+            <div class="guide-band-layout">
+              <span class="guide-band-name">${escapeHtml(BAND_LABEL[band.name])}</span>
+${renderAmount(band.low, band.high, country)}
+              <p>${escapeHtml(band.buys)}</p>
+            </div>
           </li>`
 }
 
 function renderMissingBand(name, place) {
   const sentence = `No ${name} band for this item in ${place.name}`
-  return `          <li class="guide-band guide-band-missing">
+  if (name !== 'luxury') {
+    return `          <li class="guide-band guide-band-missing">
+            <p>${escapeHtml(sentence)}</p>
+          </li>`
+  }
+  return `          <li class="guide-band guide-band-luxury guide-band-missing">
+            <span class="guide-band-name">Luxury</span>
             <p>${escapeHtml(sentence)}</p>
           </li>`
 }
@@ -76,7 +96,7 @@ function renderBandedItem(item, country, place) {
     return band ? renderBandCard(band, country) : renderMissingBand(name, place)
   }).join('\n')
   return `        <li>
-          <h3>${escapeHtml(item.label)}</h3>
+${itemTitle(item)}
           <ol class="guide-bands">
 ${tracks}
           </ol>
