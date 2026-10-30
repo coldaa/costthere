@@ -61,13 +61,17 @@ describe('city question', () => {
     expect(question).toContain('The beer does not become a new item or a list of bars.')
   })
 
-  it('keeps a single typical price as one range, and bands coffee or local beer only when a source supports the split', () => {
+  it('asks for unique band copy on food and drink when a source supports the split', () => {
     const question = cityQuestion('Cartagena')
 
     expect(question).toContain(
-      'Coffee or local beer gains a band only when a source supports mid-range plus at least one of budget or luxury.',
+      'The place page ranks on unique copy: the answer, the brief, and each band\'s buys line.',
     )
-    expect(question).toContain('A single typical price stays one range.')
+    expect(question).toContain(
+      'Band coffee, lunch, beer, water, and dinner when the ground splits (neighbourhood versus tourist, shop versus bar, menú versus sit-down) and a source supports mid-range plus at least one of budget or luxury.',
+    )
+    expect(question).toContain('Each band needs its own low, high, and a buys line that names the kind of place.')
+    expect(question).toContain('A posted fare and a single typical price stay one range.')
     expect(question).toContain('One band is not a band.')
   })
 
