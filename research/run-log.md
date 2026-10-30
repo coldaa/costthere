@@ -96,3 +96,94 @@ Source: Numbeo Cartagena prices, October 2026
 https://www.numbeo.com/cost-of-living/in/Cartagena
 Quoted line: Bottled Water (12 oz) | Col$7,307.15 | 6,000.00-9,421.44
 Person review: budget band 3495 to 5100 is a 1.5 litre bottle from a neighbourhood shop, not a restaurant or tourist area. Mid-range stays the 12 oz restaurant bottle. The checker flag for 1800 does not apply to the shop band.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 9 to 15
+Source: Numbeo Lima prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Lima
+Quoted line: Cappuccino (Regular Size) | S/.11.07 | 9.00-15.00 |
+
+Casual lunch
+Range: 10 to 25
+Source: Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line: | Set lunch _menú_ | 10–25 soles | 45 min | Everyday lunch, maximum value |
+
+Local beer
+Range: 6 to 20
+Source: Numbeo Lima prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Lima
+Quoted line: Domestic Draft Beer (1 Pint) | S/.10.00 | 6.00-20.00 |
+
+Bottled water
+Range: 2 to 4
+Source: Numbeo Lima prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Lima
+Quoted line: Bottled Water (50 oz) | S/.2.98 | 2.00-4.00 |
+
+Short taxi / Uber
+Range: 8 to 18
+Source: Peru travel costs 2026, The Peru Guides
+https://www.theperuguides.com/practical/peru-travel-costs/
+Quoted line: Taxis within cities using Uber or InDrive: approximately S/8–S/18 for most urban journeys.
+
+Metropolitano
+Range: 3.2 to 3.5
+Source: Tarifas del Metropolitano Lima 2026, MetroLima
+https://metrolima.info/metropolitano/tarifas/
+Quoted line: cuesta S/ 3.20 en la ruta troncal y la tarifa integrada (troncal más alimentador) es de S/ 3.50.
+
+Typical dinner
+Range: 40 to 70
+Source: Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line: A solid sit-down dinner with a drink: 40 to 70 soles, around USD 11 to 19.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 9 to 15
+Source: Numbeo Lima prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Lima
+Quoted line: Cappuccino (Regular Size) | S/.11.07 | 9.00-15.00 |
+
+Casual lunch
+Range: 10 to 25
+Source: Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line: - Set lunch _menú_ in Miraflores: 15 to 25 soles, around USD 4 to 7.
+- Set lunch _menú_ in less touristed districts: 10 to 15 soles.
+
+Local beer
+Range: 5 to 15
+Source: Numbeo Lima prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Lima
+Quoted line: Domestic Beer (16.9 oz Bottle) | S/.6.50 | 5.00-9.00 |
+
+Bottled water
+Range: 2 to 4
+Source: Numbeo Lima prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Lima
+Quoted line: Bottled Water (50 oz) | S/.2.98 | 2.00-4.00 |
+
+Short taxi / Uber
+Range: 8 to 18
+Source: Peru travel costs 2026, The Peru Guides
+https://www.theperuguides.com/practical/peru-travel-costs/
+Quoted line: Taxis within cities using Uber or InDrive: approximately S/8–S/18 for most urban journeys.
+
+Metropolitano
+Range: 3.2 to 3.5
+Source: Tarifas del Metropolitano Lima 2026, MetroLima
+https://metrolima.info/metropolitano/tarifas/
+Quoted line: cuesta S/ 3.20 en la ruta troncal y la tarifa integrada (troncal más alimentador) es de S/ 3.50.
+
+Typical dinner
+Range: 40 to 700
+Source: Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line: - A solid sit-down dinner with a drink: 40 to 70 soles, around USD 11 to 19.
+- A mid-range rooftop dinner with cocktails: 90 to 150 soles per person.
+- A headline tasting menu: 700 soles and up, per person.
