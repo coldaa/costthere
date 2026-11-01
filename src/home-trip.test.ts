@@ -29,6 +29,7 @@ describe('mountSavedTrip', () => {
     expect(card?.textContent).toContain('View your trip')
     expect(card?.textContent).toContain('1 Nov 2026 to 4 Nov 2026')
     expect(card?.textContent).toContain('Bogotá, Santa Marta')
+    expect(card?.querySelector('img')).toHaveAttribute('src', '/plan-trip.png')
   })
 
   it('leaves the mount hidden when this phone has no trip', () => {

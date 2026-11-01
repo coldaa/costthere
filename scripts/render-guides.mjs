@@ -686,19 +686,26 @@ ${cards.join('\n')}
       </section>`
 }
 
+function priceCloudMark(icon) {
+  if (icon.endsWith('.png')) {
+    return `<img src="/${icon}" alt="" width="40" height="40">`
+  }
+  return icon
+}
+
 function priceCloudsHtml() {
   const clouds = [
-    ['coffee-paris', 'near', '☕', 'Coffee', 'Paris', '€4', '4', 'EUR'],
-    ['coffee-bogota', 'near', '☕', 'Coffee', 'Bogotá', 'COP 8,700', '8700', 'COP'],
-    ['beer', 'far', '🍺', 'Beer', 'Cusco', 'S/8', '8', 'PEN'],
-    ['taxi', 'far', '🚕', 'Taxi', 'Cartagena', 'COP 15,000', '15000', 'COP'],
+    ['coffee-paris', 'near', 'coffee.png', 'Coffee', 'Paris', '€4', '4', 'EUR'],
+    ['coffee-bogota', 'near', 'coffee.png', 'Coffee', 'Bogotá', 'COP 8,700', '8700', 'COP'],
+    ['beer', 'far', 'beer.png', 'Beer', 'Cusco', 'S/8', '8', 'PEN'],
+    ['taxi', 'far', 'taxi.png', 'Taxi', 'Cartagena', 'COP 15,000', '15000', 'COP'],
     ['pho', 'far', '🍜', 'Pho', 'Hanoi', '₫45,000', '45000', 'VND'],
     ['onigiri', 'far', '🍙', 'Onigiri', 'Tokyo', '¥180', '180', 'JPY'],
   ]
   return clouds
     .map(
-      ([id, depth, emoji, name, city, price, amount, currency]) => `          <div class="price-cloud price-cloud--${id} price-cloud--${depth}" data-cloud-amount="${escapeHtml(amount)}" data-cloud-currency="${escapeHtml(currency)}">
-            <span class="price-cloud-emoji">${emoji}</span>
+      ([id, depth, icon, name, city, price, amount, currency]) => `          <div class="price-cloud price-cloud--${id} price-cloud--${depth}" data-cloud-amount="${escapeHtml(amount)}" data-cloud-currency="${escapeHtml(currency)}">
+            <span class="price-cloud-emoji">${priceCloudMark(icon)}</span>
             <span class="price-cloud-copy">
               <span class="price-cloud-name">${escapeHtml(name)}</span>
               <span class="price-cloud-place">${escapeHtml(city)}</span>

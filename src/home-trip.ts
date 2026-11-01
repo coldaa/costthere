@@ -10,6 +10,16 @@ export function mountSavedTrip(root: ParentNode = document): void {
   const stored = readStoredTrip()
   if (stored.state !== 'ok') return
 
+  const mark = document.createElement('span')
+  mark.className = 'trip-prompt-mark'
+  mark.setAttribute('aria-hidden', 'true')
+  const icon = document.createElement('img')
+  icon.src = '/plan-trip.png'
+  icon.alt = ''
+  icon.width = 48
+  icon.height = 48
+  mark.append(icon)
+
   const title = document.createElement('span')
   title.className = 'trip-prompt-title'
   title.textContent = 'View your trip'
@@ -24,10 +34,14 @@ export function mountSavedTrip(root: ParentNode = document): void {
   copy.className = 'trip-prompt-copy'
   copy.append(dates, cities)
 
+  const text = document.createElement('span')
+  text.className = 'trip-prompt-text'
+  text.append(title, copy)
+
   const card = document.createElement('a')
   card.className = 'trip-prompt'
   card.href = tripPath(stored.trip)
-  card.append(title, copy)
+  card.append(mark, text)
 
   mount.replaceChildren(card)
   mount.hidden = false

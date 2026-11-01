@@ -24,16 +24,18 @@ export function formatRange(low, high, country) {
 
 const BAND_ORDER = ['budget', 'mid-range', 'luxury']
 const BAND_LABEL = { budget: 'Budget', 'mid-range': 'Mid-range', luxury: 'Luxury' }
+const ITEM_ICON = {
+  coffee: 'coffee.png',
+  lunch: 'lunch.png',
+  meal: 'lunch.png',
+  beer: 'beer.png',
+  water: 'water.png',
+  springs: 'water.png',
+  dinner: 'dinner.png',
+  taxi: 'taxi.png',
+  transit: 'bus.png',
+}
 const ITEM_EMOJI = {
-  coffee: '☕',
-  lunch: '🍛',
-  meal: '🍛',
-  beer: '🍺',
-  water: '💧',
-  springs: '💧',
-  dinner: '🍽️',
-  taxi: '🚕',
-  transit: '🚌',
   snack: '🍪',
   tip: '🪙',
   extra: '✨',
@@ -50,9 +52,16 @@ function renderAmount(low, high, country) {
           </div>`
 }
 
+function itemMark(item) {
+  const file = ITEM_ICON[item.id]
+  if (file) {
+    return `<img src="/${file}" alt="" width="48" height="48">`
+  }
+  return ITEM_EMOJI[item.id] ?? '•'
+}
+
 function itemTitle(item) {
-  const emoji = ITEM_EMOJI[item.id] ?? '•'
-  return `          <h3 class="guide-item-title"><span class="guide-item-mark" aria-hidden="true">${emoji}</span><span>${escapeHtml(item.label)}</span></h3>`
+  return `          <h3 class="guide-item-title"><span class="guide-item-mark" aria-hidden="true">${itemMark(item)}</span><span>${escapeHtml(item.label)}</span></h3>`
 }
 
 function renderRangedItem(item, country) {

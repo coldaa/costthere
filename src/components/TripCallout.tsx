@@ -97,12 +97,7 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
 function TripMark() {
   return (
     <span className="trip-prompt-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="8.5" cy="8" r="2.2" />
-        <circle cx="16" cy="9" r="1.7" />
-        <path d="M3.8 18.2c.5-2.5 2.3-3.9 4.7-3.9s4.2 1.4 4.7 3.9" />
-        <path d="M13.2 14.7c1.3-.4 2.6-.3 3.7.6.7.6 1.3 1.6 1.5 2.9" />
-      </svg>
+      <img src="/plan-trip.png" alt="" width="48" height="48" />
     </span>
   )
 }
