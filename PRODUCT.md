@@ -14,7 +14,7 @@ CostThere is a phone-first guide to what things cost in the place you are, in th
 
 ## Brand Personality
 
-Companionable, legible, unfussy. A slightly wonky serif for amounts and place names, a hyperlegible sans for everything you have to read in a hurry. It is a guide the traveller reads on a phone, not a bank app and not a holiday brochure.
+Companionable, legible, unfussy. A slightly wonky serif for amounts and place names, DM Sans for everything you have to read in a hurry. It is a guide the traveller reads on a phone, not a bank app and not a holiday brochure.
 
 ## Anti-references
 
@@ -35,4 +35,4 @@ Companionable, legible, unfussy. A slightly wonky serif for amounts and place na
 
 ## Accessibility & Inclusion
 
-WCAG AA as the floor. Atkinson Hyperlegible for UI text. Touch targets stay at least 44px on phone. Honour `prefers-reduced-motion`. Icon-only actions keep explicit accessible names. Colour is never the only state signal.
+WCAG AA as the floor. DM Sans for UI text. Touch targets stay at least 44px on phone. Honour `prefers-reduced-motion`. Icon-only actions keep explicit accessible names. Colour is never the only state signal.

@@ -67,7 +67,7 @@ export default defineConfig({
       },
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
-        globIgnores: ['**/node_modules/**/*', '**/logo.png'],
+        globIgnores: ['**/node_modules/**/*', '**/logo.png', '**/item-icons.png', '**/iconsheet2.png'],
       },
       devOptions: {
         enabled: false,

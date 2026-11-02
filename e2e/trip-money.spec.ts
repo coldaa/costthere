@@ -156,6 +156,9 @@ const salkantayTranslation: PlaceTranslation = {
   guide: 'Salkantay Trek price guide',
   localLabel: 'Peruvian sol (PEN)',
   ranges: [
+    ['Organised trek', 'S/ 692.00 to 1,038.00', '£150.26 to £225.40'],
+    ['Organised trek', 'S/ 2,007.00 to 2,249.00', '£435.81 to £488.36'],
+    ['Organised trek', 'S/ 2,405.00 to 3,979.00', '£522.23 to £864.02'],
     ['Trail or Aguas Calientes meal', 'S/ 10.00 to 15.00', '£2.17 to £3.26'],
     ['Trail or Aguas Calientes meal', 'S/ 25.00 to 55.00', '£5.43 to £11.94'],
     ['Trail or Aguas Calientes meal', 'S/ 120.00 to 220.00', '£26.06 to £47.77'],

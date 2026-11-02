@@ -5,6 +5,30 @@
   "reviewDate": "2026-11",
   "items": [
     {
+      "id": "package",
+      "label": "Organised trek",
+      "bands": [
+        {
+          "name": "budget",
+          "low": 692,
+          "high": 1038,
+          "buys": "A large-group trek quoted at US$200 to US$300. Drinking water is not included, so you buy bottles on the trail, and the return to Cusco is by bus rather than train."
+        },
+        {
+          "name": "mid-range",
+          "low": 2007,
+          "high": 2249,
+          "buys": "A camping trek quoted at US$580 to US$650. Meals, the Machu Picchu ticket, the train back, and the ride from Cusco to the trailhead are in the price."
+        },
+        {
+          "name": "luxury",
+          "low": 2405,
+          "high": 3979,
+          "buys": "Salkantay Trekking classic to premium 5-day, quoted at US$695 to US$1150. Boiled water on the trail and the private hotel pickup to the trailhead are included, along with trail meals and the Machu Picchu ticket. US$695 is the classic green-season rate through 31 December 2026."
+        }
+      ]
+    },
+    {
       "id": "meal",
       "label": "Trail or Aguas Calientes meal",
       "bands": [
@@ -33,7 +57,7 @@
       "label": "Bottled water on trail",
       "low": 6,
       "high": 10,
-      "context": "A one-litre bottle at a camp or trail stall. Dearer than Cusco, and it adds up across the pass."
+      "context": "A one-litre bottle at a camp or trail stall when the package does not boil water. Dearer than Cusco, and it adds up across the pass."
     },
     {
       "id": "snack",
@@ -50,13 +74,13 @@
           "name": "budget",
           "low": 16,
           "high": 20,
-          "buys": "A colectivo from Cusco to Mollepata."
+          "buys": "A colectivo from Cusco to Mollepata when the package leaves the trailhead transfer out."
         },
         {
           "name": "mid-range",
           "low": 200,
           "high": 400,
-          "buys": "A private car or taxi from Cusco to the trailhead."
+          "buys": "A private car or taxi from Cusco to the trailhead when the package does not include a hotel pickup."
         }
       ]
     },
@@ -109,11 +133,33 @@
     {
       "title": "How much to tip on the Salkantay Trek, Salkantay.org",
       "url": "https://salkantay.org/blog/salkantay-trek-tipping/"
+    },
+    {
+      "title": "Best Salkantay trek companies, Machu Picchu Trek",
+      "url": "https://www.machupicchutrek.net/salkantay-trek-companies/"
+    },
+    {
+      "title": "Salkantay trek real costs, The Only Peru Guide",
+      "url": "https://www.theonlyperuguide.com/research/salkantay-trek-real-costs-conditions-altitude-food-gear-weather/"
+    },
+    {
+      "title": "Classic Salkantay trek, Salkantay Trekking",
+      "url": "https://www.salkantaytrekking.com/trekking-in-peru/cusco/trekking-machu-picchu-salkantay-llactapata/"
+    },
+    {
+      "title": "Salkantay premium trek, Salkantay Trekking",
+      "url": "https://www.salkantaytrekking.com/trekking-in-peru/cusco/salkantay-premium-trek-machu-picchu-peru-5d/"
     }
   ],
-  "answer": "An organised Salkantay crossing usually folds trail meals and the Machu Picchu ticket into the package, so the cash you still need is for the crew, a bottle at camp, and food you buy yourself. A plate in a trail village is a different purchase from a menú or a long dinner in Aguas Calientes. The horse over the pass, the community checkpoint, and the ride out of Cusco are the other costs people meet in soles.",
+  "answer": "Operators publish an organised Salkantay trek in US dollars. The card is that price in soles, rounded to the nearest sol at 3.4598 soles to the dollar on 2 November 2026. A cheaper group leaves drinking water for you to buy and sends you home by bus. Salkantay Trekking sits at the luxury end: boiled water and the private hotel pickup to the trailhead are in the package, so the bottle and the trailhead ride further down are cash costs only when a booking leaves them out. A plate in a trail village is still a different purchase from a menú or a long dinner in Aguas Calientes.",
   "brief": "The Salkantay trek is the most popular alternative route to Machu Picchu. The checkpoint fee at Mollepata goes directly to the community.",
   "groups": [
+    {
+      "heading": "The trek",
+      "items": [
+        "package"
+      ]
+    },
     {
       "heading": "Eating and drinking",
       "items": [
