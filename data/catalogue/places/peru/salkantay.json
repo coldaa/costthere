@@ -2,77 +2,186 @@
   "slug": "salkantay",
   "name": "Salkantay Trek",
   "kind": "trek",
-  "reviewDate": "2026-10",
-  "answer": "A foreign adult Machu Picchu ticket is S/152, or S/163 with the 2026 conservation surcharge. An independent lunch in Aguas Calientes starts around S/10, and meals on an organised trek are usually included. A horse for a tough section is about S/80.",
-  "groups": [
-    {
-      "heading": "Eating and drinking",
-      "items": ["meal", "water", "snack"]
-    },
-    {
-      "heading": "Fees and kit",
-      "items": ["tip", "extra", "entrance", "rental"]
-    }
-  ],
+  "reviewDate": "2026-11",
   "items": [
+    {
+      "id": "package",
+      "label": "Organised trek",
+      "bands": [
+        {
+          "name": "budget",
+          "low": 692,
+          "high": 1038,
+          "buys": "A large-group trek quoted at US$200 to US$300. Drinking water is not included, so you buy bottles on the trail, and the return to Cusco is by bus rather than train."
+        },
+        {
+          "name": "mid-range",
+          "low": 2007,
+          "high": 2249,
+          "buys": "A camping trek quoted at US$580 to US$650. Meals, the Machu Picchu ticket, the train back, and the ride from Cusco to the trailhead are in the price."
+        },
+        {
+          "name": "luxury",
+          "low": 2405,
+          "high": 3979,
+          "buys": "Salkantay Trekking classic to premium 5-day, quoted at US$695 to US$1150. Boiled water on the trail and the private hotel pickup to the trailhead are included, along with trail meals and the Machu Picchu ticket. US$695 is the classic green-season rate through 31 December 2026."
+        }
+      ]
+    },
     {
       "id": "meal",
       "label": "Trail or Aguas Calientes meal",
-      "low": 10,
-      "high": 40,
-      "context": "Meals on an organised trek are usually included. Independent lunches in Aguas Calientes start around S/10 and climb fast."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 10,
+          "high": 15,
+          "buys": "A plate at a small restaurant in a trail village such as Wayramachay."
+        },
+        {
+          "name": "mid-range",
+          "low": 25,
+          "high": 55,
+          "buys": "A menú del día in Aguas Calientes: a starter, a main, and something sweet."
+        },
+        {
+          "name": "luxury",
+          "low": 120,
+          "high": 220,
+          "buys": "A three-course dinner at a better-known bistro in Aguas Calientes."
+        }
+      ]
     },
     {
       "id": "water",
       "label": "Bottled water on trail",
-      "low": 5,
+      "low": 6,
       "high": 10,
-      "context": "Much dearer than Cusco. Fill bottles in town before departure if your operator allows it."
+      "context": "A one-litre bottle at a camp or trail stall when the package does not boil water. Dearer than Cusco, and it adds up across the pass."
     },
     {
       "id": "snack",
-      "label": "Snacks / coca sweets",
-      "low": 5,
-      "high": 15,
-      "context": "Chocolate, biscuits and coca sweets from a Cusco shop, not from a high-pass stall."
+      "label": "Kiwicha bar",
+      "low": 1,
+      "high": 1,
+      "context": "A cereal bar from a Cusco corner shop. Buy it before Mollepata; trail stalls charge more."
+    },
+    {
+      "id": "transit",
+      "label": "Ride to the trailhead",
+      "bands": [
+        {
+          "name": "budget",
+          "low": 16,
+          "high": 20,
+          "buys": "A colectivo from Cusco to Mollepata when the package leaves the trailhead transfer out."
+        },
+        {
+          "name": "mid-range",
+          "low": 200,
+          "high": 400,
+          "buys": "A private car or taxi from Cusco to the trailhead when the package does not include a hotel pickup."
+        }
+      ]
     },
     {
       "id": "tip",
       "label": "Tips for the crew",
-      "low": 150,
-      "high": 230,
-      "context": "Common pooled tip is about US$40–60 in total, not per day. Check what your operator suggests."
+      "low": 170,
+      "high": 265,
+      "context": "A pooled tip for the guide, cook, and horsemen on a five-day trek, paid in small notes."
     },
     {
       "id": "extra",
       "label": "Horse for a tough section",
       "low": 80,
-      "high": 80,
-      "context": "Emergency horse hire is often quoted around S/80. Confirm with the guide before you need it."
+      "high": 100,
+      "context": "Emergency horse or mule hire on the pass. Ask the guide before you need it."
     },
     {
       "id": "entrance",
       "label": "Machu Picchu entrance",
       "low": 152,
       "high": 163,
-      "context": "Foreign adult ticket is S/152, plus an 11-sol conservation surcharge in 2026. Circuits with Huayna Picchu cost more."
+      "context": "Foreign adult standard circuit. The top of the range includes the 2026 conservation surcharge."
     },
     {
-      "id": "rental",
-      "label": "Sleeping bag and poles",
-      "low": 90,
-      "high": 130,
-      "context": "Typical combined rental is about US$25–35 if your package does not include them."
+      "id": "gate",
+      "label": "Salkantay community ticket",
+      "low": 20,
+      "high": 20,
+      "context": "Paid at the Mollepata checkpoint on the way in. The fee goes to the community."
     }
   ],
   "sources": [
+    {
+      "title": "A solo Salkantay trek, Machu Picchu Trek",
+      "url": "https://www.machupicchutrek.net/solo-salkantay-trek/"
+    },
+    {
+      "title": "Salkantay trek to Machu Picchu, Machu Picchu Trek",
+      "url": "https://www.machupicchutrek.net/salkantay-trek/"
+    },
+    {
+      "title": "Machu Picchu food and restaurants, The Only Peru Guide",
+      "url": "https://www.theonlyperuguide.com/research/machu-picchu-food-restaurants-what-to-expect-prices-recommendations/"
+    },
     {
       "title": "Salkantay trek price guide 2026, Ali Peru Treks",
       "url": "https://aliperutreks.com/salkantay-trek-price-2026-2027/"
     },
     {
-      "title": "Peru trip cost 2026, Journey Machu Picchu",
-      "url": "https://www.journeymachupicchu.com/peru-trip-cost/"
+      "title": "How much to tip on the Salkantay Trek, Salkantay.org",
+      "url": "https://salkantay.org/blog/salkantay-trek-tipping/"
+    },
+    {
+      "title": "Best Salkantay trek companies, Machu Picchu Trek",
+      "url": "https://www.machupicchutrek.net/salkantay-trek-companies/"
+    },
+    {
+      "title": "Salkantay trek real costs, The Only Peru Guide",
+      "url": "https://www.theonlyperuguide.com/research/salkantay-trek-real-costs-conditions-altitude-food-gear-weather/"
+    },
+    {
+      "title": "Classic Salkantay trek, Salkantay Trekking",
+      "url": "https://www.salkantaytrekking.com/trekking-in-peru/cusco/trekking-machu-picchu-salkantay-llactapata/"
+    },
+    {
+      "title": "Salkantay premium trek, Salkantay Trekking",
+      "url": "https://www.salkantaytrekking.com/trekking-in-peru/cusco/salkantay-premium-trek-machu-picchu-peru-5d/"
+    }
+  ],
+  "answer": "Operators publish an organised Salkantay trek in US dollars. The card is that price in soles, rounded to the nearest sol at 3.4598 soles to the dollar on 2 November 2026. A cheaper group leaves drinking water for you to buy and sends you home by bus. Salkantay Trekking sits at the luxury end: boiled water and the private hotel pickup to the trailhead are in the package, so the bottle and the trailhead ride further down are cash costs only when a booking leaves them out. A plate in a trail village is still a different purchase from a menú or a long dinner in Aguas Calientes.",
+  "brief": "The Salkantay trek is the most popular alternative route to Machu Picchu. The checkpoint fee at Mollepata goes directly to the community.",
+  "groups": [
+    {
+      "heading": "The trek",
+      "items": [
+        "package"
+      ]
+    },
+    {
+      "heading": "Eating and drinking",
+      "items": [
+        "meal",
+        "water",
+        "snack"
+      ]
+    },
+    {
+      "heading": "Getting there",
+      "items": [
+        "transit"
+      ]
+    },
+    {
+      "heading": "Fees and kit",
+      "items": [
+        "tip",
+        "extra",
+        "entrance",
+        "gate"
+      ]
     }
   ]
 }

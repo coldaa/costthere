@@ -1,6 +1,5 @@
 @import '@fontsource-variable/fraunces/wght.css';
-@import '@fontsource/atkinson-hyperlegible/latin-400.css';
-@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+@import '@fontsource-variable/dm-sans/wght.css';
 
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
@@ -47,7 +46,7 @@ html {
   --danger-container: oklch(0.93 0.04 26);
   --on-danger-container: oklch(0.38 0.14 26);
   --shadow: oklch(0.28 0.08 264 / 0.16);
-  --sans: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+  --sans: 'DM Sans Variable', 'Segoe UI', sans-serif;
   --display: 'Fraunces Variable', 'Iowan Old Style', serif;
   --shape-xs: 0.5rem;
   --shape-sm: 0.75rem;

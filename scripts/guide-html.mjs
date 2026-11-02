@@ -41,6 +41,7 @@ const ITEM_EMOJI = {
   extra: '✨',
   entrance: '🎟️',
   rental: '🎒',
+  package: '🥾',
 }
 
 function renderAmount(low, high, country) {

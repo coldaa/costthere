@@ -275,3 +275,53 @@ Range: 35 to 180
 Source: Best restaurants in Cusco 2026, Yapa Explorers
 https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/
 Quoted line: A main course at a mid-range tourist-facing restaurant: S/35–70 ($9–18 USD). A full dinner at MAP Café or Chicha por Gastón Acurio: S/100–180 per person including drinks ($26–47 USD).
+
+Accepted 8 of 8.
+
+Trail or Aguas Calientes meal
+Range: 10 to 220
+Source: A solo Salkantay trek, Machu Picchu Trek
+https://www.machupicchutrek.net/solo-salkantay-trek/
+Quoted line: expect to pay 10-15 soles
+
+Bottled water on trail
+Range: 6 to 10
+Source: Salkantay trek to Machu Picchu, Machu Picchu Trek
+https://www.machupicchutrek.net/salkantay-trek/
+Quoted line: A 1-litre bottle of water will cost between 6-10 soles.
+
+Kiwicha bar
+Range: 1 to 1
+Source: A solo Salkantay trek, Machu Picchu Trek
+https://www.machupicchutrek.net/solo-salkantay-trek/
+Quoted line: They sell for around 1 sole each ($0.25c!)
+
+Ride to the trailhead
+Range: 16 to 400
+Source: A solo Salkantay trek, Machu Picchu Trek
+https://www.machupicchutrek.net/solo-salkantay-trek/
+Quoted line: Budget between 200-400 soles for a private car or taxi. It is much cheaper to take a collectivo from Cusco, which costs about 16-20 soles.
+
+Tips for the crew
+Range: 170 to 265
+Source: How much to tip on the Salkantay Trek, Salkantay.org
+https://salkantay.org/blog/salkantay-trek-tipping/
+Quoted line: For a five-day trek, most published guidance puts the tip for the whole team at **US$50–77 per trekker**, which is about **S/ 170–265** at October 2026 rates. One source says US$20–30. Bring it in soles, in small notes, and split it into a share for the guide and a share for the cook and horsemen.
+
+Horse for a tough section
+Range: 80 to 100
+Source: Salkantay trek price guide 2026, Ali Peru Treks
+https://aliperutreks.com/salkantay-trek-price-2026-2027/
+Quoted line: A horse for tough sections (if you struggle): around **80 soles**.
+
+Machu Picchu entrance
+Range: 152 to 163
+Source: Salkantay trek price guide 2026, Ali Peru Treks
+https://aliperutreks.com/salkantay-trek-price-2026-2027/
+Quoted line: The **Machu Picchu entrance fee 2026** for foreign adults is **152 soles (about $40)** for a standard circuit.
+
+Salkantay community ticket
+Range: 20 to 20
+Source: Salkantay trek to Machu Picchu, Machu Picchu Trek
+https://www.machupicchutrek.net/salkantay-trek/
+Quoted line: pay Salkantay entrance fees (which costs about 20 soles)
