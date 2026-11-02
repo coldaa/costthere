@@ -100,9 +100,9 @@ describe('price guides', () => {
   it('leaves Salkantay trek items out of Peru country averages', () => {
     expect(countryAverages('peru').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
     expect(getGuide('salkantay').items.map((item) => item.id)).toEqual(
-      expect.arrayContaining(['meal', 'water', 'snack', 'tip', 'extra', 'entrance', 'rental']),
+      expect.arrayContaining(['meal', 'water', 'snack', 'tip', 'extra', 'entrance', 'gate', 'transit']),
     )
-    for (const id of ['meal', 'snack', 'tip', 'extra', 'entrance', 'rental']) {
+    for (const id of ['meal', 'snack', 'tip', 'extra', 'entrance', 'gate', 'transit']) {
       expect(countryAverages('peru').some((item) => item.id === id)).toBe(false)
     }
   })

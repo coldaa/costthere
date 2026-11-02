@@ -156,32 +156,41 @@ const salkantayTranslation: PlaceTranslation = {
   guide: 'Salkantay Trek price guide',
   localLabel: 'Peruvian sol (PEN)',
   ranges: [
-    ['Trail or Aguas Calientes meal', 'S/ 10.00 to 40.00', '£2.17 to £8.69'],
-    ['Bottled water on trail', 'S/ 5.00 to 10.00', '£1.09 to £2.17'],
-    ['Snacks / coca sweets', 'S/ 5.00 to 15.00', '£1.09 to £3.26'],
-    ['Tips for the crew', 'S/ 150.00 to 230.00', '£32.57 to £49.94'],
-    ['Horse for a tough section', 'S/ 80.00', '£17.37'],
+    ['Trail or Aguas Calientes meal', 'S/ 10.00 to 15.00', '£2.17 to £3.26'],
+    ['Trail or Aguas Calientes meal', 'S/ 25.00 to 55.00', '£5.43 to £11.94'],
+    ['Trail or Aguas Calientes meal', 'S/ 120.00 to 220.00', '£26.06 to £47.77'],
+    ['Bottled water on trail', 'S/ 6.00 to 10.00', '£1.30 to £2.17'],
+    ['Kiwicha bar', 'S/ 1.00', '£0.22'],
+    ['Ride to the trailhead', 'S/ 16.00 to 20.00', '£3.47 to £4.34'],
+    ['Ride to the trailhead', 'S/ 200.00 to 400.00', '£43.43 to £86.86'],
+    ['Tips for the crew', 'S/ 170.00 to 265.00', '£36.91 to £57.54'],
+    ['Horse for a tough section', 'S/ 80.00 to 100.00', '£17.37 to £21.71'],
     ['Machu Picchu entrance', 'S/ 152.00 to 163.00', '£33.01 to £35.39'],
-    ['Sleeping bag and poles', 'S/ 90.00 to 130.00', '£19.54 to £28.23'],
+    ['Salkantay community ticket', 'S/ 20.00', '£4.34'],
   ],
   currencyChange: [
     {
       label: 'Trail or Aguas Calientes meal',
-      local: 'S/ 10.00 to 40.00',
-      dollars: 'US$2.90 to US$11.61',
-      pounds: '£2.17 to £8.69',
+      local: 'S/ 10.00 to 15.00',
+      dollars: 'US$2.90 to US$4.35',
+      pounds: '£2.17 to £3.26',
     },
-    { label: 'Horse for a tough section', local: 'S/ 80.00', dollars: 'US$23.22', pounds: '£17.37' },
+    {
+      label: 'Horse for a tough section',
+      local: 'S/ 80.00 to 100.00',
+      dollars: 'US$23.22 to US$29.03',
+      pounds: '£17.37 to £21.71',
+    },
   ],
   lastSaved: {
-    label: 'Trail or Aguas Calientes meal',
-    local: 'S/ 10.00 to 40.00',
-    pounds: '£1.25 to £5.00',
-    bundledPounds: '£2.17 to £8.69',
-    typedLocal: '10',
-    typedPounds: '1.25',
-    laterLocal: '40',
-    laterPounds: '5.00',
+    label: 'Bottled water on trail',
+    local: 'S/ 6.00 to 10.00',
+    pounds: '£0.75 to £1.25',
+    bundledPounds: '£1.30 to £2.17',
+    typedLocal: '6',
+    typedPounds: '0.75',
+    laterLocal: '10',
+    laterPounds: '1.25',
   },
 }
 
@@ -435,8 +444,8 @@ test('Salkantay Trek shows the price guide before the converter', async ({ page 
   await page.goto('/peru/salkantay')
   const guide = page.getByRole('region', { name: 'Salkantay Trek price guide' })
   const converter = page.getByLabel('Peruvian sol (PEN)')
-  await expect(guide.getByText('S/ 10.00 to 40.00', { exact: true })).toBeVisible()
-  await expect(guide.getByText('S/ 80.00', { exact: true })).toBeVisible()
+  await expect(guide.getByText('S/ 10.00 to 15.00', { exact: true })).toBeVisible()
+  await expect(guide.getByText('S/ 80.00 to 100.00', { exact: true })).toBeVisible()
   await expect(converter).toBeVisible()
 
   const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
@@ -714,10 +723,10 @@ test('Salkantay translates from the bundled rate when the rate list is empty', a
   await expect(page.getByText('No exchange rate yet')).toHaveCount(0)
   const guide = page.getByRole('region', { name: 'Salkantay Trek price guide' })
   const meal = guide.getByRole('listitem').filter({ hasText: 'Trail or Aguas Calientes meal' })
-  await expect(meal.getByText('S/ 10.00 to 40.00', { exact: true })).toBeVisible()
-  await expect(meal.getByText('US$2.90 to US$11.61', { exact: true })).toBeVisible()
-  await expect(guide.getByText('S/ 80.00', { exact: true })).toBeVisible()
-  await expect(guide.getByText('US$23.22', { exact: true })).toBeVisible()
+  await expect(meal.getByText('S/ 10.00 to 15.00', { exact: true })).toBeVisible()
+  await expect(meal.getByText('US$2.90 to US$4.35', { exact: true })).toBeVisible()
+  await expect(guide.getByText('S/ 80.00 to 100.00', { exact: true })).toBeVisible()
+  await expect(guide.getByText('US$23.22 to US$29.03', { exact: true })).toBeVisible()
   await expect(page.getByLabel('Peruvian sol (PEN)')).toHaveValue('34.45')
 })
 
@@ -733,8 +742,8 @@ test('the published place page and the sitemap stay free of a home currency', as
   const trek = await request.get('/peru/salkantay')
   expect(trek.url()).toMatch(/\/peru\/salkantay$/)
   const trekHtml = await trek.text()
-  expect(trekHtml).toContain('S/ 10.00 to 40.00')
-  expect(trekHtml).toContain('S/ 80.00')
+  expect(trekHtml).toContain('S/ 10.00 to 15.00')
+  expect(trekHtml).toContain('S/ 80.00 to 100.00')
   expect(trekHtml).not.toContain('US$2.90')
   expect(trekHtml).not.toContain('£2.17')
   expect(trekHtml).not.toContain('?currency')
@@ -829,11 +838,11 @@ test('a shared link opens Bogotá for the day you set', async ({ page, browser, 
   await page.getByRole('button', { name: 'Plan a trip' }).click()
   const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
   await expect(dialog.getByRole('button', { name: 'Select start' })).toBeVisible()
-  await dialog.getByRole('button', { name: todayName }).click()
+  await dialog.getByRole('button', { name: todayName, exact: true }).click()
   if (tomorrow.slice(0, 7) !== today.slice(0, 7)) {
     await dialog.getByRole('button', { name: 'Next month' }).click()
   }
-  await dialog.getByRole('button', { name: tomorrowName }).click()
+  await dialog.getByRole('button', { name: tomorrowName, exact: true }).click()
   await dialog.getByRole('button', { name: 'Save trip' }).click()
   await expect(page).toHaveURL(new RegExp(`/trip\\?stops=bogota\\.${today}\\.${tomorrow}$`))
   await expect(page.getByRole('button', { name: 'Price guide Bogotá' })).toBeVisible()
