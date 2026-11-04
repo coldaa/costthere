@@ -669,3 +669,153 @@ Range: 35 to 35
 Source: Paracas and Huacachina trip costs, Paracas Peru
 https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/
 Quoted line: several reviewers report about S/ 35 each, and one paid about S/ 70 for a lunch with starter and dessert.
+
+Accepted 6 of 7.
+
+Coffee
+Range: 12000 to 12000
+Source: Numbeo Santa Marta prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Santa-Marta-Colombia
+Quoted line:  Cappuccino (Regular Size) Col$12,000.00
+Flagged price: conflicting price 5000.
+
+Casual lunch
+Range: 12000 to 90000
+Source: El Rodadero lunches, Malokal
+https://malokal.com/es/colombia/santa-marta/a/donde-comen-los-mototaxistas-de-el-rodadero-los-4-corrientazos-que-no-aparecen-en-google-maps
+Quoted line: Un almuerzo en la zona hotelera de El Rodadero puede costar entre $45.000 y $90.000 COP. Un mototaxista que hace entre ocho y doce carreras en una mañana no puede gastar eso en una comida. El corrientazo de $12.000 a $15.000 COP le deja margen para el resto del día.
+
+Local beer
+Range: 3000 to 6000
+Source: Neighbourhood bars in Santa Marta, Malokal
+https://malokal.com/es/colombia/santa-marta/a/cerveza-fria-y-salsa-en-la-esquina-los-bares-de-barrio-donde-los-samarios-ven-la-noche-pasar-fuera-del-circuito
+Quoted line: En un estadero de barrio una cerveza fría puede costar entre $3.000 y $6.000 COP, mientras que en un bar de la Zona T la misma cerveza puede superar los $12.000 COP.
+
+Bottled water
+Range: 2000 to 2000
+Source: Numbeo Santa Marta prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Santa-Marta-Colombia
+Quoted line:  Bottled Water (1.5 Liter) Col$2,000.00
+
+Short taxi in town
+Range: 10000 to 10000
+Source: Numbeo Santa Marta prices, October 2026
+https://www.numbeo.com/cost-of-living/in/Santa-Marta-Colombia
+Quoted line:  Taxi Start (Standard Tariff) Col$10,000.00
+Smaller disagreement: AI overview states 20000. The scraped range still stands.
+
+Bus to Tayrona (El Zaino)
+Range: 11000 to 12000
+Source: Bus from Santa Marta to Tayrona, Jasayma
+https://jasaymaparquetayrona.com/en/blog/como-llegar-parque-tayrona-desde-santa-marta
+Quoted line: Around COP 11,000 to 12,000 per person (2026).
+Smaller disagreement: AI overview states 10000. The scraped range still stands.
+
+Typical dinner
+Range: 10000 to 25000
+Source: Neighbourhood bars in Santa Marta, Malokal
+https://malokal.com/es/colombia/santa-marta/a/cerveza-fria-y-salsa-en-la-esquina-los-bares-de-barrio-donde-los-samarios-ven-la-noche-pasar-fuera-del-circuito
+Quoted line: una fritanga o una porción de parrilla entre $10.000 y $25.000 COP.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 5000 to 15259
+Source: Numbeo Cali prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line:  Cappuccino (Regular Size) Col$9,900.00
+
+5,000.00 - 15,259.73
+
+Casual lunch
+Range: 17000 to 18000
+Source: Numbeo Cali prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line:  Meal at an Inexpensive Restaurant Col$17,000.00
+
+17,000.00 - 18,000.00
+Smaller disagreement: AI overview states 10000. The scraped range still stands.
+
+Local beer
+Range: 4678 to 15000
+Source: Numbeo Cali prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line:  Domestic Beer (0.5 Liter Bottle) Col$4,882.14
+
+4,678.58 - 5,000.00
+Smaller disagreement: AI overview states 4000. The scraped range still stands.
+
+Bottled water
+Range: 2500 to 3251
+Source: Numbeo Cali prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line:  Bottled Water (1.5 Liter) Col$2,878.05
+
+2,500.00 - 3,251.22
+Smaller disagreement: AI overview states 1500. The scraped range still stands.
+
+Short taxi
+Range: 5000 to 5000
+Source: How to get around Cali, My Trip to Colombia
+https://mytriptocolombia.com/how-to-get-around-cali/
+Quoted line: Minimum fare : $5,000
+Smaller disagreement: AI overview states 7100. The scraped range still stands.
+
+MIO
+Range: 2200 to 3500
+Source: How to get around Cali, My Trip to Colombia
+https://mytriptocolombia.com/how-to-get-around-cali/
+Quoted line:  Fare per trip : $2,200
+ Rechargeable card fare : $3,500
+
+Typical dinner
+Range: 29500 to 69900
+Source: Ofelia at Hotel 9.5 San Fernando
+https://nuevepuntocincohotel.com/
+Quoted line: Menú del día $29.500
+Smaller disagreement: AI overview states 17000. The scraped range still stands.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 3000 to 5000
+Source: Minca travel guide 2026, Roammate
+https://roammate.com/guides/minca/
+Quoted line: Walk to a café for Colombian coffee (COP 3,000–5,000 for an excellent cup)
+
+Casual lunch
+Range: 15000 to 25000
+Source: Minca visitor’s guide, Colombia Move
+https://colombiamove.com/blog/minca-colombia-guide/
+Quoted line: Lunch plates run 15,000–25,000 COP.
+
+Local beer
+Range: 3000 to 5000
+Source: Minca travel guide 2026, Roammate
+https://roammate.com/guides/minca/
+Quoted line: Bring a beer (COP 3,000–5,000)
+
+Filtered water
+Range: 2000 to 2000
+Source: Minca guide, Nomad Watch
+https://nomad.watch/cities/CO/minca/guide
+Quoted line: Filtered water at hostels (approx. 2,000 COP per refill) or bottled water.
+Smaller disagreement: AI overview states 1000. The scraped range still stands.
+
+Mototaxi in the village
+Range: 4000 to 6000
+Source: Minca visitor’s guide, Colombia Move
+https://colombiamove.com/blog/minca-colombia-guide/
+Quoted line: Getting to La Victoria requires a mototaxi up a steep dirt road (4,000–6,000 COP one way).
+
+Shared jeep from Santa Marta
+Range: 8000 to 12000
+Source: Minca visitor’s guide, Colombia Move
+https://colombiamove.com/blog/minca-colombia-guide/
+Quoted line: The fare is 8,000–12,000 COP per person and the ride takes about 45 minutes
+
+Typical dinner
+Range: 10000 to 30000
+Source: Minca travel guide 2026, Roammate
+https://roammate.com/guides/minca/
+Quoted line: Dinner at Donde Picho (COP 10,000–18,000)

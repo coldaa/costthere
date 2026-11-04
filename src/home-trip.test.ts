@@ -16,7 +16,7 @@ describe('mountSavedTrip', () => {
   })
 
   it('shows View your trip from the saved trip', () => {
-    const trip = tripFrom('bogota.2026-11-01.2026-11-04~o.Santa Marta')
+    const trip = tripFrom('bogota.2026-11-01.2026-11-04~o.Villa de Leyva')
     writeStoredTrip(trip)
     document.body.innerHTML = '<div id="saved-trip" hidden></div>'
 
@@ -28,7 +28,7 @@ describe('mountSavedTrip', () => {
     expect(card?.getAttribute('href')).toBe(tripPath(trip))
     expect(card?.textContent).toContain('View your trip')
     expect(card?.textContent).toContain('1 Nov 2026 to 4 Nov 2026')
-    expect(card?.textContent).toContain('Bogotá, Santa Marta')
+    expect(card?.textContent).toContain('Bogotá, Villa de Leyva')
     expect(card?.querySelector('img')).toHaveAttribute('src', '/plan-trip.png')
   })
 

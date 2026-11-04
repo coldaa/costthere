@@ -1,0 +1,107 @@
+{
+  "slug": "minca",
+  "name": "Minca",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 3000,
+      "high": 5000,
+      "context": "An excellent cup at a village café. A farm tour is a separate ticket, not this price."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 15000,
+      "high": 25000,
+      "context": "A lunch plate at an open-air restaurant on the square: rice, chicken, and a juice."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 3000,
+      "high": 5000,
+      "context": "A beer back at the hostel after dark. The line does not name the brand."
+    },
+    {
+      "id": "water",
+      "label": "Filtered water",
+      "low": 2000,
+      "high": 2000,
+      "context": "A hostel filter refill. The same note says the tap is not for drinking, and it does not price a bottle."
+    },
+    {
+      "id": "taxi",
+      "label": "Mototaxi in the village",
+      "low": 4000,
+      "high": 6000,
+      "context": "A mototaxi up the dirt road toward La Victoria, one way."
+    },
+    {
+      "id": "transit",
+      "label": "Shared jeep from Santa Marta",
+      "low": 8000,
+      "high": 12000,
+      "context": "The shared jeep or van from Santa Marta’s market up to Minca, per person."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "bands": [
+        {
+          "name": "budget",
+          "low": 10000,
+          "high": 18000,
+          "buys": "A simple Colombian plate at Donde Picho."
+        },
+        {
+          "name": "mid-range",
+          "low": 18000,
+          "high": 30000,
+          "buys": "Dinner at Lazy Cat, the treehouse restaurant."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Minca visitor’s guide, Colombia Move",
+      "url": "https://colombiamove.com/blog/minca-colombia-guide/"
+    },
+    {
+      "title": "Minca, Visit Santa Marta",
+      "url": "https://visitsantamarta.com/en/blog/minca-colombia/51"
+    },
+    {
+      "title": "Minca travel guide 2026, Roammate",
+      "url": "https://roammate.com/guides/minca/"
+    },
+    {
+      "title": "Minca guide, Nomad Watch",
+      "url": "https://nomad.watch/cities/CO/minca/guide"
+    }
+  ],
+  "answer": "Minca is the cool village above Santa Marta, reached by the shared jeep from the market. Lunch is a plate on the square, and dinner splits between a simple Colombian kitchen and the treehouse restaurant. The mototaxi is the hop up to a finca, not the ride from the coast.",
+  "brief": "Most people arrive meaning to stay a day and then keep the room for a second night. The village is still a few hundred people, with lodging and restaurants scaled to visitors rather than to a city.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
+    }
+  ]
+}

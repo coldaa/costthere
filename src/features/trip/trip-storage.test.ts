@@ -19,7 +19,7 @@ const trip: ColombiaTrip = {
   v: 1,
   stops: [
     { kind: 'catalogue', slug: 'bogota', start: '2026-11-01', end: '2026-11-04' },
-    { kind: 'other', name: 'Santa Marta', start: '2026-11-04', end: '2026-11-08' },
+    { kind: 'other', name: 'Villa de Leyva', start: '2026-11-04', end: '2026-11-08' },
   ],
 }
 
@@ -30,7 +30,7 @@ describe('trip storage', () => {
     const read = readStoredTrip(storage)
     expect(read.state).toBe('ok')
     expect(read.state === 'ok' && encodeTrip(read.trip)).toBe(encodeTrip(trip))
-    expect(storage.getItem(COLOMBIA_TRIP_STORAGE_KEY)).toContain('Santa Marta')
+    expect(storage.getItem(COLOMBIA_TRIP_STORAGE_KEY)).toContain('Villa de Leyva')
   })
 
   it('reports an empty key, broken JSON, a Peru slug, and an Other name that is really Bogotá', () => {

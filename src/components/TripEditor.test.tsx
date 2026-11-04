@@ -113,8 +113,8 @@ describe('TripEditor', () => {
     expect(screen.getByRole('button', { name: 'Save trip' })).toBeDisabled()
     await user.click(screen.getByRole('button', { name: 'Add a city' }))
     await user.click(screen.getByRole('option', { name: 'Other' }))
-    await user.type(screen.getByLabelText('Place name'), 'Santa Marta')
-    expect(screen.getByRole('button', { name: 'Remove Santa Marta' })).toBeDisabled()
+    await user.type(screen.getByLabelText('Place name'), 'Villa de Leyva')
+    expect(screen.getByRole('button', { name: 'Remove Villa de Leyva' })).toBeDisabled()
     await user.hover(screen.getByRole('button', { name: 'Add a country, coming soon' }))
 
     expect(screen.getByRole('button', { name: 'Add a country, coming soon' })).toHaveClass('is-soon')
@@ -125,7 +125,7 @@ describe('TripEditor', () => {
     await user.click(screen.getByRole('button', { name: 'Save trip' }))
     expect(onSave).toHaveBeenCalledWith({
       v: 1,
-      stops: [{ kind: 'other', name: 'Santa Marta', start: '', end: '' }],
+      stops: [{ kind: 'other', name: 'Villa de Leyva', start: '', end: '' }],
     })
   })
 

@@ -386,12 +386,12 @@ describe('Cartagena run', () => {
 
   it('passes the place page comparison into the outcome', () => {
     const sentences = comparisonSentences('colombia', 'cartagena')
-    const draftedAnswer = 'Palomino is the cheapest city. A tourist still pays more on the coast.'
+    const draftedAnswer = 'Minca is the cheapest city. A tourist still pays more on the coast.'
     const currentAnswer = 'A tourist pays more in Cartagena than in a small town.'
 
     expect(sentences).toEqual([
-      'The country average is COP 11,700 for coffee, COP 19,600 for lunch, COP 10,900 for beer, and COP 52,500 for dinner.',
-      'Palomino is the cheapest city.',
+      'The country average is COP 10,579 for coffee, COP 25,375 for lunch, COP 9,500 for beer, and COP 41,688 for dinner.',
+      'Minca is the cheapest city.',
     ])
 
     const result = placeRun({

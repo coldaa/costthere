@@ -9,10 +9,13 @@ describe('catalogue', () => {
   it('lists a country’s places by name, including treks', () => {
     expect(placesForCountry('colombia').map((place) => place.id)).toEqual([
       'bogota',
+      'cali',
       'cartagena',
       'medellin',
+      'minca',
       'palomino',
       'salento',
+      'santa-marta',
     ])
     expect(placesForCountry('peru').map((place) => place.id)).toEqual([
       'arequipa',

@@ -5,10 +5,13 @@ import { CITY_ITEM_IDS, countryAverages, dayTotal, getGuide, TREK_ITEM_IDS } fro
 
 const CITY_DESTINATIONS = [
   'bogota',
+  'cali',
   'palomino',
   'cartagena',
   'salento',
   'medellin',
+  'minca',
+  'santa-marta',
   'cusco',
   'arequipa',
   'huacachina',
@@ -59,12 +62,12 @@ describe('price guides', () => {
     expect(coffee).toEqual({
       id: 'coffee',
       label: 'Coffee',
-      amount: 11700,
+      amount: 10579,
     })
     expect(lunch).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 19600,
+      amount: 25375,
     })
     expect(peruCoffee).toEqual({
       id: 'coffee',
@@ -81,17 +84,17 @@ describe('price guides', () => {
     expect(colombia.find((item) => item.id === 'beer')).toEqual({
       id: 'beer',
       label: 'Local beer',
-      amount: 10900,
+      amount: 9500,
     })
     expect(colombia.find((item) => item.id === 'dinner')).toEqual({
       id: 'dinner',
       label: 'Typical dinner',
-      amount: 52500,
+      amount: 41688,
     })
     expect(colombia.find((item) => item.id === 'lunch')).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 19600,
+      amount: 25375,
     })
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
     expect(countryAverages('peru').find((item) => item.id === 'coffee')?.amount).toBe(11.18)
