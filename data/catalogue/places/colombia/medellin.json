@@ -2,66 +2,108 @@
   "slug": "medellin",
   "name": "Medellín",
   "kind": "city",
-  "reviewDate": "2026-09",
+  "reviewDate": "2026-11",
   "items": [
     {
       "id": "coffee",
       "label": "Coffee",
-      "low": 2000,
-      "high": 15000,
-      "context": "Tinto is cheap. Specialty café drinks in Laureles or El Poblado land at COP 8,000–15,000."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1000,
+          "high": 2000,
+          "buys": "A street tinto in a barrio, not a café drink."
+        },
+        {
+          "name": "mid-range",
+          "low": 8000,
+          "high": 15000,
+          "buys": "A specialty latte at a café."
+        }
+      ]
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 12000,
       "high": 18000,
-      "context": "Menú del día in local restaurants. El Poblado tourist menus sit higher."
+      "context": "A menú del día: soup, a main, a drink, and sometimes a pudding."
     },
     {
       "id": "beer",
       "label": "Local beer",
-      "low": 4000,
-      "high": 15000,
-      "context": "Tienda bottles COP 3,000–5,000. Provenza and Parque Lleras bars COP 8,000–15,000."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 3000,
+          "high": 5000,
+          "buys": "A tienda bottle of Club Colombia, Poker, or Aguila."
+        },
+        {
+          "name": "mid-range",
+          "low": 8000,
+          "high": 15000,
+          "buys": "Club Colombia, Poker, or Aguila at a bar."
+        }
+      ]
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2000,
-      "high": 4000,
-      "context": "Shop bottle. Malls and nightlife streets add a mark-up."
+      "high": 8000,
+      "context": "A 1.5 L bottle. The low end is a shop, and the high end is a marked-up stall."
     },
     {
       "id": "taxi",
       "label": "Short taxi / app ride",
-      "low": 8000,
-      "high": 18000,
-      "context": "Typical 15-minute InDrive or Uber across the valley floor."
+      "low": 5000,
+      "high": 15000,
+      "context": "A short to medium city ride. The airport colectivo is a separate fare."
     },
     {
       "id": "transit",
       "label": "Metro",
-      "low": 3800,
-      "high": 3900,
-      "context": "Single Metro ride, around COP 3,820. Cable cars use the same system."
+      "low": 3430,
+      "high": 4500,
+      "context": "A one-way ticket. The posted metro ride sits inside this reported spread."
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 25000,
-      "high": 70000,
-      "context": "Local neighbourhood meals at the low end; Poblado sit-down closer to COP 45,000–70,000."
+      "low": 30000,
+      "high": 80000,
+      "context": "A mid-range restaurant. El Poblado sits above this."
     }
   ],
   "sources": [
     {
-      "title": "Colombia Magico cost of living, June 2026",
+      "title": "Cost of living in Colombia, Colombia Magico",
       "url": "https://colombiamagico.com/living/cost-of-living"
     },
     {
-      "title": "Colombia travel costs 2026, My Trip to Colombia",
-      "url": "https://mytriptocolombia.com/budget-travel-cost-colombia/"
+      "title": "Numbeo Medellín prices, November 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Medellin"
+    }
+  ],
+  "answer": "Medellín is an easy city to eat and move in if you keep to neighbourhood habits. A set lunch is the cheap meal, and the metro is the posted way across the valley. Upscale spots in El Poblado sit above the mid-range dinner.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
     }
   ]
 }

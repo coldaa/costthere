@@ -115,18 +115,22 @@ describe('TripPage', () => {
     expect(within(guide).getByRole('heading', { name: 'Local beer' })).toBeVisible()
     expect(within(guide).getByRole('heading', { name: 'Typical dinner' })).toBeVisible()
     expect(within(guide).getByText('COP 6,000')).toBeVisible()
-    expect(within(guide).getByText('A beer from a vendor on the beach.')).toBeVisible()
-    expect(within(guide).getAllByText('COP 10,000 to 15,000')).toHaveLength(1)
-    expect(within(guide).getByText('COP 2,000 to 15,000')).toBeVisible()
-    expect(within(guide).getByText('Coconut water on the beach at the low end; a fresh juice or cold coconut at a street stall costs more.')).toBeVisible()
-    expect(within(guide).getByText('COP 16,000 to 20,000')).toBeVisible()
+    expect(within(guide).getByText('A beer from a vendor on the beach. The source does not name the brand.')).toBeVisible()
+    expect(within(guide).getByText('COP 14,000 to 30,000')).toBeVisible()
+    expect(within(guide).getAllByText('COP 1,000 to 2,000')).toHaveLength(2)
+    expect(
+      within(guide).getByText(
+        'A litre of a basic bottled water, the Colombia price. The same page tells coastal visitors to stick to bottled water.',
+      ),
+    ).toBeVisible()
+    expect(within(guide).getByText('COP 20,000')).toBeVisible()
     expect(within(guide).getByText('COP 25,000 to 60,000')).toBeVisible()
     expect(within(guide).getAllByText('Mid-range')).toHaveLength(2)
     expect(within(guide).getAllByText('Luxury')).toHaveLength(2)
     expect(within(guide).getAllByText('No luxury band for this item in Palomino').length).toBeGreaterThan(0)
     expect(within(guide).getByText('Typical ranges, not a live menu.')).toBeVisible()
-    expect(within(guide).getByText('COP 10,000 to 20,000')).toBeVisible()
-    expect(within(guide).getByText('A shared taxi or minibus to Santa Marta, about 75 minutes to two and a half hours.')).toBeVisible()
+    expect(within(guide).getByText('COP 10,000 to 18,000')).toBeVisible()
+    expect(within(guide).getByText('A shared taxi or minibus toward Santa Marta, per person.')).toBeVisible()
     expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
     expect(guide.textContent?.indexOf('Budget')).toBeLessThan(guide.textContent?.indexOf('Mid-range') ?? -1)
     expect(guide).not.toHaveTextContent(

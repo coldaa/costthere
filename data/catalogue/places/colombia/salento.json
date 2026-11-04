@@ -2,66 +2,117 @@
   "slug": "salento",
   "name": "Salento",
   "kind": "city",
-  "reviewDate": "2026-09",
+  "reviewDate": "2026-11",
   "items": [
     {
       "id": "coffee",
       "label": "Coffee",
-      "low": 3000,
-      "high": 12000,
-      "context": "Plaza cups are modest. Finca tastings are a separate spend, often around COP 25,000 for a tour."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1000,
+          "high": 2000,
+          "buys": "A street tinto. Town guides price the farm tour, not the cup."
+        },
+        {
+          "name": "mid-range",
+          "low": 8000,
+          "high": 15000,
+          "buys": "A specialty latte at a café, from the country price guide."
+        }
+      ]
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 10000,
       "high": 15000,
-      "context": "Set lunch around the plaza: soup, main, juice, pudding. Best-value meal of the day."
+      "context": "A plaza set lunch: soup, a main, juice, and a pudding."
     },
     {
       "id": "beer",
       "label": "Local beer",
-      "low": 4000,
-      "high": 10000,
-      "context": "Shop or plaza bar. Cards are unreliable; carry cash."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 3000,
+          "high": 5000,
+          "buys": "A tienda bottle of Club Colombia, Poker, or Aguila."
+        },
+        {
+          "name": "mid-range",
+          "low": 8000,
+          "high": 15000,
+          "buys": "Club Colombia, Poker, or Aguila at a bar. A Salento menu was not priced."
+        }
+      ]
     },
     {
       "id": "water",
       "label": "Bottled water",
-      "low": 2000,
-      "high": 4000,
-      "context": "Stock up; ATMs in town often run dry at weekends."
+      "low": 2500,
+      "high": 2500,
+      "context": "A 600 ml bottle in the country food guide. Salento shops were not priced on their own."
     },
     {
       "id": "taxi",
       "label": "Willys jeep",
       "low": 4000,
       "high": 8000,
-      "context": "Shared jeep from the plaza to Cocora or Filandia, per person. Private jeeps cost much more."
+      "context": "A shared jeep from the plaza toward Cocora or Filandia, per person."
     },
     {
       "id": "transit",
       "label": "Local jeep / bus",
       "low": 4000,
       "high": 8000,
-      "context": "Same Willys network is the public transport. No metro here."
+      "context": "The same Willys network is the town transport. There is no metro."
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 18000,
-      "high": 40000,
-      "context": "Trucha restaurants are the treat. Plaza set-dinner spots sit lower."
+      "low": 30000,
+      "high": 80000,
+      "context": "A mid-range restaurant dinner from the country guide. It is not a counted trout menu."
     }
   ],
   "sources": [
+    {
+      "title": "Cost of living in Colombia, Colombia Magico",
+      "url": "https://colombiamagico.com/living/cost-of-living"
+    },
     {
       "title": "Salento guide 2026, Roammate",
       "url": "https://roammate.com/guides/salento/"
     },
     {
-      "title": "Colombia Magico cost of living, June 2026",
-      "url": "https://colombiamagico.com/living/cost-of-living"
+      "title": "Cost of travel in Colombia, Go Backpacking",
+      "url": "https://gobackpacking.com/travel-guides/colombia/money-costs/"
+    },
+    {
+      "title": "Salento travel guide, My Trip to Colombia",
+      "url": "https://mytriptocolombia.com/visit-salento-must-see-village-cofee-region/"
+    }
+  ],
+  "answer": "Salento is a small coffee town priced around a plaza set lunch and the shared Willys jeep. That jeep is the local transport, out to Cocora and back. A café latte and a bar beer follow the country split, because the town guides do not print their own. The dinner figure is that same country mid-range, not a counted trout menu.",
+  "brief": "Salento is the base for the Cocora Valley. The valley is why the village draws visitors, including Colombians at the weekend.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
     }
   ]
 }

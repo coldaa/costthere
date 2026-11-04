@@ -2,66 +2,123 @@
   "slug": "huacachina",
   "name": "Huacachina",
   "kind": "city",
-  "reviewDate": "2026-09",
+  "reviewDate": "2026-11",
   "items": [
     {
       "id": "coffee",
       "label": "Coffee",
-      "low": 8,
-      "high": 15,
-      "context": "Oasis cafés are tourist-priced. Ica town is cheaper if you pass through."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 3.7,
+          "high": 12,
+          "buys": "An espresso. The price list prints 2.20 dollars beside this range."
+        },
+        {
+          "name": "mid-range",
+          "low": 5.4,
+          "high": 17,
+          "buys": "A regular cappuccino. The price list prints 3.10 dollars beside this range."
+        }
+      ]
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 20,
-      "high": 40,
-      "context": "The oasis is a tourist pocket. Expect a mark-up on ordinary Peruvian set-lunch prices."
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 35,
+          "high": 35,
+          "buys": "What several day-trip reviewers paid for lunch."
+        },
+        {
+          "name": "luxury",
+          "low": 70,
+          "high": 70,
+          "buys": "A lunch with a starter and dessert, from one reviewer."
+        }
+      ]
     },
     {
       "id": "beer",
       "label": "Local beer",
-      "low": 8,
-      "high": 15,
-      "context": "Lakeside bars. A shop bottle in Ica is closer to S/6–8."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 4.6,
+          "high": 9.2,
+          "buys": "A half-litre bottle from a shop. The price list prints 1.80 dollars beside this range."
+        },
+        {
+          "name": "mid-range",
+          "low": 5,
+          "high": 15,
+          "buys": "A half-litre draught. The price list prints 2.30 dollars beside this range, and does not name a brand."
+        }
+      ]
     },
     {
       "id": "water",
       "label": "Bottled water",
-      "low": 3,
-      "high": 6,
-      "context": "Desert heat: budget more than one bottle if you are sandboarding."
+      "low": 2.2,
+      "high": 5.5,
+      "context": "A 1.5 litre bottle. The price list prints 0.91 dollars beside the average."
     },
     {
       "id": "taxi",
       "label": "Ica to Huacachina taxi",
-      "low": 15,
-      "high": 20,
-      "context": "Public buses stop in Ica, not at the oasis. This short taxi is the usual last hop."
+      "low": 10,
+      "high": 15,
+      "context": "One taxi between Ica and the lagoon."
     },
     {
       "id": "transit",
       "label": "Dune buggy / sandboard",
       "low": 50,
-      "high": 60,
-      "context": "Typical sandboarding buggy tour is about US$15. Confirm whether sunset slots cost extra."
+      "high": 65,
+      "context": "A shared dune-buggy ride with sandboarding."
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 25,
-      "high": 50,
-      "context": "Limited restaurants around the lagoon. You are paying for the setting."
+      "low": 35,
+      "high": 35,
+      "context": "The same day-trip reviews priced dinner at that lunch."
     }
   ],
   "sources": [
     {
-      "title": "Peru travel costs, buses and Huacachina, 2026",
-      "url": "https://bushop.com/peru/guides/peru-travel-costs-real-prices-hidden-fees-and-why-peru-hop-is-often-cheapest/"
+      "title": "Prices in Huacachina 2026, HikersBay",
+      "url": "https://hikersbay.com/prices/peru/huacachina?lang=en"
     },
     {
-      "title": "Numbeo Lima prices for national food and drink context, August 2026",
-      "url": "https://www.numbeo.com/cost-of-living/in/Lima"
+      "title": "Paracas and Huacachina trip costs, Paracas Peru",
+      "url": "https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/"
+    },
+    {
+      "title": "Peru budget prices, The Only Peru Guide",
+      "url": "https://www.theonlyperuguide.com/research/peru-budget-real-prices-for-buses-tours-and-food/"
+    }
+  ],
+  "answer": "Huacachina is a short taxi from Ica, and the fare that stands out is the shared dune buggy. Coffee and beer on this page are the oasis price list, printed in soles with the dollar amount beside them. A day-trip review put lunch and dinner at the same level.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
     }
   ]
 }

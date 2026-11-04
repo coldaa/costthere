@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -38,6 +39,9 @@ function decodeHtml(value) {
     .replaceAll('&gt;', '>')
     .replaceAll('&quot;', '"')
     .replaceAll('&#39;', "'")
+    .replaceAll('&nbsp;', ' ')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(Number.parseInt(code, 16)))
 }
 
 export function loadEnvFile(filePath, env = process.env) {
@@ -82,8 +86,194 @@ export function serpQuery(placeName, countryName, currency, itemLabel) {
   return `how much does a ${itemLabel} cost in ${placeName} ${countryName} in ${currency}`
 }
 
-export function firecrawlSearchQuery(placeName, currency) {
-  return `${placeName} prices in ${currency} for coffee, lunch, beer, water, a short taxi, transit, and dinner`
+export function countrySourceQuery(countryName, currency) {
+  return `${countryName} tourist prices in ${currency} for coffee, lunch, beer, water, a taxi, and transit`
+}
+
+export const RESEARCH_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000
+
+const PLAIN_FETCH_HEADERS = {
+  'user-agent':
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  accept: 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8',
+}
+
+const UNUSABLE_PAGE = /just a moment|cf-browser-verification|cf-challenge|attention required|enable javascript|g-recaptcha|hcaptcha|pardon our interruption/i
+
+export function researchCachePath(root, kind, key) {
+  const name = createHash('sha256').update(key).digest('hex')
+  return path.join(root, '.cache', 'research', kind, `${name}.json`)
+}
+
+export function readResearchCache(root, kind, key, now = Date.now()) {
+  const file = researchCachePath(root, kind, key)
+  if (!fs.existsSync(file)) return null
+  try {
+    const stored = JSON.parse(fs.readFileSync(file, 'utf8'))
+    if (stored.key !== key || typeof stored.expiresAt !== 'number' || stored.expiresAt <= now) return null
+    return stored.body
+  } catch {
+    return null
+  }
+}
+
+export function writeResearchCache(root, kind, key, body, now = Date.now()) {
+  const file = researchCachePath(root, kind, key)
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(
+    file,
+    `${JSON.stringify({ key, fetchedAt: new Date(now).toISOString(), expiresAt: now + RESEARCH_CACHE_TTL_MS, body })}\n`,
+  )
+}
+
+export function htmlToText(html) {
+  const stripped = html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<(?:br|p|div|li|tr|h[1-6]|blockquote)\b[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+  return decodeHtml(stripped)
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim()
+}
+
+export function plainScrapeFromResponse({ url, status, contentType = '', body = '' }) {
+  if (status !== 200) return null
+  const type = contentType.toLowerCase()
+  if (type.includes('pdf') || body.startsWith('%PDF')) return null
+  if (type && !type.includes('html') && !type.includes('text') && !type.includes('xml')) return null
+  const markdown = type.includes('html') || body.includes('<') ? htmlToText(body) : body.trim()
+  if (markdown.length < 200 || !/\d/.test(markdown)) return null
+  if (UNUSABLE_PAGE.test(markdown) && markdown.length < 1500) return null
+  const title = body.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
+  return {
+    markdown,
+    metadata: { title: title ? htmlToText(title) : '', sourceURL: url, url },
+  }
+}
+
+export async function plainFetch(url, fetchImpl = fetch) {
+  try {
+    const response = await fetchImpl(url, {
+      headers: PLAIN_FETCH_HEADERS,
+      redirect: 'follow',
+      signal: AbortSignal.timeout(15000),
+    })
+    return plainScrapeFromResponse({
+      url,
+      status: response.status,
+      contentType: response.headers.get('content-type') ?? '',
+      body: await response.text(),
+    })
+  } catch {
+    return null
+  }
+}
+
+export function markdownFromScrape(scrape) {
+  if (typeof scrape === 'string') return scrape
+  return scrape?.markdown ?? scrape?.data?.markdown ?? ''
+}
+
+export async function fetchSource(url, options = {}) {
+  const root = options.root ?? repoRoot
+  const now = options.now ?? Date.now()
+  if (!options.refresh) {
+    const cached = readResearchCache(root, 'scrape', url, now)
+    if (cached) return cached
+  }
+  const plain = await plainFetch(url, options.fetchImpl ?? fetch)
+  const body = plain ?? (options.firecrawlScrape ?? scrapeSource)(url)
+  writeResearchCache(root, 'scrape', url, body, now)
+  return body
+}
+
+export function serpCacheId(query, countryIso) {
+  return `${countryIso.toLowerCase()}\n${query}`
+}
+
+export async function cachedSerpPayload(cacheId, load, { root = repoRoot, now = Date.now(), refresh = false } = {}) {
+  if (!refresh) {
+    const cached = readResearchCache(root, 'serp', cacheId, now)
+    if (cached) return cached
+  }
+  const body = await load()
+  writeResearchCache(root, 'serp', cacheId, body, now)
+  return body
+}
+
+export function searchResultPages(payload) {
+  const lists = []
+  if (Array.isArray(payload)) lists.push(payload)
+  for (const candidate of [payload?.web, payload?.results, payload?.data, payload?.data?.web, payload?.data?.results]) {
+    if (Array.isArray(candidate)) lists.push(candidate)
+  }
+  const pages = []
+  const seen = new Set()
+  for (const list of lists) {
+    for (const entry of list) {
+      if (!entry || typeof entry !== 'object') continue
+      const url = String(entry.url ?? entry.link ?? '').trim()
+      if (!url || seen.has(url)) continue
+      seen.add(url)
+      pages.push({
+        url,
+        title: String(entry.title ?? entry.name ?? '').trim(),
+        description: String(entry.description ?? entry.snippet ?? '').trim(),
+      })
+    }
+  }
+  return pages
+}
+
+export function countryManifestPath(root, countrySlug) {
+  return path.join(root, 'research', 'sources', `${countrySlug}.json`)
+}
+
+export function countryBundlePath(root, countrySlug) {
+  return path.join(root, '.cache', 'research', 'sources', `${countrySlug}.json`)
+}
+
+export function readCountryBundle(root, countrySlug, now = Date.now()) {
+  const file = countryBundlePath(root, countrySlug)
+  if (!fs.existsSync(file)) return null
+  try {
+    const stored = JSON.parse(fs.readFileSync(file, 'utf8'))
+    if (stored.countrySlug !== countrySlug || typeof stored.expiresAt !== 'number' || stored.expiresAt <= now) return null
+    if (!Array.isArray(stored.pages)) return null
+    return stored
+  } catch {
+    return null
+  }
+}
+
+export function writeCountrySources({ root, countrySlug, query, pages, now = Date.now() }) {
+  const sources = pages.map((page) => ({
+    title: page.title,
+    url: page.url,
+    description: page.description ?? '',
+  }))
+  const manifest = { countrySlug, query, fetchedAt: new Date(now).toISOString(), sources }
+  const bundle = {
+    ...manifest,
+    expiresAt: now + RESEARCH_CACHE_TTL_MS,
+    pages: pages.map((page) => ({
+      title: page.title,
+      url: page.url,
+      description: page.description ?? '',
+      markdown: page.markdown ?? '',
+    })),
+  }
+  const manifestFile = countryManifestPath(root, countrySlug)
+  const bundleFile = countryBundlePath(root, countrySlug)
+  fs.mkdirSync(path.dirname(manifestFile), { recursive: true })
+  fs.mkdirSync(path.dirname(bundleFile), { recursive: true })
+  fs.writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`)
+  fs.writeFileSync(bundleFile, `${JSON.stringify(bundle)}\n`)
+  return { manifest, bundle }
 }
 
 export function firecrawlInvocation(args, env = process.env) {
@@ -143,9 +333,11 @@ function firecrawl(args) {
   const result = spawnSync(command, firecrawlArgs, {
     cwd: repoRoot,
     encoding: 'utf8',
+    maxBuffer: 10 * 1024 * 1024,
   })
   if (result.error || result.status !== 0) {
-    throw new Error(`Firecrawl failed (${command}). Install the firecrawl binary once and leave it on PATH.`)
+    const detail = (result.stderr || result.error?.message || 'no error output').replace(/\s+/g, ' ').slice(0, 400)
+    throw new Error(`Firecrawl failed (${command} ${firecrawlArgs.join(' ')}): ${detail}`)
   }
   try {
     return JSON.parse(result.stdout)
@@ -154,8 +346,19 @@ function firecrawl(args) {
   }
 }
 
-function searchSources(query, countryIso) {
-  return firecrawl(['search', query, '--limit', '5', '--country', countryIso, '--json'])
+export function firecrawlSearch(query, countryIso, limit = 8) {
+  return firecrawl([
+    'search',
+    query,
+    '--limit',
+    String(limit),
+    '--country',
+    countryIso,
+    '--sources',
+    'web',
+    '--no-domain-tools',
+    '--json',
+  ])
 }
 
 function scrapeSource(url) {
@@ -210,9 +413,14 @@ async function loadResearch() {
 
 export function readRunArgs(argv) {
   let draftPath
+  let refresh = false
   const closes = []
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index]
+    if (arg === '--refresh') {
+      refresh = true
+      continue
+    }
     if (arg === '--closes') {
       const value = argv[index + 1] ?? ''
       index += 1
@@ -224,7 +432,7 @@ export function readRunArgs(argv) {
     }
     if (!arg.startsWith('--')) draftPath = arg
   }
-  return { draftPath, closes }
+  return { draftPath, closes, refresh }
 }
 
 async function main() {
@@ -236,7 +444,7 @@ async function main() {
     process.exit(1)
   }
 
-  const { draftPath, closes } = readRunArgs(process.argv.slice(2))
+  const { draftPath, closes, refresh } = readRunArgs(process.argv.slice(2))
   if (!draftPath) {
     console.error('Pass the drafted place. The run asks the city question and does not call a model API.')
     process.exit(1)
@@ -260,17 +468,18 @@ async function main() {
   const current = fs.existsSync(currentPath) ? JSON.parse(fs.readFileSync(currentPath, 'utf8')) : { items: [] }
   const loaded = await loadResearch()
   try {
-    const found = searchSources(firecrawlSearchQuery(draft.place.name, country.currency), country.iso)
-    if (!found || typeof found !== 'object') throw new Error('Firecrawl search did not return sources')
     const scrapes = new Map()
-    for (const url of sourceUrlsToScrape(draft.quotes)) scrapes.set(url, scrapeSource(url))
+    for (const url of sourceUrlsToScrape(draft.quotes)) {
+      scrapes.set(url, await fetchSource(url, { root: repoRoot, refresh }))
+    }
     const quotes = draft.quotes.map((quote) => loaded.parse.reFetchedQuote(scrapes.get(quote.sourceUrl), quote))
     const searchPrices = []
     for (const item of draft.place.items) {
-      const payload = await serpApiSearch(
-        serpQuery(draft.place.name, country.name, country.currency, item.label),
-        process.env.SERPAPI_API_KEY,
-        country.iso,
+      const query = serpQuery(draft.place.name, country.name, country.currency, item.label)
+      const payload = await cachedSerpPayload(
+        serpCacheId(query, country.iso),
+        () => serpApiSearch(query, process.env.SERPAPI_API_KEY, country.iso),
+        { root: repoRoot, refresh },
       )
       const prices = loaded.parse.searchPricesFromPayload(payload)
       searchPrices.push({ itemId: item.id, ...prices })
