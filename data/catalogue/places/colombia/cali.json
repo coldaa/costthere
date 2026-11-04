@@ -1,0 +1,122 @@
+{
+  "slug": "cali",
+  "name": "Cali",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 5000,
+      "high": 15259,
+      "context": "A regular cappuccino. This is the contributor spread for that one cup, not a separate street tinto."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 17000,
+      "high": 18000,
+      "context": "A meal at an inexpensive restaurant."
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "bands": [
+        {
+          "name": "budget",
+          "low": 4678,
+          "high": 5000,
+          "buys": "A half-litre bottle from a shop. The list does not name the brand."
+        },
+        {
+          "name": "mid-range",
+          "low": 11000,
+          "high": 15000,
+          "buys": "A half-litre draft in a restaurant. The list does not name the brand."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 2500,
+      "high": 3251,
+      "context": "A 1.5 litre bottle from a shop."
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi",
+      "low": 5000,
+      "high": 5000,
+      "context": "The posted minimum fare for a yellow cab. The airport transfer is a separate fare."
+    },
+    {
+      "id": "transit",
+      "label": "MIO",
+      "low": 2200,
+      "high": 3500,
+      "context": "A one-way ride on the MIO. Cash is the lower fare and the rechargeable card is the higher."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 29500,
+          "high": 29500,
+          "buys": "The set menu at Ofelia, on the hotel roof."
+        },
+        {
+          "name": "luxury",
+          "low": 69900,
+          "high": 69900,
+          "buys": "A composed plate at Paladar."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Numbeo Cali prices, November 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Cali"
+    },
+    {
+      "title": "How to get around Cali, My Trip to Colombia",
+      "url": "https://mytriptocolombia.com/how-to-get-around-cali/"
+    },
+    {
+      "title": "Ofelia at Hotel 9.5 San Fernando",
+      "url": "https://nuevepuntocincohotel.com/"
+    },
+    {
+      "title": "Paladar menu, Cali",
+      "url": "https://www.paladarsur.com/menu/"
+    },
+    {
+      "title": "Things to do in Cali, My Trip to Colombia",
+      "url": "https://mytriptocolombia.com/best-things-to-do-in-cali/"
+    }
+  ],
+  "answer": "Cali is a big salsa city where an inexpensive restaurant lunch is the ordinary meal and the MIO is how you cross town. A shop beer and a restaurant draft are different prices. Dinner steps up from a set menu to a composed plate, and a yellow cab has its own posted minimum.",
+  "brief": "Cali’s own guides call it the salsa capital, and treat that as the reason the city draws visitors. The Feria de Cali has run since 1952, and salsa is the spine of the week between Christmas and New Year.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
+    }
+  ]
+}

@@ -63,9 +63,9 @@ describe('cityForDate', () => {
   })
 
   it('returns an Other stop without substituting a catalogue city', () => {
-    const trip = dated('o.Santa Marta')
-    expect(cityForDate(trip, '2026-11-02')).toMatchObject({ kind: 'other', name: 'Santa Marta' })
-    expect(encodeTrip(trip)).toBe('o.Santa Marta')
+    const trip = dated('o.Villa de Leyva')
+    expect(cityForDate(trip, '2026-11-02')).toMatchObject({ kind: 'other', name: 'Villa de Leyva' })
+    expect(encodeTrip(trip)).toBe('o.Villa de Leyva')
   })
 
   it('returns null when the trip has no stops', () => {
@@ -94,7 +94,7 @@ describe('decodeTripSearch', () => {
       code: 'duplicate',
       message: 'Bogotá is listed twice.',
     })
-    expect(decodeTripSearch('?stops=o.Santa Marta~o.santa marta')).toMatchObject({ code: 'duplicate' })
+    expect(decodeTripSearch('?stops=o.Villa de Leyva~o.villa de leyva')).toMatchObject({ code: 'duplicate' })
     expect(decodeTripSearch('?stops=bogota.2026-02-31.2026-03-02')).toMatchObject({ code: 'bad-date' })
     expect(decodeTripSearch('?stops=o.')).toMatchObject({ code: 'bad-name' })
     expect(decodeTripSearch('?stops=o.This name is deliberately longer than forty characters')).toMatchObject({
@@ -135,12 +135,12 @@ describe('encodeTrip', () => {
   it('builds the query once, so a space is not double encoded', () => {
     const trip: ColombiaTrip = {
       v: 1,
-      stops: [{ kind: 'other', name: 'Santa Marta', start: '', end: '' }],
+      stops: [{ kind: 'other', name: 'Villa de Leyva', start: '', end: '' }],
     }
     const path = tripPath(trip)
     expect(path).not.toContain('%2520')
     const params = new URLSearchParams(path.slice('/trip?'.length))
-    expect(params.get('stops')).toBe('o.Santa Marta')
+    expect(params.get('stops')).toBe('o.Villa de Leyva')
   })
 
   it('encodes an empty trip as an empty string and a bare path', () => {
@@ -162,8 +162,8 @@ describe('editing stops', () => {
     const known = addOtherStop(empty, 'Bogotá')
     expect(known).toMatchObject({ ok: false, code: 'use-known-city', slug: 'bogota' })
     expect(addOtherStop(empty, 'Cusco')).toMatchObject({ ok: false, code: 'outside-colombia' })
-    const added = addOtherStop(empty, '  Santa   Marta ')
-    expect(added.ok && added.trip.stops[0]).toMatchObject({ kind: 'other', name: 'Santa Marta' })
+    const added = addOtherStop(empty, '  Villa   de Leyva ')
+    expect(added.ok && added.trip.stops[0]).toMatchObject({ kind: 'other', name: 'Villa de Leyva' })
   })
 
   it('swaps neighbours without changing the city for a covered day', () => {
@@ -223,9 +223,9 @@ describe('nights and trip dates', () => {
   it('turns a start day and night counts into inclusive city dates', () => {
     const trip = tripFromNights('2026-11-01', [
       { kind: 'catalogue', slug: 'bogota', nights: 3 },
-      { kind: 'other', name: 'Santa Marta', nights: 4 },
+      { kind: 'other', name: 'Villa de Leyva', nights: 4 },
     ])
-    expect(encodeTrip(trip)).toBe('bogota.2026-11-01.2026-11-04~o.Santa Marta.2026-11-04.2026-11-08')
+    expect(encodeTrip(trip)).toBe('bogota.2026-11-01.2026-11-04~o.Villa de Leyva.2026-11-04.2026-11-08')
     expect(nightsBetween('2026-11-01', '2026-11-04')).toBe(3)
     expect(addDays('2026-11-01', 3)).toBe('2026-11-04')
   })
@@ -250,13 +250,13 @@ describe('formatTripSpan', () => {
 
   it('says dates are not set when no stop is dated', () => {
     expect(formatTripSpan(dated('bogota'))).toBe('dates not set')
-    expect(formatStopWhen(dated('o.Santa Marta').stops[0])).toBe('Santa Marta, dates not set')
+    expect(formatStopWhen(dated('o.Villa de Leyva').stops[0])).toBe('Villa de Leyva, dates not set')
   })
 })
 
 describe('formatTripCities', () => {
   it('lists stop names in trip order, including Other', () => {
-    const trip = dated('cartagena.2026-11-04.2026-11-08~bogota.2026-11-01.2026-11-04~o.Santa Marta')
-    expect(formatTripCities(trip)).toBe('Cartagena, Bogotá, Santa Marta')
+    const trip = dated('cartagena.2026-11-04.2026-11-08~bogota.2026-11-01.2026-11-04~o.Villa de Leyva')
+    expect(formatTripCities(trip)).toBe('Cartagena, Bogotá, Villa de Leyva')
   })
 })

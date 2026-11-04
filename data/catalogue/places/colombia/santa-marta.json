@@ -1,0 +1,111 @@
+{
+  "slug": "santa-marta",
+  "name": "Santa Marta",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 12000,
+      "high": 12000,
+      "context": "A regular cappuccino in Santa Marta. It is not a Tayrona entrance fee."
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "bands": [
+        {
+          "name": "budget",
+          "low": 12000,
+          "high": 15000,
+          "buys": "A corrientazo in El Rodadero, the workers’ set lunch off the hotel strip."
+        },
+        {
+          "name": "mid-range",
+          "low": 45000,
+          "high": 90000,
+          "buys": "A plated lunch in the hotel zone of El Rodadero."
+        }
+      ]
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 3000,
+      "high": 6000,
+      "context": "A cold beer at a neighbourhood estadero. The line does not name the brand, and a Zona T bar sits above this."
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 2000,
+      "high": 2000,
+      "context": "A 1.5 litre bottle from a Santa Marta shop, before a day out. Not a park ticket."
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi in town",
+      "low": 10000,
+      "high": 10000,
+      "context": "The posted taxi start tariff in Santa Marta, for a hop in town rather than the ride to El Zaino."
+    },
+    {
+      "id": "transit",
+      "label": "Bus to Tayrona (El Zaino)",
+      "low": 11000,
+      "high": 12000,
+      "context": "The bus from the market toward Palomino, getting off at El Zaino for Tayrona. The park ticket is separate."
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 10000,
+      "high": 25000,
+      "context": "A fritanga or a portion from the grill on a neighbourhood night out."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Numbeo Santa Marta prices, October 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Santa-Marta-Colombia"
+    },
+    {
+      "title": "Bus from Santa Marta to Tayrona, Jasayma",
+      "url": "https://jasaymaparquetayrona.com/en/blog/como-llegar-parque-tayrona-desde-santa-marta"
+    },
+    {
+      "title": "El Rodadero lunches, Malokal",
+      "url": "https://malokal.com/es/colombia/santa-marta/a/donde-comen-los-mototaxistas-de-el-rodadero-los-4-corrientazos-que-no-aparecen-en-google-maps"
+    },
+    {
+      "title": "Neighbourhood bars in Santa Marta, Malokal",
+      "url": "https://malokal.com/es/colombia/santa-marta/a/cerveza-fria-y-salsa-en-la-esquina-los-bares-de-barrio-donde-los-samarios-ven-la-noche-pasar-fuera-del-circuito"
+    },
+    {
+      "title": "Colombia travel budget guide, Hello",
+      "url": "https://www.travelwithhello.com/blog/colombia-travel-budget-guide"
+    }
+  ],
+  "answer": "Santa Marta is where you eat and sleep before a day in Tayrona. The bus out to El Zaino is the ride that matters, and a short taxi in town is a separate hop. Lunch in El Rodadero splits between a workers’ corrientazo and a plated meal on the hotel strip. A neighbourhood beer stays a small price, and the park entrance is not part of that bill.",
+  "brief": "Tayrona and the Lost City sit outside a simple Santa Marta day, which is how coastal planners separate the city from the park. Hostel guides still price Santa Marta with Bogotá and Medellín, which is the sign of a steady backpacker trade in town.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
+    }
+  ]
+}

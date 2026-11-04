@@ -35,7 +35,7 @@ describe('city page renderer', () => {
       ),
     }
     expect(() => validateCatalogue(nameless)).toThrow('Country peru is missing a currency name')
-    expect(catalogue.places).toHaveLength(11)
+    expect(catalogue.places).toHaveLength(14)
 
     const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
     if (!cartagena) throw new Error('Cartagena missing from catalogue')
@@ -101,7 +101,7 @@ describe('city page renderer', () => {
     expect(html).toContain(`<meta property="og:description" content="${lede}" />`)
     expect(html).toContain(`"description":"${lede}"`)
     expect(region(body, 'Comparison')).toContain(
-      'The country average is COP 11,700 for coffee, COP 19,600 for lunch, COP 10,900 for beer, and COP 52,500 for dinner.',
+      'The country average is COP 10,579 for coffee, COP 25,375 for lunch, COP 9,500 for beer, and COP 41,688 for dinner.',
     )
     expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
     expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('id="place-picker"'))
@@ -116,25 +116,30 @@ describe('city page renderer', () => {
 
   it('names the cheapest city, and links to it only from a dearer city', () => {
     const salento = catalogue.places.find((place) => place.slug === 'salento')
+    const minca = catalogue.places.find((place) => place.slug === 'minca')
     const palomino = catalogue.places.find((place) => place.slug === 'palomino')
     const arequipa = catalogue.places.find((place) => place.slug === 'arequipa')
     const huacachina = catalogue.places.find((place) => place.slug === 'huacachina')
     const lima = catalogue.places.find((place) => place.slug === 'lima')
-    if (!bogota || !salento || !palomino || !arequipa || !huacachina || !lima) {
+    if (!bogota || !salento || !minca || !palomino || !arequipa || !huacachina || !lima) {
       throw new Error('Cheapest city fixture missing from catalogue')
     }
 
-    const palominoComparison = region(renderPublished(palomino), 'Comparison')
-    expect(palominoComparison).toContain('Palomino is the cheapest city.')
-    expect(palominoComparison).not.toContain('href="/colombia/palomino"')
+    const mincaComparison = region(renderPublished(minca), 'Comparison')
+    expect(mincaComparison).toContain('Minca is the cheapest city.')
+    expect(mincaComparison).not.toContain('href="/colombia/minca"')
 
     const salentoComparison = region(renderPublished(salento), 'Comparison')
-    expect(salentoComparison).toContain('<a href="/colombia/palomino">Palomino</a> is the cheapest city.')
+    expect(salentoComparison).toContain('<a href="/colombia/minca">Minca</a> is the cheapest city.')
     expect(salentoComparison).not.toContain('Salento is the cheapest city.')
 
     const bogotaComparison = region(renderPublished(bogota), 'Comparison')
-    expect(bogotaComparison).toContain('<a href="/colombia/palomino">Palomino</a> is the cheapest city.')
+    expect(bogotaComparison).toContain('<a href="/colombia/minca">Minca</a> is the cheapest city.')
     expect(bogotaComparison).not.toContain('href="/colombia/bogota"')
+
+    const palominoComparison = region(renderPublished(palomino), 'Comparison')
+    expect(palominoComparison).toContain('<a href="/colombia/minca">Minca</a> is the cheapest city.')
+    expect(palominoComparison).not.toContain('Palomino is the cheapest city.')
 
     const huacachinaComparison = region(renderPublished(huacachina), 'Comparison')
     expect(huacachinaComparison).toContain('Huacachina is the cheapest city.')
@@ -433,7 +438,7 @@ describe('home page', () => {
         ],
         places: [
           ...catalogue.places,
-          { slug: 'santa-marta', name: 'Santa Marta', countrySlug: 'colombia' },
+          { slug: 'barranquilla', name: 'Barranquilla', countrySlug: 'colombia' },
           { slug: 'tokyo', name: 'Tokyo', countrySlug: 'japan' },
         ],
       },
@@ -441,7 +446,7 @@ describe('home page', () => {
       siteUrl: 'https://costthere.com',
     })
 
-    expect(page).toContain('href="/colombia/santa-marta">Santa Marta</a>')
+    expect(page).toContain('href="/colombia/barranquilla">Barranquilla</a>')
     expect(page).toContain('href="/japan">Japan prices</a>')
     expect(page).toContain('href="/japan/tokyo">Tokyo</a>')
     expect(page).toContain('<h3><a href="/japan">Japan</a></h3>')

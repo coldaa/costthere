@@ -358,7 +358,7 @@ test('opens Colombia and converts ten dollars', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Currency converter' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Select a city' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Average prices' })).toBeVisible()
-  await expect(page.getByText('COP 11,700')).toBeVisible()
+  await expect(page.getByText('COP 10,579')).toBeVisible()
   await expect(page.getByText(/Coffee/)).toBeVisible()
   await expect(page.getByText('Dates still point')).toHaveCount(0)
   await expect(page.getByText(/Rate from 27 Oct$/)).toBeVisible()

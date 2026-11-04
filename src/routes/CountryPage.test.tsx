@@ -51,7 +51,7 @@ describe('CountryPage', () => {
     expect(
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
     ).toEqual(['Currency converter', 'Select a city', 'Average prices'])
-    expect(screen.getByText('COP 11,700')).toBeVisible()
+    expect(screen.getByText('COP 10,579')).toBeVisible()
     expect(screen.queryByText(/to 14,000/)).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Price guide/ })).not.toBeInTheDocument()
     expect(screen.queryByText('TransMilenio / SITP')).not.toBeInTheDocument()
@@ -104,7 +104,7 @@ describe('CountryPage', () => {
   })
 
   it('takes a saved trip back to /trip from View your trip', () => {
-    const decoded = decodeTripSearch('?stops=bogota.2026-11-01.2026-11-04~o.Santa Marta')
+    const decoded = decodeTripSearch('?stops=bogota.2026-11-01.2026-11-04~o.Villa de Leyva')
     if (!decoded.ok) throw new Error(decoded.message)
     writeStoredTrip(decoded.trip)
 
@@ -113,7 +113,7 @@ describe('CountryPage', () => {
     const card = screen.getByRole('link', { name: 'View your trip' })
     expect(card).toHaveAttribute('href', tripPath(decoded.trip))
     expect(screen.getByText('1 Nov 2026 to 4 Nov 2026')).toBeVisible()
-    expect(screen.getByText('Bogotá, Santa Marta')).toBeVisible()
+    expect(screen.getByText('Bogotá, Villa de Leyva')).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Plan a trip' })).not.toBeInTheDocument()
   })
 })
