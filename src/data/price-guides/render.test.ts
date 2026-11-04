@@ -94,13 +94,14 @@ describe('city page renderer', () => {
     if (!bogota || !colombia) throw new Error('Bogotá missing from catalogue')
     const html = renderPublished(bogota)
     const body = html.slice(html.indexOf('<body>'))
-    const lede = 'Typical prices in Bogotá, Colombia, sources checked September 2026.'
+    const lede = "Bogotá is manageable if lunch stays a workers’ set menu and you cross town on TransMilenio. The jump is a tasting menu at the top restaurants, or a ride-hail hop instead of the bus."
+    expect(bogota.answer).toBe(lede)
 
     expect(html).toContain(`<meta name="description" content="${lede}" />`)
     expect(html).toContain(`<meta property="og:description" content="${lede}" />`)
     expect(html).toContain(`"description":"${lede}"`)
     expect(region(body, 'Comparison')).toContain(
-      'The country average is COP 8,700 for coffee, COP 19,400 for lunch, COP 10,500 for beer, and COP 45,300 for dinner.',
+      'The country average is COP 11,700 for coffee, COP 19,600 for lunch, COP 10,900 for beer, and COP 52,500 for dinner.',
     )
     expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
     expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('id="place-picker"'))
@@ -109,30 +110,41 @@ describe('city page renderer', () => {
     const lima = catalogue.places.find((place) => place.slug === 'lima')
     if (!lima) throw new Error('Lima missing from catalogue')
     expect(region(renderPublished(lima), 'Comparison')).toContain(
-      'The country average is S/ 11.00 for coffee,',
+      'The country average is S/ 11.18 for coffee,',
     )
   })
 
   it('names the cheapest city, and links to it only from a dearer city', () => {
     const salento = catalogue.places.find((place) => place.slug === 'salento')
+    const palomino = catalogue.places.find((place) => place.slug === 'palomino')
     const arequipa = catalogue.places.find((place) => place.slug === 'arequipa')
+    const huacachina = catalogue.places.find((place) => place.slug === 'huacachina')
     const lima = catalogue.places.find((place) => place.slug === 'lima')
-    if (!bogota || !salento || !arequipa || !lima) throw new Error('Cheapest city fixture missing from catalogue')
+    if (!bogota || !salento || !palomino || !arequipa || !huacachina || !lima) {
+      throw new Error('Cheapest city fixture missing from catalogue')
+    }
+
+    const palominoComparison = region(renderPublished(palomino), 'Comparison')
+    expect(palominoComparison).toContain('Palomino is the cheapest city.')
+    expect(palominoComparison).not.toContain('href="/colombia/palomino"')
 
     const salentoComparison = region(renderPublished(salento), 'Comparison')
-    expect(salentoComparison).toContain('Salento is the cheapest city.')
-    expect(salentoComparison).not.toContain('href="/colombia/salento"')
+    expect(salentoComparison).toContain('<a href="/colombia/palomino">Palomino</a> is the cheapest city.')
+    expect(salentoComparison).not.toContain('Salento is the cheapest city.')
 
     const bogotaComparison = region(renderPublished(bogota), 'Comparison')
-    expect(bogotaComparison).toContain('<a href="/colombia/salento">Salento</a> is the cheapest city.')
+    expect(bogotaComparison).toContain('<a href="/colombia/palomino">Palomino</a> is the cheapest city.')
     expect(bogotaComparison).not.toContain('href="/colombia/bogota"')
 
-    const arequipaComparison = region(renderPublished(arequipa), 'Comparison')
-    expect(arequipaComparison).toContain('Arequipa is the cheapest city.')
-    expect(arequipaComparison).not.toContain('href="/peru/arequipa"')
+    const huacachinaComparison = region(renderPublished(huacachina), 'Comparison')
+    expect(huacachinaComparison).toContain('Huacachina is the cheapest city.')
+    expect(huacachinaComparison).not.toContain('href="/peru/huacachina"')
 
+    expect(region(renderPublished(arequipa), 'Comparison')).toContain(
+      '<a href="/peru/huacachina">Huacachina</a> is the cheapest city.',
+    )
     expect(region(renderPublished(lima), 'Comparison')).toContain(
-      '<a href="/peru/arequipa">Arequipa</a> is the cheapest city.',
+      '<a href="/peru/huacachina">Huacachina</a> is the cheapest city.',
     )
   })
 
@@ -147,6 +159,7 @@ describe('city page renderer', () => {
     })
     const city = (slug: string, name: string, amounts: [number, number, number, number]) => ({
       ...bogota,
+      groups: undefined,
       slug,
       name,
       kind: 'city' as const,
@@ -199,6 +212,7 @@ describe('city page renderer', () => {
     }
     const dearer = {
       ...bogota,
+      groups: undefined,
       slug: 'dearer',
       name: 'Dearer',
       kind: 'city' as const,
@@ -240,10 +254,13 @@ describe('city page renderer', () => {
 
   it('shows a brief between the comparison and the orientation when the place has one', () => {
     if (!bogota) throw new Error('Bogotá missing from catalogue')
+    const medellin = catalogue.places.find((place) => place.slug === 'medellin')
     const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
     if (!cartagena?.brief) throw new Error('Cartagena missing a brief from the catalogue')
-    expect(bogota.brief).toBeUndefined()
-    expect(renderPublished(bogota)).not.toContain('aria-label="Brief"')
+    if (!medellin) throw new Error('Medellín missing from catalogue')
+    expect(medellin.brief).toBeUndefined()
+    expect(renderPublished(medellin)).not.toContain('aria-label="Brief"')
+    expect(bogota.brief).toContain('1,266,863 international visitors')
 
     const cartagenaBody = renderPublished(cartagena).slice(renderPublished(cartagena).indexOf('<body>'))
     expect(region(cartagenaBody, 'Brief')).toContain('5.5 million passengers')
@@ -254,9 +271,9 @@ describe('city page renderer', () => {
     )
 
     const brief = 'A fixture brief sits on this place.'
-    const html = renderPublished({ ...bogota, brief })
+    const html = renderPublished({ ...bogota, answer: undefined, brief })
     const body = html.slice(html.indexOf('<body>'))
-    const lede = 'Typical prices in Bogotá, Colombia, sources checked September 2026.'
+    const lede = 'Typical prices in Bogotá, Colombia, sources checked November 2026.'
     expect(region(body, 'Brief')).toContain(brief)
     expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
     expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('aria-label="Brief"'))
@@ -265,9 +282,8 @@ describe('city page renderer', () => {
     expect(body.indexOf('id="place-picker"')).toBeLessThan(body.indexOf('class="guide"'))
     expect(body.indexOf('class="guide"')).toBeLessThan(body.indexOf('id="converter-root"'))
     expect(html).toContain(
-      '<meta name="description" content="Typical prices in Bogotá, Colombia, sources checked September 2026." />',
+      '<meta name="description" content="Typical prices in Bogotá, Colombia, sources checked November 2026." />',
     )
-    expect(bogota.brief).toBeUndefined()
   })
 
   it('lists each country hub and place once in the sitemap, with no currency variant', () => {

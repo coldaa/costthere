@@ -2,70 +2,128 @@
   "slug": "bogota",
   "name": "Bogotá",
   "kind": "city",
-  "reviewDate": "2026-09",
+  "reviewDate": "2026-11",
   "items": [
     {
       "id": "coffee",
       "label": "Coffee",
-      "low": 2000,
-      "high": 15000,
-      "context": "Street tinto is COP 1,000–2,000. A café latte or specialty coffee is COP 7,000–18,000."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1000,
+          "high": 2000,
+          "buys": "A street tinto."
+        },
+        {
+          "name": "mid-range",
+          "low": 7000,
+          "high": 18000,
+          "buys": "A third-wave coffee in a Bogotá café."
+        }
+      ]
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 12000,
       "high": 22000,
-      "context": "Menú del día (soup, main, drink, sometimes pudding) is the fair local benchmark."
+      "context": "A workers’ menú del día: soup, a main, and a drink."
     },
     {
       "id": "beer",
       "label": "Local beer",
-      "low": 4000,
-      "high": 15000,
-      "context": "Tienda bottles sit around COP 3,000–5,000. Neighbourhood bars COP 8,000–15,000."
+      "bands": [
+        {
+          "name": "budget",
+          "low": 3000,
+          "high": 5000,
+          "buys": "A tienda bottle of Club Colombia, Poker, or Aguila."
+        },
+        {
+          "name": "mid-range",
+          "low": 8000,
+          "high": 15000,
+          "buys": "The same Club Colombia, Poker, or Aguila at a bar."
+        }
+      ]
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2000,
       "high": 4000,
-      "context": "A 600 ml–1.5 L bottle from a shop, not a hotel minibar."
+      "context": "A small bottle from a shop, not a hotel fridge."
     },
     {
       "id": "taxi",
       "label": "Short taxi / app ride",
-      "low": 10000,
+      "low": 15000,
       "high": 35000,
-      "context": "Typical in-city Uber or InDrive. Traffic can push the top end in peak hours."
+      "context": "A short app-booked ride. The airport into town is a different fare."
     },
     {
       "id": "transit",
       "label": "TransMilenio / SITP",
-      "low": 3100,
-      "high": 3550,
-      "context": "Single ride on the bus rapid-transit or city bus network."
+      "low": 3500,
+      "high": 3600,
+      "context": "A one-way ticket on the bus network."
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 25000,
-      "high": 80000,
-      "context": "Local neighbourhood restaurants at the low end; Chapinero or Usaquén sit-down closer to COP 50,000–80,000."
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 30000,
+          "high": 80000,
+          "buys": "A mid-range restaurant dinner."
+        },
+        {
+          "name": "luxury",
+          "low": 400000,
+          "high": 800000,
+          "buys": "A tasting menu at Criterión, Leo, or Prudencia."
+        }
+      ]
     }
   ],
   "sources": [
+    {
+      "title": "Cost of living in Colombia, Colombia Magico",
+      "url": "https://colombiamagico.com/living/cost-of-living"
+    },
     {
       "title": "Cost of living in Bogotá 2026, Ruta Colombia",
       "url": "https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/"
     },
     {
-      "title": "Numbeo Bogotá prices, September 2026",
+      "title": "Numbeo Bogotá prices, November 2026",
       "url": "https://www.numbeo.com/cost-of-living/in/Bogota"
     },
     {
-      "title": "Colombia Magico cost of living, June 2026",
-      "url": "https://colombiamagico.com/living/cost-of-living"
+      "title": "Colombia travel budget guide, Hello",
+      "url": "https://www.travelwithhello.com/blog/colombia-travel-budget-guide"
+    }
+  ],
+  "answer": "Bogotá is manageable if lunch stays a workers’ set menu and you cross town on TransMilenio. The jump is a tasting menu at the top restaurants, or a ride-hail hop instead of the bus.",
+  "brief": "Bogotá is Colombia’s main international gateway. The city recorded 1,266,863 international visitors between January and August 2025.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
     }
   ]
 }

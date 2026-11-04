@@ -2,18 +2,29 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { gatherCountrySources, readCountryArgs } from '../../../scripts/country-sources.mjs'
 import {
   appendRunLog,
+  cachedSerpPayload,
   closesLines,
   comparisonSentences,
+  countrySourceQuery,
+  fetchSource,
   firecrawlInvocation,
   itemsMissingSourceUrl,
   loadEnvFile,
+  plainScrapeFromResponse,
   publishPlaceRun,
+  readCountryBundle,
+  readResearchCache,
   readRunArgs,
+  RESEARCH_CACHE_TTL_MS,
   resolveCountry,
+  searchResultPages,
   sourceUrlsToScrape,
+  writeCountrySources,
   writePlace,
+  writeResearchCache,
 } from '../../../scripts/place-run.mjs'
 import { reFetchedQuote, searchPricesFromPayload } from './parse'
 import { placeRun } from './run'
@@ -375,12 +386,12 @@ describe('Cartagena run', () => {
 
   it('passes the place page comparison into the outcome', () => {
     const sentences = comparisonSentences('colombia', 'cartagena')
-    const draftedAnswer = 'Salento is the cheapest city. A tourist still pays more on the coast.'
+    const draftedAnswer = 'Palomino is the cheapest city. A tourist still pays more on the coast.'
     const currentAnswer = 'A tourist pays more in Cartagena than in a small town.'
 
     expect(sentences).toEqual([
-      'The country average is COP 8,700 for coffee, COP 19,400 for lunch, COP 10,500 for beer, and COP 45,300 for dinner.',
-      'Salento is the cheapest city.',
+      'The country average is COP 11,700 for coffee, COP 19,600 for lunch, COP 10,900 for beer, and COP 52,500 for dinner.',
+      'Palomino is the cheapest city.',
     ])
 
     const result = placeRun({
@@ -485,7 +496,16 @@ describe('Cartagena run', () => {
       args: ['scrape', 'https://example.com/coffee'],
     })
     expect(closesLines([17, 10])).toEqual(['Closes #17', 'Closes #10'])
-    expect(readRunArgs(['draft.json', '--closes', '12,16'])).toEqual({ draftPath: 'draft.json', closes: [12, 16] })
+    expect(readRunArgs(['draft.json', '--closes', '12,16'])).toEqual({
+      draftPath: 'draft.json',
+      closes: [12, 16],
+      refresh: false,
+    })
+    expect(readRunArgs(['draft.json', '--refresh'])).toEqual({
+      draftPath: 'draft.json',
+      closes: [],
+      refresh: true,
+    })
   })
 
   it('finds the country from the catalogue when the draft names a published place', () => {
@@ -513,3 +533,166 @@ function restoreEnv(name: 'SERPAPI_API_KEY' | 'FIRECRAWL_API_KEY', value: string
   if (value === undefined) delete process.env[name]
   else process.env[name] = value
 }
+
+describe('research fetch cache', () => {
+  const now = Date.parse('2026-11-01T00:00:00Z')
+
+  it('reuses a cached scrape until it expires', () => {
+    const root = mkdtempSync(join(tmpdir(), 'research-cache-'))
+
+    writeResearchCache(root, 'scrape', 'https://example.com/a', { markdown: 'COP 10' }, now)
+
+    expect(readResearchCache(root, 'scrape', 'https://example.com/a', now + 1000)).toEqual({ markdown: 'COP 10' })
+    expect(readResearchCache(root, 'scrape', 'https://example.com/b', now + 1000)).toBeNull()
+    expect(readResearchCache(root, 'scrape', 'https://example.com/a', now + RESEARCH_CACHE_TTL_MS + 1)).toBeNull()
+  })
+
+  it('keeps a plain page and falls back to Firecrawl for a challenge, a PDF, or a failed fetch', async () => {
+    const fare = `<html><head><title>Fares</title></head><body><p>${'The bus fare is '.repeat(20)} COP 4000.</p></body></html>`
+    expect(plainScrapeFromResponse({ url: 'https://example.com/fares', status: 200, contentType: 'text/html', body: fare })?.markdown).toContain(
+      'COP 4000',
+    )
+    expect(
+      plainScrapeFromResponse({
+        url: 'https://example.com/wall',
+        status: 200,
+        contentType: 'text/html',
+        body: `<html><title>Just a moment</title><body>${'Please wait '.repeat(40)}</body></html>`,
+      }),
+    ).toBeNull()
+    expect(
+      plainScrapeFromResponse({
+        url: 'https://example.com/fare.pdf',
+        status: 200,
+        contentType: 'application/pdf',
+        body: `%PDF ${'fare 4000 '.repeat(40)}`,
+      }),
+    ).toBeNull()
+
+    const root = mkdtempSync(join(tmpdir(), 'research-fetch-'))
+    let scraped = 0
+    const firecrawlScrape = () => {
+      scraped += 1
+      return { markdown: 'Firecrawl kept the fare at COP 4000 on a long enough line for the quote.' }
+    }
+    const htmlResponse = (body: string, contentType = 'text/html') => ({
+      status: 200,
+      headers: { get: () => contentType },
+      text: async () => body,
+    })
+
+    const kept = await fetchSource('https://example.com/fares', {
+      root,
+      now,
+      fetchImpl: async () => htmlResponse(fare),
+      firecrawlScrape,
+    })
+    expect(scraped).toBe(0)
+    expect(kept.markdown).toContain('COP 4000')
+
+    const cached = await fetchSource('https://example.com/fares', {
+      root,
+      now: now + 1,
+      fetchImpl: async () => {
+        throw new Error('should reuse the cache')
+      },
+      firecrawlScrape,
+    })
+    expect(cached.markdown).toContain('COP 4000')
+    expect(scraped).toBe(0)
+
+    const fallback = await fetchSource('https://example.com/wall', {
+      root,
+      now,
+      fetchImpl: async () => htmlResponse('<html><title>Just a moment</title><body>Enable JavaScript</body></html>'),
+      firecrawlScrape,
+    })
+    expect(scraped).toBe(1)
+    expect(fallback.markdown).toContain('Firecrawl kept the fare')
+
+    await expect(
+      fetchSource('https://example.com/down', {
+        root,
+        now,
+        fetchImpl: async () => {
+          throw new Error('offline')
+        },
+        firecrawlScrape: () => {
+          throw new Error('firecrawl down')
+        },
+      }),
+    ).rejects.toThrow('firecrawl down')
+    expect(readResearchCache(root, 'scrape', 'https://example.com/down', now)).toBeNull()
+  })
+
+  it('reuses a cached search payload and skips the load', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'research-serp-'))
+    let loads = 0
+    const load = async () => {
+      loads += 1
+      return { answer_box: { snippet: 'COP 14000' } }
+    }
+
+    const first = await cachedSerpPayload('co\ncoffee', load, { root, now })
+    const second = await cachedSerpPayload('co\ncoffee', load, { root, now: now + 1 })
+
+    expect(second).toEqual(first)
+    expect(loads).toBe(1)
+  })
+
+  it('gathers a country once and quotes later cities from the cached pages', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'research-country-'))
+    const country = { slug: 'peru', name: 'Peru', iso: 'PE', currency: 'PEN' }
+    let searches = 0
+    const search = async () => {
+      searches += 1
+      return {
+        data: {
+          web: [
+            { url: 'https://example.com/peru', title: 'Peru prices', description: 'Coffee and lunch' },
+            { link: 'https://example.com/peru', title: 'duplicate' },
+          ],
+        },
+      }
+    }
+    const fetchPage = async () => ({ markdown: 'A coffee in Lima is PEN 9 to 15. '.repeat(8), metadata: { title: 'Peru prices' } })
+
+    const first = await gatherCountrySources({ root, country, now, search, fetchPage })
+    const second = await gatherCountrySources({
+      root,
+      country,
+      now: now + 1,
+      search: async () => {
+        throw new Error('should reuse the country bundle')
+      },
+      fetchPage: async () => {
+        throw new Error('should reuse the country bundle')
+      },
+    })
+
+    expect(searches).toBe(1)
+    expect(first.cached).toBe(false)
+    expect(second.cached).toBe(true)
+    expect(second.bundle.pages).toHaveLength(1)
+    expect(second.bundle.pages[0].markdown).toContain('PEN 9 to 15')
+    expect(countrySourceQuery('Peru', 'PEN')).toBe(
+      'Peru tourist prices in PEN for coffee, lunch, beer, water, a taxi, and transit',
+    )
+    expect(searchResultPages({ web: [{ url: 'https://example.com/one', title: 'One' }] })).toEqual([
+      { url: 'https://example.com/one', title: 'One', description: '' },
+    ])
+    const manifest = JSON.parse(readFileSync(join(root, 'research/sources/peru.json'), 'utf8'))
+    expect(manifest.sources[0].url).toBe('https://example.com/peru')
+    expect(JSON.stringify(manifest)).not.toContain('PEN 9 to 15')
+    expect(readCountryArgs(['peru', '--refresh'])).toEqual({ countrySlug: 'peru', refresh: true })
+
+    writeCountrySources({
+      root,
+      countrySlug: 'peru',
+      query: 'old',
+      pages: [{ title: 'Old', url: 'https://example.com/old', description: '', markdown: 'old' }],
+      now: now - RESEARCH_CACHE_TTL_MS - 1,
+    })
+    expect(readCountryBundle(root, 'peru', now)).toBeNull()
+  })
+})

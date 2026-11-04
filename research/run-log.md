@@ -325,3 +325,347 @@ Range: 20 to 20
 Source: Salkantay trek to Machu Picchu, Machu Picchu Trek
 https://www.machupicchutrek.net/salkantay-trek/
 Quoted line: pay Salkantay entrance fees (which costs about 20 soles)
+
+Accepted 7 of 7.
+
+Coffee
+Range: 1000 to 15000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: A tinto (black coffee) from a street vendor costs 1,000-2,000 COP. A specialty latte at a cafe costs 8,000-15,000 COP.
+
+Casual lunch
+Range: 12000 to 18000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: Menu del dia (lunch): 12,000-18,000 COP
+
+Local beer
+Range: 3000 to 15000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: A local beer (Club Colombia, Poker, Aguila) costs 3,000-5,000 COP at a tienda, 8,000-15,000 COP at a bar.
+Smaller disagreement: AI overview states 1500. The scraped range still stands.
+
+Bottled water
+Range: 2000 to 8000
+Source: Numbeo Medellín prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Medellin
+Quoted line: Bottled Water (1.5 Liter) Col$5,038.21
+
+2,000.00 - 8,000.00
+Smaller disagreement: AI overview states 1500. The scraped range still stands.
+
+Short taxi / app ride
+Range: 5000 to 15000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: Yellow taxi: 5,000-15,000 COP for short to medium city rides
+
+Metro
+Range: 3430 to 4500
+Source: Numbeo Medellín prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Medellin
+Quoted line: One-Way Ticket (Local Transport) Col$3,800.00
+
+3,430.00 - 4,500.00
+
+Typical dinner
+Range: 30000 to 80000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: Restaurant dinner: 30,000-80,000 COP ($8-$22) at mid-range restaurants. Higher at upscale spots in Poblado or Zona G.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 1000 to 18000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: A tinto (black coffee) from a street vendor costs 1,000-2,000 COP. A specialty latte at a cafe costs 8,000-15,000 COP.
+
+Casual lunch
+Range: 12000 to 22000
+Source: Cost of living in Bogotá 2026, Ruta Colombia
+https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/
+Quoted line: Menú del día (workers' set lunch): $12,000 – $22,000 COP
+
+Local beer
+Range: 3000 to 15000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: A local beer (Club Colombia, Poker, Aguila) costs 3,000-5,000 COP at a tienda, 8,000-15,000 COP at a bar.
+
+Bottled water
+Range: 2000 to 4000
+Source: Numbeo Bogotá prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Bogota
+Quoted line: Bottled Water (0.33 Liter) Col$2,862.28
+
+2,000.00 - 4,000.00
+Smaller disagreement: AI overview states 1500. The scraped range still stands.
+
+Short taxi / app ride
+Range: 15000 to 35000
+Source: Colombia travel budget guide, Hello
+https://www.travelwithhello.com/blog/colombia-travel-budget-guide
+Quoted line: a short app-booked car ride may cost COP 15,000–35,000
+
+TransMilenio / SITP
+Range: 3500 to 3600
+Source: Numbeo Bogotá prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Bogota
+Quoted line: One-Way Ticket (Local Transport) Col$3,550.00
+
+3,500.00 - 3,600.00
+
+Typical dinner
+Range: 30000 to 800000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: Restaurant dinner: 30,000-80,000 COP ($8-$22) at mid-range restaurants. Higher at upscale spots in Poblado or Zona G.
+Smaller disagreement: AI overview states 20000. The scraped range still stands.
+
+Accepted 6 of 7.
+
+Coffee
+Range: 1000 to 15000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: A tinto (black coffee) from a street vendor costs 1,000-2,000 COP. A specialty latte at a cafe costs 8,000-15,000 COP.
+
+Casual lunch
+Range: 14000 to 30000
+Source: Palomino cost of living 2026, Aloha Palomino
+https://www.alohapalomino.com/es/post/costo-de-vida-en-palomino-para-n%C3%B3madas-digitales-2026-gu%C3%ADa-de-presupuesto-mensual
+Quoted line: Menú del día en restaurante local
+
+ $14.000 – $30.000
+Smaller disagreement: AI overview states 12000. The scraped range still stands.
+
+Local beer
+Range: 6000 to 6000
+Source: Palomino food prices 2026, Aloha Palomino
+https://www.alohapalomino.com/es/post/comida-t%C3%ADpica-de-palomino-fritos-jugos-y-platos-coste%C3%B1os-2026
+Quoted line: en la playa hay vendedores de cerveza a $6.000
+Smaller disagreement: AI overview states 4000. The scraped range still stands.
+
+Water / coconut
+Range: 10000 to 15000
+Source: Palomino cost of living 2026, Aloha Palomino
+https://www.alohapalomino.com/es/post/costo-de-vida-en-palomino-para-n%C3%B3madas-digitales-2026-gu%C3%ADa-de-presupuesto-mensual
+Quoted line: Jugo natural o coco frío en puesto callejero
+
+ $10.000 – $15.000
+Flagged price: conflicting price 2000.
+
+Mototaxi in town
+Range: 2000 to 4000
+Source: Palomino Colombia guide, Colombia Move
+https://colombiamove.com/blog/palomino-colombia-guide/
+Quoted line: short mototaxi ride (2,000–4,000 COP)
+
+Shared taxi to Santa Marta
+Range: 10000 to 18000
+Source: Palomino Colombia guide, Colombia Move
+https://colombiamove.com/blog/palomino-colombia-guide/
+Quoted line: 10,000–18,000 COP per person
+
+Typical dinner
+Range: 20000 to 60000
+Source: Palomino food prices 2026, Aloha Palomino
+https://www.alohapalomino.com/es/post/comida-t%C3%ADpica-de-palomino-fritos-jugos-y-platos-coste%C3%B1os-2026
+Quoted line: COP $20.000 de cena en la calle
+
+Accepted 6 of 7.
+
+Coffee
+Range: 1000 to 15000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: A tinto (black coffee) from a street vendor costs 1,000-2,000 COP. A specialty latte at a cafe costs 8,000-15,000 COP.
+Smaller disagreement: AI overview states 500. The scraped range still stands.
+
+Casual lunch
+Range: 10000 to 15000
+Source: Salento guide 2026, Roammate
+https://roammate.com/guides/salento/
+Quoted line: Local restaurants around the plaza serve set lunches (soup, main, juice, dessert) for 10,000-15,000 COP ($2.50-4).
+
+Local beer
+Range: 3000 to 15000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: A local beer (Club Colombia, Poker, Aguila) costs 3,000-5,000 COP at a tienda, 8,000-15,000 COP at a bar.
+
+Bottled water
+Range: 2500 to 2500
+Source: Cost of travel in Colombia, Go Backpacking
+https://gobackpacking.com/travel-guides/colombia/money-costs/
+Quoted line: 600-milliliter bottle of water: $0.75 (2,500 COP)
+Smaller disagreement: AI overview states 1500. The scraped range still stands.
+
+Willys jeep
+Range: 4000 to 8000
+Source: Salento guide 2026, Roammate
+https://roammate.com/guides/salento/
+Quoted line: The shared Willys Jeep collectivos from Salento's plaza to Cocora Valley, Filandia, and other nearby towns cost 4,000-8,000 COP per person.
+
+Local jeep / bus
+Range: 4000 to 8000
+Source: Salento guide 2026, Roammate
+https://roammate.com/guides/salento/
+Quoted line: The shared Willys Jeep collectivos from Salento's plaza to Cocora Valley, Filandia, and other nearby towns cost 4,000-8,000 COP per person.
+
+Typical dinner
+Range: 30000 to 80000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: Restaurant dinner: 30,000-80,000 COP ($8-$22) at mid-range restaurants. Higher at upscale spots in Poblado or Zona G.
+Flagged price: conflicting price 10000.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 7 to 13
+Source: Numbeo Arequipa prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Arequipa-Peru
+Quoted line: Cappuccino (Regular Size) S/.8.60
+
+7.00 - 13.00
+
+Casual lunch
+Range: 10 to 130
+Source: Arequipa travel budget 2026, Turismo Liberty
+https://turismoliberty.pe/en/arequipa-travel-budget-2026/
+Quoted line: Set lunch menu S/. 10–18 ($3–5) Starter + main + drink
+
+Local beer
+Range: 4 to 12
+Source: Numbeo Arequipa prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Arequipa-Peru
+Quoted line: Domestic Draft Beer (0.5 Liter) S/.7.25
+
+4.00 - 12.00
+
+Bottled water
+Range: 2 to 3
+Source: Numbeo Arequipa prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Arequipa-Peru
+Quoted line: Bottled Water (1.5 Liter) S/.2.67
+
+2.00 - 3.00
+
+Taxi meter start
+Range: 7 to 7.28
+Source: Numbeo Arequipa prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Arequipa-Peru
+Quoted line: Taxi Start (Standard Tariff) S/.7.00
+
+7.00 - 7.28
+
+Combi
+Range: 1 to 1.5
+Source: Numbeo Arequipa prices, November 2026
+https://www.numbeo.com/cost-of-living/in/Arequipa-Peru
+Quoted line: One-Way Ticket (Local Transport) S/.1.00
+
+1.00 - 1.50
+
+Typical dinner
+Range: 70 to 130
+Source: Arequipa travel budget 2026, Turismo Liberty
+https://turismoliberty.pe/en/arequipa-travel-budget-2026/
+Quoted line: Premium restaurant S/. 70–130 ($19–35) Tasting menu, creative cuisine
+
+Accepted 7 of 7.
+
+Coffee
+Range: 1000 to 15000
+Source: Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line: A tinto (black coffee) from a street vendor costs 1,000-2,000 COP. A specialty latte at a cafe costs 8,000-15,000 COP.
+
+Casual lunch
+Range: 14000 to 30000
+Source: Palomino cost of living 2026, Aloha Palomino
+https://www.alohapalomino.com/es/post/costo-de-vida-en-palomino-para-n%C3%B3madas-digitales-2026-gu%C3%ADa-de-presupuesto-mensual
+Quoted line: Menú del día en restaurante local
+
+ $14.000 – $30.000
+Smaller disagreement: AI overview states 12000. The scraped range still stands.
+
+Local beer
+Range: 6000 to 6000
+Source: Palomino food prices 2026, Aloha Palomino
+https://www.alohapalomino.com/es/post/comida-t%C3%ADpica-de-palomino-fritos-jugos-y-platos-coste%C3%B1os-2026
+Quoted line: en la playa hay vendedores de cerveza a $6.000
+Smaller disagreement: AI overview states 4000. The scraped range still stands.
+
+Bottled water
+Range: 1000 to 2000
+Source: Cost of travel in Colombia, South America Backpacker
+https://southamericabackpacker.com/colombia/cost-of-travel/
+Quoted line: 1,000-2,000COP (approx. $0.25-0.50USD) per litre
+
+Mototaxi in town
+Range: 2000 to 4000
+Source: Palomino Colombia guide, Colombia Move
+https://colombiamove.com/blog/palomino-colombia-guide/
+Quoted line: short mototaxi ride (2,000–4,000 COP)
+
+Shared taxi to Santa Marta
+Range: 10000 to 18000
+Source: Palomino Colombia guide, Colombia Move
+https://colombiamove.com/blog/palomino-colombia-guide/
+Quoted line: 10,000–18,000 COP per person
+
+Typical dinner
+Range: 20000 to 60000
+Source: Palomino food prices 2026, Aloha Palomino
+https://www.alohapalomino.com/es/post/comida-t%C3%ADpica-de-palomino-fritos-jugos-y-platos-coste%C3%B1os-2026
+Quoted line: COP $20.000 de cena en la calle
+
+Accepted 7 of 7.
+
+Coffee
+Range: 3.7 to 17
+Source: Prices in Huacachina 2026, HikersBay
+https://hikersbay.com/prices/peru/huacachina?lang=en
+Quoted line: **(3.70-12)** | 2.20 USD
+
+Casual lunch
+Range: 35 to 70
+Source: Paracas and Huacachina trip costs, Paracas Peru
+https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/
+Quoted line: several reviewers report about S/ 35 each, and one paid about S/ 70 for a lunch with starter and dessert.
+
+Local beer
+Range: 4.6 to 15
+Source: Prices in Huacachina 2026, HikersBay
+https://hikersbay.com/prices/peru/huacachina?lang=en
+Quoted line: **(4.60-9.20)** | 1.80 USD
+
+Bottled water
+Range: 2.2 to 5.5
+Source: Prices in Huacachina 2026, HikersBay
+https://hikersbay.com/prices/peru/huacachina?lang=en
+Quoted line: **(2.20-5.50)** | 0.91 USD
+
+Ica to Huacachina taxi
+Range: 10 to 15
+Source: Paracas and Huacachina trip costs, Paracas Peru
+https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/
+Quoted line: Two taxis, often S/ 10 to 15 each
+
+Dune buggy / sandboard
+Range: 50 to 65
+Source: Peru budget prices, The Only Peru Guide
+https://www.theonlyperuguide.com/research/peru-budget-real-prices-for-buses-tours-and-food/
+Quoted line: Dune buggy and sandboarding (Huacachina):** S/50–65 ($14–18) per person
+
+Typical dinner
+Range: 35 to 35
+Source: Paracas and Huacachina trip costs, Paracas Peru
+https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/
+Quoted line: several reviewers report about S/ 35 each, and one paid about S/ 70 for a lunch with starter and dessert.

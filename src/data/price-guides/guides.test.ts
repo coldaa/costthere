@@ -30,7 +30,7 @@ describe('price guides', () => {
       const itemIds = guide.items.map((item) => item.id)
       expect(itemIds).toEqual(expect.arrayContaining([...CITY_ITEM_IDS]))
       expect(guide.reviewDate).toBe(
-        id === 'cartagena' || id === 'palomino' || id === 'lima' || id === 'cusco' ? '2026-10' : '2026-09',
+        id === 'cartagena' || id === 'lima' || id === 'cusco' ? '2026-10' : '2026-11',
       )
       expect(guide.sources.length).toBeGreaterThan(0)
 
@@ -59,42 +59,42 @@ describe('price guides', () => {
     expect(coffee).toEqual({
       id: 'coffee',
       label: 'Coffee',
-      amount: 8700,
+      amount: 11700,
     })
     expect(lunch).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 19400,
+      amount: 19600,
     })
     expect(peruCoffee).toEqual({
       id: 'coffee',
       label: 'Coffee',
-      amount: 11,
+      amount: 11.18,
     })
     expect(countryAverages('colombia').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
     expect(() => countryAverages('japan')).toThrow('Unknown country japan')
   })
 
-  it('counts a banded Palomino beer and dinner at mid-range, and leaves treks out', () => {
+  it('averages the checked city prices, and leaves treks out', () => {
     const colombia = countryAverages('colombia')
     expect(colombia.find((item) => item.id === 'beer')).toEqual({
       id: 'beer',
       label: 'Local beer',
-      amount: 10500,
+      amount: 10900,
     })
     expect(colombia.find((item) => item.id === 'dinner')).toEqual({
       id: 'dinner',
       label: 'Typical dinner',
-      amount: 45300,
+      amount: 52500,
     })
     expect(colombia.find((item) => item.id === 'lunch')).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 19400,
+      amount: 19600,
     })
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
-    expect(countryAverages('peru').find((item) => item.id === 'coffee')?.amount).toBe(11)
+    expect(countryAverages('peru').find((item) => item.id === 'coffee')?.amount).toBe(11.18)
   })
 
   it('leaves Salkantay trek items out of Peru country averages', () => {
