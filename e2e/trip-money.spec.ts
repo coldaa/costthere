@@ -269,8 +269,8 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await expect(page.getByRole('heading', { name: 'Know what things cost before you get there.' })).toBeVisible()
   await page.getByRole('button', { name: 'Pick a country to get started' }).click()
   await expect(page.getByRole('option', { name: 'Colombia' })).toHaveAttribute('href', '/colombia')
+  await expect(page.getByRole('option', { name: 'Japan' })).toHaveAttribute('href', '/japan')
   await expect(page.getByRole('option', { name: 'Peru' })).toHaveAttribute('href', '/peru')
-  await expect(page.getByRole('option', { name: /Japan/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByRole('option', { name: /France/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByText('into dollars')).toBeVisible()
   await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
@@ -340,9 +340,9 @@ test('home city menu opens a city page', async ({ page }) => {
 })
 
 test('an unknown path is a 404', async ({ page }) => {
-  const response = await page.goto('/japan')
+  const response = await page.goto('/france')
   expect(response?.status()).toBe(404)
-  await expect(page).toHaveURL(/\/japan$/)
+  await expect(page).toHaveURL(/\/france$/)
   await expect(page.getByRole('heading', { name: "This page isn't here." })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Back to the start' })).toHaveAttribute('href', '/')
   await expect(page.getByRole('heading', { name: 'Know what things cost before you get there.' })).toHaveCount(0)

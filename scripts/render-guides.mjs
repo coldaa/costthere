@@ -746,8 +746,8 @@ function homeCountryMenuHtml() {
           <button type="button" class="home-country-trigger" id="home-country-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="home-country-menu">Pick a country to get started</button>
           <ul class="home-country-menu" id="home-country-menu" role="listbox" aria-labelledby="home-country-trigger" hidden>
             <li><a class="home-country-option home-country-option--colombia" href="/colombia" role="option"><span class="home-country-flag" aria-hidden="true"></span>Colombia</a></li>
+            <li><a class="home-country-option home-country-option--japan" href="/japan" role="option"><span class="home-country-flag" aria-hidden="true"></span>Japan</a></li>
             <li><a class="home-country-option home-country-option--peru" href="/peru" role="option"><span class="home-country-flag" aria-hidden="true"></span>Peru</a></li>
-            <li><span class="home-country-option home-country-option--soon home-country-option--japan" role="option" aria-disabled="true" aria-label="Japan, coming soon"><span class="home-country-flag" aria-hidden="true"></span><span class="home-country-name">Japan</span><span class="home-country-soon">Coming soon</span></span></li>
             <li><span class="home-country-option home-country-option--soon home-country-option--france" role="option" aria-disabled="true" aria-label="France, coming soon"><span class="home-country-flag" aria-hidden="true"></span><span class="home-country-name">France</span><span class="home-country-soon">Coming soon</span></span></li>
           </ul>
         </div>`
@@ -794,7 +794,7 @@ ${links}
     .join('\n')
 
   const description =
-    'Local prices for coffee, lunch, taxis and dinner in Colombia and Peru, in pesos and soles, so you can plan spending money and judge a quote.'
+    'Local prices for coffee, lunch, taxis and dinner in Colombia, Japan and Peru, in pesos, yen and soles, so you can plan spending money and judge a quote.'
 
   return `<!doctype html>
 <html lang="en-GB">

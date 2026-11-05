@@ -298,8 +298,8 @@ export function resolveCountry(catalogue, { countrySlug, placeSlug }) {
   return country
 }
 
-export function publishPlaceRun({ root, countrySlug, logPath, env, catalogue, log }) {
-  requireSerpApiKey(env)
+export function publishPlaceRun({ root, countrySlug, logPath, env, catalogue, log, skipSerp = false }) {
+  if (!skipSerp) requireSerpApiKey(env)
   writePlace(root, countrySlug, catalogue)
   appendRunLog(logPath, log)
 }
@@ -414,11 +414,16 @@ async function loadResearch() {
 export function readRunArgs(argv) {
   let draftPath
   let refresh = false
+  let skipSerp = false
   const closes = []
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index]
     if (arg === '--refresh') {
       refresh = true
+      continue
+    }
+    if (arg === '--no-serp') {
+      skipSerp = true
       continue
     }
     if (arg === '--closes') {
@@ -432,19 +437,23 @@ export function readRunArgs(argv) {
     }
     if (!arg.startsWith('--')) draftPath = arg
   }
-  return { draftPath, closes, refresh }
+  return { draftPath, closes, refresh, skipSerp }
 }
+
+const SKIPPED_SERP_NOTE = 'Search check skipped. SerpAPI was not called.'
 
 async function main() {
   loadEnvFile(path.join(repoRoot, '.env'))
-  try {
-    requireSerpApiKey(process.env)
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : 'SERPAPI_API_KEY is unset')
-    process.exit(1)
+  const { draftPath, closes, refresh, skipSerp } = readRunArgs(process.argv.slice(2))
+  if (!skipSerp) {
+    try {
+      requireSerpApiKey(process.env)
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : 'SERPAPI_API_KEY is unset')
+      process.exit(1)
+    }
   }
 
-  const { draftPath, closes, refresh } = readRunArgs(process.argv.slice(2))
   if (!draftPath) {
     console.error('Pass the drafted place. The run asks the city question and does not call a model API.')
     process.exit(1)
@@ -475,6 +484,10 @@ async function main() {
     const quotes = draft.quotes.map((quote) => loaded.parse.reFetchedQuote(scrapes.get(quote.sourceUrl), quote))
     const searchPrices = []
     for (const item of draft.place.items) {
+      if (skipSerp) {
+        searchPrices.push({ itemId: item.id, featuredSnippet: 'no price', aiOverview: 'no price' })
+        continue
+      }
       const query = serpQuery(draft.place.name, country.name, country.currency, item.label)
       const payload = await cachedSerpPayload(
         serpCacheId(query, country.iso),
@@ -497,16 +510,19 @@ async function main() {
       const listed = missing.map((entry) => `${entry.itemId} ${entry.amount}`).join(', ')
       throw new Error(`Quoted lines do not contain these prices: ${listed}`)
     }
+    const description = skipSerp ? `${result.description}\n\n${SKIPPED_SERP_NOTE}` : result.description
+    const log = skipSerp ? `${result.log}\n\n${SKIPPED_SERP_NOTE}` : result.log
     publishPlaceRun({
       root: repoRoot,
       countrySlug: country.slug,
       logPath: path.join(repoRoot, 'research', 'run-log.md'),
       env: process.env,
       catalogue: result.catalogue,
-      log: result.log,
+      log,
+      skipSerp,
     })
     const closing = closesLines(closes)
-    process.stdout.write(closing.length > 0 ? `${result.description}\n${closing.join('\n')}\n` : `${result.description}\n`)
+    process.stdout.write(closing.length > 0 ? `${description}\n${closing.join('\n')}\n` : `${description}\n`)
   } finally {
     await loaded.server.close()
   }

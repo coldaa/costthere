@@ -12,6 +12,10 @@ const CITY_DESTINATIONS = [
   'medellin',
   'minca',
   'santa-marta',
+  'tokyo',
+  'kyoto',
+  'osaka',
+  'hiroshima',
   'cusco',
   'arequipa',
   'huacachina',
@@ -22,7 +26,11 @@ const TREK_DESTINATIONS = ['salkantay', 'colca']
 
 describe('price guides', () => {
   it('covers every published place', () => {
-    const expected = [...placesForCountry('colombia'), ...placesForCountry('peru')].map((place) => place.id)
+    const expected = [
+      ...placesForCountry('colombia'),
+      ...placesForCountry('japan'),
+      ...placesForCountry('peru'),
+    ].map((place) => place.id)
 
     expect(expected.map((id) => getGuide(id).destinationId)).toEqual(expected)
   })
@@ -76,7 +84,8 @@ describe('price guides', () => {
     })
     expect(countryAverages('colombia').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
-    expect(() => countryAverages('japan')).toThrow('Unknown country japan')
+    expect(countryAverages('japan').map((item) => item.id)).toEqual(['coffee', 'lunch', 'beer', 'dinner'])
+    expect(() => countryAverages('france')).toThrow('Unknown country france')
   })
 
   it('averages the checked city prices, and leaves treks out', () => {

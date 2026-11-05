@@ -16,7 +16,7 @@ vi.mock('../hooks/useRates', () => ({
   }),
 }))
 
-function renderCountry(slug: 'colombia' | 'peru') {
+function renderCountry(slug: 'colombia' | 'japan' | 'peru') {
   const published = country(slug)
   if (!published) throw new Error(`${slug} is not published`)
   return render(

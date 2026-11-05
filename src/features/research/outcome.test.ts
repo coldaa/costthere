@@ -416,6 +416,7 @@ describe('research outcome', () => {
 
     expect(prompt.match(/^Conflict multiple:[ \t]*\d+(?:\.\d+)?[ \t]*$/gm)).toEqual(['Conflict multiple: 2'])
     expect(prompt).toContain('re-fetch the quoted line')
+    expect(prompt).toContain('exactly, character for character')
     expect(prompt).toContain('featured snippet')
     expect(prompt).toContain('AI overview')
   })

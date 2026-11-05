@@ -819,3 +819,206 @@ Range: 10000 to 30000
 Source: Minca travel guide 2026, Roammate
 https://roammate.com/guides/minca/
 Quoted line: Dinner at Donde Picho (COP 10,000–18,000)
+
+Accepted 7 of 7.
+
+Coffee
+Range: 525 to 1200
+Source: Tokyo Prices 2026: ¥12k–25k/Day — Fair or Tourist Trap? | SpendSanity
+https://spendsanity.com/japan/tokyo
+Quoted line: 525 – 750 JPY 675 – 1,200
+
+Casual lunch
+Range: 1000 to 2000
+Source: How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing
+https://e-housing.jp/post/how-much-does-food-really-cost
+Quoted line: 1,000–¥2,000
+
+Local beer
+Range: 500 to 500
+Source: Drinking Tokyo: Where to Drink Across the City – Drinking Japan
+https://drinkingjapan.com/tokyo-bars-and-drinks/
+Quoted line: 500
+
+Bottled water
+Range: 110 to 200
+Source: Cost of Living in Tokyo. Nov 2026. Prices in Tokyo
+https://www.numbeo.com/cost-of-living/in/Tokyo?displayCurrency=JPY
+Quoted line: 110.00 - 200
+
+Short taxi hop across central Tokyo
+Range: 500 to 500
+Source: タクシー運賃の値上げについて（2026年4月20日適用） – 天龍交通株式会社 東京無線タクシーグループ
+https://www.tenryu-taxi.com/blog/2902
+Quoted line: 初乗り運賃（500円）の適用が1.096キロメートルから1キロメートルになるほか
+
+Tokyo Metro subway single ride
+Range: 180 to 210
+Source: Tokyo Metro | Regular Tickets
+https://www.tokyometro.jp/en/ticket/regular/index.html
+Quoted line: Tickets are available in denominations of 180 yen, 210 yen, 260 yen, 300 yen, and 330 yen.
+
+Typical dinner
+Range: 3000 to 6000
+Source: How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing
+https://e-housing.jp/post/how-much-does-food-really-cost
+Quoted line: 3,000–¥6,000
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 180 to 650
+Source: Cost of Living in Kyoto. Nov 2026. Prices in Kyoto
+https://www.numbeo.com/cost-of-living/in/Kyoto?displayCurrency=JPY
+Quoted line: 180.00 - 650
+
+Casual lunch
+Range: 1000 to 4000
+Source: Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity
+https://spendsanity.com/japan/kyoto
+Quoted line: 1,000 – 1,800 JPY 2,500 – 4,000
+
+Local beer
+Range: 223 to 1200
+Source: How Much Money Do I Need For Kyoto
+https://japaninme.com/blog/kyoto/how-much-money-do-i-need-for-kyoto
+Quoted line: 223
+
+Beer in a casual bar: ¥500 to ¥700
+
+Drink in a casual bar: ¥600 to ¥900
+
+Beer in an upscale bar: ¥1000 to ¥1200
+
+Bottled water
+Range: 100 to 120
+Source: Cost of Living in Kyoto. Nov 2026. Prices in Kyoto
+https://www.numbeo.com/cost-of-living/in/Kyoto?displayCurrency=JPY
+Quoted line: 100.00 - 120
+
+Short in-city taxi hop around central Kyoto
+Range: 500 to 500
+Source: 一般社団法人 京都府タクシー協会 オフィシャルWebサイト
+https://kyoto-taxi.or.jp/
+Quoted line: 普通車上限運賃（初乗り500円、以降255mごとに100円）
+
+Kyoto City Bus flat-fare ride
+Range: 230 to 230
+Source: Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest
+https://journest.app/en/locations/kyoto
+Quoted line: Kyoto city bus, uniform fare of 230 yen in the flat-fare zone
+
+Typical dinner
+Range: 6750 to 6750
+Source: Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest
+https://journest.app/en/locations/kyoto
+Quoted line: 6,750
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 450 to 1000
+Source: Osaka Prices 2026: What Locals Pay vs Tourists | SpendSanity
+https://spendsanity.com/japan/osaka
+Quoted line: 450 – 650 JPY 650 – 1,000
+
+Casual lunch
+Range: 700 to 1500
+Source: Cost of Living in Osaka. Nov 2026. Prices in Osaka
+https://www.numbeo.com/cost-of-living/in/Osaka?displayCurrency=JPY
+Quoted line: 700.00 - 1,500
+
+Local beer
+Range: 500 to 800
+Source: Kushikatsu, Beer, and a Night Out in Osaka – Drinking Japan
+https://drinkingjapan.com/osaka-eat-drink-guide/
+Quoted line: 500&ndash;800
+
+Bottled water
+Range: 100 to 170
+Source: Cost of Living in Osaka. Nov 2026. Prices in Osaka
+https://www.numbeo.com/cost-of-living/in/Osaka?displayCurrency=JPY
+Quoted line: 100.00 - 170
+
+Short taxi hop within central Osaka
+Range: 600 to 600
+Source: タクシー運賃料金表｜一般社団法人大阪タクシー協会
+https://www.osakataxi.or.jp/fare/
+Quoted line: 600
+
+Osaka Metro subway single ride
+Range: 190 to 240
+Source: 乗車・定期運賃（地下鉄・大阪シティバス）｜Osaka Metro
+https://subway.osakametro.co.jp/guide/fare/fare/price.php
+Quoted line: 190円
+
+ (10)
+
+100円
+
+ 2区
+ 3キロメートルをこえる 7キロメートル以下
+
+ (10)
+
+240
+
+Typical dinner
+Range: 5250 to 5250
+Source: Osaka, Japan 2026 — Things to Do, Hotels, How to Get | Journest
+https://journest.app/en/locations/osaka
+Quoted line: 5,250
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 400 to 500
+Source: Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line: 400–500
+
+Casual lunch
+Range: 800 to 1200
+Source: Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line: 800–1,200
+
+Local beer
+Range: 495 to 715
+Source: [Official] Yakiniku Hakuri Fukuya Hiroshima Ekimae — Drink
+https://yakinikuhakuri-hirosimastation.com/en_us/drink/
+Quoted line: 715 yen (tax included)
+
+Small: 495
+
+Bottled water
+Range: 80 to 170
+Source: Cost of Living in Hiroshima. Oct 2026. Prices in Hiroshima
+https://www.numbeo.com/cost-of-living/in/Hiroshima-Japan?displayCurrency=JPY
+Quoted line: 80.00 - 170
+
+Short taxi hop inside Hiroshima city
+Range: 800 to 800
+Source: 広島市などのタクシー運賃値上げ 初乗り運賃は1.5キロ・750円から1.45キロ・800円に｜広テレ！NEWS NNN
+https://news.ntv.co.jp/n/htv/category/society/htd61653b32126473088db7bf423eba243
+Quoted line: 普通車の初乗り運賃は1.5キロ・750円から、1.45キロ・800円に値上げされます。
+
+Hiroden streetcar flat-fare ride
+Range: 240 to 240
+Source: Hiroshima Electric Railway - Service - Streetcar Fares
+https://www.hiroden.co.jp/en/s-fares.html
+Quoted line: The fare is 240 yen for adults and 120 yen for children
+
+Typical dinner
+Range: 4000 to 6000
+Source: Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line: 4,000–6,000
+
+Search check skipped. SerpAPI was not called.

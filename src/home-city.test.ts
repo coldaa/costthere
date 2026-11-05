@@ -61,8 +61,8 @@ const countryHtml = `
   <button type="button" class="home-country-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="home-country-menu">Pick a country to get started</button>
   <ul id="home-country-menu" role="listbox" hidden>
     <li><a href="/colombia" role="option">Colombia</a></li>
+    <li><a href="/japan" role="option">Japan</a></li>
     <li><a href="/peru" role="option">Peru</a></li>
-    <li><span role="option" aria-disabled="true">Japan Coming soon</span></li>
     <li><span role="option" aria-disabled="true">France Coming soon</span></li>
   </ul>
   <p>outside</p>
@@ -73,7 +73,7 @@ describe('mountHomeCountryPicker', () => {
     document.body.innerHTML = ''
   })
 
-  it('opens Colombia and Peru and leaves Japan and France unavailable', async () => {
+  it('opens Colombia, Japan, and Peru and leaves France unavailable', async () => {
     const user = userEvent.setup()
     document.body.innerHTML = countryHtml
     mountHomeCountryPicker()
@@ -87,9 +87,10 @@ describe('mountHomeCountryPicker', () => {
     expect(trigger?.getAttribute('aria-expanded')).toBe('true')
     expect(menu?.hidden).toBe(false)
     expect(menu?.querySelector('[href="/colombia"]')).toBeTruthy()
+    expect(menu?.querySelector('[href="/japan"]')).toBeTruthy()
     expect(menu?.querySelector('[href="/peru"]')).toBeTruthy()
-    expect(menu?.querySelector('[href="/japan"]')).toBeNull()
-    expect(menu?.querySelectorAll('[aria-disabled="true"]')).toHaveLength(2)
+    expect(menu?.querySelector('[href="/france"]')).toBeNull()
+    expect(menu?.querySelectorAll('[aria-disabled="true"]')).toHaveLength(1)
 
     await user.keyboard('{Escape}')
     expect(menu?.hidden).toBe(true)

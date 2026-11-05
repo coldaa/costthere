@@ -1,0 +1,134 @@
+{
+  "slug": "osaka",
+  "name": "Osaka",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 450,
+          "high": 650,
+          "buys": "A cup at a local kissaten, the old-style coffee house"
+        },
+        {
+          "name": "luxury",
+          "low": 650,
+          "high": 1000,
+          "buys": "Kissaten coffee in the busy visitor zones"
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 700,
+      "high": 1500,
+      "context": "A meal at an inexpensive local restaurant"
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "bands": [
+        {
+          "name": "budget",
+          "low": 500,
+          "high": 500,
+          "buys": "A 350ml Asahi Super Dry draught at a casual counter"
+        },
+        {
+          "name": "mid-range",
+          "low": 800,
+          "high": 800,
+          "buys": "The same Asahi draught at a mid-tier izakaya"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 100,
+      "high": 170,
+      "context": "A small bottled water from shops around Osaka"
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi hop within central Osaka",
+      "low": 600,
+      "high": 600,
+      "context": "Standard-car flag-fall for the first 1.2 km"
+    },
+    {
+      "id": "transit",
+      "label": "Osaka Metro subway single ride",
+      "low": 190,
+      "high": 240,
+      "context": "Adult single fare for zone 1 or zone 2 on Osaka Metro"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 5250,
+      "high": 5250,
+      "context": "A typical evening meal at a sit-down restaurant"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Osaka Prices 2026: What Locals Pay vs Tourists | SpendSanity",
+      "url": "https://spendsanity.com/japan/osaka"
+    },
+    {
+      "title": "Cost of Living in Osaka. Nov 2026. Prices in Osaka",
+      "url": "https://www.numbeo.com/cost-of-living/in/Osaka?displayCurrency=JPY"
+    },
+    {
+      "title": "Kushikatsu, Beer, and a Night Out in Osaka – Drinking Japan",
+      "url": "https://drinkingjapan.com/osaka-eat-drink-guide/"
+    },
+    {
+      "title": "タクシー運賃料金表｜一般社団法人大阪タクシー協会",
+      "url": "https://www.osakataxi.or.jp/fare/"
+    },
+    {
+      "title": "乗車・定期運賃（地下鉄・大阪シティバス）｜Osaka Metro",
+      "url": "https://subway.osakametro.co.jp/guide/fare/fare/price.php"
+    },
+    {
+      "title": "Osaka, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+      "url": "https://journest.app/en/locations/osaka"
+    },
+    {
+      "title": "https://senken.co.jp/posts/osaka-260127",
+      "url": "https://senken.co.jp/posts/osaka-260127"
+    },
+    {
+      "title": "https://note.com/orcie_1987/n/n19169a6de48d",
+      "url": "https://note.com/orcie_1987/n/n19169a6de48d"
+    }
+  ],
+  "answer": "Osaka is one of the better-value big cities in Japan, with street food, standing bars and old-style coffee houses that undercut Tokyo for much the same quality. Prices do climb in the neon-lit visitor zones around Dotonbori and the bay, where the same drink or snack can cost noticeably more than a few streets away. Budget sensibly and the city's famous appetite for eating out is easy to indulge.",
+  "brief": "Osaka Convention & Tourism Bureau estimates that 17.6 million overseas visitors came to Osaka Prefecture in 2025, a 21 per cent rise that beat its own target. Spending by overseas visitors in Osaka Prefecture amounted to roughly a fifth of all inbound tourist spending in Japan, according to the prefecture's economic research centre. The same analysis estimates that inbound tourism generated about 2.1 per cent of Osaka Prefecture's GDP.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
+    }
+  ]
+}

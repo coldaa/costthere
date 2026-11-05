@@ -31,7 +31,7 @@ Draft quoted lines from those pages. A page that prices several cities is quoted
 
 ## 2. Draft
 
-Read `research/city-question.md` and `research/checker-prompt.md`. Write one JSON draft per place:
+Read `research/city-question.md` and `research/checker-prompt.md`. Those files are the portable draft contract for any agent. Write one JSON draft per place:
 
 ```json
 {
@@ -42,13 +42,22 @@ Read `research/city-question.md` and `research/checker-prompt.md`. Write one JSO
 }
 ```
 
-Draft the ranges, source URLs, and quoted lines in parallel, one place per subagent, on a faster model. Review the answer, the brief, and each band's buys line in this session before the checker runs. The checker refuses a number that is not in the re-fetched quoted line, so a draft cannot publish a wrong amount. That copy is the part to read here.
+Draft the ranges, source URLs, and quoted lines in parallel, one place per subagent, on a faster model. Prefer the country source cache first. Fetch a further URL only when those pages do not support the item.
+
+The checker re-fetches with an exact substring match on the scraped markdown. A quoted line that strips a table link, drops bold markers, or "fixes" spacing will flag. Before the checker runs, review in this session:
+
+- the answer (no stored lows or highs)
+- the brief
+- each band's buys line
+- each `quotedLine` against the cached or freshly scraped page text: the page must contain that string exactly, must name the place with the price, and must contain every amount on the item including bands
+
+Do not invent a URL, a quote, or a price. If an exact span is missing, find another source or leave the item unsupported. Do not tidy the quote to make the draft look complete.
 
 The place page ranks on unique copy: the answer, the brief, and each band's buys line. Band coffee, lunch, beer, water, and dinner when a source supports mid-range plus budget or luxury. Posted taxi and transit fares stay one range. A shop-versus-bar or menú-versus-sit-down split belongs on bands, not buried in a context line.
 
 Every city-basket item has a source URL and a quoted line. The quoted line contains that item's low and high, including each band. A range with no URL is not checked.
 
-Done when every item in the draft has a `sourceUrl` and a `quotedLine` that contains its amounts, and every food-and-drink split the sources support is a band with its own buys line.
+Done when every item in the draft has a `sourceUrl` and a `quotedLine` that contains its amounts and appears exactly on the opened page, and every food-and-drink split the sources support is a band with its own buys line.
 
 ## 3. Run
 
@@ -57,6 +66,8 @@ Done when every item in the draft has a `sourceUrl` and a `quotedLine` that cont
 ```bash
 node scripts/place-run.mjs <draft.json> --closes <issue numbers>
 ```
+
+Pass `--no-serp` to skip the SerpAPI conflict search. The run still re-fetches quoted lines. It writes `Search check skipped. SerpAPI was not called.` into the description and the log, and it does not require `SERPAPI_API_KEY`.
 
 Run it once per place on the same branch. A cached scrape or search younger than 30 days is reused, so a failed check can be fixed and re-run without fetching again. A page is fetched directly first. Firecrawl scrapes it only when that response is not usable text. Pass `--refresh` when a cached page is wrong.
 

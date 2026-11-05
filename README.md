@@ -1,6 +1,6 @@
 # Trip Money
 
-Phone-first PWA for converting GBP to Colombian pesos and Peruvian soles on a Colombia and Peru trip. Daily mid-market rates come from [Frankfurter](https://www.frankfurter.app/). Destination price guides are curated snapshots, not live menus.
+Phone-first PWA for converting a home currency to Colombian pesos, Japanese yen, and Peruvian soles on a Colombia, Japan, or Peru trip. Daily mid-market rates come from [Frankfurter](https://www.frankfurter.app/). Destination price guides are curated snapshots, not live menus.
 
 Live: [https://trip-money.up.railway.app](https://trip-money.up.railway.app)
 
@@ -12,7 +12,7 @@ Live: [https://trip-money.up.railway.app](https://trip-money.up.railway.app)
 ## What it does
 
 - Converts both ways between GBP and COP or PEN
-- Switches between Colombia and Peru, with the default following the itinerary date
+- Switches between Colombia, Japan, and Peru, with the default following the itinerary date
 - Shows a local price guide per destination so you can judge a price without converting back to pounds first
 - Works offline after the first load, using the last saved rate
 - Installs to a phone home screen as a standalone app

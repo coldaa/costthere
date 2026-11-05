@@ -1,0 +1,10 @@
+{
+  "slug": "japan",
+  "name": "Japan",
+  "iso": "JP",
+  "currency": "JPY",
+  "currencyName": "Japanese yen",
+  "symbol": "¥",
+  "minorUnits": 0,
+  "timezone": "Asia/Tokyo"
+}

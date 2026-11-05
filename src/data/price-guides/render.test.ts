@@ -35,7 +35,7 @@ describe('city page renderer', () => {
       ),
     }
     expect(() => validateCatalogue(nameless)).toThrow('Country peru is missing a currency name')
-    expect(catalogue.places).toHaveLength(14)
+    expect(catalogue.places).toHaveLength(18)
 
     const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
     if (!cartagena) throw new Error('Cartagena missing from catalogue')
@@ -360,11 +360,11 @@ describe('home page', () => {
     expect(html).toContain('Pick a country to get started')
     expect(html).toContain('id="home-country-menu"')
     expect(html).toContain('href="/colombia" role="option"')
+    expect(html).toContain('href="/japan" role="option"')
     expect(html).toContain('href="/peru" role="option"')
     expect(html).toContain('home-country-option--japan')
     expect(html).toContain('home-country-option--france')
     expect(html).toContain('Coming soon')
-    expect(html).not.toContain('href="/japan"')
     expect(html).not.toContain('href="/france"')
     expect(html).not.toContain('Plan the whole trip')
     expect(html).toContain('COP 113,250 to 169,300')
@@ -391,8 +391,10 @@ describe('home page', () => {
     expect(html).toContain('class="home-menu-trigger"')
     expect(html).toContain('href="/trip">My Trips</a>')
     expect(html).toContain('href="/colombia">Colombia prices</a>')
+    expect(html).toContain('href="/japan">Japan prices</a>')
     expect(html).toContain('href="/peru">Peru prices</a>')
     expect(html).toContain('<h3><a href="/colombia">Colombia</a></h3>')
+    expect(html).toContain('<h3><a href="/japan">Japan</a></h3>')
     expect(html).toContain('<h3><a href="/peru">Peru</a></h3>')
     expect(html).not.toContain('Colombia</a>, in pesos')
     expect(html).not.toContain('Peru</a>, in soles')
@@ -406,7 +408,7 @@ describe('home page', () => {
     expect(html).toContain('>dollars</span>')
     expect(html.match(/<span data-home-currency>/g)).toHaveLength(2)
 
-    for (const country of ['colombia', 'peru'] as const) {
+    for (const country of ['colombia', 'japan', 'peru'] as const) {
       for (const stop of placesForCountry(country)) {
         expect(html).toContain(`href="/${country}/${stop.id}"`)
       }
@@ -425,21 +427,21 @@ describe('home page', () => {
       catalogue: {
         countries: [
           {
-            slug: 'japan',
-            name: 'Japan',
-            iso: 'JP',
-            currency: 'JPY',
-            currencyName: 'Japanese yen',
-            symbol: '¥',
+            slug: 'vietnam',
+            name: 'Vietnam',
+            iso: 'VN',
+            currency: 'VND',
+            currencyName: 'Vietnamese dong',
+            symbol: '₫',
             minorUnits: 0,
-            timezone: 'Asia/Tokyo',
+            timezone: 'Asia/Ho_Chi_Minh',
           },
           ...catalogue.countries,
         ],
         places: [
           ...catalogue.places,
           { slug: 'barranquilla', name: 'Barranquilla', countrySlug: 'colombia' },
-          { slug: 'tokyo', name: 'Tokyo', countrySlug: 'japan' },
+          { slug: 'hanoi', name: 'Hanoi', countrySlug: 'vietnam' },
         ],
       },
       stylesheetHref: '/assets/index.css',
@@ -447,21 +449,22 @@ describe('home page', () => {
     })
 
     expect(page).toContain('href="/colombia/barranquilla">Barranquilla</a>')
-    expect(page).toContain('href="/japan">Japan prices</a>')
-    expect(page).toContain('href="/japan/tokyo">Tokyo</a>')
-    expect(page).toContain('<h3><a href="/japan">Japan</a></h3>')
+    expect(page).toContain('href="/vietnam">Vietnam prices</a>')
+    expect(page).toContain('href="/vietnam/hanoi">Hanoi</a>')
+    expect(page).toContain('<h3><a href="/vietnam">Vietnam</a></h3>')
 
     const colombiaPrices = page.indexOf('href="/colombia">Colombia prices</a>')
-    const japanPrices = page.indexOf('href="/japan">Japan prices</a>')
     const peruPrices = page.indexOf('href="/peru">Peru prices</a>')
+    const vietnamPrices = page.indexOf('href="/vietnam">Vietnam prices</a>')
     expect(colombiaPrices).toBeGreaterThan(-1)
-    expect(colombiaPrices).toBeLessThan(japanPrices)
-    expect(japanPrices).toBeLessThan(peruPrices)
+    expect(colombiaPrices).toBeLessThan(peruPrices)
+    expect(peruPrices).toBeLessThan(vietnamPrices)
 
     const picker = page.slice(page.indexOf('id="home-country-menu"'), page.indexOf('id="saved-trip"'))
     expect(picker).toContain('home-country-option--japan')
+    expect(picker).toContain('href="/japan" role="option"')
     expect(picker).toContain('Coming soon')
-    expect(picker).not.toContain('href="/japan"')
+    expect(picker).not.toContain('href="/vietnam"')
     expect(picker).toContain('href="/colombia" role="option"')
     expect(picker).toContain('href="/peru" role="option"')
   })
