@@ -60,6 +60,10 @@ _Avoid_: price, quote, live price
 Budget, mid-range, or luxury for one item: a real low and high in local currency, and a line on the kind of place and the area that money buys. A banded item is mid-range plus at least one of budget or luxury. One band is not a band: a single typical price stays one range, and a banded item has no separate range.
 _Avoid_: tier, level, price point, trip budget, verdict, venue list
 
+**Daily spend**:
+The traveller's own sum of the bands and ranges they added from one place's guide, as a low and high for one day there. It is stored in the browser per place. When the kept trip has nights in that place, the page multiplies the day by those nights. It is not a trip budget and it is not sent with the trip link.
+_Avoid_: budget, basket, cart, estimate
+
 **Item**:
 One thing a traveller judges, such as a coffee, a lunch, a short taxi, or a named activity or meal. Cities and treks use different baskets, and a basket gains an item when travellers judge something it does not yet name.
 _Avoid_: SKU, product, category

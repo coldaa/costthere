@@ -5,4 +5,5 @@ export function renderGuideSection(
     groups?: readonly { heading: string; items: readonly string[] }[]
   },
   country: { symbol: string; minorUnits: number },
+  options?: { spend?: boolean },
 ): string

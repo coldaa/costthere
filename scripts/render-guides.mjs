@@ -549,7 +549,8 @@ ${renderBrief(place)}
       </div>
       ${placeIntroScript()}
       <div id="place-picker"></div>
-${renderGuideSection(place, country)}
+${renderGuideSection(place, country, { spend: true })}
+      <div id="daily-spend"></div>
       <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
 ${siblingNav}
