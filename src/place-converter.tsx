@@ -173,7 +173,13 @@ if (pickerMount && placeForPicker) {
       onChange={() => {}}
       hrefFor={(id) => `/${placeForPicker.country}/${id}`}
       label="Prices in"
-      flag={placeForPicker.country === 'peru' ? 'peru' : 'colombia'}
+      flag={
+        placeForPicker.country === 'japan'
+          ? 'japan'
+          : placeForPicker.country === 'peru'
+            ? 'peru'
+            : 'colombia'
+      }
     />,
   )
 }

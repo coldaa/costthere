@@ -2716,6 +2716,10 @@ a.home-country-option:hover {
   background: linear-gradient(#fcd116 0 50%, #003893 50% 75%, #ce1126 75%);
 }
 
+.destination-flag-japan {
+  background: radial-gradient(circle at center, #bc002d 0 38%, #fff 39%);
+}
+
 .destination-flag-peru {
   background: linear-gradient(90deg, #d91023 0 33%, #fff 33% 67%, #d91023 67%);
 }
