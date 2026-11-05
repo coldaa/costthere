@@ -65,21 +65,41 @@ function itemTitle(item) {
   return `          <h3 class="guide-item-title"><span class="guide-item-mark" aria-hidden="true">${itemMark(item)}</span><span>${escapeHtml(item.label)}</span></h3>`
 }
 
-function renderRangedItem(item, country) {
+function spendToggle(item, band, options) {
+  if (!options.spend) return ''
+  const what = band ? `${item.label}, ${BAND_LABEL[band]}` : item.label
+  return `
+              <button type="button" class="spend-toggle" aria-pressed="false" data-spend-item="${escapeHtml(item.id)}"${band ? ` data-spend-band="${band}"` : ''}>
+                <span class="sr-only">Add to daily spend: ${escapeHtml(what)}</span>
+                <span class="spend-toggle-add" aria-hidden="true">Add<span class="spend-toggle-long"> to daily spend</span></span>
+                <span class="spend-toggle-added" aria-hidden="true">Added</span>
+              </button>`
+}
+
+function cardHead(label, toggle) {
+  return `            <div class="guide-band-head">
+              <span class="guide-band-name">${escapeHtml(label)}</span>${toggle}
+            </div>`
+}
+
+function renderRangedItem(item, country, options) {
   return `        <li class="guide-range">
 ${itemTitle(item)}
           <div class="guide-range-card">
+${cardHead('Typical range', spendToggle(item, null, options))}
+            <div class="guide-band-body">
 ${renderAmount(item.low, item.high, country)}
-            <p>${escapeHtml(item.context)}</p>
+              <p>${escapeHtml(item.context)}</p>
+            </div>
           </div>
         </li>`
 }
 
-function renderBandCard(band, country) {
+function renderBandCard(item, band, country, options) {
   const tone = band.name === 'mid-range' ? 'mid' : band.name
   return `          <li class="guide-band guide-band-${tone}">
-            <div class="guide-band-layout">
-              <span class="guide-band-name">${escapeHtml(BAND_LABEL[band.name])}</span>
+${cardHead(BAND_LABEL[band.name], spendToggle(item, band.name, options))}
+            <div class="guide-band-body">
 ${renderAmount(band.low, band.high, country)}
               <p>${escapeHtml(band.buys)}</p>
             </div>
@@ -88,22 +108,19 @@ ${renderAmount(band.low, band.high, country)}
 
 function renderMissingBand(name, place) {
   const sentence = `No ${name} band for this item in ${place.name}`
-  if (name !== 'luxury') {
-    return `          <li class="guide-band guide-band-missing">
-            <p>${escapeHtml(sentence)}</p>
-          </li>`
-  }
-  return `          <li class="guide-band guide-band-luxury guide-band-missing">
-            <span class="guide-band-name">Luxury</span>
-            <p>${escapeHtml(sentence)}</p>
+  return `          <li class="guide-band guide-band-missing">
+${cardHead(BAND_LABEL[name], '')}
+            <div class="guide-band-body">
+              <p>${escapeHtml(sentence)}</p>
+            </div>
           </li>`
 }
 
-function renderBandedItem(item, country, place) {
+function renderBandedItem(item, country, place, options) {
   const byName = new Map(item.bands.map((band) => [band.name, band]))
   const tracks = BAND_ORDER.map((name) => {
     const band = byName.get(name)
-    return band ? renderBandCard(band, country) : renderMissingBand(name, place)
+    return band ? renderBandCard(item, band, country, options) : renderMissingBand(name, place)
   }).join('\n')
   return `        <li>
 ${itemTitle(item)}
@@ -113,15 +130,15 @@ ${tracks}
         </li>`
 }
 
-function renderGuideItem(item, country, place) {
-  return item.bands ? renderBandedItem(item, country, place) : renderRangedItem(item, country)
+function renderGuideItem(item, country, place, options) {
+  return item.bands ? renderBandedItem(item, country, place, options) : renderRangedItem(item, country, options)
 }
 
-function renderGuideLists(place, country) {
+function renderGuideLists(place, country, options) {
   const groups = place.groups ?? []
   if (groups.length === 0) {
     return `        <ol class="guide-list">
-${place.items.map((item) => renderGuideItem(item, country, place)).join('\n')}
+${place.items.map((item) => renderGuideItem(item, country, place, options)).join('\n')}
         </ol>`
   }
 
@@ -131,15 +148,15 @@ ${place.items.map((item) => renderGuideItem(item, country, place)).join('\n')}
       const items = group.items.map((id) => byId.get(id))
       return `        <h2>${escapeHtml(group.heading)}</h2>
         <ol class="guide-list">
-${items.map((item) => renderGuideItem(item, country, place)).join('\n')}
+${items.map((item) => renderGuideItem(item, country, place, options)).join('\n')}
         </ol>`
     })
     .join('\n')
 }
 
-export function renderGuideSection(place, country) {
+export function renderGuideSection(place, country, options = {}) {
   return `      <section class="guide" aria-label="${escapeHtml(place.name)} price guide">
-${renderGuideLists(place, country)}
+${renderGuideLists(place, country, options)}
         <p class="guide-note">Typical ranges, not a live menu.</p>
       </section>`
 }

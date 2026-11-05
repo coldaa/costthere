@@ -59,7 +59,18 @@ The free trip spec already shares a link and follows dates with no payment. What
 
 Show budget bands, 'budget' 'mid-range' 'luxury' and explain what you get for your money in each, e.g. a beer from a corner shop vs. a rooftop bar, or a locals menu del dia vs a tasting menu in a touristy area.
 
-Then enable users to set their target budget for a trip, where their priorities lie for cities and categories to spend on, so that they have a target Amount to spend in each location of their trip. For example, I may be really keen to go for a fancy tasting menu at this place that I found in Cartagena, but that really stretches my budget. So, at start of my trip in Bogata, I'm going to need to aim to spend less each day so that I reach that milestone. This will help transition the app to a real travel companion and Keep them coming back throughout the trip. this should Help us move away from the initial currency converter or quick item lookup that I expect people will originally be searching for.
+Then enable users to set their target budget for a trip, where their priorities lie for cities and categories to spend on, so that they have a target amount to spend in each location of their trip. For example, I may be really keen to go for a fancy tasting menu at this place that I found in Cartagena, but that really stretches my budget. So, at start of my trip in Bogotá, I'm going to need to aim to spend less each day so that I reach that milestone. This will help transition the app to a real travel companion and keep them coming back throughout the trip. This should help us move away from the initial currency converter or quick item lookup that I expect people will originally be searching for.
+
+### Creation flow (thinking, Nov 2026)
+
+The trip budget is not a single slider after the trip exists. Creation itself walks the traveller through trade-offs until they land on a target spend per stop.
+
+1. **Stops and dates.** User inputs trip cities and dates (at least rough dates). Reuses / extends the free trip editor.
+2. **Category priorities.** User chooses which elements matter to them (food, activities, accommodation). Each category has a slider; an indicative rough budget tallies up as they raise each one.
+3. **Settle against trade-offs.** We show the consequences of the running total, e.g. "to get to £5k total spend you can compromise on X in place Y", or "if you really want activity Z you could cut accommodation in place Y because cheap options there are relatively nice". User slides the budget for each place accordingly until they settle on a target spend per stop / city.
+4. **After create.** Show the plan. Help them book things and get their eSIM and travel money (affiliate links; see Affiliate links below). Let them view and edit spend per day / place during the trip.
+
+Open: how much of this is free vs paid; how the running total is derived from catalogue bands; whether accommodation needs catalogue data we do not have yet.
 
 ## Home currency
 

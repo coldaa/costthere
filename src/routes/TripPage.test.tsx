@@ -87,6 +87,7 @@ describe('TripPage', () => {
     expect(within(guide).getByText('A small restaurant bottle.')).toBeVisible()
     expect(within(guide).getByText('COP 60,000 to 100,000')).toBeVisible()
     expect(within(guide).getAllByText('Luxury')).toHaveLength(5)
+    expect(within(guide).queryByRole('button', { name: /Add to daily spend/ })).not.toBeInTheDocument()
     expect(within(guide).getByText('COP 3,900 to 4,000')).toBeVisible()
     expect(
       within(guide).getByText('Official 2026 urban bus and buseta fare. A microbus is the low end of this span.'),

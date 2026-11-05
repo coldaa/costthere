@@ -153,6 +153,19 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
         expect(slice).not.toContain('>Budget<')
       })
 
+      const toggles = [...guide.matchAll(/data-spend-item="([^"]+)"(?: data-spend-band="([^"]+)")?/g)].map(
+        ([, item, band]) => `${item}:${band ?? ''}`,
+      )
+      expect(toggles).toEqual(
+        items.flatMap((item) =>
+          item.bands
+            ? BANDS.filter((name) => item.bands.some((band) => band.name === name)).map((name) => `${item.id}:${name}`)
+            : [`${item.id}:`],
+        ),
+      )
+      expect(html.indexOf('id="daily-spend"')).toBeGreaterThan(html.indexOf('Typical ranges, not a live menu.'))
+      expect(html.indexOf('id="daily-spend"')).toBeLessThan(html.indexOf('<h2>Currency converter</h2>'))
+
       const offers = pageOffers(html)
       expect(offers).toEqual(
         items.flatMap((item) =>
