@@ -1,0 +1,132 @@
+{
+  "slug": "kyoto",
+  "name": "Kyoto",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 180,
+      "high": 650,
+      "context": "A regular cappuccino, from a basic coffee stand to a sit-down café"
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 1000,
+          "high": 1800,
+          "buys": "An obanzai home-style set lunch at a neighbourhood eatery"
+        },
+        {
+          "name": "luxury",
+          "low": 2500,
+          "high": 4000,
+          "buys": "An obanzai lunch at a restaurant in the tourist areas"
+        }
+      ]
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "bands": [
+        {
+          "name": "budget",
+          "low": 223,
+          "high": 223,
+          "buys": "A 350ml can of Kirin, the take-home option"
+        },
+        {
+          "name": "mid-range",
+          "low": 500,
+          "high": 700,
+          "buys": "A beer at a casual Kyoto bar"
+        },
+        {
+          "name": "luxury",
+          "low": 1000,
+          "high": 1200,
+          "buys": "A beer at an upscale bar in the city"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 100,
+      "high": 120,
+      "context": "A small bottled water from shops around Kyoto"
+    },
+    {
+      "id": "taxi",
+      "label": "Short in-city taxi hop around central Kyoto",
+      "low": 500,
+      "high": 500,
+      "context": "Standard-car flag-fall before the per-distance charge starts"
+    },
+    {
+      "id": "transit",
+      "label": "Kyoto City Bus flat-fare ride",
+      "low": 230,
+      "high": 230,
+      "context": "Adult fare on city buses inside the flat-fare zone"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 6750,
+      "high": 6750,
+      "context": "A typical evening meal at a restaurant rather than a kaiseki splurge"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cost of Living in Kyoto. Nov 2026. Prices in Kyoto",
+      "url": "https://www.numbeo.com/cost-of-living/in/Kyoto?displayCurrency=JPY"
+    },
+    {
+      "title": "Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity",
+      "url": "https://spendsanity.com/japan/kyoto"
+    },
+    {
+      "title": "How Much Money Do I Need For Kyoto",
+      "url": "https://japaninme.com/blog/kyoto/how-much-money-do-i-need-for-kyoto"
+    },
+    {
+      "title": "一般社団法人 京都府タクシー協会 オフィシャルWebサイト",
+      "url": "https://kyoto-taxi.or.jp/"
+    },
+    {
+      "title": "Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+      "url": "https://journest.app/en/locations/kyoto"
+    },
+    {
+      "title": "https://www.sankei.com/article/20260619-WT5HDIKPRZKYLDXRMNZMHDFV5M/",
+      "url": "https://www.sankei.com/article/20260619-WT5HDIKPRZKYLDXRMNZMHDFV5M/"
+    }
+  ],
+  "answer": "Kyoto is moderately priced by Japanese standards, but the temple districts and Gion's lanes carry a clear visitor premium on lunches, drinks and anything served with a garden view. Away from the headline sights, neighbourhood canteens, the flat-fare buses and supermarket drinks keep a day's spending firmly in check. The city rewards travellers who eat one stop beyond the crowds.",
+  "brief": "Kyoto City counted 62.79 million visitors in 2025, the first time the total has passed 60 million, alongside a record 16.59 million overnight guests. Of those visitors, 12.68 million came from overseas, up 1.8 million on the year. Tourist spending in the city topped ¥2 trillion for the first time in 2025, reaching ¥2.0474 trillion, which underlines how central visitors are to Kyoto's economy.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "hiroshima",
+  "name": "Hiroshima",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 400,
+      "high": 500,
+      "context": "A regular coffee at a city-centre café"
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 800,
+      "high": 1200,
+      "context": "A café or casual restaurant lunch in the city"
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 495,
+      "high": 715,
+      "context": "Sapporo Black Label on draught, small to regular glass"
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 80,
+      "high": 170,
+      "context": "A small bottled water from shops around Hiroshima"
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi hop inside Hiroshima city",
+      "low": 800,
+      "high": 800,
+      "context": "Standard-car flag-fall for the first 1.45 km since December 2025"
+    },
+    {
+      "id": "transit",
+      "label": "Hiroden streetcar flat-fare ride",
+      "low": 240,
+      "high": 240,
+      "context": "Adult flat fare paid on leaving any Hiroden streetcar"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 4000,
+      "high": 6000,
+      "context": "An evening meal at a sit-down restaurant"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hiroshima - Travel Guide | Journest",
+      "url": "https://journest.app/en/locations/hiroshima"
+    },
+    {
+      "title": "[Official] Yakiniku Hakuri Fukuya Hiroshima Ekimae — Drink",
+      "url": "https://yakinikuhakuri-hirosimastation.com/en_us/drink/"
+    },
+    {
+      "title": "Cost of Living in Hiroshima. Oct 2026. Prices in Hiroshima",
+      "url": "https://www.numbeo.com/cost-of-living/in/Hiroshima-Japan?displayCurrency=JPY"
+    },
+    {
+      "title": "広島市などのタクシー運賃値上げ 初乗り運賃は1.5キロ・750円から1.45キロ・800円に｜広テレ！NEWS NNN",
+      "url": "https://news.ntv.co.jp/n/htv/category/society/htd61653b32126473088db7bf423eba243"
+    },
+    {
+      "title": "Hiroshima Electric Railway - Service - Streetcar Fares",
+      "url": "https://www.hiroden.co.jp/en/s-fares.html"
+    },
+    {
+      "title": "https://www.city.hiroshima.lg.jp/tourism-culture/tourism/1021446/1026907/1051491.html",
+      "url": "https://www.city.hiroshima.lg.jp/tourism-culture/tourism/1021446/1026907/1051491.html"
+    }
+  ],
+  "answer": "Hiroshima is among the gentler Japanese cities on a traveller's wallet, with hearty okonomiyaki counters and a single flat streetcar fare doing much of the heavy lifting. The main extras are evening meals at proper restaurants and taxis, which start higher here than in Tokyo or Kyoto. Most visitors find the city noticeably cheaper than the Kansai and Kanto hubs.",
+  "brief": "Hiroshima City recorded 14.76 million visitors in 2025, up 2.9 per cent and the highest total since its statistics began. Overseas visitors also reached a record, at about 2.56 million. Visitor spending in the city rose to about ¥421.3 billion in 2025, more than double the 2021 level, showing tourism's growing weight in the local economy.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
+    }
+  ]
+}

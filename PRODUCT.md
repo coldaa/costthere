@@ -6,7 +6,7 @@ product
 
 ## Users
 
-Travellers who think in a home currency and are standing in a city we publish, or planning those dates from a phone. They are judging a menu, a taxi quote, or a night count, often outdoors or in a hostel, one-handed. They own the trip (dates and cities). They do not write the prices. Currently the published countries are Colombia and Peru.
+Travellers who think in a home currency and are standing in a city we publish, or planning those dates from a phone. They are judging a menu, a taxi quote, or a night count, often outdoors or in a hostel, one-handed. They own the trip (dates and cities). They do not write the prices. Currently the published countries are Colombia, Japan, and Peru.
 
 ## Product Purpose
 

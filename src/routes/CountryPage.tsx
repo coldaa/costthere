@@ -38,7 +38,8 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.country = country.slug
-    const theme = country.slug === 'colombia' ? '#003893' : '#D91023'
+    const theme =
+      country.slug === 'colombia' ? '#003893' : country.slug === 'japan' ? '#BC002D' : '#D91023'
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme)
   }, [country.slug])
 

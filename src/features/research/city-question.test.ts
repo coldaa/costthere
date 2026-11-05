@@ -25,6 +25,9 @@ describe('city question', () => {
     expect(question).toContain(
       'The answer must not be a list of the lows and highs that will be printed in the guide.',
     )
+    expect(question).toContain(
+      'The answer must not contain any number you store as a low or a high.',
+    )
   })
 
   it('asks for a brief on tourism in the local economy, with a quoted line on each claim', () => {
@@ -58,6 +61,7 @@ describe('city question', () => {
     expect(question).toContain(
       'Name the beer on the local beer item: on the context line, or on a band\'s buys line when the item is banded.',
     )
+    expect(question).toContain('The beer brand must appear in that item\'s quoted line.')
     expect(question).toContain('The beer does not become a new item or a list of bars.')
   })
 
@@ -73,6 +77,33 @@ describe('city question', () => {
     expect(question).toContain('Each band needs its own low, high, and a buys line that names the kind of place.')
     expect(question).toContain('A posted fare and a single typical price stay one range.')
     expect(question).toContain('One band is not a band.')
+    expect(question).toContain(
+      'A buys line or context line must not invent distances, zones, or venue types that are absent from the quoted line.',
+    )
+  })
+
+  it('requires an exact quoted span from a page that names the place', () => {
+    const question = cityQuestion('Cartagena')
+
+    expect(question).toContain('## Quoted lines')
+    expect(question).toContain(
+      'the scraped page text contains that string exactly, character for character',
+    )
+    expect(question).toContain(
+      'Do not translate, paraphrase, flatten a table, strip markdown links or bold markers, or insert or remove spaces.',
+    )
+    expect(question).toContain(
+      'The opened page must name Cartagena in connection with the price.',
+    )
+    expect(question).toContain(
+      'A national guide that only names the place in an introduction cannot support the item.',
+    )
+    expect(question).toContain(
+      'Prefer official fare pages, city tourism statistics, and place-named price pages over competitor aggregators when both exist.',
+    )
+    expect(question).toContain(
+      'If you cannot find such a span on a page you opened, do not invent a URL, a quote, or a price.',
+    )
   })
 
   it('asks for the answer, the brief, and the seven items, and leaves the comparison to the build', () => {

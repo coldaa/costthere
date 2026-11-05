@@ -1,0 +1,119 @@
+{
+  "slug": "tokyo",
+  "name": "Tokyo",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 525,
+          "high": 750,
+          "buys": "A cup at an everyday neighbourhood café"
+        },
+        {
+          "name": "luxury",
+          "low": 675,
+          "high": 1200,
+          "buys": "A cup at a café in a busy tourist district"
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 1000,
+      "high": 2000,
+      "context": "Per-person lunch at a family restaurant, izakaya or casual ethnic spot"
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 500,
+      "high": 500,
+      "context": "Cold draft Asahi Super Dry at a counter izakaya"
+    },
+    {
+      "id": "water",
+      "label": "Bottled water",
+      "low": 110,
+      "high": 200,
+      "context": "A small bottled water from shops around Tokyo"
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi hop across central Tokyo",
+      "low": 500,
+      "high": 500,
+      "context": "Flag-fall covering the shortened first kilometre"
+    },
+    {
+      "id": "transit",
+      "label": "Tokyo Metro subway single ride",
+      "low": 180,
+      "high": 210,
+      "context": "Paper ticket denominations sold at Tokyo Metro stations"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 3000,
+      "high": 6000,
+      "context": "Per-person dinner at a mid-range sit-down restaurant or izakaya"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tokyo Prices 2026: ¥12k–25k/Day — Fair or Tourist Trap? | SpendSanity",
+      "url": "https://spendsanity.com/japan/tokyo"
+    },
+    {
+      "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
+      "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
+    },
+    {
+      "title": "Drinking Tokyo: Where to Drink Across the City – Drinking Japan",
+      "url": "https://drinkingjapan.com/tokyo-bars-and-drinks/"
+    },
+    {
+      "title": "Cost of Living in Tokyo. Nov 2026. Prices in Tokyo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Tokyo?displayCurrency=JPY"
+    },
+    {
+      "title": "タクシー運賃の値上げについて（2026年4月20日適用） – 天龍交通株式会社 東京無線タクシーグループ",
+      "url": "https://www.tenryu-taxi.com/blog/2902"
+    },
+    {
+      "title": "Tokyo Metro | Regular Tickets",
+      "url": "https://www.tokyometro.jp/en/ticket/regular/index.html"
+    },
+    {
+      "title": "https://www.metro.tokyo.lg.jp/information/press/2026/06/2026063001",
+      "url": "https://www.metro.tokyo.lg.jp/information/press/2026/06/2026063001"
+    }
+  ],
+  "answer": "Tokyo is the priciest of Japan's big four for a visitor, though it rarely matches London or New York for everyday spending. The real premium shows up in tourist-district cafés, hotel bars and sit-down dinners, while chain eateries, convenience shops and the subway stay remarkably reasonable. Eat where office workers eat and the capital becomes far more forgiving than its reputation.",
+  "brief": "Tokyo welcomed roughly 28.65 million overseas visitors in 2025, a record and up 15.6 per cent on the previous year, according to the Tokyo Metropolitan Government. Domestic travel dwarfs that figure: the capital also received about 479.96 million domestic visitors in 2025. Overseas visitors spent around ¥4.55 trillion in Tokyo in 2025, another record and almost 15 per cent more than in 2024. Japanese travellers added roughly ¥5.58 trillion of tourism spending in the city, so visitors of every kind are a major pillar of the capital's consumer economy.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "water",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit"
+      ]
+    }
+  ]
+}

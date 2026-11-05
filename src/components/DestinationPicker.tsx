@@ -10,7 +10,7 @@ type DestinationPickerProps = {
   onChange: (id: string) => void
   hrefFor?: (id: string) => string
   label?: string
-  flag?: 'colombia' | 'peru'
+  flag?: 'colombia' | 'japan' | 'peru'
 }
 
 export function DestinationPicker({

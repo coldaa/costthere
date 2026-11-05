@@ -3,7 +3,7 @@ import { countries, country, placesForCountry } from './catalogue'
 
 describe('catalogue', () => {
   it('publishes the countries that have a country file', () => {
-    expect(countries().map((country) => country.slug)).toEqual(['colombia', 'peru'])
+    expect(countries().map((country) => country.slug)).toEqual(['colombia', 'japan', 'peru'])
   })
 
   it('lists a country’s places by name, including treks', () => {
@@ -17,6 +17,12 @@ describe('catalogue', () => {
       'salento',
       'santa-marta',
     ])
+    expect(placesForCountry('japan').map((place) => place.id)).toEqual([
+      'hiroshima',
+      'kyoto',
+      'osaka',
+      'tokyo',
+    ])
     expect(placesForCountry('peru').map((place) => place.id)).toEqual([
       'arequipa',
       'colca',
@@ -29,8 +35,8 @@ describe('catalogue', () => {
   })
 
   it('returns nothing for a country that is not published', () => {
-    expect(placesForCountry('japan')).toEqual([])
-    expect(country('japan')).toBeNull()
+    expect(placesForCountry('france')).toEqual([])
+    expect(country('france')).toBeNull()
   })
 
   it('keeps currency, symbol, minor units, timezone, and currency name from the country file', () => {
@@ -49,6 +55,15 @@ describe('catalogue', () => {
       symbol: 'COP',
       minorUnits: 0,
       timezone: 'America/Bogota',
+    })
+    expect(country('japan')).toEqual({
+      slug: 'japan',
+      name: 'Japan',
+      currency: 'JPY',
+      currencyName: 'Japanese yen',
+      symbol: '¥',
+      minorUnits: 0,
+      timezone: 'Asia/Tokyo',
     })
   })
 })

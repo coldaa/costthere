@@ -500,11 +500,19 @@ describe('Cartagena run', () => {
       draftPath: 'draft.json',
       closes: [12, 16],
       refresh: false,
+      skipSerp: false,
     })
     expect(readRunArgs(['draft.json', '--refresh'])).toEqual({
       draftPath: 'draft.json',
       closes: [],
       refresh: true,
+      skipSerp: false,
+    })
+    expect(readRunArgs(['draft.json', '--no-serp'])).toEqual({
+      draftPath: 'draft.json',
+      closes: [],
+      refresh: false,
+      skipSerp: true,
     })
   })
 
