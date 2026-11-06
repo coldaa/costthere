@@ -35,4 +35,18 @@ describe('DestinationPicker', () => {
     expect(screen.getByRole('button', { name: 'Price guide Choose a guide' })).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Price guide Bogotá' })).not.toBeInTheDocument()
   })
+
+  it('renders the japan flag class when flag is japan', () => {
+    const { container } = render(
+      <DestinationPicker
+        destinations={placesForCountry('japan')}
+        value="tokyo"
+        onChange={() => {}}
+        flag="japan"
+      />,
+    )
+
+    expect(container.querySelector('.destination-flag-japan')).toBeTruthy()
+    expect(container.querySelector('.destination-flag-colombia')).toBeNull()
+  })
 })
