@@ -8,7 +8,7 @@ describe('formatRateDate', () => {
 })
 
 describe('freshnessCopy', () => {
-  it('keeps the live rate line short', () => {
-    expect(freshnessCopy('live', 'network', '2026-09-14')).toBe('Live · Rate from 14 Sept')
+  it('keeps the live rate line to the date only', () => {
+    expect(freshnessCopy('live', 'network', '2026-09-14')).toBe('Rate from 14 Sept.')
   })
 })

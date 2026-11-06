@@ -3503,34 +3503,52 @@ a.home-country-option:hover {
   padding-left: 0.55rem;
 }
 
-.converter-place .converter-unit,
-.converter-place .converter-notes {
+.converter-place .converter-meta {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0;
+  row-gap: 0.15rem;
+  padding: 0.1rem 0.5rem 0.35rem;
+  text-align: center;
+}
+
+.converter-place .converter-unit,
+.converter-place .freshness,
+.converter-place .rate-caveat {
+  margin: 0;
+  color: var(--on-primary-container);
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .converter-place .converter-unit {
-  margin: 0.05rem 0 0;
-  text-align: center;
-  color: var(--on-primary-container);
-  font-size: 0.82rem;
   font-weight: 700;
 }
 
-.converter-place .converter-notes {
-  padding-top: 0;
+.converter-place .freshness,
+.converter-place .freshness-updating,
+.converter-place .freshness-offline,
+.converter-place .freshness-unavailable {
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  white-space: normal;
 }
 
-.converter-place .converter-notes .freshness,
-.converter-place .converter-notes .freshness-updating,
-.converter-place .converter-notes .freshness-offline,
-.converter-place .converter-notes .freshness-unavailable,
-.converter-place .converter-notes .rate-caveat {
+.converter-place .converter-unit + .freshness::before {
+  content: '·';
+  margin-inline: 0.4rem;
   color: var(--on-primary-container);
+  font-weight: 400;
 }
 
-.converter-place .converter-notes .freshness-live {
-  color: var(--on-live-container);
-  font-weight: 700;
+.converter-place .freshness + .rate-caveat {
+  margin-left: 0.4rem;
 }
 
 .trip-prompt {

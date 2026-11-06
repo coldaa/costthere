@@ -114,10 +114,10 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
         country={country}
         onHomeCurrencyChange={setHomeCurrency}
         footer={
-          <div className="converter-notes">
+          <>
             <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
             <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
-          </div>
+          </>
         }
       />
       {place ? <TripCallout stored={stored} page={place.value} onOpen={openEditor} /> : null}

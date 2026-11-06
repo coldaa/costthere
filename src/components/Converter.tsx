@@ -131,11 +131,23 @@ export function Converter({ rates, country, onHomeCurrencyChange, footer, varian
       </>
     )
 
+  const meta =
+    variant === 'place' ? (
+      <div className="converter-meta">
+        {unitRate ? <p className="converter-unit">{unitRate}</p> : null}
+        {footer}
+      </div>
+    ) : (
+      <>
+        {unitRate ? <p className="converter-unit">{unitRate}</p> : null}
+        {footer}
+      </>
+    )
+
   return (
     <section className={variant === 'place' ? 'converter converter-place' : 'converter'} aria-label="Currency converter">
       {fields}
-      {unitRate ? <p className="converter-unit">{unitRate}</p> : null}
-      {footer}
+      {meta}
     </section>
   )
 }

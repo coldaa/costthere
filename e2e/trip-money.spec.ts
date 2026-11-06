@@ -361,7 +361,7 @@ test('opens Colombia and converts ten dollars', async ({ page }) => {
   await expect(page.getByText('COP 10,579')).toBeVisible()
   await expect(page.getByText(/Coffee/)).toBeVisible()
   await expect(page.getByText('Dates still point')).toHaveCount(0)
-  await expect(page.getByText(/Rate from 27 Oct$/)).toBeVisible()
+  await expect(page.getByText(/Rate from 27 Oct\.?$/)).toBeVisible()
   await page.getByRole('link', { name: 'Palomino' }).click()
   await expect(page).toHaveURL(/\/colombia\/palomino$/)
   await expect(page.getByRole('heading', { name: 'Prices in Palomino' })).toBeVisible()
@@ -653,7 +653,7 @@ test('a place page translates from the bundled rate when the rate list is empty'
   })
 
   await page.goto('/colombia/bogota')
-  await expect(page.getByText('Saved snapshot · Rate from 27 Oct')).toBeVisible()
+  await expect(page.getByText(/Saved snapshot · Rate from 27 Oct\.?/)).toBeVisible()
   await expect(page.getByText('No exchange rate yet')).toHaveCount(0)
 
   const guide = page.getByRole('region', { name: 'Bogotá price guide' })
@@ -725,7 +725,7 @@ test('Salkantay translates from the bundled rate when the rate list is empty', a
   })
 
   await page.goto('/peru/salkantay')
-  await expect(page.getByText('Saved snapshot · Rate from 27 Oct')).toBeVisible()
+  await expect(page.getByText(/Saved snapshot · Rate from 27 Oct\.?/)).toBeVisible()
   await expect(page.getByText('No exchange rate yet')).toHaveCount(0)
   const guide = page.getByRole('region', { name: 'Salkantay Trek price guide' })
   const meal = guide.getByRole('listitem').filter({ hasText: 'Trail or Aguas Calientes meal' })

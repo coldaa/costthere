@@ -14,10 +14,10 @@ export function freshnessCopy(status: RateStatus, source: RateSource | null, dat
     return 'No exchange rate yet'
   }
 
-  const dated = `Rate from ${formatRateDate(date)}`
+  const dated = `Rate from ${formatRateDate(date)}.`
 
   if (status === 'updating') return `Updating · ${dated}`
-  if (status === 'live') return `Live · ${dated}`
+  if (status === 'live') return dated
   if (status === 'offline' && source === 'fallback') return `Saved snapshot · ${dated}`
   if (status === 'offline') return `Offline · ${dated}`
   return dated
