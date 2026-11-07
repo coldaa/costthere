@@ -38,6 +38,13 @@
       "low": 5000,
       "high": 5000,
       "context": "Approximate per-person seafood izakaya or robatayaki dinner in Hirafu"
+    },
+    {
+      "id": "ski-pass",
+      "label": "Adult day ski pass",
+      "low": 12600,
+      "high": 12600,
+      "context": "Niseko United all-mountain adult 1-day lift pass, 2026–27 regular season (12–23 December 2026 and 1–22 March 2027)"
     }
   ],
   "sources": [
@@ -52,6 +59,10 @@
     {
       "title": "Niseko Promotion Board: 2025–26 Winter Report release",
       "url": "https://www.atpress.ne.jp/news/616978"
+    },
+    {
+      "title": "Niseko United All Mountain Pass — official 2026–27 lift prices",
+      "url": "https://www.niseko.ne.jp/en/lift/"
     }
   ],
   "answer": "Niseko can feel expensive around Hirafu, where visitor-focused restaurants and après-ski drinks carry a clear resort premium. Casual curry houses and convenience shopping make everyday spending easier to control, while seafood dinners near the lifts can quickly stretch the budget.",

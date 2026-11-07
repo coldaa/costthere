@@ -45,6 +45,13 @@
       "low": 1000,
       "high": 3000,
       "context": "Winter dinner price range at Meteor Dining; summer course excluded"
+    },
+    {
+      "id": "ski-pass",
+      "label": "Adult day ski pass",
+      "low": 11100,
+      "high": 11100,
+      "context": "Hakuba Valley All-Mountain adult 1-day lift pass, 2026–27 season; valid at all Hakuba Valley resorts, excluding night skiing"
     }
   ],
   "sources": [
@@ -67,6 +74,10 @@
     {
       "title": "Hakuba: Nagano Ski Resort Follows Its Own Vision in Capitalizing on Inbound Tourism Boom — Nippon.com",
       "url": "https://www.nippon.com/en/articles/-/16422"
+    },
+    {
+      "title": "Hakuba Valley — official 2026–27 All-Mountain Day Pass",
+      "url": "https://www.hakubavalley.com/en/ticket_en/"
     }
   ],
   "answer": "Hakuba mixes premium mountain cafés with village dining that can be much gentler on the wallet. Staying near the shuttle routes helps contain transport spending, although taxis and meals beside the lifts still add a noticeable visitor premium.",

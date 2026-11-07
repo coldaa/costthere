@@ -31,6 +31,13 @@
       "low": 3000,
       "high": 6000,
       "context": "Relaxed dinner with drinks in Nozawa Onsen, per person"
+    },
+    {
+      "id": "ski-pass",
+      "label": "Adult day ski pass",
+      "low": 7800,
+      "high": 7800,
+      "context": "Nozawa Onsen adult 1 Day gondola and lift ticket, 2026–27 regular season (19 December 2026–28 March 2027), excluding night skiing"
     }
   ],
   "sources": [
@@ -53,6 +60,10 @@
     {
       "title": "スキー場来場者数 トップ20 — Snownavi",
       "url": "https://www.snownavi.com/topics/news_25071504"
+    },
+    {
+      "title": "Nozawa Onsen — official 2026–2027 lift ticket prices",
+      "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/"
     }
   ],
   "answer": "Nozawa Onsen balances a lively visitor dining scene with a compact village that is easy to explore on foot. Casual lunches are easier on the budget than long evenings with drinks, while cafés beside the gondola trade on their convenient location.",

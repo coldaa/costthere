@@ -38,6 +38,13 @@
       "low": 1430,
       "high": 1430,
       "context": "Daily dinner dish at Cafe Goryo; early dining only as the café closes in the early evening"
+    },
+    {
+      "id": "ski-pass",
+      "label": "Adult day ski pass",
+      "low": 9000,
+      "high": 9000,
+      "context": "Furano Ski Area adult 1-day lift ticket, general non-member price for the 2026–27 regular season (5 December 2026–22 March 2027)"
     }
   ],
   "sources": [
@@ -56,6 +63,10 @@
     {
       "title": "北海道富良野市【期間限定】ここからはじまる！タクシーで巡るフラノのワイン旅 — 富良野市",
       "url": "https://prtimes.jp/main/html/rd/p/000000020.000141136.html"
+    },
+    {
+      "title": "富良野スキー場 — official 2026–2027 lift prices",
+      "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/"
     }
   ],
   "answer": "Furano gives visitors more scope to spend like a local than a self-contained ski resort does, with town cafés and simple meals alongside the ski-area hotels. The lift-base area still carries a convenience premium, and frequent taxis between town and the slopes can undo savings made on food.",
