@@ -35,7 +35,7 @@ describe('city page renderer', () => {
       ),
     }
     expect(() => validateCatalogue(nameless)).toThrow('Country peru is missing a currency name')
-    expect(catalogue.places).toHaveLength(18)
+    expect(catalogue.places).toHaveLength(24)
 
     const cartagena = catalogue.places.find((place) => place.slug === 'cartagena')
     if (!cartagena) throw new Error('Cartagena missing from catalogue')

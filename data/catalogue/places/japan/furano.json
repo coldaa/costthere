@@ -1,0 +1,63 @@
+{
+  "slug": "furano",
+  "name": "Furano",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 570,
+      "high": 570,
+      "context": "Home-roasted coffee at Cafe Goryo"
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 1430,
+      "high": 1430,
+      "context": "Daily lunch dish at Cafe Goryo, without the drink combination"
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi hop from Furano Station to Kitanomine",
+      "low": 1500,
+      "high": 2000,
+      "context": "Estimated taxi fare from Furano Station to Kitanomine"
+    },
+    {
+      "id": "transit",
+      "label": "Furano town-to-slopes ski shuttle bus",
+      "low": 500,
+      "high": 500,
+      "context": "Furano Station to the ski resort on the winter ski shuttle"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 1430,
+      "high": 1430,
+      "context": "Daily dinner dish at Cafe Goryo; early dining only as the café closes in the early evening"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cafe Goryo -Furano Hokkaido-",
+      "url": "https://www.goryo.info/cafe/en/"
+    },
+    {
+      "title": "Furano Taxis — Samurai Snow",
+      "url": "https://www.samuraisnow.com/furano/getting-around/furano-taxis"
+    },
+    {
+      "title": "New Ski Shuttle Service — Furano Tourism Association",
+      "url": "https://www.furanotourism.com/en/spot/news_D.php?id=2401"
+    },
+    {
+      "title": "北海道富良野市【期間限定】ここからはじまる！タクシーで巡るフラノのワイン旅 — 富良野市",
+      "url": "https://prtimes.jp/main/html/rd/p/000000020.000141136.html"
+    }
+  ],
+  "answer": "Furano gives visitors more scope to spend like a local than a self-contained ski resort does, with town cafés and simple meals alongside the ski-area hotels. The lift-base area still carries a convenience premium, and frequent taxis between town and the slopes can undo savings made on food.",
+  "brief": "Furano city reports more than 1.85 million tourist visits in fiscal 2024, meaning April 2024–March 2025. Concentrated summer and winter tourism demand makes it difficult for Furano to secure year-round staffing."
+}

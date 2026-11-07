@@ -72,11 +72,12 @@ export function countryAverages(slug: string): CountryAverage[] {
   const cities = PLACES.filter((place) => place.country === slug && place.kind === 'city')
 
   return AVERAGE_ITEM_IDS.map((id) => {
-    const items = cities.map((place) => place.items.find((item) => item.id === id))
-    if (items.some((item) => item == null)) {
+    const present = cities
+      .map((place) => place.items.find((item) => item.id === id))
+      .filter((item): item is PriceItem => item != null)
+    if (present.length === 0) {
       throw new Error(`Missing ${id} in ${slug} city guides`)
     }
-    const present = items.filter((item): item is PriceItem => item != null)
 
     return {
       id,

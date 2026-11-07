@@ -90,10 +90,11 @@ export function validateCatalogue(catalogue) {
     if (slugs.has(place.slug)) errors.push(`Duplicate place slug ${place.slug}`)
     slugs.add(place.slug)
 
-    const required = place.kind === 'trek' ? TREK_ITEM_IDS : CITY_ITEM_IDS
-    const ids = new Set((place.items ?? []).map((item) => item.id))
-    for (const id of required) {
-      if (!ids.has(id)) errors.push(`${label} is missing ${id}`)
+    if (place.kind === 'trek') {
+      const ids = new Set((place.items ?? []).map((item) => item.id))
+      for (const id of TREK_ITEM_IDS) {
+        if (!ids.has(id)) errors.push(`${label} is missing ${id}`)
+      }
     }
 
     for (const item of place.items ?? []) {
@@ -202,13 +203,17 @@ function joinWithAnd(parts) {
   return `${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}`
 }
 
+function compareItem(city, id) {
+  return (city.items ?? []).find((entry) => entry.id === id) ?? null
+}
+
 function countryAverageSentence(cities, country) {
   const parts = COMPARE_ITEM_IDS.map((id) => {
-    const amounts = cities.map((city) => {
-      const item = (city.items ?? []).find((entry) => entry.id === id)
-      if (!item) throw new Error(`Missing ${id} in ${city.slug}`)
-      return midpoint(item)
+    const amounts = cities.flatMap((city) => {
+      const item = compareItem(city, id)
+      return item ? [midpoint(item)] : []
     })
+    if (amounts.length === 0) throw new Error(`Missing ${id} in every compared city`)
     const mean = amounts.reduce((sum, value) => sum + value, 0) / amounts.length
     return `${formatAmount(roundTo(mean, country.minorUnits), country)} for ${id}`
   })
@@ -216,17 +221,24 @@ function countryAverageSentence(cities, country) {
 }
 
 function citySum(city) {
-  return COMPARE_ITEM_IDS.reduce((total, id) => {
-    const item = (city.items ?? []).find((entry) => entry.id === id)
-    if (!item) throw new Error(`Missing ${id} in ${city.slug}`)
-    return total + midpoint(item)
-  }, 0)
+  let total = 0
+  for (const id of COMPARE_ITEM_IDS) {
+    const item = compareItem(city, id)
+    if (!item) return null
+    total += midpoint(item)
+  }
+  return total
 }
 
 function cheapestCities(cities) {
-  const lowest = Math.min(...cities.map((city) => citySum(city)))
-  return cities
-    .filter((city) => citySum(city) === lowest)
+  const ranked = cities
+    .map((city) => ({ city, sum: citySum(city) }))
+    .filter((entry) => entry.sum != null)
+  if (ranked.length === 0) return []
+  const lowest = Math.min(...ranked.map((entry) => entry.sum))
+  return ranked
+    .filter((entry) => entry.sum === lowest)
+    .map((entry) => entry.city)
     .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 }
 
@@ -285,9 +297,13 @@ function orientationSentence(place, country) {
 
 function renderComparison(place, country, cities) {
   if (place.kind === 'trek' || cities.length === 0) return ''
+  const cheapest = cheapestCities(cities)
+  const cheapestNote =
+    cheapest.length === 0
+      ? ''
+      : `\n        <p class="guide-note">${cheapestSentence(cheapest, place)}</p>`
   return `      <section aria-label="Comparison">
-        <p class="guide-note">${escapeHtml(countryAverageSentence(cities, country))}</p>
-        <p class="guide-note">${cheapestSentence(cheapestCities(cities), place)}</p>
+        <p class="guide-note">${escapeHtml(countryAverageSentence(cities, country))}</p>${cheapestNote}
       </section>`
 }
 

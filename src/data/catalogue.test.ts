@@ -18,9 +18,15 @@ describe('catalogue', () => {
       'santa-marta',
     ])
     expect(placesForCountry('japan').map((place) => place.id)).toEqual([
+      'furano',
+      'hakuba',
       'hiroshima',
       'kyoto',
+      'niseko',
+      'nozawa-onsen',
       'osaka',
+      'rusutsu',
+      'shiga-kogen',
       'tokyo',
     ])
     expect(placesForCountry('peru').map((place) => place.id)).toEqual([

@@ -1,0 +1,74 @@
+{
+  "slug": "hakuba",
+  "name": "Hakuba",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 700,
+      "high": 700,
+      "context": "Starting price for coffee at the mountaintop Pilar café"
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 1600,
+      "high": 1600,
+      "context": "Chicken curry with highland vegetables at Pilar café"
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 1200,
+      "high": 1200,
+      "context": "Hotaka Beer at Pilar café"
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi hop within Hakuba villages",
+      "low": 1500,
+      "high": 3500,
+      "context": "Typical local trips within Hakuba villages; longer transfers excluded"
+    },
+    {
+      "id": "transit",
+      "label": "Hakuba Valley Line V local shuttle bus",
+      "low": 800,
+      "high": 800,
+      "context": "Adult Hakuba Valley Line V shuttle fare bought online; pass-holder concessions excluded"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 1000,
+      "high": 3000,
+      "context": "Winter dinner price range at Meteor Dining; summer course excluded"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Restaurant & Café Pilar — Hakubameshi",
+      "url": "https://hakubameshi.net/en/shop/pilar/"
+    },
+    {
+      "title": "How to Book a Taxi in Hakuba – The Right Way — Hakuba Tourism",
+      "url": "https://www.vill.hakuba.nagano.jp/recommendation/how-to-book-a-taxi-in-hakuba/"
+    },
+    {
+      "title": "シャトルバス — Hakuba Valley",
+      "url": "https://www.hakubavalley.com/access/shuttlebus/"
+    },
+    {
+      "title": "Meteor Dining — Hakubameshi",
+      "url": "https://hakubameshi.net/en/shop/meteor-dining/"
+    },
+    {
+      "title": "Hakuba: Nagano Ski Resort Follows Its Own Vision in Capitalizing on Inbound Tourism Boom — Nippon.com",
+      "url": "https://www.nippon.com/en/articles/-/16422"
+    }
+  ],
+  "answer": "Hakuba mixes premium mountain cafés with village dining that can be much gentler on the wallet. Staying near the shuttle routes helps contain transport spending, although taxis and meals beside the lifts still add a noticeable visitor premium.",
+  "brief": "Hakuba welcomed 2.71 million visitors in calendar 2024, according to the village tourism department as reported by Nippon.com. Nippon.com reports that the lodging industry accounts for around 30 per cent of Hakuba’s economy."
+}
