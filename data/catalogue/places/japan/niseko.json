@@ -1,0 +1,63 @@
+{
+  "slug": "niseko",
+  "name": "Niseko",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 350,
+      "high": 350,
+      "context": "Hot coffee at Tsubara Tsubara in Hirafu"
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 2400,
+      "high": 2400,
+      "context": "Chicken and vegetable curry from the lunch menu at Tsubara Tsubara"
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 800,
+      "high": 1300,
+      "context": "Asahi draft beer, medium to large, at Tsubara Tsubara"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 5000,
+      "high": 5000,
+      "context": "Approximate per-person seafood izakaya or robatayaki dinner in Hirafu"
+    },
+    {
+      "id": "ski-pass",
+      "label": "Adult day ski pass",
+      "low": 12600,
+      "high": 12600,
+      "context": "Niseko United all-mountain adult 1-day lift pass, 2026–27 regular season (12–23 December 2026 and 1–22 March 2027)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ニセコスープカレーつばらつばら",
+      "url": "https://niseko-soupcurry.com/"
+    },
+    {
+      "title": "Niseko dinner and izakaya guide — Niseko Tours",
+      "url": "https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya"
+    },
+    {
+      "title": "Niseko Promotion Board: 2025–26 Winter Report release",
+      "url": "https://www.atpress.ne.jp/news/616978"
+    },
+    {
+      "title": "Niseko United All Mountain Pass — official 2026–27 lift prices",
+      "url": "https://www.niseko.ne.jp/en/lift/"
+    }
+  ],
+  "answer": "Niseko can feel expensive around Hirafu, where visitor-focused restaurants and après-ski drinks carry a clear resort premium. Casual curry houses and convenience shopping make everyday spending easier to control, while seafood dinners near the lifts can quickly stretch the budget.",
+  "brief": "The Niseko area comprising Kutchan, Niseko and Rankoshi recorded 2.135 million tourist visits during November 2025–March 2026; this is a winter-season regional total, not a full-year Niseko town count. Long stays and high visitor spending are important supports for the Niseko area’s winter tourism economy."
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "nozawa-onsen",
+  "name": "Nozawa Onsen",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 350,
+      "high": 500,
+      "context": "Published guide range for coffee at The Craft Room below Nagasaka Gondola"
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 1000,
+      "high": 2000,
+      "context": "Approximate per-person café or casual lunch in the village"
+    },
+    {
+      "id": "taxi",
+      "label": "Short taxi hop within Nozawa Onsen village",
+      "low": 700,
+      "high": 700,
+      "context": "Regular taxi starting fare for a local hop up to the first 1.06 km"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 3000,
+      "high": 6000,
+      "context": "Relaxed dinner with drinks in Nozawa Onsen, per person"
+    },
+    {
+      "id": "ski-pass",
+      "label": "Adult day ski pass",
+      "low": 7800,
+      "high": 7800,
+      "context": "Nozawa Onsen adult 1 Day gondola and lift ticket, 2026–27 regular season (19 December 2026–28 March 2027), excluding night skiing"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Best Breakfast Nozawa Onsen — Nozawa Holidays",
+      "url": "https://www.nozawaholidays.com/nozawa-onsen-food/best-breakfasts-in-nozawa-onsen/"
+    },
+    {
+      "title": "Where to eat in Nozawa Onsen — Nozawa Hospitality",
+      "url": "https://nozawahospitality.com/restaurants"
+    },
+    {
+      "title": "taxi — NOZAWA-ONSEN KOTSU INC.",
+      "url": "https://nozawaonsen.info/en/taxi/"
+    },
+    {
+      "title": "No.160 Visit to the New and Former Village Mayors of Nozawa Onsen Village — Inagi City",
+      "url": "https://www.city.inagi.tokyo.jp/en/shisei/shichoushitsu/1005809/1012444.html"
+    },
+    {
+      "title": "スキー場来場者数 トップ20 — Snownavi",
+      "url": "https://www.snownavi.com/topics/news_25071504"
+    },
+    {
+      "title": "Nozawa Onsen — official 2026–2027 lift ticket prices",
+      "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/"
+    }
+  ],
+  "answer": "Nozawa Onsen balances a lively visitor dining scene with a compact village that is easy to explore on foot. Casual lunches are easier on the budget than long evenings with drinks, while cafés beside the gondola trade on their convenient location.",
+  "brief": "Tourism is Nozawa Onsen village’s main industry, according to the official account of Inagi city’s mayoral visit. Snownavi’s July 2025 ski-area ranking reports 405,294 skier visits to Nozawa Onsen for the preceding winter season; these are visits, not unique annual village visitors."
+}

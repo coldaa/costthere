@@ -1,0 +1,71 @@
+{
+  "slug": "rusutsu",
+  "name": "Rusutsu",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 500,
+      "high": 500,
+      "context": "Coffee at Horn, at the foot of West Mountain"
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 1300,
+      "high": 1800,
+      "context": "Beef curry through ginger pork meal set at Horn"
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 1000,
+      "high": 1000,
+      "context": "Sapporo Classic draft beer at Main Bar Obrist; separate table charge applies"
+    },
+    {
+      "id": "dinner",
+      "label": "Typical dinner",
+      "low": 7000,
+      "high": 7000,
+      "context": "Adult dinner buffet at Crescent Hall, tax included; seasonal operation"
+    },
+    {
+      "id": "ski-pass",
+      "label": "Adult day ski pass",
+      "low": 16700,
+      "high": 16700,
+      "context": "Rusutsu Resort adult 1 Day Ticket at the ticket window, 2026–27 regular season (19 December 2026–14 March 2027)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Horn (Menu) — Rusutsu Resort",
+      "url": "https://rusutsu.com/en/dining/horn/menu/"
+    },
+    {
+      "title": "Main Bar - Obrist (Menu) — Rusutsu Resort",
+      "url": "https://rusutsu.com/en/dining/obrist/menu/"
+    },
+    {
+      "title": "Crescent Hall — Rusutsu Resort",
+      "url": "https://rusutsu.com/en/dining/crescent-hall/"
+    },
+    {
+      "title": "よくある質問 — 北海道留寿都村",
+      "url": "https://www.vill.rusutsu.lg.jp/hotnews/detail/00000443.html"
+    },
+    {
+      "title": "【後志】留寿都村 — くらしごと",
+      "url": "https://kurashigoto.hokkaido.jp/machimachi/rusutsu.php"
+    },
+    {
+      "title": "Rusutsu Resort — official winter lift ticket prices",
+      "url": "https://rusutsu.com/en/winter-lift-tickets"
+    }
+  ],
+  "answer": "Rusutsu is a resort-centred stay, so hotel dining and evening drinks can dominate the budget more than village shopping does. Casual food at the ski base offers a useful alternative to hotel buffets, but going off-resort for cheaper meals takes more planning than in a larger town.",
+  "brief": "Rusutsu village identifies tourism and agriculture as its core industries. Kurashigoto’s village profile describes approximately 1.6 million tourist visits annually to Rusutsu village; its profile was first published in 2016 and gives no reference year for this figure, so it is not a verified 2025–26 total."
+}

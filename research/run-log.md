@@ -1022,3 +1022,736 @@ https://journest.app/en/locations/hiroshima
 Quoted line: 4,000–6,000
 
 Search check skipped. SerpAPI was not called.
+
+Accepted 2 of 5.
+
+Coffee
+Range: 350 to 350
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: | ￥350 | ホットコーヒー | Hot coffe |
+Flagged price: the quoted line was not re-fetched.
+
+Casual lunch
+Range: 2400 to 2400
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: Cicken & vegetables Curry 2400 yen
+
+Local beer
+Range: 800 to 1300
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: | M￥800 L￥1300 | アサヒ生ビール | Asahi Draft beer |
+Flagged price: the quoted line was not re-fetched.
+
+Bottled water
+Range: 500 to 500
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: | ￥500 | ミネラルウォーター | Mineral water (Bottle) |
+Flagged price: the quoted line was not re-fetched.
+
+Typical dinner
+Range: 5000 to 5000
+Source: Niseko dinner and izakaya guide — Niseko Tours
+https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya
+Quoted line: Around 5,000 yen/person: Choose a seafood izakaya or robatayaki type restaurant in the Hirafu area.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 5 of 6.
+
+Coffee
+Range: 700 to 700
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Coffee / Tea / Soft Drinks: from ¥700
+
+Casual lunch
+Range: 1600 to 1600
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Refreshing Chicken Curry with Highland Vegetables: ¥1,600
+
+Local beer
+Range: 1200 to 1200
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Hotaka Beer: ¥1,200
+
+Short taxi hop within Hakuba villages
+Range: 1500 to 3500
+Source: How to Book a Taxi in Hakuba – The Right Way — Hakuba Tourism
+https://www.vill.hakuba.nagano.jp/recommendation/how-to-book-a-taxi-in-hakuba/
+Quoted line: Local trips within Hakuba villages typically range from ¥1,500 to ¥3,500.
+
+Hakuba Valley Line V local shuttle bus
+Range: 800 to 800
+Source: シャトルバス — Hakuba Valley
+https://www.hakubavalley.com/access/shuttlebus/
+Quoted line: 大人：800円
+
+Typical dinner
+Range: 1000 to 3000
+Source: Meteor Dining — Hakubameshi
+https://hakubameshi.net/en/shop/meteor-dining/
+Quoted line: | Price | Winter: ¥1,000–¥3,000 / Summer: ¥3,650 |
+Flagged price: the quoted line was not re-fetched.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 3 of 4.
+
+Coffee
+Range: 500 to 500
+Source: Horn (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/horn/menu/
+Quoted line: Coffee
+
+ 500 JPY
+
+Casual lunch
+Range: 1300 to 1800
+Source: Horn (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/horn/menu/
+Quoted line: Ginger pork Meal SET
+
+ 1,800 JPY 
+- : #### Hokkaido fried fish Meal SET
+
+ 1,700 JPY 
+- : #### Beef Curry
+
+ 1,300 JPY
+Flagged price: the quoted line was not re-fetched.
+
+Local beer
+Range: 1000 to 1000
+Source: Main Bar - Obrist (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/obrist/menu/
+Quoted line: Draft Beer
+
+Sapporo Classic
+
+ 1,000 JPY
+
+Typical dinner
+Range: 7000 to 7000
+Source: Crescent Hall — Rusutsu Resort
+https://rusutsu.com/en/dining/crescent-hall/
+Quoted line: Dinner Adult 7,000 JPY / Children 4,900 JPY
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 5 of 5.
+
+Coffee
+Range: 570 to 570
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Home roasted coffee 570yen
+
+Casual lunch
+Range: 1430 to 1430
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Today's dishes (Lunch and Dinner) 1430yen
+
+Short taxi hop from Furano Station to Kitanomine
+Range: 1500 to 2000
+Source: Furano Taxis — Samurai Snow
+https://www.samuraisnow.com/furano/getting-around/furano-taxis
+Quoted line: Approx. ¥1,500 – ¥2,000
+
+Furano town-to-slopes ski shuttle bus
+Range: 500 to 500
+Source: New Ski Shuttle Service — Furano Tourism Association
+https://www.furanotourism.com/en/spot/news_D.php?id=2401
+Quoted line: Cost will be 500 yen.
+
+Typical dinner
+Range: 1430 to 1430
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Today's dishes (Lunch and Dinner) 1430yen
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 4 of 4.
+
+Coffee
+Range: 350 to 500
+Source: Best Breakfast Nozawa Onsen — Nozawa Holidays
+https://www.nozawaholidays.com/nozawa-onsen-food/best-breakfasts-in-nozawa-onsen/
+Quoted line: Breakfast items range from 500-900 yen with coffee costing 350-500 yen.
+
+Casual lunch
+Range: 1000 to 2000
+Source: Where to eat in Nozawa Onsen — Nozawa Hospitality
+https://nozawahospitality.com/restaurants
+Quoted line: Cafés and casual lunches run roughly ¥1,000–2,000 a head.
+
+Short taxi hop within Nozawa Onsen village
+Range: 700 to 700
+Source: taxi — NOZAWA-ONSEN KOTSU INC.
+https://nozawaonsen.info/en/taxi/
+Quoted line: Starting fare 700 yen
+
+(up to 1.06km. Each addition 100 yen per every 200 m.)
+
+Typical dinner
+Range: 3000 to 6000
+Source: Where to eat in Nozawa Onsen — Nozawa Hospitality
+https://nozawahospitality.com/restaurants
+Quoted line: A relaxed dinner with drinks is usually ¥3,000–6,000, more for kaiseki or wine-led menus.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 0 of 3.
+
+Coffee
+Range: 500 to 500
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 本日のコーヒー
+: 500円
+Flagged price: the quoted line was not re-fetched.
+
+Casual lunch
+Range: 1000 to 1000
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 信州牛すじカレー
+: 1000円
+Flagged price: the quoted line was not re-fetched.
+
+Local beer
+Range: 700 to 700
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 志賀高原ビール 330mlボトル各種
+: 700円
+Flagged price: the quoted line was not re-fetched.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 2 of 6.
+
+Coffee
+Range: 350 to 350
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: | ￥350 | ホットコーヒー | Hot coffe |
+Flagged price: the quoted line was not re-fetched.
+
+Casual lunch
+Range: 2400 to 2400
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: Cicken & vegetables Curry 2400 yen
+
+Local beer
+Range: 800 to 1300
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: | M￥800 L￥1300 | アサヒ生ビール | Asahi Draft beer |
+Flagged price: the quoted line was not re-fetched.
+
+Bottled water
+Range: 500 to 500
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: | ￥500 | ミネラルウォーター | Mineral water (Bottle) |
+Flagged price: the quoted line was not re-fetched.
+
+Typical dinner
+Range: 5000 to 5000
+Source: Niseko dinner and izakaya guide — Niseko Tours
+https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya
+Quoted line: Around 5,000 yen/person: Choose a seafood izakaya or robatayaki type restaurant in the Hirafu area.
+
+Adult day ski pass
+Range: 12600 to 12600
+Source: Niseko United All Mountain Pass — official 2026–27 lift prices
+https://www.niseko.ne.jp/en/lift/
+Quoted line: | 1-Day | | ¥12,600 | ¥7,600 | ¥10,700 | ¥10,700 |
+Flagged price: the quoted line was not re-fetched.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 5 of 7.
+
+Coffee
+Range: 700 to 700
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Coffee / Tea / Soft Drinks: from ¥700
+
+Casual lunch
+Range: 1600 to 1600
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Refreshing Chicken Curry with Highland Vegetables: ¥1,600
+
+Local beer
+Range: 1200 to 1200
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Hotaka Beer: ¥1,200
+
+Short taxi hop within Hakuba villages
+Range: 1500 to 3500
+Source: How to Book a Taxi in Hakuba – The Right Way — Hakuba Tourism
+https://www.vill.hakuba.nagano.jp/recommendation/how-to-book-a-taxi-in-hakuba/
+Quoted line: Local trips within Hakuba villages typically range from ¥1,500 to ¥3,500.
+
+Hakuba Valley Line V local shuttle bus
+Range: 800 to 800
+Source: シャトルバス — Hakuba Valley
+https://www.hakubavalley.com/access/shuttlebus/
+Quoted line: 大人：800円
+
+Typical dinner
+Range: 1000 to 3000
+Source: Meteor Dining — Hakubameshi
+https://hakubameshi.net/en/shop/meteor-dining/
+Quoted line: | Price | Winter: ¥1,000–¥3,000 / Summer: ¥3,650 |
+Flagged price: the quoted line was not re-fetched.
+
+Adult day ski pass
+Range: 11100 to 11100
+Source: Hakuba Valley — official 2026–27 All-Mountain Day Pass
+https://www.hakubavalley.com/en/ticket_en/
+Quoted line: | 1day pass | Adult 11,100 yen | Child 6,400 yen | Valid only on the day of use. |
+Flagged price: the quoted line was not re-fetched.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 3 of 5.
+
+Coffee
+Range: 500 to 500
+Source: Horn (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/horn/menu/
+Quoted line: Coffee
+
+ 500 JPY
+
+Casual lunch
+Range: 1300 to 1800
+Source: Horn (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/horn/menu/
+Quoted line: Ginger pork Meal SET
+
+ 1,800 JPY 
+- : #### Hokkaido fried fish Meal SET
+
+ 1,700 JPY 
+- : #### Beef Curry
+
+ 1,300 JPY
+Flagged price: the quoted line was not re-fetched.
+
+Local beer
+Range: 1000 to 1000
+Source: Main Bar - Obrist (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/obrist/menu/
+Quoted line: Draft Beer
+
+Sapporo Classic
+
+ 1,000 JPY
+
+Typical dinner
+Range: 7000 to 7000
+Source: Crescent Hall — Rusutsu Resort
+https://rusutsu.com/en/dining/crescent-hall/
+Quoted line: Dinner Adult 7,000 JPY / Children 4,900 JPY
+
+Adult day ski pass
+Range: 16700 to 16700
+Source: Rusutsu Resort — official winter lift ticket prices
+https://rusutsu.com/en/winter-lift-tickets
+Quoted line: | 1 Day Ticket | 16,700 JPY (13,200 JPY) | 12,500 JPY (9,800 JPY) | 12,500 JPY (9,800 JPY) | 8,300 JPY (6,400 JPY) |
+Flagged price: the quoted line was not re-fetched.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 5 of 6.
+
+Coffee
+Range: 570 to 570
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Home roasted coffee 570yen
+
+Casual lunch
+Range: 1430 to 1430
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Today's dishes (Lunch and Dinner) 1430yen
+
+Short taxi hop from Furano Station to Kitanomine
+Range: 1500 to 2000
+Source: Furano Taxis — Samurai Snow
+https://www.samuraisnow.com/furano/getting-around/furano-taxis
+Quoted line: Approx. ¥1,500 – ¥2,000
+
+Furano town-to-slopes ski shuttle bus
+Range: 500 to 500
+Source: New Ski Shuttle Service — Furano Tourism Association
+https://www.furanotourism.com/en/spot/news_D.php?id=2401
+Quoted line: Cost will be 500 yen.
+
+Typical dinner
+Range: 1430 to 1430
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Today's dishes (Lunch and Dinner) 1430yen
+
+Adult day ski pass
+Range: 9000 to 9000
+Source: 富良野スキー場 — official 2026–2027 lift prices
+https://www.princehotels.co.jp/ski/furano/winter/lift/
+Quoted line: | 通常 ※1  （12/5～3/22） | 一般 | ¥9,000 | ¥8,500 |
+Flagged price: the quoted line was not re-fetched.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 4 of 5.
+
+Coffee
+Range: 350 to 500
+Source: Best Breakfast Nozawa Onsen — Nozawa Holidays
+https://www.nozawaholidays.com/nozawa-onsen-food/best-breakfasts-in-nozawa-onsen/
+Quoted line: Breakfast items range from 500-900 yen with coffee costing 350-500 yen.
+
+Casual lunch
+Range: 1000 to 2000
+Source: Where to eat in Nozawa Onsen — Nozawa Hospitality
+https://nozawahospitality.com/restaurants
+Quoted line: Cafés and casual lunches run roughly ¥1,000–2,000 a head.
+
+Short taxi hop within Nozawa Onsen village
+Range: 700 to 700
+Source: taxi — NOZAWA-ONSEN KOTSU INC.
+https://nozawaonsen.info/en/taxi/
+Quoted line: Starting fare 700 yen
+
+(up to 1.06km. Each addition 100 yen per every 200 m.)
+
+Typical dinner
+Range: 3000 to 6000
+Source: Where to eat in Nozawa Onsen — Nozawa Hospitality
+https://nozawahospitality.com/restaurants
+Quoted line: A relaxed dinner with drinks is usually ¥3,000–6,000, more for kaiseki or wine-led menus.
+
+Adult day ski pass
+Range: 7800 to 7800
+Source: Nozawa Onsen — official 2026–2027 lift ticket prices
+https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/
+Quoted line: | 1 Day**☆** | ￥ 7,800 | ￥ 4,700 | ￥ 6,300 | Valid only on the date of purchase |
+Flagged price: the quoted line was not re-fetched.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 0 of 4.
+
+Coffee
+Range: 500 to 500
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 本日のコーヒー
+: 500円
+Flagged price: the quoted line was not re-fetched.
+
+Casual lunch
+Range: 1000 to 1000
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 信州牛すじカレー
+: 1000円
+Flagged price: the quoted line was not re-fetched.
+
+Local beer
+Range: 700 to 700
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 志賀高原ビール 330mlボトル各種
+: 700円
+Flagged price: the quoted line was not re-fetched.
+
+Adult day ski pass
+Range: 9500 to 9500
+Source: Shiga Kogen — official 2026–2027 ticket-window prices
+https://shigakogen-ski.or.jp/english/ticket/
+Quoted line: 1-day pass
+
+AdultJPY9,500-
+Flagged price: the quoted line was not re-fetched.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 5 of 5.
+
+Coffee
+Range: 350 to 350
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: ￥350
+ ホットコーヒー
+ Hot coffe
+
+Casual lunch
+Range: 2400 to 2400
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: Cicken & vegetables Curry 2400 yen
+
+Local beer
+Range: 800 to 1300
+Source: ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line: M￥800 L￥1300
+ アサヒ生ビール
+ Asahi Draft beer
+
+Typical dinner
+Range: 5000 to 5000
+Source: Niseko dinner and izakaya guide — Niseko Tours
+https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya
+Quoted line: Around 5,000 yen/person: Choose a seafood izakaya or robatayaki type restaurant in the Hirafu area.
+
+Adult day ski pass
+Range: 12600 to 12600
+Source: Niseko United All Mountain Pass — official 2026–27 lift prices
+https://www.niseko.ne.jp/en/lift/
+Quoted line: 1-Day ¥12,600 ¥7,600 ¥10,700 ¥10,700
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 7 of 7.
+
+Coffee
+Range: 700 to 700
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Coffee / Tea / Soft Drinks: from ¥700
+
+Casual lunch
+Range: 1600 to 1600
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Refreshing Chicken Curry with Highland Vegetables: ¥1,600
+
+Local beer
+Range: 1200 to 1200
+Source: Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line: Hotaka Beer: ¥1,200
+
+Short taxi hop within Hakuba villages
+Range: 1500 to 3500
+Source: How to Book a Taxi in Hakuba – The Right Way — Hakuba Tourism
+https://www.vill.hakuba.nagano.jp/recommendation/how-to-book-a-taxi-in-hakuba/
+Quoted line: Local trips within Hakuba villages typically range from ¥1,500 to ¥3,500.
+
+Hakuba Valley Line V local shuttle bus
+Range: 800 to 800
+Source: シャトルバス — Hakuba Valley
+https://www.hakubavalley.com/access/shuttlebus/
+Quoted line: 大人：800円
+
+Typical dinner
+Range: 1000 to 3000
+Source: Meteor Dining — Hakubameshi
+https://hakubameshi.net/en/shop/meteor-dining/
+Quoted line: Winter: ¥1,000–¥3,000 / Summer: ¥3,650
+
+Adult day ski pass
+Range: 11100 to 11100
+Source: Hakuba Valley — official 2026–27 All-Mountain Day Pass
+https://www.hakubavalley.com/en/ticket_en/
+Quoted line: 1 day pass
+ Adult 11,100 yen
+ Child 6,400 yen
+ Valid only on the day of use.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 5 of 5.
+
+Coffee
+Range: 500 to 500
+Source: Horn (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/horn/menu/
+Quoted line: Coffee
+
+ 500 JPY
+
+Casual lunch
+Range: 1300 to 1800
+Source: Horn (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/horn/menu/
+Quoted line: Ginger pork Meal SET
+
+ 1,800 JPY
+
+Hokkaido fried fish Meal SET
+
+ 1,700 JPY
+
+Beef Curry
+
+ 1,300 JPY
+
+Local beer
+Range: 1000 to 1000
+Source: Main Bar - Obrist (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/obrist/menu/
+Quoted line: Draft Beer
+
+Sapporo Classic
+
+ 1,000 JPY
+
+Typical dinner
+Range: 7000 to 7000
+Source: Crescent Hall — Rusutsu Resort
+https://rusutsu.com/en/dining/crescent-hall/
+Quoted line: Dinner Adult 7,000 JPY / Children 4,900 JPY
+
+Adult day ski pass
+Range: 16700 to 16700
+Source: Rusutsu Resort — official winter lift ticket prices
+https://rusutsu.com/en/winter-lift-tickets
+Quoted line: 1 Day Ticket 
+ 16,700 JPY
+(13,200 JPY)
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 6 of 6.
+
+Coffee
+Range: 570 to 570
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Home roasted coffee 570yen
+
+Casual lunch
+Range: 1430 to 1430
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Today's dishes (Lunch and Dinner) 1430yen
+
+Short taxi hop from Furano Station to Kitanomine
+Range: 1500 to 2000
+Source: Furano Taxis — Samurai Snow
+https://www.samuraisnow.com/furano/getting-around/furano-taxis
+Quoted line: Approx. ¥1,500 – ¥2,000
+
+Furano town-to-slopes ski shuttle bus
+Range: 500 to 500
+Source: New Ski Shuttle Service — Furano Tourism Association
+https://www.furanotourism.com/en/spot/news_D.php?id=2401
+Quoted line: Cost will be 500 yen.
+
+Typical dinner
+Range: 1430 to 1430
+Source: Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line: Today's dishes (Lunch and Dinner) 1430yen
+
+Adult day ski pass
+Range: 9000 to 9000
+Source: 富良野スキー場 — official 2026–2027 lift prices
+https://www.princehotels.co.jp/ski/furano/winter/lift/
+Quoted line: 通常 ※1
+
+（12/5～3/22）
+ 一般
+ ¥9,000
+ ¥8,500
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 5 of 5.
+
+Coffee
+Range: 350 to 500
+Source: Best Breakfast Nozawa Onsen — Nozawa Holidays
+https://www.nozawaholidays.com/nozawa-onsen-food/best-breakfasts-in-nozawa-onsen/
+Quoted line: Breakfast items range from 500-900 yen with coffee costing 350-500 yen.
+
+Casual lunch
+Range: 1000 to 2000
+Source: Where to eat in Nozawa Onsen — Nozawa Hospitality
+https://nozawahospitality.com/restaurants
+Quoted line: Cafés and casual lunches run roughly ¥1,000–2,000 a head.
+
+Short taxi hop within Nozawa Onsen village
+Range: 700 to 700
+Source: taxi — NOZAWA-ONSEN KOTSU INC.
+https://nozawaonsen.info/en/taxi/
+Quoted line: Starting fare 700 yen
+
+(up to 1.06km. Each addition 100 yen per every 200 m.)
+
+Typical dinner
+Range: 3000 to 6000
+Source: Where to eat in Nozawa Onsen — Nozawa Hospitality
+https://nozawahospitality.com/restaurants
+Quoted line: A relaxed dinner with drinks is usually ¥3,000–6,000, more for kaiseki or wine-led menus.
+
+Adult day ski pass
+Range: 7800 to 7800
+Source: Nozawa Onsen — official 2026–2027 lift ticket prices
+https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/
+Quoted line: 1 Day ☆ ￥ 7,800 ￥ 4,700 ￥ 6,300 Valid only on the date of purchase
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 4 of 4.
+
+Coffee
+Range: 500 to 500
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 本日のコーヒー
+ 500円
+
+Casual lunch
+Range: 1000 to 1000
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 信州牛すじカレー
+ 1000円
+
+Local beer
+Range: 700 to 700
+Source: 志賀高原カフェ Shiga kogen cafe
+https://yadoroku.jp/shigakogen-cafe/
+Quoted line: 志賀高原ビール　330mlボトル各種
+ 700円
+
+Adult day ski pass
+Range: 9500 to 9500
+Source: Shiga Kogen — official 2026–2027 ticket-window prices
+https://shigakogen-ski.or.jp/english/ticket/
+Quoted line: 1-day pass
+
+ Adult JPY 9,500-
+
+Search check skipped. SerpAPI was not called.
+
+Person review (SerpAPI cross-check of previously flagged Japan ski-resort prices, 2026-11-09):
+
+Quoted lines that failed re-fetch were replaced with exact spans from the live pages. A second checker pass then accepted every remaining item.
+
+Niseko bottled water ¥500 (restaurant mineral water at Tsubara Tsubara) was removed. SerpAPI’s AI overview put typical Niseko bottles at about ¥100–150 from convenience stores and vending machines, more than a 2× gap below the restaurant menu price, and no konbini source was verified for a budget band.
+
+Adult day ski passes were kept at the drafted window prices after SerpAPI matched the official 2026–27 figures: Niseko United regular-season ¥12,600; Hakuba Valley All-Mountain ¥11,100; Rusutsu counter ¥16,700; Furano regular ¥9,000; Nozawa Onsen ¥7,800; Shiga Kogen ticket-window ¥9,500.
+
+Niseko coffee ¥350 and beer ¥800–1,300, Hakuba Meteor winter dinner ¥1,000–3,000, Rusutsu Horn lunch ¥1,300–1,800, and Shiga Kogen café coffee/lunch/beer were kept after SerpAPI ranges overlapped the menu sources. SerpAPI account searches ran out before a full automated place-run search check, so this pass used `--no-serp` after the manual SerpAPI review of the flagged items.

@@ -1,0 +1,56 @@
+{
+  "slug": "shiga-kogen",
+  "name": "Shiga Kogen",
+  "kind": "city",
+  "reviewDate": "2026-11",
+  "items": [
+    {
+      "id": "coffee",
+      "label": "Coffee",
+      "low": 500,
+      "high": 500,
+      "context": "Coffee of the day at Shiga Kogen Cafe"
+    },
+    {
+      "id": "lunch",
+      "label": "Casual lunch",
+      "low": 1000,
+      "high": 1000,
+      "context": "Shinshu beef-tendon curry at Shiga Kogen Cafe"
+    },
+    {
+      "id": "beer",
+      "label": "Local beer",
+      "low": 700,
+      "high": 700,
+      "context": "Shiga Kogen Beer in a 330 ml bottle at Shiga Kogen Cafe"
+    },
+    {
+      "id": "ski-pass",
+      "label": "Adult day ski pass",
+      "low": 9500,
+      "high": 9500,
+      "context": "Shiga Kogen All-Mountain adult 1-day Common Lift Pass, 2026–27 ticket-window price; covers all 18 ski areas and excludes early-morning and night skiing"
+    }
+  ],
+  "sources": [
+    {
+      "title": "志賀高原カフェ Shiga kogen cafe",
+      "url": "https://yadoroku.jp/shigakogen-cafe/"
+    },
+    {
+      "title": "Shiga Kogen Revises 2025–26 Winter Visitor Numbers — Snownavi",
+      "url": "https://www.snownavi.com/en/topics/news_26080401en"
+    },
+    {
+      "title": "志賀高原観光DX推進コンソーシアム — 観光DX",
+      "url": "https://kanko-dx.go.jp/case-study/2754/"
+    },
+    {
+      "title": "Shiga Kogen — official 2026–2027 ticket-window prices",
+      "url": "https://shigakogen-ski.or.jp/english/ticket/"
+    }
+  ],
+  "answer": "Shiga Kogen is more a collection of mountain hotel bases than a conventional shopping town, making meals near the slopes an important part of the budget. Simple café lunches and local beer can keep daytime spending manageable, but there is less scope to rely on neighbourhood shops than in a larger resort village.",
+  "brief": "Shiga Kogen recorded a revised 628,000 visits in the 2025–26 winter season, using resort gate-system data rather than estimated lift rides. Shiga Kogen’s tourism consortium is using marketing and labour-saving measures to increase revenue and reduce costs as part of sustainable regional management."
+}
