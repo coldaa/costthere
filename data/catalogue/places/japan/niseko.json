@@ -26,13 +26,6 @@
       "context": "Asahi draft beer, medium to large, at Tsubara Tsubara"
     },
     {
-      "id": "water",
-      "label": "Bottled water",
-      "low": 500,
-      "high": 500,
-      "context": "Bottled mineral water at Tsubara Tsubara"
-    },
-    {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 5000,
