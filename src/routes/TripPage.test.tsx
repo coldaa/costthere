@@ -5,6 +5,9 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { HOME_CURRENCY_KEY } from '../features/converter/home-currency'
 import { FALLBACK_RATES } from '../features/rates/fallback-rates'
+import { countries, placesForCountry } from '../data/catalogue'
+import { DAILY_SPEND_STORAGE_KEY, writeDailySpend } from '../features/place/daily-spend'
+import { TRIP_STORAGE_KEY } from '../features/trip/trip-storage'
 import { TripPage } from './TripPage'
 
 vi.mock('../hooks/useRates', () => ({
@@ -47,16 +50,73 @@ describe('TripPage', () => {
     await user.click(screen.getByRole('button', { name: 'Send this trip' }))
 
     expect(writeText).toHaveBeenCalledWith(window.location.href)
-    expect(share).toHaveBeenCalledWith({ url: window.location.href, title: 'Colombia trip' })
+    expect(share).toHaveBeenCalledWith({ url: window.location.href, title: 'Your trip' })
   })
 
-  it('keeps Edit trip beside the Colombia trip heading', () => {
-    renderTrip('/trip?stops=bogota')
+  it('keeps Edit trip beside the Your trip heading, and titles the page Your trip', () => {
+    renderTrip('/trip?stops=cusco~bogota')
 
-    const heading = screen.getByRole('heading', { name: 'Colombia trip' })
+    expect(document.title).toBe('Your trip')
+    const heading = screen.getByRole('heading', { level: 1, name: 'Your trip' })
     const edit = screen.getByRole('button', { name: 'Edit trip' })
     expect(heading.nextElementSibling).toBe(edit)
     expect(screen.queryByRole('navigation', { name: 'Country' })).not.toBeInTheDocument()
+  })
+
+  it('lists every published place under its country on the empty trip page', () => {
+    renderTrip('/trip')
+
+    expect(screen.getByText('Read a guide')).toBeVisible()
+    expect(screen.queryByText('Read a city guide')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(
+      countries().map((item) => item.name),
+    )
+    for (const item of countries()) {
+      const list = screen.getByRole('list', { name: item.name })
+      for (const place of placesForCountry(item.slug)) {
+        expect(within(list).getByRole('link', { name: place.name })).toHaveAttribute('href', `/${item.slug}/${place.id}`)
+      }
+    }
+  })
+
+  it('says the kept trip shows on the pages for its places, without naming Colombia', () => {
+    renderTrip('/trip?stops=cusco~bogota')
+
+    expect(
+      screen.getByText(
+        'This trip is only in this link. Keep it on this phone to come back to it, and to see it on the pages for its places.',
+      ),
+    ).toBeVisible()
+    expect(document.body).not.toHaveTextContent(/Colombia(?! \(| peso)/)
+  })
+
+  it('shows the trip total after Send this trip and before the converter, only when the trip has stops', () => {
+    localStorage.setItem(HOME_CURRENCY_KEY, 'GBP')
+    writeDailySpend('cusco', [{ item: 'coffee', band: null, quantity: 1 }])
+    renderTrip('/trip?stops=cusco.2026-12-03.2026-12-08~bogota')
+
+    const section = screen.getByRole('region', { name: 'Trip total' })
+    expect(within(section).getByText(/^£\d+ to £\d+$/)).toBeVisible()
+    const send = screen.getByRole('button', { name: 'Send this trip' })
+    const converter = screen.getByLabelText('Peruvian sol (PEN)')
+    expect(send.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(section.compareDocumentPosition(converter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('has no trip total on the empty trip page', () => {
+    renderTrip('/trip')
+
+    expect(screen.queryByRole('region', { name: 'Trip total' })).not.toBeInTheDocument()
+  })
+
+  it('gives a guest opening the link no total, and keeps daily spend out of the link and the kept trip', () => {
+    renderTrip('/trip?stops=cusco.2026-12-03.2026-12-08')
+
+    const section = screen.getByRole('region', { name: 'Trip total' })
+    expect(within(section).getByText("No total yet. Pick a day's spending on a stop's guide.")).toBeVisible()
+    expect(section).not.toHaveTextContent('£')
+    expect(localStorage.getItem(TRIP_STORAGE_KEY)).toBeNull()
+    expect(localStorage.getItem(DAILY_SPEND_STORAGE_KEY)).toBeNull()
   })
 
   it('converts in the selected guide’s currency on a trip across countries', async () => {

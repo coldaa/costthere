@@ -1469,7 +1469,6 @@ a.home-country-option:hover {
 .trip-date-summary:focus-visible,
 .trip-close:focus-visible,
 .trip-icon:focus-visible,
-.trip-add-country:focus-visible,
 .city-guides a:focus-visible,
 .sources a:focus-visible,
 .home-actions a:focus-visible,
@@ -2421,6 +2420,28 @@ a.home-country-option:hover {
     0 8px 24px oklch(0.28 0.08 264 / 0.12);
 }
 
+.trip-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trip-menu-group + .trip-menu-group,
+.trip-menu-group + li {
+  margin-top: 0.35rem;
+}
+
+.trip-menu-heading {
+  display: block;
+  padding: 0.5rem 1rem 0.15rem;
+  color: var(--on-surface-variant);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .trip-calendar {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -2592,52 +2613,14 @@ a.home-country-option:hover {
   margin-top: 0.75rem;
 }
 
-.trip-add-country {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  min-height: 2.75rem;
-  margin-top: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0 0.85rem;
-  border: 0;
-  border-radius: var(--shape-sm);
-  background: transparent;
+.trip-guides-country {
+  margin: 1rem 0 0.4rem;
   color: var(--on-surface-variant);
-  font-family: var(--display);
-  font-size: 1.05rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
   font-weight: 600;
-  font-variation-settings: 'SOFT' 30, 'WONK' 1;
-}
-
-.trip-add-country .trip-glyph {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-
-.trip-add-country-soon {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  color: var(--on-surface);
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--duration-short) var(--ease-emphasized);
-}
-
-.trip-add-country.is-soon .trip-add-country-soon,
-.trip-add-country:hover .trip-add-country-soon,
-.trip-add-country:focus-visible .trip-add-country-soon {
-  opacity: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .trip-error {
@@ -2656,6 +2639,66 @@ a.home-country-option:hover {
   padding: 1rem 1.15rem;
   border-radius: var(--shape-md);
   background: var(--surface-container-high);
+}
+
+.trip-total {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border-radius: var(--shape-md);
+  background: var(--surface-container-high);
+}
+
+.trip-total h2 {
+  margin: 0;
+}
+
+.trip-total-figure {
+  margin: 0.35rem 0 0;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-total-note,
+.trip-total-empty {
+  margin: 0.35rem 0 0;
+  color: var(--on-surface-variant);
+}
+
+.trip-total-local {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.trip-total-breakdown {
+  margin-top: 0.75rem;
+}
+
+.trip-total-breakdown summary {
+  padding: 0.65rem 0;
+  list-style-position: inside;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.trip-total-country h3 {
+  margin: 0.75rem 0 0.15rem;
+  font-size: 1rem;
+}
+
+.trip-total-country p {
+  margin: 0;
+}
+
+.trip-total-country ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--on-surface-variant);
 }
 
 .trip-list {

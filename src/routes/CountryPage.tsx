@@ -8,7 +8,7 @@ import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
 import { formatLocal } from '../features/converter/conversion'
 import { tripPath, type Trip } from '../features/trip/trip'
-import { placesForCountry, type CatalogueCountry } from '../data/catalogue'
+import { placeBySlug, placesForCountry, type CatalogueCountry } from '../data/catalogue'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
 
@@ -16,7 +16,8 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
   const destinations = placesForCountry(country.slug)
   const rates = useRates()
   const averages = countryAverages(country.slug)
-  const stored = country.slug === 'colombia' ? readStoredTrip() : { state: 'empty' as const }
+  const stored = readStoredTrip()
+  const showCallout = stored.state !== 'ok' || visits(stored.trip, country.slug)
   const [editor, setEditor] = useState<{ baseline: Trip; draft: Trip } | null>(null)
 
   function openEditor(intent: 'start' | 'add' | 'edit') {
@@ -67,9 +68,7 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
           </div>
         }
       />
-      {country.slug === 'colombia' ? (
-        <TripCallout stored={stored} page="hub" onOpen={openEditor} />
-      ) : null}
+      {showCallout ? <TripCallout stored={stored} page="hub" onOpen={openEditor} /> : null}
 
       <section className="country-hub">
         <h2>Select a city</h2>
@@ -103,4 +102,8 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
       ) : null}
     </main>
   )
+}
+
+function visits(trip: Trip, countrySlug: string): boolean {
+  return trip.stops.some((stop) => stop.kind === 'catalogue' && placeBySlug(stop.slug)?.country === countrySlug)
 }

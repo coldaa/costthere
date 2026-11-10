@@ -12,7 +12,7 @@ import {
   type Trip,
   type NightStop,
 } from '../features/trip/trip'
-import { country, placeBySlug, placesForCountry } from '../data/catalogue'
+import { countries, country, placeBySlug, placesForCountry } from '../data/catalogue'
 import { todayOnThisPhone } from '../features/trip/today'
 
 type TripEditorProps = {
@@ -27,13 +27,11 @@ const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 export function TripEditor({ baseline, draft, onSave, onCancel }: TripEditorProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
-  const soonId = useId()
   const plan = nightsFromTrip(draft)
   const [start, setStart] = useState(plan.start)
   const [end, setEnd] = useState(plan.end)
   const [stops, setStops] = useState<NightStop[]>(plan.stops)
   const [error, setError] = useState<{ message: string } | null>(null)
-  const [soon, setSoon] = useState(false)
   const [datesOpen, setDatesOpen] = useState(!plan.start)
   const nameRef = useRef<HTMLInputElement | null>(null)
   const stopCount = stops.length
@@ -106,7 +104,7 @@ export function TripEditor({ baseline, draft, onSave, onCancel }: TripEditorProp
       }}
     >
       <div className="trip-dialog-head">
-        <h2 id={titleId}>Colombia trip</h2>
+        <h2 id={titleId}>Your trip</h2>
         <button type="button" className="trip-close" aria-label="Close" onClick={onCancel}>
           <Icon name="close" />
         </button>
@@ -211,7 +209,7 @@ export function TripEditor({ baseline, draft, onSave, onCancel }: TripEditorProp
             )
           })}
         </ol>
-        <AddCity
+        <AddPlace
           stops={stops}
           onAdd={(stop) => {
             setStops((rows) => {
@@ -225,24 +223,6 @@ export function TripEditor({ baseline, draft, onSave, onCancel }: TripEditorProp
           }}
         />
       </section>
-      <button
-        type="button"
-        className={soon ? 'trip-add-country is-soon' : 'trip-add-country'}
-        aria-disabled="true"
-        aria-label="Add a country, coming soon"
-        aria-describedby={soonId}
-        onMouseEnter={() => setSoon(true)}
-        onMouseLeave={() => setSoon(false)}
-        onFocus={() => setSoon(true)}
-        onBlur={() => setSoon(false)}
-        onClick={() => setSoon(true)}
-      >
-        Add a country
-        <Icon name="plus" />
-        <span id={soonId} className="trip-add-country-soon">
-          Multi-country trips coming soon
-        </span>
-      </button>
       {error ? (
         <p className="trip-error" role="alert">
           {error.message}
@@ -429,41 +409,55 @@ function dayClass(iso: string, from: string, to: string): string {
   return names.join(' ')
 }
 
-function AddCity({ stops, onAdd }: { stops: NightStop[]; onAdd: (stop: NightStop) => void }) {
+function AddPlace({ stops, onAdd }: { stops: NightStop[]; onAdd: (stop: NightStop) => void }) {
   const [open, setOpen] = useState(false)
   const listId = useId()
   const taken = new Set<string>(stops.flatMap((stop) => (stop.kind === 'catalogue' ? [stop.slug] : [])))
-  const options = placesForCountry('colombia').filter((place) => !taken.has(place.id))
+  const groups = countries()
+    .map((published) => ({
+      country: published,
+      places: placesForCountry(published.slug).filter((place) => !taken.has(place.id)),
+    }))
+    .filter((group) => group.places.length > 0)
 
   return (
     <div className="trip-field trip-add-city">
       <button
         type="button"
         className="trip-trigger"
-        aria-label="Add a city"
+        aria-label="Add a place"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((current) => !current)}
       >
-        <span className="field-label">City</span>
-        Add a city
+        <span className="field-label">Place</span>
+        Add a place
       </button>
       {open ? (
-        <ul className="trip-menu" id={listId} role="listbox" aria-label="Add a city">
-          {options.map((stop) => (
-            <li key={stop.id}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={false}
-                onClick={() => {
-                  onAdd({ kind: 'catalogue', slug: stop.id as CatalogueSlug, nights: 0 })
-                  setOpen(false)
-                }}
-              >
-                {stop.name}
-              </button>
+        <ul className="trip-menu" id={listId} role="listbox" aria-label="Add a place">
+          {groups.map((group) => (
+            <li key={group.country.slug} role="group" aria-label={group.country.name} className="trip-menu-group">
+              <span className="trip-menu-heading" aria-hidden="true">
+                {group.country.name}
+              </span>
+              <ul>
+                {group.places.map((place) => (
+                  <li key={place.id}>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={false}
+                      onClick={() => {
+                        onAdd({ kind: 'catalogue', slug: place.id as CatalogueSlug, nights: 0 })
+                        setOpen(false)
+                      }}
+                    >
+                      {place.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
           <li>
@@ -524,17 +518,15 @@ function monthName(year: number, month: number): string {
   return formatDayName(`${year}-${String(month).padStart(2, '0')}-01`).replace(/^\d+\s/, '')
 }
 
-function Icon({ name }: { name: 'up' | 'down' | 'bin' | 'close' | 'plus' }) {
+function Icon({ name }: { name: 'up' | 'down' | 'bin' | 'close' }) {
   const path =
     name === 'up'
       ? 'M6 14.5 12 8l6 6.5'
       : name === 'down'
         ? 'M6 9.5 12 16l6-6.5'
-        : name === 'plus'
-          ? 'M12 6v12M6 12h12'
-          : name === 'close'
-            ? 'M7 7l10 10M17 7 7 17'
-            : 'M9 7h6M8 9h8m-7.2 0 .6 10h5.2l.6-10M10.5 12v5m3-5v5'
+        : name === 'close'
+          ? 'M7 7l10 10M17 7 7 17'
+          : 'M9 7h6M8 9h8m-7.2 0 .6 10h5.2l.6-10M10.5 12v5m3-5v5'
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="trip-glyph">
       <path d={path} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
