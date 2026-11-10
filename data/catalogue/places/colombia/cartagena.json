@@ -158,6 +158,19 @@
     }
   ],
   "answer": "Cartagena is the dearest city in Colombia for a tourist. The Walled City and Getsemaní charge more for the same plate than a neighbourhood table, and a tourist bar can charge several times a tienda beer. Day-to-day eating and getting around still cost tens of thousands of pesos rather than hundreds of thousands, so it is expensive by Colombian standards and cheap by Caribbean-resort ones.",
+  "expense": {
+    "text": "Cartagena is the dearest place in Colombia to sleep as well as eat. Numbeo's index, as reported in 2026, puts it at 37.8 against a national average of 31.7, above both Bogotá and Medellín. A private room for two at a Getsemaní hostel is around COP 180,000 to 380,000 a night, and a boutique hotel in or beside the Walled City around COP 280,000 to 440,000, rising over Christmas and New Year.",
+    "sources": [
+      {
+        "title": "International Citizens Insurance: Cost of living in Colombia",
+        "url": "https://www.internationalinsurance.com/countries/colombia/cost-of-living/"
+      },
+      {
+        "title": "Despegar: Hotels in Getsemaní, Cartagena",
+        "url": "https://www.us.despegar.com/hoteles/hl/1535/z188897/i1/hoteles-en-getsemani-cartagena+de+indias"
+      }
+    ]
+  },
   "brief": "Tourism is the city's visitor economy: Corpoturismo counted 5.5 million passengers into Cartagena by November 2025, arriving by air, land, and cruise. It is Colombia's main cruise port, taking about 97% of the country's cruise-passenger arrivals.",
   "groups": [
     {

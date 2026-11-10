@@ -1829,6 +1829,80 @@ a.home-country-option:hover {
   margin-top: 2.25rem;
 }
 
+.place-expense {
+  margin: 2rem 0 1.5rem;
+}
+
+.place-expense .guide-note {
+  margin-top: 0.6rem;
+}
+
+.expense-meter {
+  margin: 1.5rem 0.35rem 0.75rem;
+}
+
+.expense-meter-track {
+  position: relative;
+  height: 0.5rem;
+  margin: 2rem 0.4rem 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--live-container), var(--danger-container));
+}
+
+.expense-meter-dot {
+  position: absolute;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--outline);
+  transform: translate(-50%, -50%);
+}
+
+.expense-meter-dot.is-here {
+  z-index: 1;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--surface);
+  background: var(--primary);
+}
+
+.expense-meter-pin {
+  position: absolute;
+  bottom: 0.9rem;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.expense-meter-pin.is-start {
+  transform: translateX(-0.5rem);
+}
+
+.expense-meter-pin.is-end {
+  transform: translateX(calc(-100% + 0.5rem));
+}
+
+.expense-meter-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--on-surface-variant);
+  font-size: 0.82rem;
+}
+
+.expense-meter-ends a,
+.expense-sources a {
+  color: var(--primary);
+}
+
+.expense-sources {
+  color: var(--on-surface-variant);
+  font-size: 0.82rem;
+}
+
 .place-sources .guide-note {
   margin-top: 0;
 }

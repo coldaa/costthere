@@ -59,5 +59,18 @@
     }
   ],
   "answer": "Niseko can feel expensive around Hirafu, where visitor-focused restaurants and après-ski drinks carry a clear resort premium. Casual curry houses and convenience shopping make everyday spending easier to control, while seafood dinners near the lifts can quickly stretch the budget.",
+  "expense": {
+    "text": "Niseko is Japan's most expensive ski resort to stay in. Slope-side apartments in Upper Hirafu start at around ¥30,000 a night and can pass ¥100,000 in the peak January powder weeks, while Middle and Lower Hirafu are cheaper in exchange for a walk or shuttle to the lifts. Prices can double or triple between early December and the peak weeks.",
+    "sources": [
+      {
+        "title": "Trip to Japan: Japan ski trip cost",
+        "url": "https://www.triptojapan.com/blog/japan-ski-trip-cost"
+      },
+      {
+        "title": "Japan Activity: Niseko accommodation guide",
+        "url": "https://japanactivity.com/niseko-accommodation-guide"
+      }
+    ]
+  },
   "brief": "The Niseko area comprising Kutchan, Niseko and Rankoshi recorded 2.135 million tourist visits during November 2025–March 2026; this is a winter-season regional total, not a full-year Niseko town count. Long stays and high visitor spending are important supports for the Niseko area’s winter tourism economy."
 }

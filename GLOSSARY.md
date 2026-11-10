@@ -23,11 +23,11 @@ _Avoid_: free tier, meter, paywall, account
 ## Places
 
 **Country**:
-A country we publish places for. Each country has one local currency and a hub of its places. Currently Colombia and Peru; more countries will be added.
+A country we publish places for. Each country has one local currency and a hub of its places. Currently Colombia, Peru, and Japan; more countries will be added.
 _Avoid_: destination country, market
 
 **Place**:
-A named location we publish a guide for. A place is a city or a trek, never both. The published places are the catalogue.
+A named location we publish a guide for. A place is exactly one of a city, a trek, or a ski resort. The published places are the catalogue.
 _Avoid_: destination, location, attraction
 
 **City**:
@@ -38,12 +38,16 @@ _Avoid_: destination, stop (a stop is a stay on a trip, not the published place)
 A place that is a multi-day trail, not a town stay. Salkantay Trek and Colca Canyon are treks.
 _Avoid_: hike, tour, city
 
+**Ski resort**:
+A place you stay in to ski, with its own basket that includes a lift pass and ski hire. Niseko and Hakuba are ski resorts, not cities.
+_Avoid_: resort, ski town, mountain, city
+
 **Catalogue**:
 The published set of countries and places. We write it. Travellers do not. It grows by publishing places and the items in their guides. An Other name is a request for a place, not a place until we publish it.
 _Avoid_: database, CMS, content library
 
 **Local currency**:
-The currency of the country a place is in. A range is stated in this currency, with the home-currency translation beside it, never instead of it. Currently COP and PEN.
+The currency of the country a place is in. A range is stated in this currency, with the home-currency translation beside it, never instead of it. Currently COP, PEN, and JPY.
 _Avoid_: destination currency, foreign currency, target currency
 
 ## Prices
@@ -65,7 +69,7 @@ The traveller's own sum of the bands and ranges they added from one place's guid
 _Avoid_: budget, basket, cart, estimate
 
 **Item**:
-One thing a traveller judges, such as a coffee, a lunch, a short taxi, or a named activity or meal. Cities and treks use different baskets, and a basket gains an item when travellers judge something it does not yet name.
+One thing a traveller judges, such as a coffee, a lunch, a short taxi, or a named activity or meal. Cities, treks, and ski resorts use different baskets, and a basket gains an item when travellers judge something it does not yet name.
 _Avoid_: SKU, product, category
 
 **Heading**:
@@ -83,6 +87,14 @@ _Avoid_: background, overview, about
 **Comparison**:
 The block on a place page that states the country average and the cheapest city. It is calculated from the catalogue. The trip page does not show it.
 _Avoid_: ranking, league table
+
+**Expense section**:
+The "How expensive is {place}?" block on a city page. It holds sourced sentences on costs the guide does not price, mainly beds and local taxes, then the site rank. Treks do not have one. The trip page does not show it.
+_Avoid_: cost of living, FAQ
+
+**Site rank**:
+Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the reference rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks are excluded.
+_Avoid_: league table, cost of living index
 
 **Source**:
 A cited page the guide's prices were checked against.
@@ -121,7 +133,7 @@ _Avoid_: live FX, bank rate, verified rate
 ## Trip
 
 **Trip**:
-A document of stops and dates, sent as a link, not an account you log into. Recipients see the document in the link. Later edits are a new document to send again. A trip is currently one country, Colombia; other catalogue countries stay on the converter and cannot be a stop until that country is added to the trip.
+A document of stops and dates, sent as a link, not an account you log into. Recipients see the document in the link. Later edits are a new document to send again. A trip may have stops in any catalogue countries, and in more than one.
 _Avoid_: itinerary, booking, holiday, account
 
 **Stop**:
@@ -129,7 +141,7 @@ One stay on a trip: a catalogue place or an Other, with optional start and end d
 _Avoid_: destination, waypoint, leg
 
 **Catalogue stop**:
-A stop that names a published place in the trip's country, so the trip can open that place's guide.
+A stop that names a published place, in any catalogue country, so the trip can open that place's guide.
 _Avoid_: known city, destination stop
 
 **Other**:

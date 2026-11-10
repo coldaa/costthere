@@ -99,6 +99,19 @@
     }
   ],
   "answer": "Palomino is a walkable beach village with a set lunch on the main road. A beer from a beach vendor is its own small price. The mototaxi is a village hop. The shared ride to Santa Marta is the fare that matters.",
+  "expense": {
+    "text": "Palomino is a cheap beach stop for food, with beds that swing widely by season. A hostel dorm is usually COP 20,000 to 60,000 a night, and a private room or beach cabaña about COP 80,000 to 240,000. February is typically the most expensive month, and the shared ride to Santa Marta is the main transport cost.",
+    "sources": [
+      {
+        "title": "Hostelz: Hostels in Palomino",
+        "url": "https://hostelz.com/hostels/Colombia/palomino"
+      },
+      {
+        "title": "Hostelz: Best hostels in Palomino",
+        "url": "https://www.hostelz.com/en/best-hostels-palomino"
+      }
+    ]
+  },
   "brief": "Palomino is the beach village about ninety minutes east of Santa Marta that travellers add to a coast plan and then stay on.",
   "groups": [
     {

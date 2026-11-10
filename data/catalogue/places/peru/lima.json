@@ -124,6 +124,23 @@
     }
   ],
   "answer": "Lima is a large coastal capital where tourist districts charge more than a neighbourhood table. Miraflores and Barranco price cafés, dinners, and taxis for visitors, while a weekday menú inland still costs little. Crossing town on the Metropolitano is cheap; eating in the hotel districts is where the bill grows. Day-to-day spend is in soles, and a visitor can eat well without spending like a tasting-menu night.",
+  "expense": {
+    "text": "Lima is cheap by capital-city standards. Numbeo puts everyday costs about 59% below London excluding rent. In Miraflores a hostel dorm bed is about S/ 17 to 50 a night and a 3-star double about S/ 140 to 310, while the average mid-range hotel across Lima is around S/ 170.",
+    "sources": [
+      {
+        "title": "Numbeo: Cost of Living in Lima",
+        "url": "https://www.numbeo.com/cost-of-living/in/Lima"
+      },
+      {
+        "title": "Budget Your Trip: Lima average hotel costs",
+        "url": "https://www.budgetyourtrip.com/hotels/peru/lima-3936456"
+      },
+      {
+        "title": "Hostelz: Hostels in Miraflores",
+        "url": "https://www.hostelz.com/en/hostels/Peru/Lima---Miraflores"
+      }
+    ]
+  },
   "brief": "Most foreign tourists visit Lima: PROMPERÚ's 2025 profile says 79 percent of visitors go there. Jorge Chávez International Airport is the country's main gateway, with 1.7 million international passengers in the first nine months of 2026, two thirds of arrivals.",
   "groups": [
     {

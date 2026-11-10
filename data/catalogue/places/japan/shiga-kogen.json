@@ -52,5 +52,18 @@
     }
   ],
   "answer": "Shiga Kogen is more a collection of mountain hotel bases than a conventional shopping town, making meals near the slopes an important part of the budget. Simple café lunches and local beer can keep daytime spending manageable, but there is less scope to rely on neighbourhood shops than in a larger resort village.",
+  "expense": {
+    "text": "Shiga Kogen is a cluster of hotel bases, so most nights are booked as hotel stays with meals rather than cheaper self-catering. From June 2026 Nagano Prefecture's accommodation tax adds ¥200 per person per night on stays over ¥6,000; cheaper stays are exempt.",
+    "sources": [
+      {
+        "title": "Nagano Prefecture: Accommodation tax leaflet",
+        "url": "https://www.pref.nagano.lg.jp/zeimu/documents/syouyoutirashienglish.pdf"
+      },
+      {
+        "title": "Iiyama City: Accommodation tax in Nagano Prefecture",
+        "url": "https://www.iiyama-ouendan.net/en/introduction-of-the-accommodation-tax-in-nagano-prefecture/"
+      }
+    ]
+  },
   "brief": "Shiga Kogen recorded a revised 628,000 visits in the 2025–26 winter season, using resort gate-system data rather than estimated lift rides. Shiga Kogen’s tourism consortium is using marketing and labour-saving measures to increase revenue and reduce costs as part of sustainable regional management."
 }

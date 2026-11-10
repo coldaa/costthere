@@ -81,5 +81,22 @@
     }
   ],
   "answer": "Hakuba mixes premium mountain cafés with village dining that can be much gentler on the wallet. Staying near the shuttle routes helps contain transport spending, although taxis and meals beside the lifts still add a noticeable visitor premium.",
+  "expense": {
+    "text": "Hakuba is usually cheaper to stay in than Niseko and has overtaken it in popularity with some specialist agents. From 2026 a local accommodation tax applies: Hakuba's rates, including the Nagano prefectural portion, are ¥200 per person per night on rooms of ¥6,000 to 19,999, ¥400 from ¥20,000, and up to ¥1,900 on rooms of ¥100,000 or more.",
+    "sources": [
+      {
+        "title": "Japan Ski Experience: Hakuba and Niseko booking trends",
+        "url": "https://japanskiexperience.com/blog/hakuba-and-niseko-booking-trends/"
+      },
+      {
+        "title": "Self Guide Japan: Japan accommodation tax 2026",
+        "url": "https://selfguidejapan.com/blog/japan-accommodation-tax-2026"
+      },
+      {
+        "title": "Trip to Japan: Japan ski trip cost",
+        "url": "https://www.triptojapan.com/blog/japan-ski-trip-cost"
+      }
+    ]
+  },
   "brief": "Hakuba welcomed 2.71 million visitors in calendar 2024, according to the village tourism department as reported by Nippon.com. Nippon.com reports that the lodging industry accounts for around 30 per cent of Hakuba’s economy."
 }

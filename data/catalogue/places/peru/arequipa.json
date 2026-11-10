@@ -82,6 +82,19 @@
     }
   ],
   "answer": "Arequipa’s centre is a walking city with a cheap set lunch and a dearer picantería meal. The combi is a small fare. The taxi number on this page is the meter start, not a ride across town. A premium dinner is a different purchase from the set menu.",
+  "expense": {
+    "text": "Arequipa is a comfortable mid-priced city by Peruvian standards. A hostel dorm averages about S/ 38 to 41 a night, a private hostel room S/ 80 to 160, and a mid-range hotel around S/ 240 to 380. August is the dearest month, and Colca Canyon trips are priced separately.",
+    "sources": [
+      {
+        "title": "Hostelz: Best hostels in Arequipa",
+        "url": "https://www.hostelz.com/en/best-hostels-arequipa"
+      },
+      {
+        "title": "Momondo: Hotels in Arequipa",
+        "url": "https://www.momondo.com/hotels/arequipa-region.ksp"
+      }
+    ]
+  },
   "groups": [
     {
       "heading": "Food and drink",
