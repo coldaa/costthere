@@ -12,7 +12,7 @@ import { todayOnThisPhone } from '../features/trip/today'
 import type { StoredTripRead } from '../features/trip/trip-storage'
 
 export const TRIP_BENEFITS =
-  'Price guides and budgeting for every stop, ready to share with your travel buddies.'
+  'Budget the whole trip, stop by stop, and send it to the people going.'
 
 const PLACE_OFFER =
   'Keep these guides on this phone and send them to the people going with you.'
@@ -97,7 +97,7 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
 function TripMark() {
   return (
     <span className="trip-prompt-mark" aria-hidden="true">
-      <img src="/plan-trip.png" alt="" width="48" height="48" />
+      <img src="/plan-trip.png" alt="" width="72" height="72" />
     </span>
   )
 }

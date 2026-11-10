@@ -56,7 +56,7 @@ function renderAmount(low, high, country) {
 function itemMark(item) {
   const file = ITEM_ICON[item.id]
   if (file) {
-    return `<img src="/${file}" alt="" width="48" height="48">`
+    return `<img src="/${file}" alt="" width="62" height="62">`
   }
   return ITEM_EMOJI[item.id] ?? '•'
 }

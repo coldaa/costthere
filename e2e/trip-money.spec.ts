@@ -568,7 +568,7 @@ test('with no kept trip, a trek and a Peru city offer to start a trip with them 
 
     await callout.click()
     await expect(page).toHaveURL(new RegExp(`/trip/new\\?start=${path.split('/').at(-1)}$`))
-    await page.getByRole('button', { name: 'Choose your places' }).click()
+    await page.getByRole('button', { name: 'Plan my trip' }).click()
     const name = guideName.replace(' price guide', '')
     const stops = page.getByRole('list', { name: "Stops, in the order you'll visit" })
     const row = stops.getByRole('listitem').filter({ has: page.getByText(name, { exact: true }) })
@@ -855,8 +855,8 @@ test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s curre
 
   await page.goto('/peru/cusco')
   await page.getByRole('button', { name: 'Plan a trip' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: "Every stop's prices, in one link." })).toBeVisible()
-  await page.getByRole('button', { name: 'Choose your places' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: "Budget the whole trip, stop by stop." })).toBeVisible()
+  await page.getByRole('button', { name: 'Plan my trip' }).click()
   const stops = page.getByRole('list', { name: "Stops, in the order you'll visit" })
   const cuscoRow = stops.getByRole('listitem').filter({ has: page.getByText('Cusco', { exact: true }) })
   await expect(cuscoRow.getByText('Peru', { exact: true })).toBeVisible()

@@ -105,7 +105,7 @@ describe('CountryPage', () => {
 
   it.each(['colombia', 'japan', 'peru'] as const)('offers to plan a trip on the %s hub until this phone keeps one', (slug) => {
     renderCountry(slug)
-    expect(screen.getByText(/Price guides and budgeting for every stop/)).toBeVisible()
+    expect(screen.getByText(/Budget the whole trip, stop by stop/)).toBeVisible()
     expect(screen.getByRole('button', { name: 'Plan a trip' })).toBeVisible()
   })
 

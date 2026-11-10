@@ -16,8 +16,8 @@ export function mountSavedTrip(root: ParentNode = document): void {
   const icon = document.createElement('img')
   icon.src = '/plan-trip.png'
   icon.alt = ''
-  icon.width = 48
-  icon.height = 48
+  icon.width = 72
+  icon.height = 72
   mark.append(icon)
 
   const title = document.createElement('span')

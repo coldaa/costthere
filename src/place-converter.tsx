@@ -85,7 +85,7 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
   const tripAction: DailySpendTripAction | null = !placeSlug || !placeData
     ? null
     : !savedTrip
-      ? { kind: 'button', label: `Start a trip with ${placeData.name}`, onClick: () => openEditor('start') }
+      ? { kind: 'button', label: `Plan a trip with ${placeData.name}`, onClick: () => openEditor('start') }
       : stayStops.length === 0
         ? { kind: 'button', label: `Add ${placeData.name} to your trip`, onClick: () => openEditor('add') }
         : nights === 0

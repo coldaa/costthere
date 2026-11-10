@@ -354,7 +354,7 @@ describe('home page', () => {
     expect(html).toContain('COP 8,700')
     expect(html).toContain('draw roughly the right amount of cash')
     expect(html).toContain('Add your dates and the cities you\'re visiting')
-    expect(html).toContain('Send one link and everyone on the trip sees the same cities')
+    expect(html).toContain('One total across every stop, so you can save for the parts that matter most')
     expect(html).toContain('verifying the figures')
     expect(html).toContain('id="saved-trip"')
     expect(html).toContain('src="/src/home-trip.ts"')
