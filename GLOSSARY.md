@@ -65,7 +65,7 @@ Budget, mid-range, or luxury for one item: a real low and high in local currency
 _Avoid_: tier, level, price point, trip budget, verdict, venue list
 
 **Daily spend**:
-The traveller's own sum of the bands and ranges they added from one place's guide, as a low and high for one day there. It is stored in the browser per place. When the kept trip has nights in that place, the page multiplies the day by those nights. It is not a trip budget and it is not sent with the trip link.
+The traveller's own sum of the bands and ranges they added from one place's guide, as a low and high for one day there. It is stored in the browser per place. When the kept trip has nights in that place, the page multiplies the day by those nights. It is not a trip budget and it is not sent with the trip link. The trip total adds these up.
 _Avoid_: budget, basket, cart, estimate
 
 **Item**:
@@ -93,7 +93,7 @@ The "How expensive is {place}?" block on a city page. It holds sourced sentences
 _Avoid_: cost of living, FAQ
 
 **Site rank**:
-Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the reference rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks are excluded.
+Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the reference rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks and ski resorts are excluded.
 _Avoid_: league table, cost of living index
 
 **Source**:
@@ -109,11 +109,11 @@ A price in the catalogue. The checker may have accepted it, or a person may have
 _Avoid_: live price, guaranteed price
 
 **Country average**:
-A typical amount for one item across that country's city guides: the mid-range where the item has bands, otherwise the single range. Treks are not in the average.
+A typical amount for one item across that country's city guides: the mid-range where the item has bands, otherwise the single range. Treks and ski resorts are not in the average.
 _Avoid_: mean price, national price
 
 **Cheapest city**:
-The city in a country with the lowest sum of the coffee, lunch, beer, and dinner midpoints. A midpoint is the middle of the mid-range where the item has bands, otherwise the middle of the single range. Treks are excluded. Cities on the same sum are all the cheapest.
+The city in a country with the lowest sum of the coffee, lunch, beer, and dinner midpoints. A midpoint is the middle of the mid-range where the item has bands, otherwise the middle of the single range. Treks and ski resorts are excluded. Cities on the same sum are all the cheapest.
 _Avoid_: cheapest place, budget city
 
 ## Converter
@@ -145,7 +145,7 @@ A stop that names a published place, in any catalogue country, so the trip can o
 _Avoid_: known city, destination stop
 
 **Other**:
-A stop the traveller named that is not in the catalogue. It has no guide and no page. A name that matches a published place in the trip's country must be added as that place, not as Other. A place in a country this trip does not cover cannot be Other.
+A stop the traveller named that is not in the catalogue. It has no guide and no page. It belongs to no country, so it may be anywhere, including a country we do not publish. A name that matches a published place in any country must be added as that place, not as Other.
 _Avoid_: custom place, unknown city, free text
 
 **Trip link**:
@@ -153,7 +153,7 @@ The shareable URL of a trip document. Trip URLs are not indexed. Place pages are
 _Avoid_: share URL, invite, booking link
 
 **Kept trip**:
-The copy this phone stored so pages in the trip's country can show the trip without opening the link. Keeping does not update anyone else's phone.
+The copy this phone stored so pages in any country the trip has a catalogue stop in can show the trip without opening the link. Keeping does not update anyone else's phone.
 _Avoid_: saved account, synced trip, login
 
 **Travel day**:
@@ -161,8 +161,12 @@ A calendar day that is the end of one stop and the start of the next. Stops may 
 _Avoid_: overlap, transfer day, buffer day
 
 **Today's stop**:
-The stop the trip is in on a given calendar day, in that country's timezone. Before the first dated stop it is the earliest; after the last it is the last; in a gap it stays on the previous stop; with no dates it is the first stop in list order.
+The stop the trip is in on a given calendar day, in the phone's own timezone. Before the first dated stop it is the earliest; after the last it is the last; in a gap it stays on the previous stop; with no dates it is the first stop in list order.
 _Avoid_: current destination, selected city, active place
+
+**Trip total**:
+The sum, for the trip open on the trip page, of each dated catalogue stop's daily spend multiplied by its nights, shown in the home currency at the reference rate. It is the one figure on CostThere shown in home currency without local currency beside it. Its breakdown gives a subtotal in local currency for each country and lists each stop. Stops without dates, without a daily spend, or that are Other are named as not counted. It is built from this phone's daily spends, whether the trip is kept or only opened from a link, so someone opening the trip link sees their own total or none. It is not sent with the trip link. It is what the traveller picked, not a target.
+_Avoid_: trip budget (a target the traveller sets), estimate, cost, grand total
 
 **Nights**:
 How long a stop lasts: the count of calendar days from start to end, not including the end date. Two nights is the 19th to the 21st.
