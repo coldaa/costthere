@@ -2878,7 +2878,8 @@ a.home-country-option:hover {
   border-top: 0;
 }
 
-.guide-column .guide h3.guide-item-title {
+.guide-column .guide h3.guide-item-title,
+.guide-offers h3.guide-item-title {
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -3037,6 +3038,10 @@ a.home-country-option:hover {
 /* An offer looks like an item card, but the whole card is the partner link. */
 .guide-column .guide-offers {
   margin-top: 2rem;
+}
+
+.offer-column {
+  margin-bottom: 1.5rem;
 }
 
 .guide-offer-link {

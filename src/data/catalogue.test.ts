@@ -60,6 +60,7 @@ describe('catalogue', () => {
       symbol: 'S/',
       minorUnits: 2,
       timezone: 'America/Lima',
+      offer: expect.objectContaining({ partner: 'Airalo', product: 'eSIM' }),
     })
     expect(country('colombia')).toMatchObject({
       currency: 'COP',

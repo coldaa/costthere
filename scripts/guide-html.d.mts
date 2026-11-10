@@ -9,3 +9,15 @@ export function renderGuideSection(
 ): string
 
 export function formatUsdRange(low: number, high: number): string
+
+export function renderOfferCard(
+  offer: {
+    partner: string
+    product: string
+    countryName: string
+    link: string
+    low: { plan: string; usd: number }
+    high: { plan: string; usd: number }
+  },
+  priceText?: string,
+): string

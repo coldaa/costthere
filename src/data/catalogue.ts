@@ -8,6 +8,17 @@ export type CatalogueCountry = {
   symbol: string
   minorUnits: number
   timezone: string
+  offer?: CountryOffer
+}
+
+// A partner product for the country, priced by the partner in USD. Not an item.
+export type CountryOffer = {
+  partner: string
+  product: string
+  low: { plan: string; usd: number }
+  high: { plan: string; usd: number }
+  countryLink: string
+  tripLink: string
 }
 
 export type PublishedPlace = {
@@ -109,6 +120,7 @@ const COUNTRIES: CatalogueCountry[] = Object.values(countryModules)
     symbol: country.symbol,
     minorUnits: country.minorUnits,
     timezone: country.timezone,
+    ...(country.offer ? { offer: country.offer } : {}),
   }))
   .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 

@@ -87,7 +87,10 @@ describe('TripPage', () => {
         'This trip is only in this link. Keep it on this phone to come back to it, and to see it on the pages for its places.',
       ),
     ).toBeVisible()
-    expect(document.body).not.toHaveTextContent(/Colombia(?! \(| peso)/)
+    // The eSIM offers name their countries; the rest of the page does not.
+    const page = document.body.cloneNode(true) as HTMLElement
+    page.querySelectorAll('.guide-offers').forEach((offers) => offers.remove())
+    expect(page).not.toHaveTextContent(/Colombia(?! \(| peso)/)
   })
 
   it('shows the trip total after Send this trip and before the converter, only when the trip has stops', () => {

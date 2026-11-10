@@ -171,7 +171,7 @@ function offerSentence(offer) {
   return `The lower price is for ${offer.low.plan}, the upper for ${offer.high.plan}. Buy it before you travel: the plan only starts when you connect in ${offer.countryName}.`
 }
 
-export function renderOfferCard(offer) {
+export function renderOfferCard(offer, priceText = formatUsdRange(offer.low.usd, offer.high.usd)) {
   const what = `${offer.product} for ${offer.countryName}`
   return `        <li class="guide-offer">
           <a class="guide-offer-link" href="${escapeHtml(offer.link)}" target="_blank" rel="sponsored noopener">
@@ -184,7 +184,7 @@ export function renderOfferCard(offer) {
               <div class="guide-band-body">
                 <div class="offer-row" data-usd-low="${offer.low.usd}" data-usd-high="${offer.high.usd}">
                   <div class="guide-figures">
-                    <strong>${escapeHtml(formatUsdRange(offer.low.usd, offer.high.usd))}</strong>
+                    <strong>${escapeHtml(priceText)}</strong>
                   </div>
                 </div>
                 <p>${escapeHtml(offerSentence(offer))}</p>
