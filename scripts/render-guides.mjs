@@ -868,14 +868,14 @@ function renderHomeBento() {
       cta: 'Open the converter',
     }),
     homeBentoCard({
-      name: 'Send one link',
+      name: 'Budget the whole trip',
       className: '',
       icon: lucideSvg(
         '<path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" />',
       ),
-      descriptionHtml: 'Send one link and everyone on the trip sees the same cities.',
+      descriptionHtml: 'One total across every stop, so you can save for the parts that matter most. Send it to everyone going.',
       href: '/trip/new',
-      cta: 'Start a trip',
+      cta: 'Plan my trip',
     }),
     homeBentoCard({
       name: 'Where the numbers come from',

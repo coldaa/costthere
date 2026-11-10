@@ -81,10 +81,10 @@ describe('DailySpend', () => {
   it('offers a trip when the place has no nights yet', async () => {
     const onClick = vi.fn()
     renderDay([{ item: 'taxi', band: null, quantity: 1 }], {
-      trip: { kind: 'button', label: 'Start a trip with Cartagena', onClick },
+      trip: { kind: 'button', label: 'Plan a trip with Cartagena', onClick },
     })
     expect(screen.getByText(/this becomes the cost of your stay/)).toBeVisible()
-    await userEvent.click(screen.getByRole('button', { name: 'Start a trip with Cartagena' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Plan a trip with Cartagena' }))
     expect(onClick).toHaveBeenCalled()
   })
 })

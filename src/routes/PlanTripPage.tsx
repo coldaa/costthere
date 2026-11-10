@@ -30,9 +30,9 @@ type StepState = { step: Step; depth: number }
 const STEP_NUMBER: Partial<Record<Step, number>> = { places: 1, dates: 2, nights: 3 }
 
 const BENEFITS = [
-  { title: 'A price guide for every stop', copy: 'Each in its own currency, across countries.' },
-  { title: "Opens on today's stop", copy: 'On the day you land, it opens on that place, in its currency.' },
-  { title: 'A trip total', copy: 'Your daily spends times your nights, in your home currency.' },
+  { title: 'One total for the whole trip', copy: "A day's spending times your nights, in your home currency." },
+  { title: 'Spend where it matters', copy: 'See which stops cost more, then go cheap in one to splash out in another.' },
+  { title: "Opens on today's stop", copy: 'On the day you land, it opens on that place in its currency, even with no signal.' },
   { title: 'Send it, no sign-up', copy: 'The trip is a link for the people going with you.' },
 ]
 
@@ -147,7 +147,7 @@ export function PlanTripPage() {
       {step === 'why' ? (
         <>
           <h1 className="plan-title" ref={headingRef} tabIndex={-1} aria-describedby={number ? progressId : undefined}>
-            Every stop&apos;s prices, in one link.
+            Budget the whole trip, stop by stop.
           </h1>
           {stored.state === 'ok' ? (
             <p className="plan-note">
@@ -183,7 +183,7 @@ export function PlanTripPage() {
             ))}
           </ol>
           <button type="button" className="trip-primary" onClick={() => go('places')}>
-            Choose your places
+            Plan my trip
           </button>
           <p className="plan-note plan-footnote">About a minute. Stays on this phone.</p>
         </>

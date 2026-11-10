@@ -60,19 +60,19 @@ describe('PlanTripPage', () => {
     renderPlan()
 
     expect(document.title).toBe('Plan a trip')
-    expect(screen.getByRole('heading', { level: 1, name: "Every stop's prices, in one link." })).toBeVisible()
-    expect(screen.getByText('A price guide for every stop')).toBeVisible()
+    expect(screen.getByRole('heading', { level: 1, name: "Budget the whole trip, stop by stop." })).toBeVisible()
+    expect(screen.getByText('Spend where it matters')).toBeVisible()
     expect(screen.getByText("Opens on today's stop")).toBeVisible()
-    expect(screen.getByText('A trip total')).toBeVisible()
+    expect(screen.getByText('One total for the whole trip')).toBeVisible()
     expect(screen.getByText('Send it, no sign-up')).toBeVisible()
     expect(screen.queryByText(/Step \d of 3/)).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Choose your places' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Plan my trip' })).toBeVisible()
   })
 
   it('finds a place in any country by typing it without accents, and adds it as a stop with its price guide', async () => {
     const user = userEvent.setup()
     renderPlan()
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
 
     expect(screen.getByRole('heading', { level: 1, name: 'Where are you going?' })).toHaveFocus()
     expect(screen.getByText('Step 1 of 3')).toBeVisible()
@@ -93,7 +93,7 @@ describe('PlanTripPage', () => {
   it('adds a place we do not publish by name, and offers a published place instead of an Other', async () => {
     const user = userEvent.setup()
     renderPlan()
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     const search = screen.getByRole('searchbox', { name: 'Add a place' })
 
     await user.type(search, 'cusco')
@@ -112,7 +112,7 @@ describe('PlanTripPage', () => {
   it('moves and removes a stop from its handle, without dragging', async () => {
     const user = userEvent.setup()
     renderPlan('/trip/new?start=lima')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     await user.type(screen.getByRole('searchbox', { name: 'Add a place' }), 'cusco')
     await user.click(screen.getByRole('option', { name: 'Cusco, Peru' }))
     await user.type(screen.getByRole('searchbox', { name: 'Add a place' }), 'kyoto')
@@ -135,7 +135,7 @@ describe('PlanTripPage', () => {
   it('suggests three more places from the last stop’s country, and adds one with a tap', async () => {
     const user = userEvent.setup()
     renderPlan('/trip/new?start=lima')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
 
     const suggestions = within(screen.getByRole('group', { name: 'Suggested places' })).getAllByRole('button')
     expect(suggestions.map((button) => button.textContent)).toEqual(['+ Arequipa', '+ Colca Canyon', '+ Cusco'])
@@ -150,7 +150,7 @@ describe('PlanTripPage', () => {
   it('stops adding places at 20 stops and says why', async () => {
     const user = userEvent.setup()
     renderPlan()
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     const names = countries().flatMap((item) => placesForCountry(item.slug).map((place) => [place.name, item.name]))
     for (const [name, countryName] of names.slice(0, 20)) {
       await user.type(screen.getByRole('searchbox', { name: 'Add a place' }), name)
@@ -165,7 +165,7 @@ describe('PlanTripPage', () => {
     const user = userEvent.setup()
     const today = todayOnThisPhone()
     renderPlan('/trip/new?start=lima')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     await user.click(screen.getByRole('button', { name: 'Next: dates' }))
 
     expect(screen.getByRole('heading', { level: 1, name: 'When are you going?' })).toHaveFocus()
@@ -187,7 +187,7 @@ describe('PlanTripPage', () => {
     const user = userEvent.setup()
     const today = todayOnThisPhone()
     renderPlan('/trip/new?start=lima')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     await user.click(screen.getByRole('button', { name: '+ Cusco' }))
     await user.click(screen.getByRole('button', { name: 'Next: dates' }))
     await pickRange(user, addDays(today, 1), addDays(today, 4))
@@ -215,7 +215,7 @@ describe('PlanTripPage', () => {
     Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })
     const today = todayOnThisPhone()
     renderPlan('/trip/new?start=lima')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     await user.type(screen.getByRole('searchbox', { name: 'Add a place' }), 'Quito')
     await user.click(screen.getByRole('option', { name: 'Add Quito by name' }))
     await user.click(screen.getByRole('button', { name: 'Next: dates' }))
@@ -247,7 +247,7 @@ describe('PlanTripPage', () => {
   it('does not step back into the questions once the trip is made', async () => {
     const user = userEvent.setup()
     renderPlan('/trip/new?start=kyoto')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     await user.click(screen.getByRole('button', { name: 'Next: dates' }))
     await user.click(screen.getByRole('button', { name: 'No dates yet' }))
     expect(screen.getByRole('heading', { level: 1, name: 'Your trip is ready.' })).toBeVisible()
@@ -260,7 +260,7 @@ describe('PlanTripPage', () => {
   it('makes an undated trip when there are no dates yet, skipping nights', async () => {
     const user = userEvent.setup()
     renderPlan('/trip/new?start=kyoto')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     await user.click(screen.getByRole('button', { name: 'Next: dates' }))
     await user.click(screen.getByRole('button', { name: 'No dates yet' }))
 
@@ -275,7 +275,7 @@ describe('PlanTripPage', () => {
   it('steps back with answers kept, and closing saves nothing', async () => {
     const user = userEvent.setup()
     renderPlan('/trip/new?start=lima')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
     await user.click(screen.getByRole('button', { name: 'Next: dates' }))
     await user.click(screen.getByRole('button', { name: 'Back' }))
 
@@ -319,7 +319,7 @@ describe('PlanTripPage', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole('heading', { level: 1, name: "Every stop's prices, in one link." })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 1, name: "Budget the whole trip, stop by stop." })).toBeVisible()
     expect(screen.queryByText('0 of 0 nights placed')).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Close' }))
@@ -329,7 +329,7 @@ describe('PlanTripPage', () => {
   it('ignores a start place that is not published', async () => {
     const user = userEvent.setup()
     renderPlan('/trip/new?start=paris')
-    await user.click(screen.getByRole('button', { name: 'Choose your places' }))
+    await user.click(screen.getByRole('button', { name: 'Plan my trip' }))
 
     expect(screen.queryByRole('list', { name: "Stops, in the order you'll visit" })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Next: dates' })).toBeDisabled()
