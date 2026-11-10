@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { escapeHtml, formatAmount, formatRange, renderGuideSection } from './guide-html.mjs'
+import { applyOfferLinks } from './offer-links.mjs'
 
 export { escapeHtml, formatAmount, formatRange, renderGuideSection }
 
@@ -38,7 +39,15 @@ const MONTHS = [
   'December',
 ]
 
-export function loadCatalogue(root) {
+// Written before the build by fetch-offer-links.mjs, and absent without a token.
+export const GENERATED_OFFER_LINKS = 'data/catalogue/links/offer-links.json'
+
+function readGeneratedOfferLinks(root) {
+  const file = path.join(root, GENERATED_OFFER_LINKS)
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null
+}
+
+export function loadCatalogue(root, { generatedLinks = true } = {}) {
   const countriesDir = path.join(root, 'data/catalogue/countries')
   const placesDir = path.join(root, 'data/catalogue/places')
   const countries = fs
@@ -68,7 +77,8 @@ export function loadCatalogue(root) {
   }
 
   places.sort((a, b) => a.countrySlug.localeCompare(b.countrySlug, 'en') || a.slug.localeCompare(b.slug, 'en'))
-  return { countries, places }
+  const catalogue = { countries, places }
+  return generatedLinks ? applyOfferLinks(catalogue, readGeneratedOfferLinks(root)) : catalogue
 }
 
 function offerErrors(country) {
@@ -77,8 +87,9 @@ function offerErrors(country) {
   const { offer } = country
   if (!offer.partner) errors.push(`${label} is missing a partner`)
   if (!offer.product) errors.push(`${label} is missing a product`)
+  // Links are optional: a page whose link is missing shows no offer.
   for (const key of ['countryLink', 'tripLink']) {
-    if (!/^https:\/\//.test(offer[key] ?? '')) errors.push(`${label} has a bad ${key}`)
+    if (offer[key] != null && !/^https:\/\//.test(offer[key])) errors.push(`${label} has a bad ${key}`)
   }
   for (const end of ['low', 'high']) {
     if (!offer[end]?.plan) errors.push(`${label} ${end} plan needs a label`)

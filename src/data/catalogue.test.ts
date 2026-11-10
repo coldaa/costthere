@@ -77,6 +77,7 @@ describe('catalogue', () => {
       symbol: '¥',
       minorUnits: 0,
       timezone: 'Asia/Tokyo',
+      offer: expect.objectContaining({ partner: 'Airalo', product: 'eSIM' }),
     })
   })
 

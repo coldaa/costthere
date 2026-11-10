@@ -11,7 +11,7 @@ type Catalogue = {
   }>
 }
 
-export function loadCatalogue(root: string): Catalogue
+export function loadCatalogue(root: string, options?: { generatedLinks?: boolean }): Catalogue
 
 export function renderHomePage(options: {
   catalogue: Catalogue

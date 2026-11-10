@@ -26,3 +26,6 @@ blob-report
 *.njsproj
 *.sln
 *.sw?
+
+# Generated at build from the Travelpayouts API
+data/catalogue/links/

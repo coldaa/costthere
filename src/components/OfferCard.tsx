@@ -18,9 +18,10 @@ export function OfferList({
 }) {
   const cards = countries.flatMap((country) => {
     const offer = country.offer
-    if (!offer) return []
+    const href = offer?.[link]
+    if (!offer || !href) return []
     const price = offerPriceText(offer.low.usd, offer.high.usd, rates, home)
-    return [renderOfferCard({ ...offer, countryName: country.name, link: offer[link] }, price)]
+    return [renderOfferCard({ ...offer, countryName: country.name, link: href }, price)]
   })
   if (cards.length === 0) return null
   return (
