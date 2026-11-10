@@ -1,4 +1,5 @@
 import type { PriceItem, PriceSource } from './price-guides/types'
+import { applyOfferLinks, type OfferLinks } from '../../scripts/offer-links.mjs'
 
 export type CatalogueCountry = {
   slug: string
@@ -17,8 +18,8 @@ export type CountryOffer = {
   product: string
   low: { plan: string; usd: number }
   high: { plan: string; usd: number }
-  countryLink: string
-  tripLink: string
+  countryLink?: string
+  tripLink?: string
 }
 
 export type PublishedPlace = {
@@ -64,6 +65,16 @@ const placeModules = loadCatalogueModules<PlaceFile>(
   'places',
 )
 
+// eSIM offer links fetched before the build; absent when there is no token.
+const generatedLinkModules = loadCatalogueModules<OfferLinks>(
+  () =>
+    import.meta.glob('../../data/catalogue/links/*.json', {
+      eager: true,
+      import: 'default',
+    }) as Record<string, OfferLinks>,
+  'links',
+)
+
 type DirentLike = { name: string; isDirectory: () => boolean }
 
 type NodeFs = {
@@ -107,11 +118,23 @@ function readCatalogueDir<T>(dir: string): Record<string, T> {
       found[full.split(path.sep).join('/')] = JSON.parse(fs.readFileSync(full, 'utf8')) as T
     }
   }
-  walk(path.join(root, 'data/catalogue', dir))
+  const start = path.join(root, 'data/catalogue', dir)
+  try {
+    walk(start)
+  } catch (error) {
+    // Generated links are optional; the countries and places folders are not.
+    if (dir === 'links') return found
+    throw error
+  }
   return found
 }
 
-const COUNTRIES: CatalogueCountry[] = Object.values(countryModules)
+const linkedCountries = applyOfferLinks(
+  { countries: Object.values(countryModules), places: [] },
+  Object.values(generatedLinkModules)[0],
+).countries
+
+const COUNTRIES: CatalogueCountry[] = linkedCountries
   .map((country) => ({
     slug: country.slug,
     name: country.name,

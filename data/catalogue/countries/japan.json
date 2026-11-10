@@ -6,5 +6,11 @@
   "currencyName": "Japanese yen",
   "symbol": "¥",
   "minorUnits": 0,
-  "timezone": "Asia/Tokyo"
+  "timezone": "Asia/Tokyo",
+  "offer": {
+    "partner": "Airalo",
+    "product": "eSIM",
+    "low": { "plan": "1 GB over 7 days", "usd": 4.5 },
+    "high": { "plan": "10 GB over 30 days", "usd": 18 }
+  }
 }

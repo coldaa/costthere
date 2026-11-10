@@ -3,8 +3,9 @@ import { FALLBACK_RATES } from '../../features/rates/fallback-rates'
 import { clearPlaceRangeTranslations, fillPlaceRangeTranslations } from '../../features/place/range-translation'
 import { country } from '../catalogue'
 import { loadCatalogue, renderPlacePage, repoRoot, validateCatalogue } from '../../../scripts/render-guides.mjs'
+import { applyOfferLinks } from '../../../scripts/offer-links.mjs'
 
-const catalogue = loadCatalogue(repoRoot)
+const catalogue = loadCatalogue(repoRoot, { generatedLinks: false })
 
 function renderPlace(slug: string) {
   const place = catalogue.places.find((entry) => entry.slug === slug)
@@ -95,8 +96,9 @@ describe('offer validation', () => {
     expect(() => validateCatalogue(catalogue)).not.toThrow()
   })
 
-  it('rejects an offer link that is missing or not https', () => {
-    expect(() => validateCatalogue(withPeruOffer({ countryLink: '' }))).toThrow('Country peru offer has a bad countryLink')
+  it('rejects an offer link that is not https, and allows a missing one', () => {
+    expect(() => validateCatalogue(withPeruOffer({ countryLink: undefined }))).not.toThrow()
+    expect(() => validateCatalogue(withPeruOffer({ countryLink: 'airalo' }))).toThrow('Country peru offer has a bad countryLink')
     expect(() => validateCatalogue(withPeruOffer({ tripLink: 'http://airalo.tpo.lv/x' }))).toThrow(
       'Country peru offer has a bad tripLink',
     )
@@ -119,7 +121,7 @@ describe('offer validation', () => {
 
   it('rejects a bad place link, or a place link in a country with no offer', () => {
     const withTokyoLink = (offerLink: string) => ({
-      ...catalogue,
+      countries: catalogue.countries.map((entry) => (entry.slug === 'japan' ? { ...entry, offer: undefined } : entry)),
       places: catalogue.places.map((entry) => (entry.slug === 'tokyo' ? { ...tokyo, offerLink } : entry)),
     })
     expect(() => validateCatalogue(withTokyoLink('https://airalo.tpo.lv/x'))).toThrow(
@@ -161,5 +163,26 @@ describe('offer price in home currency', () => {
     fillPlaceRangeTranslations('GBP', FALLBACK_RATES, peru)
     clearPlaceRangeTranslations()
     expect(shown()).toBe('US$4.50 to US$29.00')
+  })
+})
+
+describe('a generated eSIM link', () => {
+  it('gives a Japan place the Japan offer once it has a link', () => {
+    const merged = applyOfferLinks(catalogue, { places: { niseko: 'https://airalo.tpo.lv/niseko' }, countries: {} })
+    expect(() => validateCatalogue(merged)).not.toThrow()
+    const niseko = merged.places.find((entry) => entry.slug === 'niseko')!
+    const japan = merged.countries.find((entry) => entry.slug === 'japan')!
+    const html = renderPlacePage({
+      place: niseko,
+      country: japan,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '',
+    })
+    const offer = guide(html).section.querySelector('.guide-offer')
+    expect(offer?.querySelector('a')?.getAttribute('href')).toBe('https://airalo.tpo.lv/niseko')
+    expect(offer?.querySelector('strong')?.textContent).toBe('US$4.50 to US$18.00')
+    expect(offer?.textContent).toContain('connect in Japan')
   })
 })
