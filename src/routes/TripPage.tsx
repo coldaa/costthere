@@ -5,6 +5,7 @@ import { DestinationPicker } from '../components/DestinationPicker'
 import { FreshnessBanner } from '../components/FreshnessBanner'
 import { PriceGuideList } from '../components/PriceGuideList'
 import { TripEditor } from '../components/TripEditor'
+import { TripTotal } from '../components/TripTotal'
 import { Wordmark } from '../components/Wordmark'
 import { TRIP_BENEFITS } from '../components/TripCallout'
 import { getGuide } from '../data/price-guides'
@@ -16,7 +17,7 @@ import {
   tripPath,
   type Trip,
 } from '../features/trip/trip'
-import { country, placeBySlug, placesForCountry, type PublishedPlace } from '../data/catalogue'
+import { countries, country, placeBySlug, placesForCountry, type PublishedPlace } from '../data/catalogue'
 import { todayOnThisPhone } from '../features/trip/today'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { readHomeCurrency, type HomeCurrency } from '../features/converter/home-currency'
@@ -50,7 +51,7 @@ export function TripPage() {
 
   useLayoutEffect(() => {
     const previous = document.title
-    document.title = 'Colombia trip'
+    document.title = 'Your trip'
     let meta = document.querySelector('meta[name="robots"]')
     const created = !meta
     if (!meta) {
@@ -103,7 +104,7 @@ export function TripPage() {
     }
     if (typeof navigator.share === 'function') {
       try {
-        await navigator.share({ url, title: 'Colombia trip' })
+        await navigator.share({ url, title: 'Your trip' })
       } catch {
         // The share sheet was dismissed.
       }
@@ -119,7 +120,7 @@ export function TripPage() {
         <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
       </header>
       <div className="trip-heading">
-        <h1>Colombia trip</h1>
+        <h1>Your trip</h1>
         {trip ? (
           <button
             type="button"
@@ -152,14 +153,21 @@ export function TripPage() {
           >
             Plan a trip
           </button>
-          <p>Read a city guide</p>
-          <ul className="city-guides">
-            {placesForCountry('colombia').map((stop) => (
-              <li key={stop.id}>
-                <a href={`/colombia/${stop.id}`}>{stop.name}</a>
-              </li>
-            ))}
-          </ul>
+          <p>Read a guide</p>
+          {countries().map((published) => (
+            <div key={published.slug} className="trip-guides">
+              <h2 id={`trip-guides-${published.slug}`} className="trip-guides-country">
+                {published.name}
+              </h2>
+              <ul className="city-guides" aria-labelledby={`trip-guides-${published.slug}`}>
+                {placesForCountry(published.slug).map((place) => (
+                  <li key={place.id}>
+                    <a href={`/${published.slug}/${place.id}`}>{place.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
       ) : null}
 
@@ -175,7 +183,7 @@ export function TripPage() {
               <p>
                 {differentSaved
                   ? 'This link is a different trip from the one saved on this phone. Keeping it replaces the saved trip.'
-                  : 'This trip is only in this link. Keep it on this phone to come back to it, and to use it on the Colombia pages.'}
+                  : 'This trip is only in this link. Keep it on this phone to come back to it, and to see it on the pages for its places.'}
               </p>
               <button type="button" className="trip-primary" onClick={keep}>
                 Keep on this phone
@@ -191,6 +199,8 @@ export function TripPage() {
           Send this trip
         </button>
       )}
+
+      {trip && trip.stops.length > 0 ? <TripTotal trip={trip} rates={rates.snapshot} home={homeCurrency} /> : null}
 
       {guideCountry ? (
         <>

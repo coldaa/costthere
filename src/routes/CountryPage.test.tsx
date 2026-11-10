@@ -26,6 +26,13 @@ function renderCountry(slug: 'colombia' | 'japan' | 'peru') {
   )
 }
 
+function keep(search: string) {
+  const decoded = decodeTripSearch(search)
+  if (!decoded.ok) throw new Error(decoded.message)
+  writeStoredTrip(decoded.trip)
+  return decoded.trip
+}
+
 describe('CountryPage', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -94,13 +101,39 @@ describe('CountryPage', () => {
     expect(screen.getByRole('link', { name: 'Lima' })).toHaveAttribute('href', '/peru/lima')
     expect(screen.getByRole('link', { name: 'Salkantay Trek' })).toHaveAttribute('href', '/peru/salkantay')
     expect(screen.queryByText('Metropolitano')).not.toBeInTheDocument()
-    expect(screen.queryByText(/Price guides and budgeting for every stop/)).not.toBeInTheDocument()
   })
 
-  it('shows what a trip is for until this phone keeps one', () => {
-    renderCountry('colombia')
+  it.each(['colombia', 'japan', 'peru'] as const)('offers to plan a trip on the %s hub until this phone keeps one', (slug) => {
+    renderCountry(slug)
     expect(screen.getByText(/Price guides and budgeting for every stop/)).toBeVisible()
     expect(screen.getByRole('button', { name: 'Plan a trip' })).toBeVisible()
+  })
+
+  it('shows no trip callout on the Japan hub for a Colombia-only kept trip', () => {
+    keep('?stops=bogota~cartagena')
+
+    renderCountry('japan')
+
+    expect(screen.queryByRole('link', { name: 'View your trip' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Plan a trip' })).not.toBeInTheDocument()
+    expect(document.querySelector('.trip-callout')).toBeNull()
+  })
+
+  it('shows the kept trip on the Japan hub when it includes Kyoto', () => {
+    const trip = keep('?stops=bogota~kyoto')
+
+    renderCountry('japan')
+
+    expect(screen.getByRole('link', { name: 'View your trip' })).toHaveAttribute('href', tripPath(trip))
+    expect(screen.getByText('Bogotá, Kyoto')).toBeVisible()
+  })
+
+  it('points the Colombia hub to today’s stop in Japan', () => {
+    keep('?stops=kyoto~bogota')
+
+    renderCountry('colombia')
+
+    expect(screen.getByRole('link', { name: 'Prices for today in Kyoto' })).toHaveAttribute('href', '/japan/kyoto')
   })
 
   it('takes a saved trip back to /trip from View your trip', () => {

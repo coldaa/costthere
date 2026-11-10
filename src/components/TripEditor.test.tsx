@@ -49,6 +49,53 @@ describe('TripEditor', () => {
     expect(within(rows[2]).queryByText(/^(Peru|Colombia|Japan)$/)).not.toBeInTheDocument()
   })
 
+  it('groups "Add a place" by country, omits places on the draft, and keeps Other last', async () => {
+    const user = userEvent.setup()
+    const draft: Trip = {
+      v: 1,
+      stops: [
+        { kind: 'catalogue', slug: 'cusco', start: '', end: '' },
+        { kind: 'catalogue', slug: 'bogota', start: '', end: '' },
+      ],
+    }
+
+    render(<TripEditor baseline={draft} draft={draft} onSave={() => {}} onCancel={() => {}} />)
+
+    expect(screen.getByRole('dialog', { name: 'Your trip' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Add a country/ })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Add a place' }))
+
+    const menu = screen.getByRole('listbox', { name: 'Add a place' })
+    const groups = within(menu).getAllByRole('group')
+    expect(groups.map((group) => group.getAttribute('aria-label'))).toEqual(['Colombia', 'Japan', 'Peru'])
+    const colombia = within(menu).getByRole('group', { name: 'Colombia' })
+    const peru = within(menu).getByRole('group', { name: 'Peru' })
+    expect(within(colombia).getByText('Colombia')).toBeVisible()
+    expect(within(colombia).queryByRole('option', { name: 'Bogotá' })).not.toBeInTheDocument()
+    expect(within(colombia).getByRole('option', { name: 'Cartagena' })).toBeVisible()
+    expect(within(peru).queryByRole('option', { name: 'Cusco' })).not.toBeInTheDocument()
+    expect(within(peru).getByRole('option', { name: 'Lima' })).toBeVisible()
+    expect(within(menu).getByRole('group', { name: 'Japan' })).toContainElement(screen.getByRole('option', { name: 'Kyoto' }))
+    const options = within(menu).getAllByRole('option')
+    expect(options.at(-1)).toHaveAccessibleName('Other')
+  })
+
+  it('leaves out a country whose places are all on the draft', async () => {
+    const user = userEvent.setup()
+    const slugs = ['arequipa', 'colca', 'cusco', 'huacachina', 'lima', 'salkantay']
+    const draft: Trip = {
+      v: 1,
+      stops: slugs.map((slug) => ({ kind: 'catalogue' as const, slug, start: '', end: '' })),
+    }
+
+    render(<TripEditor baseline={draft} draft={draft} onSave={() => {}} onCancel={() => {}} />)
+    await user.click(screen.getByRole('button', { name: 'Add a place' }))
+
+    const menu = screen.getByRole('listbox', { name: 'Add a place' })
+    expect(within(menu).queryByRole('group', { name: 'Peru' })).not.toBeInTheDocument()
+    expect(within(menu).getByRole('group', { name: 'Colombia' })).toBeInTheDocument()
+  })
+
   it('saves nights from a start-then-end calendar', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
@@ -104,7 +151,7 @@ describe('TripEditor', () => {
     render(<TripEditor baseline={empty} draft={bogota} onSave={onSave} onCancel={() => {}} />)
 
     await pickRange(user, today, end)
-    await user.click(screen.getByRole('button', { name: 'Add a city' }))
+    await user.click(screen.getByRole('button', { name: 'Add a place' }))
     await user.click(screen.getByRole('option', { name: 'Cartagena' }))
     await user.click(screen.getByRole('button', { name: 'Fewer nights in Bogotá' }))
     await user.click(screen.getByRole('button', { name: 'More nights in Cartagena' }))
@@ -119,7 +166,7 @@ describe('TripEditor', () => {
     })
   })
 
-  it('lets someone name Other and shows coming soon for another country', async () => {
+  it('lets someone name Other', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
     const onCancel = vi.fn()
@@ -128,14 +175,10 @@ describe('TripEditor', () => {
 
     expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Save trip' })).toBeDisabled()
-    await user.click(screen.getByRole('button', { name: 'Add a city' }))
+    await user.click(screen.getByRole('button', { name: 'Add a place' }))
     await user.click(screen.getByRole('option', { name: 'Other' }))
     await user.type(screen.getByLabelText('Place name'), 'Villa de Leyva')
     expect(screen.getByRole('button', { name: 'Remove Villa de Leyva' })).toBeDisabled()
-    await user.hover(screen.getByRole('button', { name: 'Add a country, coming soon' }))
-
-    expect(screen.getByRole('button', { name: 'Add a country, coming soon' })).toHaveClass('is-soon')
-    expect(screen.getByText('Multi-country trips coming soon')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Save trip' })).toBeEnabled()
     await user.click(screen.getByRole('button', { name: 'Close' }))
     expect(onCancel).toHaveBeenCalled()
@@ -155,7 +198,7 @@ describe('TripEditor', () => {
     expect(screen.getByRole('button', { name: 'Move Bogotá down' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Remove Bogotá' })).toBeDisabled()
 
-    await user.click(screen.getByRole('button', { name: 'Add a city' }))
+    await user.click(screen.getByRole('button', { name: 'Add a place' }))
     await user.click(screen.getByRole('option', { name: 'Palomino' }))
 
     expect(screen.getByRole('button', { name: 'Move Bogotá up' })).toBeDisabled()

@@ -476,7 +476,7 @@ test('a kept trip that omits Cartagena can add it after the guide', async ({ pag
   expect(guideTop).toBeLessThan(calloutTop)
 
   await callout.click()
-  const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+  const dialog = page.getByRole('dialog', { name: 'Your trip' })
   await expect(dialog.getByText('Cartagena', { exact: true })).toBeVisible()
   await expect(dialog.getByText('Bogotá', { exact: true })).toBeVisible()
 })
@@ -501,7 +501,7 @@ test('a kept trip that includes Cartagena can be edited after the guide', async 
   expect(guideTop).toBeLessThan(calloutTop)
 
   await callout.click()
-  const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+  const dialog = page.getByRole('dialog', { name: 'Your trip' })
   await expect(dialog.getByText('Cartagena', { exact: true })).toBeVisible()
 })
 
@@ -559,7 +559,7 @@ test('with no kept trip, a trek and a Peru city offer to start a trip with them 
     expect(converterTop).toBeLessThan(calloutTop)
 
     await callout.click()
-    const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+    const dialog = page.getByRole('dialog', { name: 'Your trip' })
     await expect(dialog).toBeVisible()
     const name = guideName.replace(' price guide', '')
     const row = dialog.locator('.trip-stop', { has: page.getByText(name, { exact: true }) })
@@ -589,7 +589,7 @@ test('a kept Colombia trip on a Peru trek offers adding the trek', async ({ page
   expect(guideTop).toBeLessThan(calloutTop)
 
   await callout.click()
-  const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
+  const dialog = page.getByRole('dialog', { name: 'Your trip' })
   await expect(dialog.getByText('Bogotá', { exact: true })).toBeVisible()
   await expect(dialog.getByText('Salkantay Trek', { exact: true })).toBeVisible()
 })
@@ -834,7 +834,7 @@ test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s curre
 
   await page.goto('/peru/cusco')
   await page.getByRole('button', { name: 'Plan a trip' }).click()
-  const start = page.getByRole('dialog', { name: 'Colombia trip' })
+  const start = page.getByRole('dialog', { name: 'Your trip' })
   const cuscoRow = start.locator('.trip-stop', { has: page.getByText('Cusco', { exact: true }) })
   await expect(cuscoRow.getByText('Peru', { exact: true })).toBeVisible()
   await start.getByRole('button', { name: formatDayName(today), exact: true }).click()
@@ -849,7 +849,7 @@ test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s curre
 
   await page.goto('/colombia/bogota')
   await page.getByRole('button', { name: /^Trip: / }).filter({ hasText: 'Add Bogotá to your trip' }).click()
-  const add = page.getByRole('dialog', { name: 'Colombia trip' })
+  const add = page.getByRole('dialog', { name: 'Your trip' })
   const bogotaRow = add.locator('.trip-stop', { has: page.getByText('Bogotá', { exact: true }) })
   await expect(bogotaRow.getByText('Colombia', { exact: true })).toBeVisible()
   await add.getByRole('button', { name: 'Save trip' }).click()
@@ -862,8 +862,26 @@ test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s curre
   await expect(page.getByLabel('Colombian peso (COP)')).toBeVisible()
   await expect(page.getByLabel('Peruvian sol (PEN)')).toHaveCount(0)
   await expect(page.getByRole('region', { name: 'Bogotá price guide' }).getByText('COP 12,000 to 22,000')).toBeVisible()
-
   const shareUrl = page.url()
+
+  await page.goto('/peru/cusco')
+  await page.getByRole('button', { name: /^Add to daily spend: Coffee/ }).first().click()
+  await page.goto(shareUrl)
+  const total = page.getByRole('region', { name: 'Trip total' })
+  await expect(total.getByText(/^\D*\d[\d,]* to \D*\d[\d,]*$/).first()).toBeVisible()
+  await expect(total.getByText("At today's reference rate. Cards and cash will cost more.")).toBeVisible()
+  await total.getByText('Breakdown').click()
+  await expect(total.getByRole('heading', { name: 'Peru' })).toBeVisible()
+  await expect(total.getByText(/^Cusco: S\/ .+ a day, 1 night$/)).toBeVisible()
+  await expect(total.getByRole('heading', { name: 'Not counted' })).toBeVisible()
+  await expect(total.getByRole('link', { name: 'Bogotá: no nights set' })).toHaveAttribute('href', '/colombia/bogota')
+  expect(page.url()).toBe(shareUrl)
+  const kept = JSON.parse((await page.evaluate(() => localStorage.getItem('trip-money.colombia-trip.v1'))) ?? '{}')
+  expect(Object.keys(kept).sort()).toEqual(['stops', 'v'])
+  for (const stop of kept.stops) {
+    expect(Object.keys(stop).every((key) => ['kind', 'slug', 'name', 'start', 'end'].includes(key))).toBe(true)
+  }
+
   const guest = await browser.newContext()
   const guestPage = await guest.newPage()
   await guestPage.goto(shareUrl)
@@ -871,6 +889,9 @@ test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s curre
   await expect(guestPage.getByLabel('Peruvian sol (PEN)')).toBeVisible()
   await expect(guestPage.getByRole('button', { name: 'Keep on this phone' })).toBeVisible()
   expect(await guestPage.evaluate(() => localStorage.getItem('trip-money.colombia-trip.v1'))).toBeNull()
+  await expect(
+    guestPage.getByRole('region', { name: 'Trip total' }).getByText("No total yet. Pick a day's spending on a stop's guide."),
+  ).toBeVisible()
   expect((await guestPage.locator('body').innerText()).toLowerCase()).not.toContain('verified')
   await guest.close()
 })
