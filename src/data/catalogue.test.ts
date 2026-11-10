@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { countries, country, placesForCountry } from './catalogue'
+import { FALLBACK_RATES } from '../features/rates/fallback-rates'
+import { foldName } from '../features/trip/trip'
+import { countries, country, placesForCountry, publishedPlaces } from './catalogue'
+
+function repeated(values: string[]): string[] {
+  return [...new Set(values.filter((value, index) => values.indexOf(value) !== index))]
+}
 
 describe('catalogue', () => {
   it('publishes the countries that have a country file', () => {
@@ -70,6 +76,27 @@ describe('catalogue', () => {
       symbol: '¥',
       minorUnits: 0,
       timezone: 'Asia/Tokyo',
+    })
+  })
+
+  describe('guards for multi-country trips', () => {
+    it('gives every published place a slug no other place in any country uses', () => {
+      expect(repeated(publishedPlaces().map((place) => place.slug))).toEqual([])
+    })
+
+    it('gives every published place a name that folds to no other place name in any country', () => {
+      expect(repeated(publishedPlaces().map((place) => foldName(place.name)))).toEqual([])
+    })
+
+    it('has a fallback rate for every published country’s currency', () => {
+      const quotes: Record<string, unknown> = FALLBACK_RATES
+      const missing = countries()
+        .map((published) => published.currency)
+        .filter((currency) => {
+          const quote = quotes[currency.toLowerCase()]
+          return !(typeof quote === 'number' && quote > 0)
+        })
+      expect(missing).toEqual([])
     })
   })
 })

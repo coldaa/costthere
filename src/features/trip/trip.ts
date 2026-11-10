@@ -85,7 +85,7 @@ const OUTSIDE_NAMES = countries()
   .filter((country) => country.slug !== 'colombia')
   .flatMap((country) => listed(country.slug))
 
-export const COLOMBIA_SLUGS = COLOMBIA_NAMES.map((place) => place.id)
+const COLOMBIA_SLUGS = COLOMBIA_NAMES.map((place) => place.id)
 
 const NAMES = new Map([...COLOMBIA_NAMES, ...OUTSIDE_NAMES].map((place) => [place.id, place.name]))
 
