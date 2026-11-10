@@ -51,19 +51,19 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
     }
     fillPlaceRangeTranslations(homeCurrency, rates.snapshot, country)
   }, [country, homeCurrency, place, rates.snapshot])
-  const colombia = place?.country === 'colombia' ? place.value : null
+  const placeSlug = place?.value ?? null
   const stored = readStoredTrip()
   const [editor, setEditor] = useState<{ baseline: Trip; draft: Trip } | null>(null)
 
   function openEditor(intent: 'start' | 'add' | 'edit') {
     const blank: Trip = { v: 1, stops: [] }
     const saved = stored.state === 'ok' ? stored.trip : blank
-    if (!colombia || intent === 'edit') {
+    if (!placeSlug || intent === 'edit') {
       setEditor({ baseline: saved, draft: saved })
       return
     }
     const base = intent === 'add' ? saved : blank
-    const added = addCatalogueStop(base, colombia)
+    const added = addCatalogueStop(base, placeSlug)
     setEditor({ baseline: base, draft: added.ok ? added.trip : base })
   }
 
@@ -77,9 +77,9 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
   const placeData = place ? publishedPlaces().find((entry) => entry.slug === place.value) : undefined
   const spendMount = document.getElementById('daily-spend')
   const savedTrip = stored.state === 'ok' ? stored.trip : null
-  const stayStops = colombia ? (savedTrip?.stops ?? []).filter((stop) => stop.kind === 'catalogue' && stop.slug === colombia) : []
+  const stayStops = placeSlug ? (savedTrip?.stops ?? []).filter((stop) => stop.kind === 'catalogue' && stop.slug === placeSlug) : []
   const nights = stayStops.reduce((sum, stop) => sum + nightsBetween(stop.start, stop.end), 0)
-  const tripAction: DailySpendTripAction | null = !colombia || !placeData
+  const tripAction: DailySpendTripAction | null = !placeSlug || !placeData
     ? null
     : !savedTrip
       ? { kind: 'button', label: `Start a trip with ${placeData.name}`, onClick: () => openEditor('start') }

@@ -40,7 +40,7 @@ describe('trip storage', () => {
     expect(read.state === 'ok' && encodeTrip(read.trip)).toBe(encodeTrip(trip))
   })
 
-  it('reports an empty key, broken JSON, a Peru slug, and an Other name that is really Bogotá', () => {
+  it('reports an empty key, broken JSON, an unknown slug, and an Other name that is really Bogotá', () => {
     const storage = memory()
     expect(readStoredTrip(storage)).toEqual({ state: 'empty' })
 
@@ -49,7 +49,7 @@ describe('trip storage', () => {
 
     storage.setItem(
       TRIP_STORAGE_KEY,
-      JSON.stringify({ v: 1, stops: [{ kind: 'catalogue', slug: 'cusco', start: '', end: '' }] }),
+      JSON.stringify({ v: 1, stops: [{ kind: 'catalogue', slug: 'paris', start: '', end: '' }] }),
     )
     expect(readStoredTrip(storage)).toEqual({ state: 'invalid' })
 
@@ -58,6 +58,20 @@ describe('trip storage', () => {
       JSON.stringify({ v: 1, stops: [{ kind: 'other', name: 'Bogotá', start: '', end: '' }] }),
     )
     expect(readStoredTrip(storage)).toEqual({ state: 'invalid' })
+  })
+
+  it('keeps a trip with stops in Peru and Colombia', () => {
+    const storage = memory()
+    const across: Trip = {
+      v: 1,
+      stops: [
+        { kind: 'catalogue', slug: 'cusco', start: '', end: '' },
+        { kind: 'catalogue', slug: 'bogota', start: '', end: '' },
+      ],
+    }
+    writeStoredTrip(across, storage)
+    const read = readStoredTrip(storage)
+    expect(read.state === 'ok' && encodeTrip(read.trip)).toBe('cusco~bogota')
   })
 
   it('clears the key', () => {

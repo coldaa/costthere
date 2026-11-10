@@ -1,10 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { addDays, formatDayName } from '../src/features/trip/trip'
-import { country } from '../src/data/catalogue'
-import { todayInCountryTz } from '../src/features/trip/today'
-
-const colombia = country('colombia')
-if (!colombia) throw new Error('Colombia is not published')
+import { todayOnThisPhone } from '../src/features/trip/today'
 
 const RATES = [
   { date: '2026-10-27', base: 'USD', quote: 'AUD', rate: 1.4241 },
@@ -529,14 +525,14 @@ test('a further place still shows its full guide', async ({ page }) => {
   ).toBeVisible()
 })
 
-test('with no kept trip, Bogotá offers keeping and sending the Colombia guides', async ({ page }) => {
+test('with no kept trip, Bogotá offers keeping and sending these guides', async ({ page }) => {
   await page.goto('/colombia/bogota')
   const callout = page.getByRole('button', { name: 'Plan a trip' })
-  await expect(callout).toContainText('Keep the Colombia guides on this phone and send them to the people going with you.')
+  await expect(callout).toContainText('Keep these guides on this phone and send them to the people going with you.')
   await expect(callout).not.toContainText(/budgeting/i)
 })
 
-test('with no kept trip, a trek and a Peru city offer keeping the Colombia guides after the converter', async ({
+test('with no kept trip, a trek and a Peru city offer to start a trip with them after the converter', async ({
   page,
 }) => {
   const places = [
@@ -552,7 +548,7 @@ test('with no kept trip, a trek and a Peru city offer keeping the Colombia guide
     await expect(guide).toBeVisible()
     await expect(converter).toBeVisible()
     await expect(callout).toContainText(
-      'Keep the Colombia guides on this phone and send them to the people going with you.',
+      'Keep these guides on this phone and send them to the people going with you.',
     )
     await expect(callout).not.toContainText(/budgeting/i)
 
@@ -565,13 +561,15 @@ test('with no kept trip, a trek and a Peru city offer keeping the Colombia guide
     await callout.click()
     const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
     await expect(dialog).toBeVisible()
-    await expect(dialog.getByRole('heading', { name: 'Colombia', exact: true })).toBeVisible()
-    await expect(dialog.getByText('Salkantay Trek', { exact: true })).toHaveCount(0)
-    await expect(dialog.getByText('Lima', { exact: true })).toHaveCount(0)
+    const name = guideName.replace(' price guide', '')
+    const row = dialog.locator('.trip-stop', { has: page.getByText(name, { exact: true }) })
+    await expect(row).toHaveCount(1)
+    await expect(row.getByText('Peru', { exact: true })).toBeVisible()
+    await dialog.getByRole('button', { name: 'Close' }).click()
   }
 })
 
-test('a kept trip on a trek offers editing and does not offer adding the trek', async ({ page }) => {
+test('a kept Colombia trip on a Peru trek offers adding the trek', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
       'trip-money.colombia-trip.v1',
@@ -585,8 +583,7 @@ test('a kept trip on a trek offers editing and does not offer adding the trek', 
   await page.goto('/peru/salkantay')
   const guide = page.getByRole('region', { name: 'Salkantay Trek price guide' })
   const callout = page.getByRole('button', { name: 'Trip: 1 Nov 2026 to 4 Nov 2026' })
-  await expect(callout).toContainText('Edit cities and nights, then send it to the people going with you.')
-  await expect(callout).not.toContainText(/Add /)
+  await expect(callout).toContainText('Add Salkantay Trek to your trip')
   const guideTop = await guide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
   const calloutTop = await callout.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
   expect(guideTop).toBeLessThan(calloutTop)
@@ -594,7 +591,7 @@ test('a kept trip on a trek offers editing and does not offer adding the trek', 
   await callout.click()
   const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
   await expect(dialog.getByText('Bogotá', { exact: true })).toBeVisible()
-  await expect(dialog.getByText('Salkantay Trek', { exact: true })).toHaveCount(0)
+  await expect(dialog.getByText('Salkantay Trek', { exact: true })).toBeVisible()
 })
 
 test('a saved home currency sits beside both ends of each Bogotá range', async ({ page }) => {
@@ -824,44 +821,65 @@ test('keeps a rate after going offline', async ({ page, context }) => {
   await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
 })
 
-test('a shared link opens Bogotá for the day you set', async ({ page, browser, request }) => {
-  const today = todayInCountryTz(colombia)
+test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s currency', async ({ page, browser, request }) => {
+  const today = todayOnThisPhone()
   const tomorrow = addDays(today, 1)
-  const todayName = formatDayName(today)
-  const tomorrowName = formatDayName(tomorrow)
 
   const tripShell = await request.get('/trip')
   expect(tripShell.ok()).toBeTruthy()
   expect(await tripShell.text()).toContain('name="robots" content="noindex"')
 
-  const bogotaDoc = await request.get('/colombia/bogota')
-  expect(await bogotaDoc.text()).not.toContain('noindex')
+  const cuscoDoc = await request.get('/peru/cusco')
+  expect(await cuscoDoc.text()).not.toContain('noindex')
+
+  await page.goto('/peru/cusco')
+  await page.getByRole('button', { name: 'Plan a trip' }).click()
+  const start = page.getByRole('dialog', { name: 'Colombia trip' })
+  const cuscoRow = start.locator('.trip-stop', { has: page.getByText('Cusco', { exact: true }) })
+  await expect(cuscoRow.getByText('Peru', { exact: true })).toBeVisible()
+  await start.getByRole('button', { name: formatDayName(today), exact: true }).click()
+  if (tomorrow.slice(0, 7) !== today.slice(0, 7)) {
+    await start.getByRole('button', { name: 'Next month' }).click()
+  }
+  await start.getByRole('button', { name: formatDayName(tomorrow), exact: true }).click()
+  await start.getByRole('button', { name: 'Save trip' }).click()
+  await expect(page).toHaveURL(new RegExp(`/trip\\?stops=cusco\\.${today}\\.${tomorrow}$`))
+  await expect(page.getByRole('button', { name: 'Price guide Cusco' })).toBeVisible()
+  await expect(page.getByLabel('Peruvian sol (PEN)')).toBeVisible()
 
   await page.goto('/colombia/bogota')
-  await expect(
-    page.getByText('Keep the Colombia guides on this phone and send them to the people going with you.'),
-  ).toBeVisible()
-  await page.getByRole('button', { name: 'Plan a trip' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Colombia trip' })
-  await expect(dialog.getByRole('button', { name: 'Select start' })).toBeVisible()
-  await dialog.getByRole('button', { name: todayName, exact: true }).click()
-  if (tomorrow.slice(0, 7) !== today.slice(0, 7)) {
-    await dialog.getByRole('button', { name: 'Next month' }).click()
-  }
-  await dialog.getByRole('button', { name: tomorrowName, exact: true }).click()
-  await dialog.getByRole('button', { name: 'Save trip' }).click()
-  await expect(page).toHaveURL(new RegExp(`/trip\\?stops=bogota\\.${today}\\.${tomorrow}$`))
-  await expect(page.getByRole('button', { name: 'Price guide Bogotá' })).toBeVisible()
-  await expect(page.getByText('COP 12,000 to 22,000')).toBeVisible()
+  await page.getByRole('button', { name: /^Trip: / }).filter({ hasText: 'Add Bogotá to your trip' }).click()
+  const add = page.getByRole('dialog', { name: 'Colombia trip' })
+  const bogotaRow = add.locator('.trip-stop', { has: page.getByText('Bogotá', { exact: true }) })
+  await expect(bogotaRow.getByText('Colombia', { exact: true })).toBeVisible()
+  await add.getByRole('button', { name: 'Save trip' }).click()
+  await expect(page).toHaveURL(new RegExp(`/trip\\?stops=cusco\\.${today}\\.${tomorrow}(~|%7E)bogota$`))
+  await expect(page.locator('.trip-list li')).toHaveText([/^Cusco, /, 'Bogotá, dates not set'])
+  await expect(page.getByLabel('Peruvian sol (PEN)')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Price guide Cusco' }).click()
+  await page.getByRole('option', { name: 'Bogotá' }).click()
+  await expect(page.getByLabel('Colombian peso (COP)')).toBeVisible()
+  await expect(page.getByLabel('Peruvian sol (PEN)')).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'Bogotá price guide' }).getByText('COP 12,000 to 22,000')).toBeVisible()
 
   const shareUrl = page.url()
   const guest = await browser.newContext()
   const guestPage = await guest.newPage()
   await guestPage.goto(shareUrl)
-  await expect(guestPage.getByRole('button', { name: 'Price guide Bogotá' })).toBeVisible()
-  await expect(guestPage.getByText('COP 12,000 to 22,000')).toBeVisible()
+  await expect(guestPage.locator('.trip-list li')).toHaveText([/^Cusco, /, 'Bogotá, dates not set'])
+  await expect(guestPage.getByLabel('Peruvian sol (PEN)')).toBeVisible()
   await expect(guestPage.getByRole('button', { name: 'Keep on this phone' })).toBeVisible()
   expect(await guestPage.evaluate(() => localStorage.getItem('trip-money.colombia-trip.v1'))).toBeNull()
   expect((await guestPage.locator('body').innerText()).toLowerCase()).not.toContain('verified')
   await guest.close()
+})
+
+test('an old Colombia trip link still opens', async ({ page }) => {
+  await page.goto('/trip?stops=bogota.2026-11-01.2026-11-04~o.Villa de Leyva.2026-11-04.2026-11-08')
+  await expect(page.locator('.trip-list li')).toHaveText([
+    'Bogotá, 1 Nov 2026 to 4 Nov 2026',
+    'Villa de Leyva, 4 Nov 2026 to 8 Nov 2026',
+  ])
+  await expect(page.getByRole('alert')).toHaveCount(0)
 })

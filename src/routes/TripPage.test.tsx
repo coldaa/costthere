@@ -59,6 +59,29 @@ describe('TripPage', () => {
     expect(screen.queryByRole('navigation', { name: 'Country' })).not.toBeInTheDocument()
   })
 
+  it('converts in the selected guide’s currency on a trip across countries', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(HOME_CURRENCY_KEY, 'GBP')
+    renderTrip('/trip?stops=cusco~bogota')
+
+    const stops = document.querySelectorAll('.trip-list li')
+    expect([...stops].map((stop) => stop.textContent)).toEqual(['Cusco, dates not set', 'Bogotá, dates not set'])
+    expect(screen.getByLabelText('Peruvian sol (PEN)')).toBeVisible()
+    expect(screen.queryByLabelText('Colombian peso (COP)')).not.toBeInTheDocument()
+    const cusco = screen.getByRole('region', { name: 'Cusco price guide' })
+    expect(within(cusco).getAllByText(/^S\/ \d/).length).toBeGreaterThan(0)
+    expect(cusco.querySelector('.range-home')?.textContent).toMatch(/£/)
+
+    await user.click(screen.getByRole('button', { name: /Price guide/ }))
+    await user.click(screen.getByRole('option', { name: 'Bogotá' }))
+
+    expect(screen.getByLabelText('Colombian peso (COP)')).toBeVisible()
+    expect(screen.queryByLabelText('Peruvian sol (PEN)')).not.toBeInTheDocument()
+    const bogota = screen.getByRole('region', { name: 'Bogotá price guide' })
+    expect(within(bogota).getAllByText(/^COP \d/).length).toBeGreaterThan(0)
+    expect(bogota.querySelector('.range-home')?.textContent).toMatch(/£/)
+  })
+
   it('shows Cartagena headings and bands on the open stop, and not the answer', () => {
     localStorage.setItem(HOME_CURRENCY_KEY, 'GBP')
     renderTrip('/trip?stops=cartagena')

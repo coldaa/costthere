@@ -2143,8 +2143,7 @@ a.home-country-option:hover {
   background: var(--shadow);
 }
 
-.trip-dialog h2,
-.trip-country h3 {
+.trip-dialog h2 {
   margin: 0;
   font-family: var(--display);
   font-weight: 600;
@@ -2160,11 +2159,6 @@ a.home-country-option:hover {
   padding: 0.75rem;
   border-radius: var(--shape-lg);
   background: var(--surface-container-low);
-}
-
-.trip-country h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.05rem;
 }
 
 .trip-stops {
@@ -2185,9 +2179,13 @@ a.home-country-option:hover {
   background: var(--surface);
 }
 
-.trip-stop-name,
+.trip-stop-place,
 .trip-stop > .trip-field {
   grid-column: 1;
+}
+
+.trip-stop-place {
+  min-width: 0;
 }
 
 .trip-stop > .trip-field {
@@ -2283,6 +2281,7 @@ a.home-country-option:hover {
 }
 
 .trip-planned,
+.trip-stop-country,
 .trip-stop-when {
   margin: 0;
   color: var(--on-surface-variant);
