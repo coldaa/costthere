@@ -3095,7 +3095,8 @@ a.home-country-option:hover {
 
 @media (hover: hover) {
   .guide-offer-link:hover .offer-cta {
-    background: var(--surface-container);
+    background: var(--primary);
+    color: var(--on-primary);
   }
 }
 
