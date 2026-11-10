@@ -1,7 +1,8 @@
 import type { CatalogueCountry } from '../../data/catalogue'
-import { formatHome, localToHome } from '../converter/conversion'
+import { formatHome, localToHome, usdToHome } from '../converter/conversion'
 import type { HomeCurrency } from '../converter/home-currency'
 import type { RateSnapshot } from '../rates/fallback-rates'
+import { formatUsdRange } from '../../../scripts/guide-html.mjs'
 
 export function homeRangeText(
   low: number,
@@ -21,9 +22,28 @@ export function homeRangeText(
 }
 
 export function clearPlaceRangeTranslations(): void {
+  fillOfferPrices(null, 'USD')
   const guide = document.querySelector('section.guide')
   if (!guide) return
   for (const slot of guide.querySelectorAll('.range-home')) slot.remove()
+}
+
+// An offer is priced in home currency alone: around the partner's dollar price,
+// or exactly that price for a dollar traveller or when there is no rate.
+export function offerPriceText(low: number, high: number, rates: RateSnapshot | null, home: HomeCurrency): string {
+  if (!rates || home === 'USD') return formatUsdRange(low, high)
+  return `Around ${formatHome(usdToHome(low, rates, home), home)} to ${formatHome(usdToHome(high, rates, home), home)}`
+}
+
+function fillOfferPrices(rates: RateSnapshot | null, home: HomeCurrency): void {
+  for (const row of document.querySelectorAll('.offer-row')) {
+    if (!(row instanceof HTMLElement)) continue
+    const low = Number(row.dataset.usdLow)
+    const high = Number(row.dataset.usdHigh)
+    const strong = row.querySelector('strong')
+    if (!Number.isFinite(low) || !Number.isFinite(high) || !strong) continue
+    strong.textContent = offerPriceText(low, high, rates, home)
+  }
 }
 
 export function fillPlaceRangeTranslations(
@@ -32,6 +52,7 @@ export function fillPlaceRangeTranslations(
   country: CatalogueCountry,
 ): void {
   const guide = document.querySelector('section.guide')
+  fillOfferPrices(rates, home)
   if (!guide) return
 
   for (const row of guide.querySelectorAll('.guide-row')) {

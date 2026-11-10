@@ -72,6 +72,10 @@ _Avoid_: budget, basket, cart, estimate
 One thing a traveller judges, such as a coffee, a lunch, a short taxi, or a named activity or meal. Cities, treks, and ski resorts use different baskets, and a basket gains an item when travellers judge something it does not yet name.
 _Avoid_: SKU, product, category
 
+**Offer**:
+A partner product a traveller will need to buy, such as an eSIM for a country. It sits at the bottom of a place's price guide, once per country on the trip page, and on the country page, looking like an item and labelled as a partner link. It is not an item: we do not source its price, it cannot be added to daily spend, and it is not in the trip total. Its price runs from a small plan to a mid-size plan, each end naming the plan. It is not a range: it is shown around the partner's price in home currency only, with no local currency. Every page that shows an offer has its own link, so we can tell which page sent the traveller.
+_Avoid_: item, ad, deal, affiliate item
+
 **Heading**:
 A label grouping items inside one guide. It is not a page and it has no URL.
 _Avoid_: category, section page
@@ -123,7 +127,7 @@ The two-way amount tool that sits with the guide. Local currency is the ground t
 _Avoid_: calculator, FX widget, exchange form
 
 **Home currency**:
-The currency the traveller thinks in. On a place page it is the translation beside each local range, never instead of it, and never a path segment or a query string.
+The currency the traveller thinks in. On a place page it is the translation beside each local range, never instead of it, and never a path segment or a query string. An offer is priced in home currency alone, like the trip total.
 _Avoid_: base currency, from currency, display currency
 
 **Rate**:
@@ -165,7 +169,7 @@ The stop the trip is in on a given calendar day, in the phone's own timezone. Be
 _Avoid_: current destination, selected city, active place
 
 **Trip total**:
-The sum, for the trip open on the trip page, of each dated catalogue stop's daily spend multiplied by its nights, shown in the home currency at the reference rate. It is the one figure on CostThere shown in home currency without local currency beside it. Its breakdown gives a subtotal in local currency for each country and lists each stop. Stops without dates, without a daily spend, or that are Other are named as not counted. It is built from this phone's daily spends, whether the trip is kept or only opened from a link, so someone opening the trip link sees their own total or none. It is not sent with the trip link. It is what the traveller picked, not a target.
+The sum, for the trip open on the trip page, of each dated catalogue stop's daily spend multiplied by its nights, shown in the home currency at the reference rate. Apart from offers, it is the one figure on CostThere shown in home currency without local currency beside it. Its breakdown gives a subtotal in local currency for each country and lists each stop. Stops without dates, without a daily spend, or that are Other are named as not counted. It is built from this phone's daily spends, whether the trip is kept or only opened from a link, so someone opening the trip link sees their own total or none. It is not sent with the trip link. It is what the traveller picked, not a target.
 _Avoid_: trip budget (a target the traveller sets), estimate, cost, grand total
 
 **Nights**:

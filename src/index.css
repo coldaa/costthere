@@ -3034,6 +3034,72 @@ a.home-country-option:hover {
   font-size: 0.9rem;
 }
 
+/* An offer looks like an item card, but the whole card is the partner link. */
+.guide-column .guide-offers {
+  margin-top: 2rem;
+}
+
+.guide-offer-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.guide-offer-link:focus-visible {
+  outline: none;
+}
+
+.guide-offer-link:focus-visible .guide-offer-card {
+  box-shadow:
+    0 0 0 2.5px var(--primary),
+    var(--card-shadow);
+}
+
+.offer-cta {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 2.35rem;
+  padding: 0 0.9rem;
+  border-radius: var(--shape-full);
+  background: var(--card);
+  box-shadow: 0 1px 2px oklch(0.28 0.08 264 / 0.1);
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.offer-cta::after {
+  content: '↗';
+  margin-left: 0.35rem;
+}
+
+.guide-column .offer-row strong {
+  display: block;
+  color: var(--on-surface);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.offer-plans {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.35rem;
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+@media (hover: hover) {
+  .guide-offer-link:hover .offer-cta {
+    background: var(--primary-container);
+  }
+}
+
 .spend-toggle {
   position: relative;
   display: inline-flex;

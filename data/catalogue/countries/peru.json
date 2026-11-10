@@ -6,5 +6,13 @@
   "currencyName": "Peruvian sol",
   "symbol": "S/",
   "minorUnits": 2,
-  "timezone": "America/Lima"
+  "timezone": "America/Lima",
+  "offer": {
+    "partner": "Airalo",
+    "product": "eSIM",
+    "low": { "plan": "1 GB, 7 days", "usd": 4.5 },
+    "high": { "plan": "10 GB, 30 days", "usd": 29 },
+    "countryLink": "https://airalo.tpo.lv/UduKJoEt",
+    "tripLink": "https://airalo.tpo.lv/Hjo18Eu5"
+  }
 }

@@ -154,9 +154,53 @@ ${items.map((item) => renderGuideItem(item, country, place, options)).join('\n')
     .join('\n')
 }
 
+const USD = new Intl.NumberFormat('en-GB', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+
+export function formatUsdRange(low, high) {
+  return `${USD.format(low)} to ${USD.format(high)}`
+}
+
+// An offer is a partner product, not an item: it has no spend toggle, and its
+// price is the partner's USD price, translated to home currency on the client.
+export function renderOfferCard(offer) {
+  const what = `${offer.product} for ${offer.countryName}`
+  return `        <li class="guide-offer">
+          <a class="guide-offer-link" href="${escapeHtml(offer.link)}" target="_blank" rel="sponsored noopener">
+            <h3 class="guide-item-title"><span class="guide-item-mark" aria-hidden="true">📶</span><span>${escapeHtml(what)}</span></h3>
+            <div class="guide-range-card guide-offer-card">
+              <div class="guide-band-head">
+                <span class="guide-band-name">Partner link</span>
+                <span class="offer-cta">Compare plans<span class="sr-only"> on ${escapeHtml(offer.partner)}</span></span>
+              </div>
+              <div class="guide-band-body">
+                <div class="offer-row" data-usd-low="${offer.low.usd}" data-usd-high="${offer.high.usd}">
+                  <div class="guide-figures">
+                    <strong>${escapeHtml(formatUsdRange(offer.low.usd, offer.high.usd))}</strong>
+                  </div>
+                  <div class="offer-plans"><span>${escapeHtml(offer.low.plan)}</span><span>${escapeHtml(offer.high.plan)}</span></div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </li>`
+}
+
+function renderOfferList(options) {
+  if (!options.offer) return ''
+  return `
+        <ol class="guide-list guide-offers">
+${renderOfferCard(options.offer)}
+        </ol>`
+}
+
 export function renderGuideSection(place, country, options = {}) {
   return `      <section class="guide" aria-label="${escapeHtml(place.name)} price guide">
-${renderGuideLists(place, country, options)}
+${renderGuideLists(place, country, options)}${renderOfferList(options)}
         <p class="guide-note">Typical ranges, not a live menu.</p>
       </section>`
 }

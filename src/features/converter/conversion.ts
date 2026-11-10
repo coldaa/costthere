@@ -32,6 +32,10 @@ export function localToHome(
   return roundTo((amount * quotePerUsd(rates, home)) / localPerUsd, 2)
 }
 
+export function usdToHome(amount: number, rates: RateSnapshot, home: HomeCurrency): number {
+  return roundTo(amount * quotePerUsd(rates, home), 2)
+}
+
 export function parseAmount(input: string): number | null {
   const normalised = input.replace(/,/g, '').replace(/\s/g, '').trim()
   if (!normalised) return null
