@@ -10,8 +10,8 @@
   "offer": {
     "partner": "Airalo",
     "product": "eSIM",
-    "low": { "plan": "1 GB, 7 days", "usd": 4.5 },
-    "high": { "plan": "10 GB, 30 days", "usd": 28 },
+    "low": { "plan": "1 GB over 7 days", "usd": 4.5 },
+    "high": { "plan": "10 GB over 30 days", "usd": 28 },
     "countryLink": "https://airalo.tpo.lv/SrgExfUm",
     "tripLink": "https://airalo.tpo.lv/EfuGhzBy"
   }

@@ -73,7 +73,7 @@ One thing a traveller judges, such as a coffee, a lunch, a short taxi, or a name
 _Avoid_: SKU, product, category
 
 **Offer**:
-A partner product a traveller will need to buy, such as an eSIM for a country. It sits at the bottom of a place's price guide, once per country on the trip page, and on the country page, looking like an item and labelled as a partner link. It is not an item: we do not source its price, it cannot be added to daily spend, and it is not in the trip total. Its price runs from a small plan to a mid-size plan, each end naming the plan. It is not a range: it is shown around the partner's price in home currency only, with no local currency. Every page that shows an offer has its own link, so we can tell which page sent the traveller.
+A partner product a traveller will need to buy, such as an eSIM for a country. It sits at the bottom of a place's price guide, once per country on the trip page, and on the country page, looking like an item and labelled as a partner link. It is not an item: we do not source its price, it cannot be added to daily spend, and it is not in the trip total. Its price runs from a small plan to a mid-size plan, and the card says which plan each end buys. It is not a range: it is the partner's price converted to home currency at the reference rate, with no local currency. Every page that shows an offer has its own link, so we can tell which page sent the traveller.
 _Avoid_: item, ad, deal, affiliate item
 
 **Heading**:

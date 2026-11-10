@@ -28,11 +28,11 @@ export function clearPlaceRangeTranslations(): void {
   for (const slot of guide.querySelectorAll('.range-home')) slot.remove()
 }
 
-// An offer is priced in home currency alone: around the partner's dollar price,
-// or exactly that price for a dollar traveller or when there is no rate.
+// An offer is priced in home currency alone: the partner's dollar price at the
+// reference rate, or exactly that price for a dollar traveller or with no rate.
 export function offerPriceText(low: number, high: number, rates: RateSnapshot | null, home: HomeCurrency): string {
   if (!rates || home === 'USD') return formatUsdRange(low, high)
-  return `Around ${formatHome(usdToHome(low, rates, home), home)} to ${formatHome(usdToHome(high, rates, home), home)}`
+  return `${formatHome(usdToHome(low, rates, home), home)} to ${formatHome(usdToHome(high, rates, home), home)}`
 }
 
 function fillOfferPrices(rates: RateSnapshot | null, home: HomeCurrency): void {
