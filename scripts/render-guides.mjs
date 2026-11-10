@@ -627,22 +627,26 @@ function firstSentence(text) {
   return text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0].trim()
 }
 
-function relativeCost(index) {
-  const percent = Math.round(Math.abs(index - 1) * 100)
-  if (percent < 5) return 'close to our city average'
-  return `about ${percent}% ${index > 1 ? 'above' : 'below'} our city average`
+function geometricMean(values) {
+  return Math.exp(values.reduce((sum, value) => sum + Math.log(value), 0) / values.length)
 }
 
-// Builds "<intro> <relative>. <prices>." or, without room for the intro,
-// "<name> runs <relative>. <prices>.", fitting as many prices as the limit allows.
+function relativeCost(index, average) {
+  const percent = Math.round(Math.abs(index - 1) * 100)
+  if (percent < 5) return `close to our ${average} average`
+  return `${percent}% ${index > 1 ? 'above' : 'below'} our ${average} average`
+}
+
+// Builds "[<intro>] <name> is <relative>. <prices>.", adding the intro only
+// when it fits and then as many prices as the limit allows.
 function composeMeta({ name, relative, intro, prices, pricesLead = '', minPrices = 3 }) {
   const priceText = (count) => {
     const list = prices.slice(0, count).join(', ')
     return pricesLead ? `${pricesLead} ${list}.` : `${capitalise(list)}.`
   }
   const opening = (withIntro) => {
-    if (!relative) return withIntro ? intro : ''
-    return withIntro ? `${intro} ${capitalise(relative)}.` : `${name} runs ${relative}.`
+    const lead = relative ? `${name} is ${relative}.` : ''
+    return [withIntro ? intro : '', lead].filter(Boolean).join(' ')
   }
   const build = (count, withIntro) => [opening(withIntro), priceText(count)].filter(Boolean).join(' ')
   const base = Math.min(minPrices, prices.length)
@@ -695,16 +699,10 @@ export function placeMetaDescription(place, country, ranking = catalogueRanking(
   const entry = ranking.find((row) => row.city.slug === place.slug && row.city.countrySlug === place.countrySlug)
   if (!entry) return composeMeta({ name: place.name, prices, pricesLead: `${place.name} costs:` })
   const domestic = ranking.filter((row) => row.city.countrySlug === place.countrySlug)
-  const position = domestic.indexOf(entry) + 1
-  const extreme =
-    domestic.length > 2 && position === 1
-      ? `, the priciest in ${country.name}`
-      : domestic.length > 2 && position === domestic.length
-        ? `, the cheapest in ${country.name}`
-        : ''
+  const countryIndex = geometricMean(domestic.map((row) => row.index))
   return composeMeta({
     name: place.name,
-    relative: `${relativeCost(entry.index)}${extreme}`,
+    relative: relativeCost(entry.index / countryIndex, country.name),
     intro: firstSentence(place.answer),
     prices,
   })
@@ -736,7 +734,7 @@ export function countryMetaDescription(country, places, ranking = catalogueRanki
   )
   const rows = ranking.filter((row) => row.city.countrySlug === country.slug)
   const relative = rows.length
-    ? relativeCost(Math.exp(rows.reduce((sum, row) => sum + Math.log(row.index), 0) / rows.length))
+    ? relativeCost(geometricMean(rows.map((row) => row.index)), 'overall')
     : ''
   const names = [...places].sort((a, b) => a.name.localeCompare(b.name, 'en')).map((place) => place.name)
   const intro = `Price guides for ${names.slice(0, 3).join(', ')}${names.length > 3 ? ' and more' : ''}.`

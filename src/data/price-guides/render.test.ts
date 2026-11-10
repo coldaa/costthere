@@ -100,7 +100,7 @@ describe('city page renderer', () => {
 
     expect(html).toContain('<title>Bogotá, Colombia Prices 2026: Food, Drink &amp; Taxis | CostThere</title>')
     expect(html).toContain(
-      '<meta name="description" content="Bogotá runs about 9% below our city average. Coffee 7,000–18,000, lunch 12,000–22,000, beer 8,000–15,000, dinner 30,000–80,000, short taxi 15,000–35,000." />',
+      '<meta name="description" content="Bogotá is 17% above our Colombia average. Coffee 7,000–18,000, lunch 12,000–22,000, beer 8,000–15,000, dinner 30,000–80,000, short taxi 15,000–35,000." />',
     )
     expect(html).toContain(`"description":"${lede}"`)
     expect(region(body, 'Comparison')).toContain(
@@ -311,7 +311,7 @@ describe('city page renderer', () => {
     const hub = countryShellHtml(shellHtml, { country: colombia, places, siteUrl: 'https://costthere.com' })
     expect(hub).toContain('<title>Colombia Prices 2026: Food, Drink &amp; Taxis in 8 Places | CostThere</title>')
     expect(hub).toContain(
-      '<meta name="description" content="Colombia runs about 22% below our city average. Averages: coffee 10,600, lunch 25,400, beer 9,500, dinner 41,700." />',
+      '<meta name="description" content="Colombia is 22% below our overall average. Averages: coffee 10,600, lunch 25,400, beer 9,500, dinner 41,700. Price guides for Bogotá, Cali, Cartagena and more." />',
     )
     expect(hub).toContain('<link rel="canonical" href="https://costthere.com/colombia" />')
     expect(hub.match(/<title>/g)).toHaveLength(1)
