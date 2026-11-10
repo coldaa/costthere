@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { decodeTripSearch, tripPath } from '../features/trip/colombia-trip'
+import { decodeTripSearch, tripPath } from '../features/trip/trip'
 import { TripCallout } from './TripCallout'
 
 function tripFrom(search: string) {

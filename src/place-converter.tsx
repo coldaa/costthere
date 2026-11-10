@@ -8,7 +8,7 @@ import { DestinationPicker } from './components/DestinationPicker'
 import { FreshnessBanner } from './components/FreshnessBanner'
 import { TripCallout } from './components/TripCallout'
 import { TripEditor } from './components/TripEditor'
-import { addCatalogueStop, nightsBetween, tripPath, type ColombiaTrip } from './features/trip/colombia-trip'
+import { addCatalogueStop, nightsBetween, tripPath, type Trip } from './features/trip/trip'
 import { countries, country, placesForCountry, publishedPlaces, type CatalogueCountry } from './data/catalogue'
 import { readHomeCurrency, type HomeCurrency } from './features/converter/home-currency'
 import {
@@ -53,10 +53,10 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
   }, [country, homeCurrency, place, rates.snapshot])
   const colombia = place?.country === 'colombia' ? place.value : null
   const stored = readStoredTrip()
-  const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
+  const [editor, setEditor] = useState<{ baseline: Trip; draft: Trip } | null>(null)
 
   function openEditor(intent: 'start' | 'add' | 'edit') {
-    const blank: ColombiaTrip = { v: 1, stops: [] }
+    const blank: Trip = { v: 1, stops: [] }
     const saved = stored.state === 'ok' ? stored.trip : blank
     if (!colombia || intent === 'edit') {
       setEditor({ baseline: saved, draft: saved })
@@ -67,7 +67,7 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
     setEditor({ baseline: base, draft: added.ok ? added.trip : base })
   }
 
-  function saveTrip(trip: ColombiaTrip) {
+  function saveTrip(trip: Trip) {
     if (trip.stops.length === 0) clearStoredTrip()
     else writeStoredTrip(trip)
     window.location.assign(tripPath(trip))

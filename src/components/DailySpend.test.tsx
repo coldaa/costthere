@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { colombiaCountry } from '../features/trip/colombia-trip'
+import { colombiaCountry } from '../features/trip/trip'
 import type { PriceItem } from '../data/price-guides/types'
 import type { SpendLine } from '../features/place/daily-spend'
 import { DailySpend } from './DailySpend'

@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { addDays, formatDayName } from '../src/features/trip/colombia-trip'
+import { addDays, formatDayName } from '../src/features/trip/trip'
 import { country } from '../src/data/catalogue'
 import { todayInCountryTz } from '../src/features/trip/today'
 

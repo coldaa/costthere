@@ -7,7 +7,7 @@ import { Wordmark } from '../components/Wordmark'
 import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
 import { formatLocal } from '../features/converter/conversion'
-import { tripPath, type ColombiaTrip } from '../features/trip/colombia-trip'
+import { tripPath, type Trip } from '../features/trip/trip'
 import { placesForCountry, type CatalogueCountry } from '../data/catalogue'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
@@ -17,10 +17,10 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
   const rates = useRates()
   const averages = countryAverages(country.slug)
   const stored = country.slug === 'colombia' ? readStoredTrip() : { state: 'empty' as const }
-  const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
+  const [editor, setEditor] = useState<{ baseline: Trip; draft: Trip } | null>(null)
 
   function openEditor(intent: 'start' | 'add' | 'edit') {
-    const blank: ColombiaTrip = { v: 1, stops: [] }
+    const blank: Trip = { v: 1, stops: [] }
     const saved = stored.state === 'ok' ? stored.trip : blank
     if (intent === 'edit') {
       setEditor({ baseline: saved, draft: saved })
@@ -30,7 +30,7 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
     setEditor({ baseline: seeded, draft: seeded })
   }
 
-  function saveTrip(trip: ColombiaTrip) {
+  function saveTrip(trip: Trip) {
     if (trip.stops.length === 0) clearStoredTrip()
     else writeStoredTrip(trip)
     window.location.assign(tripPath(trip))

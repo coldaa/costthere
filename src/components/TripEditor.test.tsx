@@ -2,15 +2,15 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { country } from '../data/catalogue'
-import { addDays, formatDay, formatDayName, type ColombiaTrip } from '../features/trip/colombia-trip'
+import { addDays, formatDay, formatDayName, type Trip } from '../features/trip/trip'
 import { todayInCountryTz } from '../features/trip/today'
 import { TripEditor } from './TripEditor'
 
 const colombia = country('colombia')
 if (!colombia) throw new Error('Colombia is not published')
 
-const empty: ColombiaTrip = { v: 1, stops: [] }
-const bogota: ColombiaTrip = {
+const empty: Trip = { v: 1, stops: [] }
+const bogota: Trip = {
   v: 1,
   stops: [{ kind: 'catalogue', slug: 'bogota', start: '', end: '' }],
 }

@@ -16,7 +16,7 @@ export type TripStop =
       end: string
     }
 
-export type ColombiaTrip = {
+export type Trip = {
   v: 1
   stops: TripStop[]
 }
@@ -44,13 +44,13 @@ export type TripFailure = {
   slug?: CatalogueSlug
 }
 
-export type DecodeResult = { ok: true; trip: ColombiaTrip } | TripFailure
+export type DecodeResult = { ok: true; trip: Trip } | TripFailure
 
-export type AddResult = { ok: true; trip: ColombiaTrip } | TripFailure
+export type AddResult = { ok: true; trip: Trip } | TripFailure
 
 export type OpenedTrip =
   | { state: 'empty'; kept: false }
-  | { state: 'ready'; trip: ColombiaTrip; kept: boolean }
+  | { state: 'ready'; trip: Trip; kept: boolean }
   | { state: 'invalid'; code: TripErrorCode; message: string; kept: false }
 
 export const MAX_TRIP_SEARCH_LENGTH = 1024
@@ -85,7 +85,7 @@ const OUTSIDE_NAMES = countries()
   .filter((country) => country.slug !== 'colombia')
   .flatMap((country) => listed(country.slug))
 
-export const COLOMBIA_SLUGS = COLOMBIA_NAMES.map((place) => place.id)
+const COLOMBIA_SLUGS = COLOMBIA_NAMES.map((place) => place.id)
 
 const NAMES = new Map([...COLOMBIA_NAMES, ...OUTSIDE_NAMES].map((place) => [place.id, place.name]))
 
@@ -106,7 +106,7 @@ export function cleanOtherName(name: string): string {
   return name.trim().replace(/\s+/g, ' ')
 }
 
-export function encodeTrip(trip: ColombiaTrip): string {
+export function encodeTrip(trip: Trip): string {
   return trip.stops
     .map((stop) => {
       if (stop.kind === 'catalogue') {
@@ -118,13 +118,13 @@ export function encodeTrip(trip: ColombiaTrip): string {
     .join('~')
 }
 
-export function tripPath(trip: ColombiaTrip): '/trip' | `/trip?stops=${string}` {
+export function tripPath(trip: Trip): '/trip' | `/trip?stops=${string}` {
   const stops = encodeTrip(trip)
   if (!stops) return '/trip'
   return `/trip?${new URLSearchParams({ stops }).toString()}` as `/trip?stops=${string}`
 }
 
-export function searchForTrip(trip: ColombiaTrip): string {
+export function searchForTrip(trip: Trip): string {
   const path = tripPath(trip)
   return path === '/trip' ? '' : path.slice('/trip'.length)
 }
@@ -151,7 +151,7 @@ export function decodeTripSearch(search: string): DecodeResult {
   return validateDrafts(drafts, { convertKnownCities: false })
 }
 
-export function validateTrip(trip: ColombiaTrip): DecodeResult {
+export function validateTrip(trip: Trip): DecodeResult {
   if (searchForTrip(trip).length > MAX_TRIP_SEARCH_LENGTH || trip.stops.length > MAX_STOPS) {
     return failure('too-long')
   }
@@ -165,7 +165,7 @@ export function validateTrip(trip: ColombiaTrip): DecodeResult {
   return validateDrafts(drafts, { convertKnownCities: false })
 }
 
-export function commitDraft(trip: ColombiaTrip): DecodeResult {
+export function commitDraft(trip: Trip): DecodeResult {
   if (trip.stops.length > MAX_STOPS) return failure('too-long')
 
   const drafts: DraftStop[] = trip.stops.map((stop, index) =>
@@ -180,7 +180,7 @@ export function commitDraft(trip: ColombiaTrip): DecodeResult {
   return converted
 }
 
-export function cityForDate(trip: ColombiaTrip, date: string): TripStop | null {
+export function cityForDate(trip: Trip, date: string): TripStop | null {
   if (trip.stops.length === 0) return null
 
   const dated = trip.stops.filter((stop) => stop.start && stop.end)
@@ -194,7 +194,7 @@ export function cityForDate(trip: ColombiaTrip, date: string): TripStop | null {
   return started.reduce((latest, stop) => (stop.start >= latest.start ? stop : latest))
 }
 
-export function addCatalogueStop(trip: ColombiaTrip, slug: string): AddResult {
+export function addCatalogueStop(trip: Trip, slug: string): AddResult {
   const outside = outsideBySlug(slug)
   if (outside) return failure('outside-colombia', { name: outside.name, country: countryLabel(outside.country) })
   if (!isCatalogueSlug(slug)) return failure('unknown-slug')
@@ -207,7 +207,7 @@ export function addCatalogueStop(trip: ColombiaTrip, slug: string): AddResult {
   }
 }
 
-export function addOtherStop(trip: ColombiaTrip, name: string): AddResult {
+export function addOtherStop(trip: Trip, name: string): AddResult {
   const cleaned = cleanOtherName(name)
   const named = nameIssue(cleaned)
   if (named) return named
@@ -231,7 +231,7 @@ export function addOtherStop(trip: ColombiaTrip, name: string): AddResult {
   }
 }
 
-export function moveStop(trip: ColombiaTrip, index: number, direction: -1 | 1): ColombiaTrip {
+export function moveStop(trip: Trip, index: number, direction: -1 | 1): Trip {
   const next = index + direction
   if (index < 0 || next < 0 || index >= trip.stops.length || next >= trip.stops.length) return trip
   const stops = [...trip.stops]
@@ -241,16 +241,16 @@ export function moveStop(trip: ColombiaTrip, index: number, direction: -1 | 1): 
   return { v: 1, stops }
 }
 
-export function removeStop(trip: ColombiaTrip, index: number): ColombiaTrip {
+export function removeStop(trip: Trip, index: number): Trip {
   return { v: 1, stops: trip.stops.filter((_, stopIndex) => stopIndex !== index) }
 }
 
 export function withStopDates(
-  trip: ColombiaTrip,
+  trip: Trip,
   index: number,
   start: string,
   end: string,
-): { ok: true; trip: ColombiaTrip } | TripFailure {
+): { ok: true; trip: Trip } | TripFailure {
   const stop = trip.stops[index]
   if (!stop) return failure('bad-shape')
   const issue = dateIssue({ ...stop, start, end, index, slug: stop.kind === 'catalogue' ? stop.slug : '', name: stopName(stop) })
@@ -259,7 +259,7 @@ export function withStopDates(
   return { ok: true, trip: { v: 1, stops } }
 }
 
-export function resolveOpening(search: string, stored: ColombiaTrip | null): OpenedTrip {
+export function resolveOpening(search: string, stored: Trip | null): OpenedTrip {
   const decoded = decodeTripSearch(search)
   if (!decoded.ok) return { state: 'invalid', code: decoded.code, message: decoded.message, kept: false }
   if (decoded.trip.stops.length === 0) {
@@ -287,7 +287,7 @@ export function formatStopWhen(stop: TripStop): string {
   return `${name}, ${formatDay(stop.start)} to ${formatDay(stop.end)}`
 }
 
-export function formatTripSpan(trip: ColombiaTrip): string {
+export function formatTripSpan(trip: Trip): string {
   const dated = trip.stops.filter((stop) => stop.start && stop.end)
   if (dated.length === 0) return 'dates not set'
   const start = dated.reduce((earliest, stop) => (stop.start < earliest ? stop.start : earliest), dated[0].start)
@@ -295,7 +295,7 @@ export function formatTripSpan(trip: ColombiaTrip): string {
   return `${formatDay(start)} to ${formatDay(end)}`
 }
 
-export function formatTripCities(trip: ColombiaTrip): string {
+export function formatTripCities(trip: Trip): string {
   return trip.stops.map((stop) => stopName(stop)).join(', ')
 }
 
@@ -320,7 +320,7 @@ export function nightsBetween(start: string, end: string): number {
   return Math.round((to - from) / 86_400_000)
 }
 
-export function tripFromNights(start: string, stops: NightStop[]): ColombiaTrip {
+export function tripFromNights(start: string, stops: NightStop[]): Trip {
   let cursor = start
   return {
     v: 1,
@@ -341,7 +341,7 @@ export function tripFromNights(start: string, stops: NightStop[]): ColombiaTrip 
   }
 }
 
-export function nightsFromTrip(trip: ColombiaTrip): { start: string; end: string; stops: NightStop[] } {
+export function nightsFromTrip(trip: Trip): { start: string; end: string; stops: NightStop[] } {
   const dated = trip.stops.filter((stop) => stop.start && stop.end)
   const start = dated.reduce((earliest, stop) => (stop.start < earliest ? stop.start : earliest), dated[0]?.start ?? '')
   const end = dated.reduce((latest, stop) => (stop.end > latest ? stop.end : latest), dated[0]?.end ?? '')
