@@ -5,6 +5,7 @@ import { placesForCountry } from '../catalogue'
 import { CITY_ITEM_IDS, TREK_ITEM_IDS } from './types'
 import {
   CITY_ITEM_IDS as SCRIPT_CITY_IDS,
+  countryShellHtml,
   loadCatalogue,
   renderHomePage,
   renderNotFound,
@@ -97,8 +98,10 @@ describe('city page renderer', () => {
     const lede = "Bogotá is manageable if lunch stays a workers’ set menu and you cross town on TransMilenio. The jump is a tasting menu at the top restaurants, or a ride-hail hop instead of the bus."
     expect(bogota.answer).toBe(lede)
 
-    expect(html).toContain(`<meta name="description" content="${lede}" />`)
-    expect(html).toContain(`<meta property="og:description" content="${lede}" />`)
+    expect(html).toContain('<title>Bogotá, Colombia Prices 2026: Food, Drink &amp; Taxis | CostThere</title>')
+    expect(html).toContain(
+      '<meta name="description" content="Bogotá prices (COP, Nov 2026): coffee 7,000–18,000, lunch 12,000–22,000, beer 8,000–15,000, dinner 30,000–80,000. Plus a currency converter." />',
+    )
     expect(html).toContain(`"description":"${lede}"`)
     expect(region(body, 'Comparison')).toContain(
       'The country average is COP 10,579 for coffee, COP 25,375 for lunch, COP 9,500 for beer, and COP 41,688 for dinner.',
@@ -286,9 +289,6 @@ describe('city page renderer', () => {
     expect(body.indexOf('Use this page to judge a price in Bogotá.')).toBeLessThan(body.indexOf('id="place-picker"'))
     expect(body.indexOf('id="place-picker"')).toBeLessThan(body.indexOf('class="guide"'))
     expect(body.indexOf('class="guide"')).toBeLessThan(body.indexOf('id="converter-root"'))
-    expect(html).toContain(
-      '<meta name="description" content="Typical prices in Bogotá, Colombia, sources checked November 2026." />',
-    )
   })
 
   it('lists each country hub and place once in the sitemap, with no currency variant', () => {
@@ -302,6 +302,21 @@ describe('city page renderer', () => {
     expect(locs.some((loc) => loc.includes('?'))).toBe(false)
     expect(xml.toLowerCase()).not.toContain('gbp')
     expect(locs.some((loc) => new URL(loc).pathname === '/trip')).toBe(false)
+  })
+
+  it('gives each country hub its own title, description and canonical', () => {
+    const shellHtml = readFileSync('index.html', 'utf8')
+    const places = catalogue.places.filter((place) => place.countrySlug === 'colombia')
+    if (!colombia) throw new Error('Colombia missing')
+    const hub = countryShellHtml(shellHtml, { country: colombia, places, siteUrl: 'https://costthere.com' })
+    expect(hub).toContain('<title>Colombia Prices 2026: Food, Drink &amp; Taxis in 8 Places | CostThere</title>')
+    expect(hub).toContain(
+      '<meta name="description" content="Colombia average prices (COP, 2026): coffee 10,600, lunch 25,400, beer 9,500, dinner 41,700. Price guides for Bogotá, Cali, Cartagena and more." />',
+    )
+    expect(hub).toContain('<link rel="canonical" href="https://costthere.com/colombia" />')
+    expect(hub.match(/<title>/g)).toHaveLength(1)
+    expect(hub.match(/name="description"/g)).toHaveLength(1)
+    expect(hub).toContain('<div id="root"></div>')
   })
 
   it('marks the trip shell noindex and rewrites hubs and /trip before the landing page', () => {
@@ -320,7 +335,7 @@ describe('city page renderer', () => {
     expect(rewrites.some((rule) => String(rule.source).includes(':country'))).toBe(false)
     for (const country of loadCatalogue(root).countries) {
       const hub = rewrites.find((rule) => rule.source === `/${country.slug}`)
-      expect(hub).toEqual({ source: `/${country.slug}`, destination: '/index.html' })
+      expect(hub).toEqual({ source: `/${country.slug}`, destination: `/${country.slug}/index.html` })
       expect(rewrites.indexOf(hub)).toBeLessThan(rewrites.indexOf(trip))
     }
 

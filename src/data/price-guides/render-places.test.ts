@@ -5,8 +5,10 @@ import {
   guideItems,
   loadCatalogue,
   loadReferenceRates,
-  placeHeading,
   placeLede,
+  placeMetaDescription,
+  placeTitle,
+  placeYear,
   renderPlacePage,
   repoRoot,
   reviewLabel,
@@ -39,11 +41,17 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
     const lede = placeLede(place, country)
 
     it('renders the catalogue copy, the source list, and the page shell', () => {
-      const title = `${placeHeading(place)}, ${country.name} (${country.currency}) | CostThere`
+      const title = placeTitle(place, country)
+      const description = placeMetaDescription(place, country)
       const sourcesNote = html.slice(html.indexOf('aria-label="Sources"'), html.indexOf('<ul class="sources">'))
 
       expect(html).toContain(`<title>${escapeHtml(title)}</title>`)
-      expect(html).toContain(`<meta name="description" content="${escapeHtml(lede)}" />`)
+      expect(title).toContain(placeYear(place))
+      expect(title).toContain(place.name)
+      expect(description.length).toBeLessThanOrEqual(158)
+      expect(description).toContain(country.currency)
+      expect(html).toContain(`<meta name="description" content="${escapeHtml(description)}" />`)
+      expect(html).toContain(`<meta property="og:description" content="${escapeHtml(description)}" />`)
       expect(html).toContain(`"description":${JSON.stringify(lede)}`)
       expect(html).toContain(`href="https://costthere.com/${country.slug}/${place.slug}"`)
       expect(sourcesNote).toContain(`sources checked ${reviewLabel(place.reviewDate)}`)
