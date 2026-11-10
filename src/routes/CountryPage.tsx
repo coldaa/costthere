@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 import { countryAverages } from '../data/price-guides'
 import { Converter } from '../components/Converter'
+import { OfferList } from '../components/OfferCard'
 import { FreshnessBanner } from '../components/FreshnessBanner'
 import { SiteMenu } from '../components/SiteMenu'
 import { Wordmark } from '../components/Wordmark'
@@ -11,10 +12,14 @@ import { planTripPath, tripPath, type Trip } from '../features/trip/trip'
 import { placeBySlug, placesForCountry, type CatalogueCountry } from '../data/catalogue'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
+import { readHomeCurrency, type HomeCurrency } from '../features/converter/home-currency'
 
 export function CountryPage({ country }: { country: CatalogueCountry }) {
   const destinations = placesForCountry(country.slug)
   const rates = useRates()
+  const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
+    readHomeCurrency(window.localStorage, navigator.language),
+  )
   const averages = countryAverages(country.slug)
   const stored = readStoredTrip()
   const showCallout = stored.state !== 'ok' || visits(stored.trip, country.slug)
@@ -60,6 +65,7 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
         key={country.slug}
         rates={rates.snapshot}
         country={country}
+        onHomeCurrencyChange={setHomeCurrency}
         footer={
           <div className="converter-notes">
             <FreshnessBanner status={rates.status} source={rates.source} date={rates.snapshot?.date} />
@@ -92,6 +98,7 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
             </li>
           ))}
         </ol>
+        <OfferList countries={[country]} link="countryLink" rates={rates.snapshot} home={homeCurrency} />
         <p className="guide-note">
           Averages across the city guides. Typical ranges, not live.
         </p>

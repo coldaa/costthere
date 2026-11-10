@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Converter } from '../components/Converter'
 import { DestinationPicker } from '../components/DestinationPicker'
 import { FreshnessBanner } from '../components/FreshnessBanner'
+import { OfferList } from '../components/OfferCard'
 import { PriceGuideList } from '../components/PriceGuideList'
 import { TripEditor } from '../components/TripEditor'
 import { TripTotal } from '../components/TripTotal'
@@ -182,6 +183,7 @@ export function TripPage() {
       )}
 
       {trip && trip.stops.length > 0 ? <TripTotal trip={trip} rates={rates.snapshot} home={homeCurrency} /> : null}
+      <OfferList countries={tripCountries(catalogue)} link="tripLink" rates={rates.snapshot} home={homeCurrency} />
 
       {guideCountry ? (
         <>
@@ -212,6 +214,14 @@ export function TripPage() {
       ) : null}
     </main>
   )
+}
+
+function tripCountries(stops: PublishedPlace[]) {
+  const slugs = [...new Set(stops.map((stop) => stop.country))]
+  return slugs.flatMap((slug) => {
+    const found = country(slug)
+    return found ? [found] : []
+  })
 }
 
 function catalogueStops(trip: Trip | null): PublishedPlace[] {

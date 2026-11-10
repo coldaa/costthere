@@ -43,8 +43,9 @@ describe('eSIM offer on a place guide', () => {
     expect(link?.getAttribute('target')).toBe('_blank')
     expect(offer!.textContent).toContain('Partner link')
     expect(offer!.textContent).toContain('Compare plans')
-    expect(offer!.textContent).toContain('1 GB, 7 days')
-    expect(offer!.textContent).toContain('10 GB, 30 days')
+    expect(offer!.querySelector('.guide-band-body p')?.textContent).toBe(
+      'The lower price is for 1 GB over 7 days, the upper for 10 GB over 30 days. Buy it before you travel: the plan only starts when you connect in Peru.',
+    )
     expect(offer!.querySelector('strong')?.textContent).toBe('US$4.50 to US$29.00')
     const row = offer!.querySelector<HTMLElement>('.offer-row')
     expect(row?.dataset.usdLow).toBe('4.5')
@@ -105,13 +106,13 @@ describe('offer validation', () => {
     expect(() => validateCatalogue(withPeruOffer({ low: { plan: '', usd: 4.5 } }))).toThrow(
       'Country peru offer low plan needs a label',
     )
-    expect(() => validateCatalogue(withPeruOffer({ high: { plan: '10 GB, 30 days', usd: 0 } }))).toThrow(
+    expect(() => validateCatalogue(withPeruOffer({ high: { plan: '10 GB over 30 days', usd: 0 } }))).toThrow(
       'Country peru offer high plan needs a positive price',
     )
   })
 
   it('rejects a low price above the high price', () => {
-    expect(() => validateCatalogue(withPeruOffer({ low: { plan: '1 GB, 7 days', usd: 40 } }))).toThrow(
+    expect(() => validateCatalogue(withPeruOffer({ low: { plan: '1 GB over 7 days', usd: 40 } }))).toThrow(
       'Country peru offer low price is above its high price',
     )
   })
@@ -141,10 +142,10 @@ describe('offer price in home currency', () => {
     return () => document.querySelector('.guide-offer strong')?.textContent
   }
 
-  it('shows around the partner’s price in the traveller’s home currency only', () => {
+  it('shows the partner’s price in the traveller’s home currency only', () => {
     const shown = mountCusco()
     fillPlaceRangeTranslations('GBP', FALLBACK_RATES, peru)
-    expect(shown()).toBe('Around £3.37 to £21.70')
+    expect(shown()).toBe('£3.37 to £21.70')
     expect(document.querySelector('.guide-offer .range-home')).toBeNull()
   })
 

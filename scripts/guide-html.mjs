@@ -167,7 +167,11 @@ export function formatUsdRange(low, high) {
 
 // An offer is a partner product, not an item: it has no spend toggle, and its
 // price is the partner's USD price, translated to home currency on the client.
-export function renderOfferCard(offer) {
+function offerSentence(offer) {
+  return `The lower price is for ${offer.low.plan}, the upper for ${offer.high.plan}. Buy it before you travel: the plan only starts when you connect in ${offer.countryName}.`
+}
+
+export function renderOfferCard(offer, priceText = formatUsdRange(offer.low.usd, offer.high.usd)) {
   const what = `${offer.product} for ${offer.countryName}`
   return `        <li class="guide-offer">
           <a class="guide-offer-link" href="${escapeHtml(offer.link)}" target="_blank" rel="sponsored noopener">
@@ -180,10 +184,10 @@ export function renderOfferCard(offer) {
               <div class="guide-band-body">
                 <div class="offer-row" data-usd-low="${offer.low.usd}" data-usd-high="${offer.high.usd}">
                   <div class="guide-figures">
-                    <strong>${escapeHtml(formatUsdRange(offer.low.usd, offer.high.usd))}</strong>
+                    <strong>${escapeHtml(priceText)}</strong>
                   </div>
-                  <div class="offer-plans"><span>${escapeHtml(offer.low.plan)}</span><span>${escapeHtml(offer.high.plan)}</span></div>
                 </div>
+                <p>${escapeHtml(offerSentence(offer))}</p>
               </div>
             </div>
           </a>
