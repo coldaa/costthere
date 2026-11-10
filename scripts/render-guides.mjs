@@ -71,6 +71,23 @@ export function loadCatalogue(root) {
   return { countries, places }
 }
 
+function offerErrors(country) {
+  const errors = []
+  const label = `Country ${country.slug} offer`
+  const { offer } = country
+  if (!offer.partner) errors.push(`${label} is missing a partner`)
+  if (!offer.product) errors.push(`${label} is missing a product`)
+  for (const key of ['countryLink', 'tripLink']) {
+    if (!/^https:\/\//.test(offer[key] ?? '')) errors.push(`${label} has a bad ${key}`)
+  }
+  for (const end of ['low', 'high']) {
+    if (!offer[end]?.plan) errors.push(`${label} ${end} plan needs a label`)
+    if (!(offer[end]?.usd > 0)) errors.push(`${label} ${end} plan needs a positive price`)
+  }
+  if (offer.low?.usd > offer.high?.usd) errors.push(`${label} low price is above its high price`)
+  return errors
+}
+
 export function validateCatalogue(catalogue) {
   const errors = []
   const countries = new Map()
@@ -87,6 +104,7 @@ export function validateCatalogue(catalogue) {
       errors.push(`Country ${country.slug} has invalid minor units`)
     }
     if (!country.timezone) errors.push(`Country ${country.slug} is missing a timezone`)
+    if (country.offer) errors.push(...offerErrors(country))
     if (countries.has(country.slug)) errors.push(`Duplicate country ${country.slug}`)
     countries.set(country.slug, country)
   }
@@ -98,6 +116,12 @@ export function validateCatalogue(catalogue) {
     if (!place.name) errors.push(`${label} is missing a name`)
     if (place.kind !== 'city' && place.kind !== 'trek') errors.push(`${label} has kind ${place.kind}`)
     if (!/^\d{4}-\d{2}$/.test(place.reviewDate ?? '')) errors.push(`${label} has review date ${place.reviewDate}`)
+    if (place.offerLink != null) {
+      if (!/^https:\/\//.test(place.offerLink)) errors.push(`${label} has an offer link that is not https`)
+      if (!countries.get(place.countrySlug)?.offer) {
+        errors.push(`${label} has an offer link but ${place.countrySlug} has no offer`)
+      }
+    }
     if (slugs.has(place.slug)) errors.push(`Duplicate place slug ${place.slug}`)
     slugs.add(place.slug)
 
@@ -583,7 +607,7 @@ export function guideItems(place) {
   return place.groups.flatMap((group) => group.items.map((id) => byId.get(id)))
 }
 
-function offer(name, low, high, description, currency) {
+function ldOffer(name, low, high, description, currency) {
   return {
     '@type': 'AggregateOffer',
     name,
@@ -594,10 +618,10 @@ function offer(name, low, high, description, currency) {
   }
 }
 
-function itemOffers(item, place, country) {
+function itemLdOffers(item, place, country) {
   if (item.bands) {
     return orderedBands(item).map((band) =>
-      offer(
+      ldOffer(
         `${item.label} (${BAND_LABEL[band.name]}) in ${place.name}`,
         band.low,
         band.high,
@@ -606,7 +630,12 @@ function itemOffers(item, place, country) {
       ),
     )
   }
-  return [offer(`${item.label} in ${place.name}`, item.low, item.high, item.context, country.currency)]
+  return [ldOffer(`${item.label} in ${place.name}`, item.low, item.high, item.context, country.currency)]
+}
+
+export function placeOffer(place, country) {
+  if (!place.offerLink || !country.offer) return null
+  return { ...country.offer, countryName: country.name, link: place.offerLink }
 }
 
 export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetHref, converterTags, cities }) {
@@ -643,7 +672,7 @@ ${siblingLinks}
 
   const offers = {
     '@type': 'ItemList',
-    itemListElement: guideItems(place).flatMap((item) => itemOffers(item, place, country)).map((item, index) => ({
+    itemListElement: guideItems(place).flatMap((item) => itemLdOffers(item, place, country)).map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item,
@@ -718,7 +747,7 @@ ${renderBrief(place)}
       </div>
       ${placeIntroScript()}
       <div id="place-picker"></div>
-${renderGuideSection(place, country, { spend: true })}
+${renderGuideSection(place, country, { spend: true, offer: placeOffer(place, country) })}
       <div id="daily-spend"></div>
 ${renderExpense(place, siteExpenseIndex(catalogue, loadReferenceRates(repoRoot)))}
       <h2>Currency converter</h2>

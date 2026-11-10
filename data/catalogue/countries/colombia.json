@@ -6,5 +6,13 @@
   "currencyName": "Colombian peso",
   "symbol": "COP",
   "minorUnits": 0,
-  "timezone": "America/Bogota"
+  "timezone": "America/Bogota",
+  "offer": {
+    "partner": "Airalo",
+    "product": "eSIM",
+    "low": { "plan": "1 GB, 7 days", "usd": 4.5 },
+    "high": { "plan": "10 GB, 30 days", "usd": 28 },
+    "countryLink": "https://airalo.tpo.lv/SrgExfUm",
+    "tripLink": "https://airalo.tpo.lv/EfuGhzBy"
+  }
 }

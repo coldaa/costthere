@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { country, type CatalogueCountry } from '../../data/catalogue'
-import { formatGbp, formatLocal, formatRange, homeToLocal, localToHome, parseAmount } from './conversion'
+import { formatGbp, formatLocal, formatRange, homeToLocal, localToHome, parseAmount, usdToHome } from './conversion'
 
 const RATES = {
   date: '2026-10-27',
@@ -94,5 +94,17 @@ describe('formatting', () => {
   it('formats a range from the country’s symbol and minor units', () => {
     expect(formatLocal(1.2, yen)).toBe('¥ 1.200')
     expect(formatRange(1.2, 2.5, yen)).toBe('¥ 1.200 to 2.500')
+  })
+})
+
+describe('usdToHome', () => {
+  it('translates a partner’s dollar price to the home currency at the rate', () => {
+    expect(usdToHome(29, RATES, 'GBP')).toBe(21.7)
+    expect(usdToHome(4.5, RATES, 'GBP')).toBe(3.37)
+    expect(usdToHome(29, RATES, 'EUR')).toBe(25.88)
+  })
+
+  it('keeps a dollar price exact for a dollar traveller', () => {
+    expect(usdToHome(4.5, RATES, 'USD')).toBe(4.5)
   })
 })

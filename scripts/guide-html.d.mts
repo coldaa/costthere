@@ -7,3 +7,5 @@ export function renderGuideSection(
   country: { symbol: string; minorUnits: number },
   options?: { spend?: boolean },
 ): string
+
+export function formatUsdRange(low: number, high: number): string
