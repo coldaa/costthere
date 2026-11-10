@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import {
   escapeHtml,
+  expenseRankSentences,
   guideItems,
   loadCatalogue,
+  loadReferenceRates,
   placeHeading,
   placeLede,
   renderPlacePage,
   repoRoot,
   reviewLabel,
+  siteExpenseIndex,
 } from '../../../scripts/render-guides.mjs'
 
 const catalogue = loadCatalogue(repoRoot)
@@ -63,6 +66,18 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
       )
       if (place.kind === 'city') expect(html).toContain('aria-label="Comparison"')
       else expect(html).not.toContain('aria-label="Comparison"')
+
+      if (place.kind === 'city') {
+        expect(html).toContain(`<h2 id="place-expense-heading">How expensive is ${escapeHtml(place.name)}?</h2>`)
+        expect(html).toMatch(/Of the \d+ cities on CostThere, /)
+        expect(html.match(/class="expense-meter-dot is-here"/g)?.length).toBe(1)
+        if (place.expense) {
+          expect(html).toContain(escapeHtml(place.expense.text))
+          for (const source of place.expense.sources) expect(html).toContain(escapeHtml(source.url))
+        }
+      } else {
+        expect(html).not.toContain('How expensive is')
+      }
 
       expect(html).toContain('<span>CostThere</span></a>')
       expect(html).toContain('class="masthead home-masthead"')
@@ -198,6 +213,36 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
     })
   },
 )
+
+describe('site expense ranking', () => {
+  const rates = loadReferenceRates(repoRoot)
+  const ranking = siteExpenseIndex(catalogue, rates)
+  const cities = catalogue.places.filter((place) => place.kind === 'city')
+
+  it('ranks every city once, dearest first', () => {
+    expect(ranking.map((row) => row.rank)).toEqual(cities.map((_, index) => index + 1))
+    for (let index = 1; index < ranking.length; index += 1) {
+      expect(ranking[index - 1].index).toBeGreaterThanOrEqual(ranking[index].index)
+    }
+  })
+
+  it('names the cheapest and dearest at the ends', () => {
+    const [first] = expenseRankSentences(ranking[0].city, ranking)
+    const [last] = expenseRankSentences(ranking.at(-1)!.city, ranking)
+    expect(first).toContain('is the most expensive for everyday spending')
+    expect(last).toContain('is the cheapest for everyday spending')
+  })
+
+  it('says which items a partial guide is compared on', () => {
+    const partial = ranking.find((row) => row.ids.length < 4)
+    if (!partial) return
+    expect(expenseRankSentences(partial.city, ranking)[0]).toContain('the everyday items its guide prices')
+  })
+
+  it('reads reference rates for every catalogue currency', () => {
+    for (const country of catalogue.countries) expect(rates[country.currency]).toBeGreaterThan(0)
+  })
+})
 
 function shownAmount(value: number, country: { symbol: string; minorUnits: number }) {
   const formatted = new Intl.NumberFormat('en-GB', {

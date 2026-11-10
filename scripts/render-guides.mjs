@@ -135,6 +135,16 @@ export function validateCatalogue(catalogue) {
       }
     }
 
+    if (place.expense) {
+      if (place.kind === 'trek') errors.push(`${label} is a trek with an expense section`)
+      if ((place.expense.text ?? '').length <= 40) errors.push(`${label} expense needs more text`)
+      if ((place.expense.sources ?? []).length === 0) errors.push(`${label} expense has no sources`)
+      for (const source of place.expense.sources ?? []) {
+        if ((source.title ?? '').length <= 3) errors.push(`${label} has an expense source without a title`)
+        if (!/^https:\/\//.test(source.url ?? '')) errors.push(`${label} has an expense source that is not https`)
+      }
+    }
+
     if ((place.sources ?? []).length === 0) errors.push(`${label} has no sources`)
     for (const source of place.sources ?? []) {
       if ((source.title ?? '').length <= 3) errors.push(`${label} has a source without a title`)
@@ -304,6 +314,137 @@ function renderComparison(place, country, cities) {
       : `\n        <p class="guide-note">${cheapestSentence(cheapest, place)}</p>`
   return `      <section aria-label="Comparison">
         <p class="guide-note">${escapeHtml(countryAverageSentence(cities, country))}</p>${cheapestNote}
+      </section>`
+}
+
+export function loadReferenceRates(root) {
+  const source = fs.readFileSync(path.join(root, 'src/features/rates/fallback-rates.ts'), 'utf8')
+  const rates = { USD: 1 }
+  for (const match of source.matchAll(/^\s*([a-z]{3}): ([\d.]+),?$/gm)) rates[match[1].toUpperCase()] = Number(match[2])
+  return rates
+}
+
+function itemMidpointUsd(city, id, countries, rates) {
+  const item = compareItem(city, id)
+  if (!item) return null
+  const currency = countries.get(city.countrySlug)?.currency
+  const rate = rates[currency]
+  if (!rate) throw new Error(`No reference rate for ${currency}`)
+  return midpoint(item) / rate
+}
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b)
+  const middle = Math.floor(sorted.length / 2)
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
+}
+
+/**
+ * Ranks every city on the site by everyday spend. Each compared item is priced in
+ * dollars at the reference rate and divided by the site median for that item; a
+ * city's index is the geometric mean of those ratios, so a guide that leaves out
+ * an item is still compared on the items it prices.
+ */
+export function siteExpenseIndex(catalogue, rates) {
+  const countries = new Map(catalogue.countries.map((country) => [country.slug, country]))
+  const cities = catalogue.places.filter((place) => place.kind === 'city')
+  const medians = new Map(
+    COMPARE_ITEM_IDS.map((id) => {
+      const values = cities.map((city) => itemMidpointUsd(city, id, countries, rates)).filter((value) => value != null)
+      return [id, median(values)]
+    }),
+  )
+  return cities
+    .map((city) => {
+      const ids = COMPARE_ITEM_IDS.filter((id) => compareItem(city, id))
+      if (ids.length < 2) return null
+      const logs = ids.map((id) => Math.log(itemMidpointUsd(city, id, countries, rates) / medians.get(id)))
+      return { city, ids, index: Math.exp(logs.reduce((sum, value) => sum + value, 0) / logs.length) }
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.index - a.index)
+    .map((entry, position) => ({ ...entry, rank: position + 1 }))
+}
+
+const COMPARE_ITEM_WORDS = { coffee: 'a coffee', lunch: 'a casual lunch', beer: 'a local beer', dinner: 'a typical dinner' }
+
+function ordinal(value) {
+  const tens = value % 100
+  if (tens >= 11 && tens <= 13) return `${value}th`
+  return `${value}${{ 1: 'st', 2: 'nd', 3: 'rd' }[value % 10] ?? 'th'}`
+}
+
+function relativeWords(index) {
+  const percent = Math.round(Math.abs(index - 1) * 100)
+  if (percent < 5) return 'at about the level of'
+  return `about ${percent}% ${index > 1 ? 'above' : 'below'}`
+}
+
+function rankPhrase(rank, total) {
+  if (rank === 1) return 'the most expensive'
+  if (rank === total) return 'the cheapest'
+  if (rank <= total / 2) return `the ${ordinal(rank)} most expensive`
+  const fromBottom = total - rank + 1
+  return fromBottom === 2 ? 'the second cheapest' : `the ${ordinal(fromBottom)} cheapest`
+}
+
+export function expenseRankSentences(place, ranking) {
+  const total = ranking.length
+  const entry = ranking.find((row) => row.city.slug === place.slug && row.city.countrySlug === place.countrySlug)
+  if (!entry) return []
+  const basket = joinWithAnd(entry.ids.map((id) => COMPARE_ITEM_WORDS[id]))
+  const partial = entry.ids.length < COMPARE_ITEM_IDS.length ? ', the everyday items its guide prices' : ''
+  const sentences = [
+    `Of the ${total} cities on CostThere, ${place.name} is ${rankPhrase(entry.rank, total)} for everyday spending. ` +
+      `Prices for ${basket}${partial} run ${relativeWords(entry.index)} the typical city on the site.`,
+  ]
+  const domestic = ranking.filter((row) => row.city.countrySlug === place.countrySlug)
+  if (domestic.length > 1) {
+    const position = domestic.findIndex((row) => row === entry) + 1
+    sentences.push(`Within its own country it is ${rankPhrase(position, domestic.length)} of ${domestic.length}.`)
+  }
+  return sentences
+}
+
+function expenseMeter(place, ranking) {
+  const entry = ranking.find((row) => row.city.slug === place.slug && row.city.countrySlug === place.countrySlug)
+  if (!entry || ranking.length < 2) return ''
+  const max = Math.log(ranking[0].index)
+  const min = Math.log(ranking.at(-1).index)
+  const share = max === min ? 50 : Math.round(((Math.log(entry.index) - min) / (max - min)) * 100)
+  const cheapest = ranking.at(-1).city
+  const dearest = ranking[0].city
+  return `        <div class="expense-meter" role="img" aria-label="${escapeHtml(`${place.name} ranks ${entry.rank} of ${ranking.length} cities, where 1 is the most expensive`)}">
+          <div class="expense-meter-track">${ranking
+            .map((row) => {
+              const at = max === min ? 50 : Math.round(((Math.log(row.index) - min) / (max - min)) * 100)
+              const here = row === entry ? ' is-here' : ''
+              return `<span class="expense-meter-dot${here}" style="left:${at}%"></span>`
+            })
+            .join('')}<span class="expense-meter-pin${share < 15 ? ' is-start' : share > 85 ? ' is-end' : ''}" style="left:${share}%">${escapeHtml(place.name)}</span></div>
+          <div class="expense-meter-ends"><span>Cheapest: ${cityLabel(cheapest, place)}</span><span>Priciest: ${cityLabel(dearest, place)}</span></div>
+        </div>`
+}
+
+export function renderExpense(place, ranking) {
+  if (place.kind === 'trek') return ''
+  const sentences = expenseRankSentences(place, ranking)
+  if (!place.expense && sentences.length === 0) return ''
+  const research = place.expense
+    ? `\n        <p class="guide-note">${escapeHtml(place.expense.text)}</p>`
+    : ''
+  const rank = sentences.length
+    ? `\n        <p class="guide-note">${escapeHtml(sentences.join(' '))}</p>\n${expenseMeter(place, ranking)}`
+    : ''
+  const sources = place.expense?.sources?.length
+    ? `\n        <p class="guide-note expense-sources">Sources: ${place.expense.sources
+        .map((source) => `<a href="${escapeHtml(source.url)}">${escapeHtml(source.title)}</a>`)
+        .join(', ')}. Site ranking uses the guide prices above at reference exchange rates.</p>`
+    : sentences.length
+      ? `\n        <p class="guide-note expense-sources">Site ranking uses the guide prices above at reference exchange rates.</p>`
+      : ''
+  return `      <section class="place-expense" aria-labelledby="place-expense-heading">
+        <h2 id="place-expense-heading">How expensive is ${escapeHtml(place.name)}?</h2>${research}${rank}${sources}
       </section>`
 }
 
@@ -567,6 +708,7 @@ ${renderBrief(place)}
       <div id="place-picker"></div>
 ${renderGuideSection(place, country, { spend: true })}
       <div id="daily-spend"></div>
+${renderExpense(place, siteExpenseIndex(catalogue, loadReferenceRates(repoRoot)))}
       <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
 ${siblingNav}

@@ -102,6 +102,19 @@
     }
   ],
   "answer": "Huacachina is a short taxi from Ica, and the fare that stands out is the shared dune buggy. Coffee and beer on this page are the oasis price list, printed in soles with the dollar amount beside them. A day-trip review put lunch and dinner at the same level.",
+  "expense": {
+    "text": "Huacachina is a small oasis where most of the spending is on the desert itself. A hostel dorm is about S/ 25 to 40 a night and a private room averages around S/ 160. A two-hour dune buggy and sandboarding trip is about S/ 70, with food and drink not included.",
+    "sources": [
+      {
+        "title": "Hostelworld: Best hostels in Huacachina",
+        "url": "https://www.hostelworld.com/blog/?p=1306278"
+      },
+      {
+        "title": "Bus Hop: Huacachina sandboarding and dune buggy tours",
+        "url": "https://bushop.com/peru/huacachina-sandboarding-and-dune-buggy-tours/"
+      }
+    ]
+  },
   "groups": [
     {
       "heading": "Food and drink",

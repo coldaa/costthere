@@ -96,6 +96,23 @@
     }
   ],
   "answer": "Tokyo is the priciest of Japan's big four for a visitor, though it rarely matches London or New York for everyday spending. The real premium shows up in tourist-district cafés, hotel bars and sit-down dinners, while chain eateries, convenience shops and the subway stay remarkably reasonable. Eat where office workers eat and the capital becomes far more forgiving than its reputation.",
+  "expense": {
+    "text": "Tokyo is cheaper day to day than its reputation suggests: Numbeo puts everyday costs, excluding rent, about 41% below London. Accommodation is where the money goes. Hostels and capsule hotels are roughly ¥3,000 to 5,000 a night, business hotels such as APA or Toyoko Inn about ¥8,000 to 15,000, and a mid-range hotel ¥15,000 to 25,000.",
+    "sources": [
+      {
+        "title": "Numbeo: Cost of Living in Tokyo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Tokyo"
+      },
+      {
+        "title": "Radical Storage: Is Tokyo expensive?",
+        "url": "https://radicalstorage.com/travel/is-tokyo-expensive/"
+      },
+      {
+        "title": "Tokyo Cheapo: Budget Tokyo holiday",
+        "url": "https://tokyocheapo.com/editorial/budget-tokyo-holiday/"
+      }
+    ]
+  },
   "brief": "Tokyo welcomed roughly 28.65 million overseas visitors in 2025, a record and up 15.6 per cent on the previous year, according to the Tokyo Metropolitan Government. Domestic travel dwarfs that figure: the capital also received about 479.96 million domestic visitors in 2025. Overseas visitors spent around ¥4.55 trillion in Tokyo in 2025, another record and almost 15 per cent more than in 2024. Japanese travellers added roughly ¥5.58 trillion of tourism spending in the city, so visitors of every kind are a major pillar of the capital's consumer economy.",
   "groups": [
     {

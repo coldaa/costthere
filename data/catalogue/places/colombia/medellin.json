@@ -87,6 +87,23 @@
     }
   ],
   "answer": "Medellín is an easy city to eat and move in if you keep to neighbourhood habits. A set lunch is the cheap meal, and the metro is the posted way across the valley. Upscale spots in El Poblado sit above the mid-range dinner.",
+  "expense": {
+    "text": "Medellín is a little dearer than Bogotá: Numbeo shows it about 4% more expensive excluding rent, and about 46% below London. Beds in El Poblado carry the clearest premium. Dorms at the popular hostels there are around COP 40,000 to 70,000 a night and a private room about COP 150,000 to 250,000, while Laureles and Envigado are usually cheaper to sleep in.",
+    "sources": [
+      {
+        "title": "Numbeo: Cost of Living in Medellín",
+        "url": "https://www.numbeo.com/cost-of-living/in/Medellin"
+      },
+      {
+        "title": "Medellín Guru: Medellín outpaces the Bogotá cost of living",
+        "url": "https://medellinguru.com/medellin-outpaces-the-bogota-cost-of-living-it-is-more-expensive/"
+      },
+      {
+        "title": "Hostelz: Best hostels in Medellín",
+        "url": "https://www.hostelz.com/best-hostels-medellin"
+      }
+    ]
+  },
   "groups": [
     {
       "heading": "Food and drink",

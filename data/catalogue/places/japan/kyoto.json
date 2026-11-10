@@ -109,6 +109,23 @@
     }
   ],
   "answer": "Kyoto is moderately priced by Japanese standards, but the temple districts and Gion's lanes carry a clear visitor premium on lunches, drinks and anything served with a garden view. Away from the headline sights, neighbourhood canteens, the flat-fare buses and supermarket drinks keep a day's spending firmly in check. The city rewards travellers who eat one stop beyond the crowds.",
+  "expense": {
+    "text": "Kyoto is Japan's most expensive city to sleep in. The Kyoto City Tourism Association recorded a record average hotel rate of ¥31,296 a night in April 2026, before taxes. Since March 2026 the city's accommodation tax is also the highest in Japan: ¥400 per person per night on rooms of ¥6,000 to 19,999, ¥1,000 from ¥20,000, and up to ¥10,000 on rooms of ¥100,000 or more. Everyday costs are milder, about 48% below London on Numbeo.",
+    "sources": [
+      {
+        "title": "Kyoto City Tourism Association: Monthly data report, April 2026",
+        "url": "https://www.kyokanko.or.jp/report/hotel202604/en"
+      },
+      {
+        "title": "Kyoto City Official Travel Guide: Accommodation tax change",
+        "url": "https://kyoto.travel/en/news/tax-change/"
+      },
+      {
+        "title": "Numbeo: Cost of Living in Kyoto",
+        "url": "https://www.numbeo.com/cost-of-living/in/Kyoto"
+      }
+    ]
+  },
   "brief": "Kyoto City counted 62.79 million visitors in 2025, the first time the total has passed 60 million, alongside a record 16.59 million overnight guests. Of those visitors, 12.68 million came from overseas, up 1.8 million on the year. Tourist spending in the city topped ¥2 trillion for the first time in 2025, reaching ¥2.0474 trillion, which underlines how central visitors are to Kyoto's economy.",
   "groups": [
     {
