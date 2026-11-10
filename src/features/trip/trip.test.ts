@@ -140,6 +140,24 @@ describe('a trip across countries', () => {
     expect(decodeTripSearch('?stops=paris')).toMatchObject({ code: 'unknown-slug' })
   })
 
+  it('keeps an Other stop in a country the catalogue does not publish', () => {
+    const decoded = decodeTripSearch('?stops=cusco.2026-12-03.2026-12-08~o.Quito.2026-12-08.2026-12-11~bogota.2026-12-11.2026-12-14')
+    expect(decoded.ok && decoded.trip.stops[1]).toEqual({ kind: 'other', name: 'Quito', start: '2026-12-08', end: '2026-12-11' })
+    expect(decoded.ok && cityForDate(decoded.trip, '2026-12-09')).toMatchObject({ kind: 'other', name: 'Quito' })
+  })
+
+  it('refuses a published place from any country as an Other in a link, and converts it on save', () => {
+    for (const [name, slug] of [['Cusco', 'cusco'], ['Niseko', 'niseko'], ['Salkantay Trek', 'salkantay']]) {
+      expect(decodeTripSearch(`?stops=o.${name}`)).toMatchObject({
+        code: 'use-known-city',
+        message: `${name} already has a guide. Add ${name}, not a new place.`,
+        slug,
+      })
+      const saved = commitDraft({ v: 1, stops: [{ kind: 'other', name: name.toLowerCase(), start: '', end: '' }] })
+      expect(saved.ok && saved.trip.stops[0]).toEqual({ kind: 'catalogue', slug, start: '', end: '' })
+    }
+  })
+
   it('opens an old Colombia link unchanged', () => {
     const old = 'bogota.2026-11-01.2026-11-04~o.Santa Marta Bay'
     const decoded = decodeTripSearch(`?stops=${old}`)

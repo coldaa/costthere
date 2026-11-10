@@ -82,6 +82,23 @@ describe('TripPage', () => {
     expect(bogota.querySelector('.range-home')?.textContent).toMatch(/£/)
   })
 
+  it('on an Other day with no guide picked, shows the note and no converter, then converts once a guide is picked', async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(HOME_CURRENCY_KEY, 'GBP')
+    renderTrip('/trip?stops=o.Quito~cusco')
+
+    expect(screen.getByText('No price guide for Quito.')).toBeVisible()
+    expect(screen.queryByRole('region', { name: 'Currency converter' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Cards, ATMs and street exchanges may have additional fees.')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Price guide Choose a guide' }))
+    await user.click(screen.getByRole('option', { name: 'Cusco' }))
+
+    expect(screen.getByLabelText('Peruvian sol (PEN)')).toBeVisible()
+    expect(screen.getByText('Cards, ATMs and street exchanges may have additional fees.')).toBeVisible()
+    expect(screen.getByText('No price guide for Quito.')).toBeVisible()
+  })
+
   it('shows Cartagena headings and bands on the open stop, and not the answer', () => {
     localStorage.setItem(HOME_CURRENCY_KEY, 'GBP')
     renderTrip('/trip?stops=cartagena')
