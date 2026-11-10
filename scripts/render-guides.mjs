@@ -587,6 +587,184 @@ export function placeLede(place, country) {
   return `Typical prices ${where} ${place.name}, ${country.name}, sources checked ${reviewLabel(place.reviewDate)}.`
 }
 
+const META_LIMIT = 160
+const META_ITEMS = [
+  ['package', 'organised trek'],
+  ['ski-pass', 'day ski pass'],
+  ['coffee', 'coffee'],
+  ['lunch', 'lunch'],
+  ['meal', 'meal'],
+  ['beer', 'beer'],
+  ['dinner', 'dinner'],
+  ['taxi', 'short taxi'],
+  ['entrance', 'Machu Picchu entry'],
+  ['tip', 'crew tips'],
+]
+
+function metaNumber(value, country) {
+  return new Intl.NumberFormat('en-GB', {
+    maximumFractionDigits: Number.isInteger(value) ? 0 : country.minorUnits,
+  }).format(value)
+}
+
+function metaSpan(span, country) {
+  if (span.low === span.high) return metaNumber(span.low, country)
+  return `${metaNumber(span.low, country)}–${metaNumber(span.high, country)}`
+}
+
+function roundForMeta(value) {
+  if (value < 100) return Math.round(value)
+  const step = 10 ** (Math.floor(Math.log10(value)) - 2)
+  return Math.round(value / step) * step
+}
+
+function capitalise(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
+function firstSentence(text) {
+  if (!text) return ''
+  return text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0].trim()
+}
+
+function geometricMean(values) {
+  return Math.exp(values.reduce((sum, value) => sum + Math.log(value), 0) / values.length)
+}
+
+function relativeCost(index, average) {
+  const percent = Math.round(Math.abs(index - 1) * 100)
+  if (percent < 5) return `close to our ${average} average`
+  return `${percent}% ${index > 1 ? 'above' : 'below'} our ${average} average`
+}
+
+// Builds "[<intro>] <name> is <relative>. <prices>.", adding the intro only
+// when it fits and then as many prices as the limit allows.
+function composeMeta({ name, relative, intro, prices, pricesLead = '', minPrices = 3 }) {
+  const priceText = (count) => {
+    const list = prices.slice(0, count).join(', ')
+    return pricesLead ? `${pricesLead} ${list}.` : `${capitalise(list)}.`
+  }
+  const opening = (withIntro) => {
+    const lead = relative ? `${name} is ${relative}.` : ''
+    return [withIntro ? intro : '', lead].filter(Boolean).join(' ')
+  }
+  const build = (count, withIntro) => [opening(withIntro), priceText(count)].filter(Boolean).join(' ')
+  const base = Math.min(minPrices, prices.length)
+  const withIntro = Boolean(intro) && build(base, true).length <= META_LIMIT
+  let count = base
+  while (count < prices.length && build(count + 1, withIntro).length <= META_LIMIT) count += 1
+  return build(count, withIntro)
+}
+
+let defaultRanking
+function catalogueRanking() {
+  defaultRanking ??= siteExpenseIndex(loadCatalogue(repoRoot), loadReferenceRates(repoRoot))
+  return defaultRanking
+}
+
+function sentenceCaseLabel(label, place) {
+  const first = label.split(' ')[0]
+  if (place.name.split(' ').includes(first)) return label
+  return label.charAt(0).toLowerCase() + label.slice(1)
+}
+
+export function placeYear(place) {
+  return place.reviewDate.slice(0, 4)
+}
+
+function placeTopic(place) {
+  const ids = new Set(place.items.map((item) => item.id))
+  if (place.kind === 'trek') return ids.has('package') ? 'Tours, Food & Fees' : 'Food, Tips & Extras'
+  if (ids.has('ski-pass')) return 'Ski Pass, Food & Drink'
+  return ids.has('taxi') ? 'Food, Drink & Taxis' : 'Food & Drink'
+}
+
+export function placeTitle(place, country) {
+  const year = placeYear(place)
+  const topic = placeTopic(place)
+  if (place.kind === 'trek') return `${place.name} Costs ${year}: ${topic} | CostThere`
+  return `${place.name}, ${country.name} Prices ${year}: ${topic} | CostThere`
+}
+
+export function placeMetaDescription(place, country, ranking = catalogueRanking()) {
+  const byId = new Map(place.items.map((item) => [item.id, item]))
+  const named = new Map(META_ITEMS)
+  const picked = [
+    ...META_ITEMS.map(([id]) => byId.get(id)).filter(Boolean),
+    ...(place.kind === 'trek' ? place.items.filter((item) => !named.has(item.id)) : []),
+  ]
+  const prices = picked.map(
+    (item) => `${named.get(item.id) ?? sentenceCaseLabel(item.label, place)} ${metaSpan(pricedSpan(item), country)}`,
+  )
+  const entry = ranking.find((row) => row.city.slug === place.slug && row.city.countrySlug === place.countrySlug)
+  if (!entry) return composeMeta({ name: place.name, prices, pricesLead: `${place.name} costs:` })
+  const domestic = ranking.filter((row) => row.city.countrySlug === place.countrySlug)
+  const countryIndex = geometricMean(domestic.map((row) => row.index))
+  return composeMeta({
+    name: place.name,
+    relative: relativeCost(entry.index / countryIndex, country.name),
+    intro: firstSentence(place.answer),
+    prices,
+  })
+}
+
+export function countryAverages(cities) {
+  return COMPARE_ITEM_IDS.flatMap((id) => {
+    const amounts = cities.flatMap((city) => {
+      const item = compareItem(city, id)
+      return item ? [midpoint(item)] : []
+    })
+    if (amounts.length === 0) return []
+    return [{ id, amount: amounts.reduce((sum, value) => sum + value, 0) / amounts.length }]
+  })
+}
+
+function countryYear(places) {
+  return places.map((place) => placeYear(place)).sort().at(-1)
+}
+
+export function countryTitle(country, places) {
+  return `${country.name} Prices ${countryYear(places)}: Food, Drink & Taxis in ${places.length} Places | CostThere`
+}
+
+export function countryMetaDescription(country, places, ranking = catalogueRanking()) {
+  const cities = places.filter((place) => place.kind === 'city')
+  const prices = countryAverages(cities).map(
+    ({ id, amount }) => `${id} ${metaNumber(roundForMeta(amount), country)}`,
+  )
+  const rows = ranking.filter((row) => row.city.countrySlug === country.slug)
+  const relative = rows.length
+    ? relativeCost(geometricMean(rows.map((row) => row.index)), 'overall')
+    : ''
+  const names = [...places].sort((a, b) => a.name.localeCompare(b.name, 'en')).map((place) => place.name)
+  const intro = `Price guides for ${names.slice(0, 3).join(', ')}${names.length > 3 ? ' and more' : ''}.`
+  const core = composeMeta({ name: country.name, relative, prices, pricesLead: 'Averages:', minPrices: 4 })
+  return `${core} ${intro}`.length <= META_LIMIT ? `${core} ${intro}` : core
+}
+
+export function countryShellHtml(indexHtml, { country, places, siteUrl }) {
+  const title = countryTitle(country, places)
+  const description = countryMetaDescription(country, places)
+  const canonical = `${siteUrl}/${country.slug}`
+  const titleTag = /<title>[^<]*<\/title>/
+  const descriptionTag = /<meta\s+name="description"\s+content="[^"]*"\s*\/>/
+  if (!titleTag.test(indexHtml)) throw new Error('App shell has no title')
+  if (!descriptionTag.test(indexHtml)) throw new Error('App shell has no description')
+  const head = [
+    `<title>${escapeHtml(title)}</title>`,
+    `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:locale" content="en_GB" />`,
+  ].join('\n    ')
+  return indexHtml
+    .replace(descriptionTag, `<meta name="description" content="${escapeHtml(description)}" />`)
+    .replace(titleTag, head)
+    .replace(/<html lang="en-GB" data-country="[^"]*">/, `<html lang="en-GB" data-country="${escapeHtml(country.slug)}">`)
+}
+
 export function placeCanonical(place, siteUrl) {
   return `${siteUrl}/${place.countrySlug}/${place.slug}`
 }
@@ -657,7 +835,8 @@ export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetH
   const canonical = placeCanonical(place, siteUrl)
   const heading = placeHeading(place)
   const lede = placeLede(place, country)
-  const title = `${heading}, ${country.name} (${country.currency}) | CostThere`
+  const title = placeTitle(place, country)
+  const description = placeMetaDescription(place, country, siteExpenseIndex(catalogue, loadReferenceRates(repoRoot)))
   const placeType = place.kind === 'trek' ? 'TouristAttraction' : 'City'
 
   const sources = place.sources
@@ -727,10 +906,10 @@ ${siblingLinks}
     ${TRAVELPAYOUTS_SCRIPT}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(lede)}" />
+    <meta name="description" content="${escapeHtml(description)}" />
     <link rel="canonical" href="${escapeHtml(canonical)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
-    <meta property="og:description" content="${escapeHtml(lede)}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${escapeHtml(canonical)}" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_GB" />
@@ -1145,7 +1324,7 @@ export function serveRewrites(slugs) {
     a.localeCompare(b, 'en'),
   )
   return [
-    ...hubs.map((slug) => ({ source: `/${slug}`, destination: '/index.html' })),
+    ...hubs.map((slug) => ({ source: `/${slug}`, destination: `/${slug}/index.html` })),
     { source: '/trip', destination: '/trip/index.html' },
     { source: '/trip/new', destination: '/trip/index.html' },
     { source: '/', destination: '/home.html' },
@@ -1178,6 +1357,13 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
     const dir = path.join(dist, place.countrySlug, place.slug)
     fs.mkdirSync(dir, { recursive: true })
     fs.writeFileSync(path.join(dir, 'index.html'), html)
+  }
+
+  for (const country of catalogue.countries) {
+    const places = catalogue.places.filter((place) => place.countrySlug === country.slug)
+    const dir = path.join(dist, country.slug)
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(path.join(dir, 'index.html'), countryShellHtml(indexHtml, { country, places, siteUrl: origin }))
   }
 
   fs.mkdirSync(path.join(dist, 'trip'), { recursive: true })
