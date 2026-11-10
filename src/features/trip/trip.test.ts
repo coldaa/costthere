@@ -18,12 +18,12 @@ import {
   nightsFromTrip,
   addDays,
   withStopDates,
-  type ColombiaTrip,
-} from './colombia-trip'
+  type Trip,
+} from './trip'
 
-const empty: ColombiaTrip = { v: 1, stops: [] }
+const empty: Trip = { v: 1, stops: [] }
 
-function dated(search: string): ColombiaTrip {
+function dated(search: string): Trip {
   const decoded = decodeTripSearch(`?stops=${search}`)
   if (!decoded.ok) throw new Error(decoded.message)
   return decoded.trip
@@ -120,7 +120,7 @@ describe('decodeTripSearch', () => {
 
 describe('encodeTrip', () => {
   it('round-trips an accented Other name and a list that is not in date order', () => {
-    const trip: ColombiaTrip = {
+    const trip: Trip = {
       v: 1,
       stops: [
         { kind: 'other', name: 'Santa María', start: '2026-11-08', end: '2026-11-10' },
@@ -133,7 +133,7 @@ describe('encodeTrip', () => {
   })
 
   it('builds the query once, so a space is not double encoded', () => {
-    const trip: ColombiaTrip = {
+    const trip: Trip = {
       v: 1,
       stops: [{ kind: 'other', name: 'Villa de Leyva', start: '', end: '' }],
     }
@@ -183,7 +183,7 @@ describe('editing stops', () => {
   })
 
   it('converts a known city on save, and leaves a URL that does the same as an error', () => {
-    const draft: ColombiaTrip = {
+    const draft: Trip = {
       v: 1,
       stops: [{ kind: 'other', name: 'Bogota', start: '', end: '' }],
     }

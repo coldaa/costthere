@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { decodeTripSearch, tripPath } from './features/trip/colombia-trip'
+import { decodeTripSearch, tripPath } from './features/trip/trip'
 import { writeStoredTrip } from './features/trip/trip-storage'
 import { mountSavedTrip } from './home-trip'
 

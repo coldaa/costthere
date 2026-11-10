@@ -6,8 +6,8 @@ import {
   formatTripSpan,
   tripPath,
   type CatalogueSlug,
-  type ColombiaTrip,
-} from '../features/trip/colombia-trip'
+  type Trip,
+} from '../features/trip/trip'
 import { placesForCountry } from '../data/catalogue'
 import { todayInCountryTz } from '../features/trip/today'
 import type { StoredTripRead } from '../features/trip/trip-storage'
@@ -107,7 +107,7 @@ function colombiaCatalogueStop(page: 'hub' | CatalogueSlug): CatalogueSlug | nul
   return placesForCountry('colombia').some((place) => place.id === page) ? page : null
 }
 
-function includesCity(trip: ColombiaTrip, slug: CatalogueSlug): boolean {
+function includesCity(trip: Trip, slug: CatalogueSlug): boolean {
   return trip.stops.some((stop) => stop.kind === 'catalogue' && stop.slug === slug)
 }
 

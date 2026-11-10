@@ -15,8 +15,8 @@ import {
   formatStopWhen,
   resolveOpening,
   tripPath,
-  type ColombiaTrip,
-} from '../features/trip/colombia-trip'
+  type Trip,
+} from '../features/trip/trip'
 import { placesForCountry } from '../data/catalogue'
 import { todayInCountryTz } from '../features/trip/today'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
@@ -31,7 +31,7 @@ export function TripPage() {
   )
   const [searchParams, setSearchParams] = useSearchParams()
   const [revision, setRevision] = useState(0)
-  const [editor, setEditor] = useState<{ baseline: ColombiaTrip; draft: ColombiaTrip } | null>(null)
+  const [editor, setEditor] = useState<{ baseline: Trip; draft: Trip } | null>(null)
   const [picked, setPicked] = useState<{ signature: string; id: string } | null>(null)
   const stored = readStoredTrip()
   void revision
@@ -78,7 +78,7 @@ export function TripPage() {
     fillPlaceRangeTranslations(homeCurrency, rates.snapshot, colombiaCountry)
   }, [homeCurrency, rates.snapshot, selected])
 
-  function save(next: ColombiaTrip) {
+  function save(next: Trip) {
     if (opened.state === 'ready' && opened.kept) {
       if (next.stops.length === 0) clearStoredTrip()
       else writeStoredTrip(next)
@@ -221,7 +221,7 @@ export function TripPage() {
   )
 }
 
-function catalogueStops(trip: ColombiaTrip | null): Array<{ id: string; name: string }> {
+function catalogueStops(trip: Trip | null): Array<{ id: string; name: string }> {
   if (!trip) return []
   const byId = new Map(placesForCountry('colombia').map((place) => [place.id, place]))
   return trip.stops.flatMap((stop) => {

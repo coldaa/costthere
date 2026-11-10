@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { encodeTrip, type ColombiaTrip } from './colombia-trip'
-import { clearStoredTrip, COLOMBIA_TRIP_STORAGE_KEY, readStoredTrip, writeStoredTrip } from './trip-storage'
+import { encodeTrip, type Trip } from './trip'
+import { clearStoredTrip, TRIP_STORAGE_KEY, readStoredTrip, writeStoredTrip } from './trip-storage'
 
 function memory() {
   const values = new Map<string, string>()
@@ -15,7 +15,7 @@ function memory() {
   }
 }
 
-const trip: ColombiaTrip = {
+const trip: Trip = {
   v: 1,
   stops: [
     { kind: 'catalogue', slug: 'bogota', start: '2026-11-01', end: '2026-11-04' },
@@ -30,24 +30,31 @@ describe('trip storage', () => {
     const read = readStoredTrip(storage)
     expect(read.state).toBe('ok')
     expect(read.state === 'ok' && encodeTrip(read.trip)).toBe(encodeTrip(trip))
-    expect(storage.getItem(COLOMBIA_TRIP_STORAGE_KEY)).toContain('Villa de Leyva')
+    expect(storage.getItem(TRIP_STORAGE_KEY)).toContain('Villa de Leyva')
+  })
+
+  it('opens a trip kept under the historical key', () => {
+    const storage = memory()
+    storage.setItem('trip-money.colombia-trip.v1', JSON.stringify(trip))
+    const read = readStoredTrip(storage)
+    expect(read.state === 'ok' && encodeTrip(read.trip)).toBe(encodeTrip(trip))
   })
 
   it('reports an empty key, broken JSON, a Peru slug, and an Other name that is really Bogotá', () => {
     const storage = memory()
     expect(readStoredTrip(storage)).toEqual({ state: 'empty' })
 
-    storage.setItem(COLOMBIA_TRIP_STORAGE_KEY, '{')
+    storage.setItem(TRIP_STORAGE_KEY, '{')
     expect(readStoredTrip(storage)).toEqual({ state: 'invalid' })
 
     storage.setItem(
-      COLOMBIA_TRIP_STORAGE_KEY,
+      TRIP_STORAGE_KEY,
       JSON.stringify({ v: 1, stops: [{ kind: 'catalogue', slug: 'cusco', start: '', end: '' }] }),
     )
     expect(readStoredTrip(storage)).toEqual({ state: 'invalid' })
 
     storage.setItem(
-      COLOMBIA_TRIP_STORAGE_KEY,
+      TRIP_STORAGE_KEY,
       JSON.stringify({ v: 1, stops: [{ kind: 'other', name: 'Bogotá', start: '', end: '' }] }),
     )
     expect(readStoredTrip(storage)).toEqual({ state: 'invalid' })

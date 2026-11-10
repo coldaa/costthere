@@ -10,16 +10,16 @@ import {
   stopName,
   tripFromNights,
   type CatalogueSlug,
-  type ColombiaTrip,
+  type Trip,
   type NightStop,
-} from '../features/trip/colombia-trip'
+} from '../features/trip/trip'
 import { placesForCountry } from '../data/catalogue'
 import { todayInCountryTz } from '../features/trip/today'
 
 type TripEditorProps = {
-  baseline: ColombiaTrip
-  draft: ColombiaTrip
-  onSave: (trip: ColombiaTrip) => void
+  baseline: Trip
+  draft: Trip
+  onSave: (trip: Trip) => void
   onCancel: () => void
 }
 
