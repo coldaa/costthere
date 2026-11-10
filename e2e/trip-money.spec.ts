@@ -17,7 +17,15 @@ test.beforeEach(async ({ page }) => {
   await stubRates(page)
 })
 
+// The Travelpayouts affiliate script on every page. Tests never load it, and it is the one other host a page may ask for.
+const AFFILIATE_HOST = /^https?:\/\/emrldco\.com\//
+
+function unexpectedHosts(urls: string[]) {
+  return urls.filter((url) => !url.startsWith('http://127.0.0.1:4174') && !AFFILIATE_HOST.test(url))
+}
+
 async function stubRates(page: Page) {
+  await page.route(AFFILIATE_HOST, (route) => route.abort())
   await page.route('https://api.frankfurter.dev/**', async (route) => {
     await route.fulfill({ json: RATES })
   })
@@ -270,7 +278,7 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await expect(page.getByRole('option', { name: /France/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByText('into dollars')).toBeVisible()
   await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
-  expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
+  expect(unexpectedHosts(requests)).toEqual([])
 })
 
 test('a price cloud slides to the saved home currency on hover', async ({ browser }) => {
@@ -323,7 +331,7 @@ test('home uses a saved home currency without another lookup', async ({ page }) 
   await page.goto('/')
   await expect(page.getByText('into pounds')).toBeVisible()
   await expect(page.getByText('want pounds')).toBeVisible()
-  expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
+  expect(unexpectedHosts(requests)).toEqual([])
 })
 
 test('home city menu opens a city page', async ({ page }) => {
@@ -776,21 +784,26 @@ test('Bogotá page converts beside its price guide', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Prices in Cartagena' })).toBeVisible()
 })
 
-test('robots.txt and sitemap.xml stay files after the service worker is ready', async ({ page }) => {
-  await page.goto('/colombia')
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
+test.describe('with the service worker', () => {
+  // The suite blocks service workers so stubbed rates reach the page; these tests are about the worker itself.
+  test.use({ serviceWorkers: 'allow' })
+
+  test('robots.txt and sitemap.xml stay files after the service worker is ready', async ({ page }) => {
+    await page.goto('/colombia')
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+    })
+
+    await page.goto('/robots.txt')
+    await expect(page).toHaveURL(/\/robots\.txt$/)
+    await expect(page.locator('body')).toContainText('Sitemap: https://costthere.com/sitemap.xml')
+
+    await page.goto('/sitemap.xml')
+    await expect(page).toHaveURL(/\/sitemap\.xml$/)
+    await expect(page.locator('body')).toContainText('https://costthere.com/colombia')
+    await expect(page.locator('body')).toContainText('https://costthere.com/peru')
+    await expect(page.locator('body')).toContainText('https://costthere.com/colombia/bogota')
   })
-
-  await page.goto('/robots.txt')
-  await expect(page).toHaveURL(/\/robots\.txt$/)
-  await expect(page.locator('body')).toContainText('Sitemap: https://costthere.com/sitemap.xml')
-
-  await page.goto('/sitemap.xml')
-  await expect(page).toHaveURL(/\/sitemap\.xml$/)
-  await expect(page.locator('body')).toContainText('https://costthere.com/colombia')
-  await expect(page.locator('body')).toContainText('https://costthere.com/peru')
-  await expect(page.locator('body')).toContainText('https://costthere.com/colombia/bogota')
 })
 
 test('serves Bogotá prices in the HTML without the app shell', async ({ request }) => {
@@ -809,16 +822,21 @@ test('serves Bogotá prices in the HTML without the app shell', async ({ request
   expect(html).not.toContain('id="root"')
 })
 
-test('keeps a rate after going offline', async ({ page, context }) => {
-  await page.goto('/colombia')
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
+test.describe('with the service worker', () => {
+  // The suite blocks service workers so stubbed rates reach the page; these tests are about the worker itself.
+  test.use({ serviceWorkers: 'allow' })
+
+  test('keeps a rate after going offline', async ({ page, context }) => {
+    await page.goto('/colombia')
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+    })
+    await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
+    await context.setOffline(true)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByText(/Offline|Saved snapshot|Live/)).toBeVisible()
+    await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
   })
-  await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
-  await context.setOffline(true)
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await expect(page.getByText(/Offline|Saved snapshot|Live/)).toBeVisible()
-  await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
 })
 
 test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s currency', async ({ page, browser, request }) => {

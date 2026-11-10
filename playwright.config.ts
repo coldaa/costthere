@@ -13,6 +13,8 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4174',
     locale: 'en-US',
     viewport: { width: 412, height: 915 },
+    // Page routes cannot see requests a service worker makes, so stubbed rates would leak to the live API.
+    serviceWorkers: 'block',
   },
   projects: [
     {
