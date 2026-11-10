@@ -17,7 +17,15 @@ test.beforeEach(async ({ page }) => {
   await stubRates(page)
 })
 
+// The Travelpayouts affiliate script on every page. Tests never load it, and it is the one other host a page may ask for.
+const AFFILIATE_HOST = /^https?:\/\/emrldco\.com\//
+
+function unexpectedHosts(urls: string[]) {
+  return urls.filter((url) => !url.startsWith('http://127.0.0.1:4174') && !AFFILIATE_HOST.test(url))
+}
+
 async function stubRates(page: Page) {
+  await page.route(AFFILIATE_HOST, (route) => route.abort())
   await page.route('https://api.frankfurter.dev/**', async (route) => {
     await route.fulfill({ json: RATES })
   })
@@ -270,7 +278,7 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await expect(page.getByRole('option', { name: /France/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByText('into dollars')).toBeVisible()
   await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
-  expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
+  expect(unexpectedHosts(requests)).toEqual([])
 })
 
 test('a price cloud slides to the saved home currency on hover', async ({ browser }) => {
@@ -323,7 +331,7 @@ test('home uses a saved home currency without another lookup', async ({ page }) 
   await page.goto('/')
   await expect(page.getByText('into pounds')).toBeVisible()
   await expect(page.getByText('want pounds')).toBeVisible()
-  expect(requests.filter((url) => !url.startsWith('http://127.0.0.1:4174'))).toEqual([])
+  expect(unexpectedHosts(requests)).toEqual([])
 })
 
 test('home city menu opens a city page', async ({ page }) => {
@@ -559,13 +567,13 @@ test('with no kept trip, a trek and a Peru city offer to start a trip with them 
     expect(converterTop).toBeLessThan(calloutTop)
 
     await callout.click()
-    const dialog = page.getByRole('dialog', { name: 'Your trip' })
-    await expect(dialog).toBeVisible()
+    await expect(page).toHaveURL(new RegExp(`/trip/new\\?start=${path.split('/').at(-1)}$`))
+    await page.getByRole('button', { name: 'Choose your places' }).click()
     const name = guideName.replace(' price guide', '')
-    const row = dialog.locator('.trip-stop', { has: page.getByText(name, { exact: true }) })
+    const stops = page.getByRole('list', { name: "Stops, in the order you'll visit" })
+    const row = stops.getByRole('listitem').filter({ has: page.getByText(name, { exact: true }) })
     await expect(row).toHaveCount(1)
     await expect(row.getByText('Peru', { exact: true })).toBeVisible()
-    await dialog.getByRole('button', { name: 'Close' }).click()
   }
 })
 
@@ -776,21 +784,26 @@ test('Bogotá page converts beside its price guide', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Prices in Cartagena' })).toBeVisible()
 })
 
-test('robots.txt and sitemap.xml stay files after the service worker is ready', async ({ page }) => {
-  await page.goto('/colombia')
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
+test.describe('with the service worker', () => {
+  // The suite blocks service workers so stubbed rates reach the page; these tests are about the worker itself.
+  test.use({ serviceWorkers: 'allow' })
+
+  test('robots.txt and sitemap.xml stay files after the service worker is ready', async ({ page }) => {
+    await page.goto('/colombia')
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+    })
+
+    await page.goto('/robots.txt')
+    await expect(page).toHaveURL(/\/robots\.txt$/)
+    await expect(page.locator('body')).toContainText('Sitemap: https://costthere.com/sitemap.xml')
+
+    await page.goto('/sitemap.xml')
+    await expect(page).toHaveURL(/\/sitemap\.xml$/)
+    await expect(page.locator('body')).toContainText('https://costthere.com/colombia')
+    await expect(page.locator('body')).toContainText('https://costthere.com/peru')
+    await expect(page.locator('body')).toContainText('https://costthere.com/colombia/bogota')
   })
-
-  await page.goto('/robots.txt')
-  await expect(page).toHaveURL(/\/robots\.txt$/)
-  await expect(page.locator('body')).toContainText('Sitemap: https://costthere.com/sitemap.xml')
-
-  await page.goto('/sitemap.xml')
-  await expect(page).toHaveURL(/\/sitemap\.xml$/)
-  await expect(page.locator('body')).toContainText('https://costthere.com/colombia')
-  await expect(page.locator('body')).toContainText('https://costthere.com/peru')
-  await expect(page.locator('body')).toContainText('https://costthere.com/colombia/bogota')
 })
 
 test('serves Bogotá prices in the HTML without the app shell', async ({ request }) => {
@@ -809,16 +822,21 @@ test('serves Bogotá prices in the HTML without the app shell', async ({ request
   expect(html).not.toContain('id="root"')
 })
 
-test('keeps a rate after going offline', async ({ page, context }) => {
-  await page.goto('/colombia')
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready
+test.describe('with the service worker', () => {
+  // The suite blocks service workers so stubbed rates reach the page; these tests are about the worker itself.
+  test.use({ serviceWorkers: 'allow' })
+
+  test('keeps a rate after going offline', async ({ page, context }) => {
+    await page.goto('/colombia')
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready
+    })
+    await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
+    await context.setOffline(true)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByText(/Offline|Saved snapshot|Live/)).toBeVisible()
+    await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
   })
-  await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
-  await context.setOffline(true)
-  await page.reload({ waitUntil: 'domcontentloaded' })
-  await expect(page.getByText(/Offline|Saved snapshot|Live/)).toBeVisible()
-  await expect(page.getByLabel('Colombian peso (COP)')).toHaveValue('31,544')
 })
 
 test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s currency', async ({ page, browser, request }) => {
@@ -828,21 +846,30 @@ test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s curre
   const tripShell = await request.get('/trip')
   expect(tripShell.ok()).toBeTruthy()
   expect(await tripShell.text()).toContain('name="robots" content="noindex"')
+  const planShell = await request.get('/trip/new')
+  expect(planShell.ok()).toBeTruthy()
+  expect(await planShell.text()).toContain('name="robots" content="noindex"')
 
   const cuscoDoc = await request.get('/peru/cusco')
   expect(await cuscoDoc.text()).not.toContain('noindex')
 
   await page.goto('/peru/cusco')
   await page.getByRole('button', { name: 'Plan a trip' }).click()
-  const start = page.getByRole('dialog', { name: 'Your trip' })
-  const cuscoRow = start.locator('.trip-stop', { has: page.getByText('Cusco', { exact: true }) })
+  await expect(page.getByRole('heading', { level: 1, name: "Every stop's prices, in one link." })).toBeVisible()
+  await page.getByRole('button', { name: 'Choose your places' }).click()
+  const stops = page.getByRole('list', { name: "Stops, in the order you'll visit" })
+  const cuscoRow = stops.getByRole('listitem').filter({ has: page.getByText('Cusco', { exact: true }) })
   await expect(cuscoRow.getByText('Peru', { exact: true })).toBeVisible()
-  await start.getByRole('button', { name: formatDayName(today), exact: true }).click()
+  await page.getByRole('button', { name: 'Next: dates' }).click()
+  await page.getByRole('button', { name: formatDayName(today), exact: true }).click()
   if (tomorrow.slice(0, 7) !== today.slice(0, 7)) {
-    await start.getByRole('button', { name: 'Next month' }).click()
+    await page.getByRole('button', { name: 'Next month' }).click()
   }
-  await start.getByRole('button', { name: formatDayName(tomorrow), exact: true }).click()
-  await start.getByRole('button', { name: 'Save trip' }).click()
+  await page.getByRole('button', { name: formatDayName(tomorrow), exact: true }).click()
+  await page.getByRole('button', { name: 'Next: nights' }).click()
+  await page.getByRole('button', { name: 'Make my trip' }).click()
+  await expect(page.getByText('Kept on this phone')).toBeVisible()
+  await page.getByRole('link', { name: 'Open your trip' }).click()
   await expect(page).toHaveURL(new RegExp(`/trip\\?stops=cusco\\.${today}\\.${tomorrow}$`))
   await expect(page.getByRole('button', { name: 'Price guide Cusco' })).toBeVisible()
   await expect(page.getByLabel('Peruvian sol (PEN)')).toBeVisible()

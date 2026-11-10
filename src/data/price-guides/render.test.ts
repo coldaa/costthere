@@ -316,6 +316,7 @@ describe('city page renderer', () => {
     expect(trip).toEqual({ source: '/trip', destination: '/trip/index.html' })
     expect(home).toEqual({ source: '/', destination: '/home.html' })
     expect(rewrites.indexOf(trip)).toBeLessThan(rewrites.indexOf(home))
+    expect(rewrites.find((rule) => rule.source === '/trip/new')).toEqual({ source: '/trip/new', destination: '/trip/index.html' })
     expect(rewrites.some((rule) => String(rule.source).includes(':country'))).toBe(false)
     for (const country of loadCatalogue(root).countries) {
       const hub = rewrites.find((rule) => rule.source === `/${country.slug}`)
