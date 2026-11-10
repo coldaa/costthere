@@ -7,8 +7,8 @@ export const PLACE_PAGE_PATH = /^\/[^/]+\/[^/]+\/?(?:\?|$)/
 /** Published country hubs stay on the app shell. */
 export const COUNTRY_HUB_PATH = countryHubPattern(countries().map((country) => country.slug))
 
-/** The trip document. One segment, so it must be claimed before the landing page. */
-export const TRIP_PATH = /^\/trip\/?(?:\?|$)/
+/** The trip document and the page that plans a new trip. Claimed before the landing page. */
+export const TRIP_PATH = /^\/trip(?:\/new)?\/?(?:\?|$)/
 
 /** The landing page only. Unknown paths are a 404, not this. */
 export const LANDING_PATH = /^\/(?:\?|$)/

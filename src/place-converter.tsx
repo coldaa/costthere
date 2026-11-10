@@ -8,7 +8,7 @@ import { DestinationPicker } from './components/DestinationPicker'
 import { FreshnessBanner } from './components/FreshnessBanner'
 import { TripCallout } from './components/TripCallout'
 import { TripEditor } from './components/TripEditor'
-import { addCatalogueStop, nightsBetween, tripPath, type Trip } from './features/trip/trip'
+import { addCatalogueStop, nightsBetween, planTripPath, tripPath, type Trip } from './features/trip/trip'
 import { countries, country, placesForCountry, publishedPlaces, type CatalogueCountry } from './data/catalogue'
 import { readHomeCurrency, type HomeCurrency } from './features/converter/home-currency'
 import {
@@ -58,13 +58,16 @@ function PlaceConverter({ country }: { country: CatalogueCountry }) {
   function openEditor(intent: 'start' | 'add' | 'edit') {
     const blank: Trip = { v: 1, stops: [] }
     const saved = stored.state === 'ok' ? stored.trip : blank
+    if (intent === 'start') {
+      window.location.assign(planTripPath(placeSlug ?? undefined))
+      return
+    }
     if (!placeSlug || intent === 'edit') {
       setEditor({ baseline: saved, draft: saved })
       return
     }
-    const base = intent === 'add' ? saved : blank
-    const added = addCatalogueStop(base, placeSlug)
-    setEditor({ baseline: base, draft: added.ok ? added.trip : base })
+    const added = addCatalogueStop(saved, placeSlug)
+    setEditor({ baseline: saved, draft: added.ok ? added.trip : saved })
   }
 
   function saveTrip(trip: Trip) {

@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { countries } from '../data/catalogue'
 import { Wordmark } from '../components/Wordmark'
 import { CountryPage } from '../routes/CountryPage'
+import { PlanTripPage } from '../routes/PlanTripPage'
 import { TripPage } from '../routes/TripPage'
 
 function NotFound() {
@@ -27,6 +28,7 @@ export default function App() {
           <Route key={country.slug} path={`/${country.slug}`} element={<CountryPage country={country} />} />
         ))}
         <Route path="/trip" element={<TripPage />} />
+        <Route path="/trip/new" element={<PlanTripPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

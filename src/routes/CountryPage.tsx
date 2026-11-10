@@ -7,7 +7,7 @@ import { Wordmark } from '../components/Wordmark'
 import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
 import { formatLocal } from '../features/converter/conversion'
-import { tripPath, type Trip } from '../features/trip/trip'
+import { planTripPath, tripPath, type Trip } from '../features/trip/trip'
 import { placeBySlug, placesForCountry, type CatalogueCountry } from '../data/catalogue'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
@@ -23,12 +23,11 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
   function openEditor(intent: 'start' | 'add' | 'edit') {
     const blank: Trip = { v: 1, stops: [] }
     const saved = stored.state === 'ok' ? stored.trip : blank
-    if (intent === 'edit') {
-      setEditor({ baseline: saved, draft: saved })
+    if (intent === 'start') {
+      window.location.assign(planTripPath())
       return
     }
-    const seeded = intent === 'add' ? saved : blank
-    setEditor({ baseline: seeded, draft: seeded })
+    setEditor({ baseline: saved, draft: saved })
   }
 
   function saveTrip(trip: Trip) {

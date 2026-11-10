@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Converter } from '../components/Converter'
 import { DestinationPicker } from '../components/DestinationPicker'
 import { FreshnessBanner } from '../components/FreshnessBanner'
@@ -13,6 +13,7 @@ import {
   cityForDate,
   encodeTrip,
   formatStopWhen,
+  planTripPath,
   resolveOpening,
   tripPath,
   type Trip,
@@ -22,6 +23,7 @@ import { todayOnThisPhone } from '../features/trip/today'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { readHomeCurrency, type HomeCurrency } from '../features/converter/home-currency'
 import { clearPlaceRangeTranslations, fillPlaceRangeTranslations } from '../features/place/range-translation'
+import { useNoIndex } from '../hooks/useNoIndex'
 import { useRates } from '../hooks/useRates'
 
 export function TripPage() {
@@ -49,24 +51,7 @@ export function TripPage() {
         ? todayStop.slug
         : null
 
-  useLayoutEffect(() => {
-    const previous = document.title
-    document.title = 'Your trip'
-    let meta = document.querySelector('meta[name="robots"]')
-    const created = !meta
-    if (!meta) {
-      meta = document.createElement('meta')
-      meta.setAttribute('name', 'robots')
-      document.head.prepend(meta)
-    }
-    const previousContent = meta.getAttribute('content')
-    meta.setAttribute('content', 'noindex')
-    return () => {
-      document.title = previous
-      if (created) meta?.remove()
-      else if (previousContent) meta?.setAttribute('content', previousContent)
-    }
-  }, [])
+  useNoIndex('Your trip')
 
   const guide = selected ? placeBySlug(selected) : null
   const guideCountry = guide ? country(guide.country) : null
@@ -146,13 +131,9 @@ export function TripPage() {
       {opened.state === 'empty' ? (
         <section className="trip-callout">
           <p>{TRIP_BENEFITS}</p>
-          <button
-            type="button"
-            className="trip-primary"
-            onClick={() => setEditor({ baseline: { v: 1, stops: [] }, draft: { v: 1, stops: [] } })}
-          >
+          <Link className="trip-primary" to={planTripPath()}>
             Plan a trip
-          </button>
+          </Link>
           <p>Read a guide</p>
           {countries().map((published) => (
             <div key={published.slug} className="trip-guides">

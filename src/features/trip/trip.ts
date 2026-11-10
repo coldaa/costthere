@@ -108,6 +108,11 @@ export function tripPath(trip: Trip): '/trip' | `/trip?stops=${string}` {
   return `/trip?${new URLSearchParams({ stops }).toString()}` as `/trip?stops=${string}`
 }
 
+/** The full page that plans a new trip, optionally starting from one published place. */
+export function planTripPath(start?: string): string {
+  return start ? `/trip/new?${new URLSearchParams({ start }).toString()}` : '/trip/new'
+}
+
 export function searchForTrip(trip: Trip): string {
   const path = tripPath(trip)
   return path === '/trip' ? '' : path.slice('/trip'.length)
@@ -529,4 +534,19 @@ function messageFor(code: TripErrorCode, name = 'This place', other = 'the previ
     case 'overlap':
       return `${name} starts before ${other} ends. Use the travel day as the end of one city and the start of the next.`
   }
+}
+
+/** Fits the stops into a span of nights: all to the first stop when none are placed, otherwise clamped in list order. */
+export function allocateNights(rows: NightStop[], span: number): NightStop[] {
+  if (span <= 0) return rows.map((row) => ({ ...row, nights: 0 }))
+  const planned = rows.reduce((sum, row) => sum + row.nights, 0)
+  if (planned === 0 && rows.length > 0) {
+    return rows.map((row, index) => (index === 0 ? { ...row, nights: span } : row))
+  }
+  let left = span
+  return rows.map((row) => {
+    const nights = Math.min(row.nights, left)
+    left -= nights
+    return { ...row, nights }
+  })
 }

@@ -834,7 +834,7 @@ function renderHomeBento() {
         '<path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" />',
       ),
       descriptionHtml: 'Send one link and everyone on the trip sees the same cities.',
-      href: '/trip',
+      href: '/trip/new',
       cta: 'Start a trip',
     }),
     homeBentoCard({
@@ -1107,6 +1107,7 @@ export function serveRewrites(slugs) {
   return [
     ...hubs.map((slug) => ({ source: `/${slug}`, destination: '/index.html' })),
     { source: '/trip', destination: '/trip/index.html' },
+    { source: '/trip/new', destination: '/trip/index.html' },
     { source: '/', destination: '/home.html' },
   ]
 }
