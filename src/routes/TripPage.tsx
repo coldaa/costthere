@@ -10,15 +10,14 @@ import { TRIP_BENEFITS } from '../components/TripCallout'
 import { getGuide } from '../data/price-guides'
 import {
   cityForDate,
-  colombiaCountry,
   encodeTrip,
   formatStopWhen,
   resolveOpening,
   tripPath,
   type Trip,
 } from '../features/trip/trip'
-import { placesForCountry } from '../data/catalogue'
-import { todayInCountryTz } from '../features/trip/today'
+import { country, placeBySlug, placesForCountry, type PublishedPlace } from '../data/catalogue'
+import { todayOnThisPhone } from '../features/trip/today'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { readHomeCurrency, type HomeCurrency } from '../features/converter/home-currency'
 import { clearPlaceRangeTranslations, fillPlaceRangeTranslations } from '../features/place/range-translation'
@@ -38,7 +37,7 @@ export function TripPage() {
   const search = searchParams.toString() ? `?${searchParams.toString()}` : ''
   const opened = resolveOpening(search, stored.state === 'ok' ? stored.trip : null)
   const trip = opened.state === 'ready' ? opened.trip : null
-  const today = todayInCountryTz(colombiaCountry)
+  const today = todayOnThisPhone()
   const todayStop = trip ? cityForDate(trip, today) : null
   const signature = trip ? encodeTrip(trip) : ''
   const catalogue = catalogueStops(trip)
@@ -68,15 +67,16 @@ export function TripPage() {
     }
   }, [])
 
-  const guideName = selected ? placesForCountry('colombia').find((place) => place.id === selected)?.name : undefined
+  const guide = selected ? placeBySlug(selected) : null
+  const guideCountry = guide ? country(guide.country) : null
 
   useEffect(() => {
-    if (!selected || !rates.snapshot) {
+    if (!guideCountry || !rates.snapshot) {
       clearPlaceRangeTranslations()
       return
     }
-    fillPlaceRangeTranslations(homeCurrency, rates.snapshot, colombiaCountry)
-  }, [homeCurrency, rates.snapshot, selected])
+    fillPlaceRangeTranslations(homeCurrency, rates.snapshot, guideCountry)
+  }, [homeCurrency, rates.snapshot, guideCountry, selected])
 
   function save(next: Trip) {
     if (opened.state === 'ready' && opened.kept) {
@@ -192,17 +192,19 @@ export function TripPage() {
         </button>
       )}
 
-      <Converter
-        key={colombiaCountry.slug}
-        rates={rates.snapshot}
-        country={colombiaCountry}
-        onHomeCurrencyChange={setHomeCurrency}
-      />
-      <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
-
-      {todayStop?.kind === 'other' ? (
-        <p>{`No price guide for ${todayStop.name}. The converter still uses the ${colombiaCountry.currencyName}.`}</p>
+      {guideCountry ? (
+        <>
+          <Converter
+            key={guideCountry.slug}
+            rates={rates.snapshot}
+            country={guideCountry}
+            onHomeCurrencyChange={setHomeCurrency}
+          />
+          <p className="rate-caveat">Cards, ATMs and street exchanges may have additional fees.</p>
+        </>
       ) : null}
+
+      {todayStop?.kind === 'other' ? <p>{`No price guide for ${todayStop.name}.`}</p> : null}
       {catalogue.length > 0 ? (
         <DestinationPicker
           destinations={catalogue}
@@ -210,8 +212,8 @@ export function TripPage() {
           onChange={(id) => setPicked({ signature, id })}
         />
       ) : null}
-      {selected && guideName ? (
-        <PriceGuideList guide={getGuide(selected)} country={colombiaCountry} name={guideName} />
+      {guide && guideCountry ? (
+        <PriceGuideList guide={getGuide(guide.id)} country={guideCountry} name={guide.name} />
       ) : null}
 
       {editor ? (
@@ -221,12 +223,11 @@ export function TripPage() {
   )
 }
 
-function catalogueStops(trip: Trip | null): Array<{ id: string; name: string }> {
+function catalogueStops(trip: Trip | null): PublishedPlace[] {
   if (!trip) return []
-  const byId = new Map(placesForCountry('colombia').map((place) => [place.id, place]))
   return trip.stops.flatMap((stop) => {
     if (stop.kind !== 'catalogue') return []
-    const match = byId.get(stop.slug)
+    const match = placeBySlug(stop.slug)
     return match ? [match] : []
   })
 }

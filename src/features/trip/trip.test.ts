@@ -18,8 +18,14 @@ import {
   nightsFromTrip,
   addDays,
   withStopDates,
+  validateTrip,
   type Trip,
 } from './trip'
+import { countries, placesForCountry } from '../../data/catalogue'
+
+function placeSlugs(): string[] {
+  return countries().flatMap((country) => placesForCountry(country.slug).map((place) => place.id))
+}
 
 const empty: Trip = { v: 1, stops: [] }
 
@@ -80,10 +86,8 @@ describe('decodeTripSearch', () => {
       code: 'overlap',
       message: 'Cartagena starts before Bogotá ends. Use the travel day as the end of one city and the start of the next.',
     })
-    expect(decodeTripSearch('?stops=cusco.2026-11-01.2026-11-04').message).toBe(
-      'Cusco stays on the Peru converter. This trip is Colombia only.',
-    )
-    expect(decodeTripSearch('?stops=o.Cusco')).toMatchObject({ code: 'outside-colombia' })
+    expect(decodeTripSearch('?stops=o.Cusco')).toMatchObject({ code: 'use-known-city', slug: 'cusco' })
+    expect(decodeTripSearch('?stops=o.Niseko')).toMatchObject({ code: 'use-known-city', slug: 'niseko' })
     expect(decodeTripSearch('?stops=paris.2026-11-01.2026-11-04')).toMatchObject({ code: 'unknown-slug' })
     expect(decodeTripSearch('?stops=o.Paris').ok).toBe(true)
     expect(decodeTripSearch('?stops=o.Bogotá')).toMatchObject({
@@ -105,8 +109,8 @@ describe('decodeTripSearch', () => {
   it('rejects an empty stops value, one date, and too many stops', () => {
     expect(decodeTripSearch('?stops=')).toMatchObject({ code: 'bad-shape' })
     expect(decodeTripSearch('?stops=bogota.2026-11-01')).toMatchObject({ code: 'bad-shape' })
-    const thirteen = Array.from({ length: 13 }, () => 'o.Town').join('~')
-    expect(decodeTripSearch(`?stops=${thirteen}`)).toMatchObject({ code: 'too-long' })
+    const many = Array.from({ length: 21 }, (_, index) => `o.Town ${'abcdefghijklmnopqrstu'[index]}`).join('~')
+    expect(decodeTripSearch(`?stops=${many}`)).toMatchObject({ code: 'too-long' })
     expect(decodeTripSearch(`?${'x'.repeat(1024)}`)).toMatchObject({ code: 'too-long' })
   })
 
@@ -115,6 +119,64 @@ describe('decodeTripSearch', () => {
     expect(decodeTripSearch('?foo=1')).toEqual({ ok: true, trip: empty })
     const decoded = decodeTripSearch('?stops=bogota&currency=usd')
     expect(decoded.ok && encodeTrip(decoded.trip)).toBe('bogota')
+  })
+})
+
+describe('a trip across countries', () => {
+  it('decodes a Cusco then Bogotá trip in that order and round-trips it', () => {
+    const search = '?stops=cusco.2026-12-03.2026-12-08~bogota.2026-12-08.2026-12-11'
+    const decoded = decodeTripSearch(search)
+    expect(decoded.ok && decoded.trip.stops.map((stop) => stop.kind === 'catalogue' && stop.slug)).toEqual(['cusco', 'bogota'])
+    const again = decoded.ok ? decodeTripSearch(tripPath(decoded.trip).slice('/trip'.length)) : decoded
+    expect(again.ok && encodeTrip(again.trip)).toBe(search.slice('?stops='.length))
+    expect(decoded.ok && formatTripCities(decoded.trip)).toBe('Cusco, Bogotá')
+    expect(decoded.ok && cityForDate(decoded.trip, '2026-12-09')).toMatchObject({ slug: 'bogota' })
+    expect(decoded.ok && cityForDate(decoded.trip, '2026-12-08')).toMatchObject({ slug: 'bogota' })
+  })
+
+  it('accepts treks and Japan places, and still refuses a slug the catalogue does not know', () => {
+    expect(decodeTripSearch('?stops=kyoto').ok).toBe(true)
+    expect(decodeTripSearch('?stops=niseko~salkantay').ok).toBe(true)
+    expect(decodeTripSearch('?stops=paris')).toMatchObject({ code: 'unknown-slug' })
+  })
+
+  it('keeps an Other stop in a country the catalogue does not publish', () => {
+    const decoded = decodeTripSearch('?stops=cusco.2026-12-03.2026-12-08~o.Quito.2026-12-08.2026-12-11~bogota.2026-12-11.2026-12-14')
+    expect(decoded.ok && decoded.trip.stops[1]).toEqual({ kind: 'other', name: 'Quito', start: '2026-12-08', end: '2026-12-11' })
+    expect(decoded.ok && cityForDate(decoded.trip, '2026-12-09')).toMatchObject({ kind: 'other', name: 'Quito' })
+  })
+
+  it('refuses a published place from any country as an Other in a link, and converts it on save', () => {
+    for (const [name, slug] of [['Cusco', 'cusco'], ['Niseko', 'niseko'], ['Salkantay Trek', 'salkantay']]) {
+      expect(decodeTripSearch(`?stops=o.${name}`)).toMatchObject({
+        code: 'use-known-city',
+        message: `${name} already has a guide. Add ${name}, not a new place.`,
+        slug,
+      })
+      const saved = commitDraft({ v: 1, stops: [{ kind: 'other', name: name.toLowerCase(), start: '', end: '' }] })
+      expect(saved.ok && saved.trip.stops[0]).toEqual({ kind: 'catalogue', slug, start: '', end: '' })
+    }
+  })
+
+  it('opens an old Colombia link unchanged', () => {
+    const old = 'bogota.2026-11-01.2026-11-04~o.Santa Marta Bay'
+    const decoded = decodeTripSearch(`?stops=${old}`)
+    expect(decoded.ok && encodeTrip(decoded.trip)).toBe(old)
+  })
+
+  it('accepts 20 dated catalogue stops and refuses 21 as too long', () => {
+    const slugs = placeSlugs().slice(0, 21)
+    expect(slugs).toHaveLength(21)
+    const trip = tripFromNights(
+      '2026-12-01',
+      slugs.slice(0, 20).map((slug) => ({ kind: 'catalogue' as const, slug, nights: 1 })),
+    )
+    expect(validateTrip(trip).ok).toBe(true)
+    const again = decodeTripSearch(tripPath(trip).slice('/trip'.length))
+    expect(again.ok && encodeTrip(again.trip)).toBe(encodeTrip(trip))
+    const longer = tripFromNights('2026-12-01', slugs.map((slug) => ({ kind: 'catalogue' as const, slug, nights: 1 })))
+    expect(decodeTripSearch(`?stops=${encodeTrip(longer)}`)).toMatchObject({ code: 'too-long' })
+    expect(validateTrip(longer)).toMatchObject({ code: 'too-long' })
   })
 })
 
@@ -150,18 +212,20 @@ describe('encodeTrip', () => {
 })
 
 describe('editing stops', () => {
-  it('appends a catalogue city once and refuses Peru', () => {
-    const once = addCatalogueStop(empty, 'bogota')
-    expect(once.ok && encodeTrip(once.trip)).toBe('bogota')
-    const twice = once.ok ? addCatalogueStop(once.trip, 'bogota') : once
-    expect(twice.ok).toBe(false)
-    expect(addCatalogueStop(empty, 'cusco').ok).toBe(false)
+  it('appends a catalogue place from any country once, and refuses an unknown slug', () => {
+    const once = addCatalogueStop(empty, 'cusco')
+    expect(once.ok && encodeTrip(once.trip)).toBe('cusco')
+    const both = once.ok ? addCatalogueStop(once.trip, 'bogota') : once
+    expect(both.ok && encodeTrip(both.trip)).toBe('cusco~bogota')
+    const twice = once.ok ? addCatalogueStop(once.trip, 'cusco') : once
+    expect(twice).toMatchObject({ ok: false, code: 'duplicate' })
+    expect(addCatalogueStop(empty, 'paris')).toMatchObject({ ok: false, code: 'unknown-slug' })
   })
 
   it('names Other, and reports a known city instead of converting it', () => {
     const known = addOtherStop(empty, 'Bogotá')
     expect(known).toMatchObject({ ok: false, code: 'use-known-city', slug: 'bogota' })
-    expect(addOtherStop(empty, 'Cusco')).toMatchObject({ ok: false, code: 'outside-colombia' })
+    expect(addOtherStop(empty, 'Kyoto')).toMatchObject({ ok: false, code: 'use-known-city', slug: 'kyoto' })
     const added = addOtherStop(empty, '  Villa   de Leyva ')
     expect(added.ok && added.trip.stops[0]).toMatchObject({ kind: 'other', name: 'Villa de Leyva' })
   })

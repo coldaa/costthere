@@ -1,22 +1,21 @@
 import { useId } from 'react'
 import {
   cityForDate,
-  colombiaCountry,
   formatTripCities,
   formatTripSpan,
   tripPath,
   type CatalogueSlug,
   type Trip,
 } from '../features/trip/trip'
-import { placesForCountry } from '../data/catalogue'
-import { todayInCountryTz } from '../features/trip/today'
+import { placeBySlug } from '../data/catalogue'
+import { todayOnThisPhone } from '../features/trip/today'
 import type { StoredTripRead } from '../features/trip/trip-storage'
 
 export const TRIP_BENEFITS =
   'Price guides and budgeting for every stop, ready to share with your travel buddies.'
 
 const PLACE_OFFER =
-  'Keep the Colombia guides on this phone and send them to the people going with you.'
+  'Keep these guides on this phone and send them to the people going with you.'
 
 type TripCalloutProps = {
   stored: StoredTripRead
@@ -28,8 +27,8 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
   const titleId = useId()
   const copyId = useId()
   const trip = stored.state === 'ok' ? stored.trip : null
-  const stop = colombiaCatalogueStop(page)
-  const missing = Boolean(trip && stop && !includesCity(trip, stop))
+  const stop = page === 'hub' ? null : placeBySlug(page)
+  const missing = Boolean(trip && stop && !includesCity(trip, stop.id))
   const viewing = Boolean(trip && page === 'hub')
   const title = !trip ? 'Plan a trip' : viewing ? 'View your trip' : `Trip: ${formatTripSpan(trip)}`
   const copy = !trip
@@ -37,9 +36,10 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
       ? TRIP_BENEFITS
       : PLACE_OFFER
     : missing && stop
-      ? `Add ${cityName(stop)} to your trip`
+      ? `Add ${stop.name} to your trip`
       : 'Edit cities and nights, then send it to the people going with you.'
-  const today = trip ? cityForDate(trip, todayInCountryTz(colombiaCountry)) : null
+  const today = trip ? cityForDate(trip, todayOnThisPhone()) : null
+  const todayPlace = today?.kind === 'catalogue' ? placeBySlug(today.slug) : null
   const prompt = {
     className: 'trip-prompt',
     'aria-labelledby': titleId,
@@ -82,9 +82,9 @@ export function TripCallout({ stored, page, onOpen }: TripCalloutProps) {
           {promptBody}
         </button>
       )}
-      {today?.kind === 'catalogue' && page !== today.slug ? (
-        <a className="trip-today" href={`/colombia/${today.slug}`}>
-          {`Prices for today in ${cityName(today.slug)}`}
+      {todayPlace && page !== todayPlace.id ? (
+        <a className="trip-today" href={`/${todayPlace.country}/${todayPlace.id}`}>
+          {`Prices for today in ${todayPlace.name}`}
         </a>
       ) : null}
       {today?.kind === 'other' ? (
@@ -102,15 +102,6 @@ function TripMark() {
   )
 }
 
-function colombiaCatalogueStop(page: 'hub' | CatalogueSlug): CatalogueSlug | null {
-  if (page === 'hub') return null
-  return placesForCountry('colombia').some((place) => place.id === page) ? page : null
-}
-
 function includesCity(trip: Trip, slug: CatalogueSlug): boolean {
   return trip.stops.some((stop) => stop.kind === 'catalogue' && stop.slug === slug)
-}
-
-function cityName(slug: CatalogueSlug): string {
-  return placesForCountry('colombia').find((place) => place.id === slug)?.name ?? slug
 }

@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import {
-  colombiaCountry,
   commitDraft,
   encodeTrip,
   formatDay,
@@ -13,8 +12,8 @@ import {
   type Trip,
   type NightStop,
 } from '../features/trip/trip'
-import { placesForCountry } from '../data/catalogue'
-import { todayInCountryTz } from '../features/trip/today'
+import { country, placeBySlug, placesForCountry } from '../data/catalogue'
+import { todayOnThisPhone } from '../features/trip/today'
 
 type TripEditorProps = {
   baseline: Trip
@@ -129,7 +128,6 @@ export function TripEditor({ baseline, draft, onSave, onCancel }: TripEditorProp
       </div>
 
       <section className="trip-country">
-        <h3>Colombia</h3>
         <ol className="trip-stops">
           {stops.map((stop, index) => {
             const dated = current.stops[index]
@@ -138,7 +136,10 @@ export function TripEditor({ baseline, draft, onSave, onCancel }: TripEditorProp
             return (
               <li className="trip-stop" key={index}>
                 {stop.kind === 'catalogue' ? (
-                  <p className="trip-stop-name">{label}</p>
+                  <div className="trip-stop-place">
+                    <p className="trip-stop-name">{label}</p>
+                    <p className="trip-stop-country">{countryName(stop.slug)}</p>
+                  </div>
                 ) : (
                   <label className="trip-field">
                     <span className="field-label">Place name</span>
@@ -269,7 +270,7 @@ function DateRange({
   onToggle: () => void
   onChange: (start: string, end: string) => void
 }) {
-  const today = todayInCountryTz(colombiaCountry)
+  const today = todayOnThisPhone()
   const seed = start || today
   const [visible, setVisible] = useState(seed.slice(0, 7))
   const [picking, setPicking] = useState<'start' | 'end'>(start && !end ? 'end' : 'start')
@@ -482,6 +483,11 @@ function AddCity({ stops, onAdd }: { stops: NightStop[]; onAdd: (stop: NightStop
       ) : null}
     </div>
   )
+}
+
+function countryName(slug: string): string {
+  const place = placeBySlug(slug)
+  return (place && country(place.country)?.name) ?? ''
 }
 
 function allocate(rows: NightStop[], span: number): NightStop[] {

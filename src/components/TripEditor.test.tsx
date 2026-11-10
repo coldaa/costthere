@@ -1,13 +1,9 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { country } from '../data/catalogue'
 import { addDays, formatDay, formatDayName, type Trip } from '../features/trip/trip'
-import { todayInCountryTz } from '../features/trip/today'
+import { todayOnThisPhone } from '../features/trip/today'
 import { TripEditor } from './TripEditor'
-
-const colombia = country('colombia')
-if (!colombia) throw new Error('Colombia is not published')
 
 const empty: Trip = { v: 1, stops: [] }
 const bogota: Trip = {
@@ -32,10 +28,31 @@ function summaryName(from: string, to: string, nights: number) {
 }
 
 describe('TripEditor', () => {
+  it('shows each catalogue stop’s country under its name, in list order', () => {
+    const draft: Trip = {
+      v: 1,
+      stops: [
+        { kind: 'catalogue', slug: 'cusco', start: '', end: '' },
+        { kind: 'catalogue', slug: 'bogota', start: '', end: '' },
+        { kind: 'other', name: 'Quito', start: '', end: '' },
+      ],
+    }
+
+    render(<TripEditor baseline={draft} draft={draft} onSave={() => {}} onCancel={() => {}} />)
+
+    const rows = screen.getAllByRole('listitem').filter((row) => row.classList.contains('trip-stop'))
+    expect(rows).toHaveLength(3)
+    expect(within(rows[0]).getByText('Cusco')).toBeVisible()
+    expect(within(rows[0]).getByText('Peru')).toBeVisible()
+    expect(within(rows[1]).getByText('Bogotá')).toBeVisible()
+    expect(within(rows[1]).getByText('Colombia')).toBeVisible()
+    expect(within(rows[2]).queryByText(/^(Peru|Colombia|Japan)$/)).not.toBeInTheDocument()
+  })
+
   it('saves nights from a start-then-end calendar', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
-    const today = todayInCountryTz(colombia)
+    const today = todayOnThisPhone()
     const tomorrow = addDays(today, 1)
 
     render(<TripEditor baseline={empty} draft={bogota} onSave={onSave} onCancel={() => {}} />)
@@ -55,7 +72,7 @@ describe('TripEditor', () => {
 
   it('blocks past dates and previews later nights on hover', async () => {
     const user = userEvent.setup()
-    const today = todayInCountryTz(colombia)
+    const today = todayOnThisPhone()
     const yesterday = addDays(today, -1)
     const end = addDays(today, 2)
 
@@ -81,7 +98,7 @@ describe('TripEditor', () => {
   it('moves nights between cities without picking dates again', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
-    const today = todayInCountryTz(colombia)
+    const today = todayOnThisPhone()
     const end = addDays(today, 2)
 
     render(<TripEditor baseline={empty} draft={bogota} onSave={onSave} onCancel={() => {}} />)

@@ -1,14 +1,20 @@
-import { describe, expect, it } from 'vitest'
-import { country } from '../../data/catalogue'
-import { todayInCountryTz } from './today'
+import { afterEach, describe, expect, it } from 'vitest'
+import { todayOnThisPhone } from './today'
 
-describe('todayInCountryTz', () => {
-  it('formats the calendar date in the country’s timezone', () => {
-    const instant = new Date('2026-10-04T17:00:00.000Z')
-    const colombia = country('colombia')
-    if (!colombia) throw new Error('Colombia is not published')
+const originalTz = process.env.TZ
 
-    expect(todayInCountryTz(colombia, instant)).toBe('2026-10-04')
-    expect(todayInCountryTz({ ...colombia, timezone: 'Asia/Tokyo' }, instant)).toBe('2026-10-05')
+afterEach(() => {
+  process.env.TZ = originalTz
+})
+
+describe('todayOnThisPhone', () => {
+  it('uses the phone’s own calendar day either side of UTC midnight', () => {
+    const justAfterUtcMidnight = new Date('2026-12-09T00:30:00.000Z')
+
+    process.env.TZ = 'America/Lima'
+    expect(todayOnThisPhone(justAfterUtcMidnight)).toBe('2026-12-08')
+
+    process.env.TZ = 'Asia/Tokyo'
+    expect(todayOnThisPhone(justAfterUtcMidnight)).toBe('2026-12-09')
   })
 })

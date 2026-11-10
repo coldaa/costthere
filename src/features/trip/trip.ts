@@ -1,4 +1,4 @@
-import { countries, country, placesForCountry, type CatalogueCountry } from '../../data/catalogue'
+import { countries, placesForCountry } from '../../data/catalogue'
 
 export type CatalogueSlug = string
 
@@ -24,7 +24,6 @@ export type Trip = {
 export type TripErrorCode =
   | 'too-long'
   | 'bad-shape'
-  | 'outside-colombia'
   | 'unknown-slug'
   | 'duplicate'
   | 'bad-name'
@@ -54,7 +53,7 @@ export type OpenedTrip =
   | { state: 'invalid'; code: TripErrorCode; message: string; kept: false }
 
 export const MAX_TRIP_SEARCH_LENGTH = 1024
-export const MAX_STOPS = 12
+export const MAX_STOPS = 20
 export const MAX_OTHER_NAME_LENGTH = 40
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -63,31 +62,16 @@ const NAME_PATTERN = /^(?=.*\p{L})[\p{L}\p{N} '\u2019-]+$/u
 
 type ListedPlace = { id: string; name: string; country: string; folded: string }
 
-function listed(country: string): ListedPlace[] {
-  return placesForCountry(country).map((place) => ({
+const PLACES: ListedPlace[] = countries().flatMap((country) =>
+  placesForCountry(country.slug).map((place) => ({
     id: place.id,
     name: place.name,
     country: place.country,
     folded: foldName(place.name),
-  }))
-}
+  })),
+)
 
-export const colombiaCountry: CatalogueCountry = publishedColombia()
-
-function publishedColombia(): CatalogueCountry {
-  const found = country('colombia')
-  if (!found) throw new Error('Colombia is not published')
-  return found
-}
-
-const COLOMBIA_NAMES = listed('colombia')
-const OUTSIDE_NAMES = countries()
-  .filter((country) => country.slug !== 'colombia')
-  .flatMap((country) => listed(country.slug))
-
-const COLOMBIA_SLUGS = COLOMBIA_NAMES.map((place) => place.id)
-
-const NAMES = new Map([...COLOMBIA_NAMES, ...OUTSIDE_NAMES].map((place) => [place.id, place.name]))
+const NAMES = new Map(PLACES.map((place) => [place.id, place.name]))
 
 type DraftStop = {
   kind: 'catalogue' | 'other'
@@ -195,8 +179,6 @@ export function cityForDate(trip: Trip, date: string): TripStop | null {
 }
 
 export function addCatalogueStop(trip: Trip, slug: string): AddResult {
-  const outside = outsideBySlug(slug)
-  if (outside) return failure('outside-colombia', { name: outside.name, country: countryLabel(outside.country) })
   if (!isCatalogueSlug(slug)) return failure('unknown-slug')
   if (trip.stops.some((stop) => stop.kind === 'catalogue' && stop.slug === slug)) {
     return failure('duplicate', { name: NAMES.get(slug) ?? slug })
@@ -213,11 +195,8 @@ export function addOtherStop(trip: Trip, name: string): AddResult {
   if (named) return named
 
   const folded = foldName(cleaned)
-  const outside = outsideByName(folded)
-  if (outside) return failure('outside-colombia', { name: outside.name, country: countryLabel(outside.country) })
-
-  const known = COLOMBIA_NAMES.find((place) => place.folded === folded)
-  if (known && isCatalogueSlug(known.id)) {
+  const known = knownByName(folded)
+  if (known) {
     return failure('use-known-city', { name: known.name, slug: known.id })
   }
 
@@ -394,27 +373,7 @@ function parseToken(token: string, index: number): { ok: true; stop: DraftStop }
 
 function validateDrafts(drafts: DraftStop[], options: { convertKnownCities: boolean }): DecodeResult {
   for (const stop of drafts) {
-    if (stop.kind === 'catalogue') {
-      const outside = outsideBySlug(stop.slug)
-      if (outside) {
-        return failure('outside-colombia', { index: stop.index, name: outside.name, country: countryLabel(outside.country) })
-      }
-    }
-    if (stop.kind === 'other') {
-      const outside = outsideByName(foldName(stop.name))
-      if (outside) {
-        return failure('outside-colombia', {
-          index: stop.index,
-          field: 'name',
-          name: outside.name,
-          country: countryLabel(outside.country),
-        })
-      }
-    }
-  }
-
-  for (const stop of drafts) {
-    if (stop.kind === 'catalogue' && !isCatalogueSlug(stop.slug) && !outsideBySlug(stop.slug)) {
+    if (stop.kind === 'catalogue' && !isCatalogueSlug(stop.slug)) {
       return failure('unknown-slug', { index: stop.index })
     }
   }
@@ -449,8 +408,8 @@ function validateDrafts(drafts: DraftStop[], options: { convertKnownCities: bool
       continue
     }
 
-    const known = COLOMBIA_NAMES.find((place) => place.folded === foldName(stop.name))
-    if (known && isCatalogueSlug(known.id)) {
+    const known = knownByName(foldName(stop.name))
+    if (known) {
       if (options.convertKnownCities) {
         if (taken.has(known.id)) {
           return failure('duplicate', { index: stop.index, field: 'name', name: known.name })
@@ -528,43 +487,33 @@ function isRealDate(value: string): boolean {
 }
 
 function isCatalogueSlug(value: string): boolean {
-  return COLOMBIA_SLUGS.includes(value)
+  return NAMES.has(value)
 }
 
-function outsideBySlug(slug: string): ListedPlace | undefined {
-  return OUTSIDE_NAMES.find((place) => place.id === slug)
-}
-
-function outsideByName(folded: string): ListedPlace | undefined {
-  return OUTSIDE_NAMES.find((place) => place.folded === folded)
-}
-
-function countryLabel(slug: string): string {
-  return countries().find((country) => country.slug === slug)?.name ?? slug
+function knownByName(folded: string): ListedPlace | undefined {
+  return PLACES.find((place) => place.folded === folded)
 }
 
 function failure(
   code: TripErrorCode,
-  detail: { index?: number; field?: TripField; name?: string; other?: string; slug?: CatalogueSlug; country?: string } = {},
+  detail: { index?: number; field?: TripField; name?: string; other?: string; slug?: CatalogueSlug } = {},
 ): TripFailure {
   return {
     ok: false,
     code,
-    message: messageFor(code, detail.name, detail.other, detail.country),
+    message: messageFor(code, detail.name, detail.other),
     index: detail.index,
     field: detail.field,
     slug: detail.slug,
   }
 }
 
-function messageFor(code: TripErrorCode, name = 'This place', other = 'the previous place', country = 'Peru'): string {
+function messageFor(code: TripErrorCode, name = 'This place', other = 'the previous place'): string {
   switch (code) {
     case 'too-long':
       return 'This link is too long to be a trip.'
     case 'bad-shape':
       return 'This link is not a trip.'
-    case 'outside-colombia':
-      return `${name} stays on the ${country} converter. This trip is Colombia only.`
     case 'unknown-slug':
       return 'This link names a place the trip does not know.'
     case 'duplicate':

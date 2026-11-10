@@ -146,6 +146,12 @@ export function placesForCountry(country: string): PublishedPlace[] {
     .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 }
 
+// Slugs are unique across the whole catalogue, so a slug alone finds its place.
+export function placeBySlug(slug: string): PublishedPlace | null {
+  const found = PLACES.find((place) => place.slug === slug)
+  return found ? { id: found.slug, name: found.name, kind: found.kind, country: found.country } : null
+}
+
 export function publishedPlaces(): StoredPlace[] {
   return PLACES
 }
