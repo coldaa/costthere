@@ -587,7 +587,7 @@ export function placeLede(place, country) {
   return `Typical prices ${where} ${place.name}, ${country.name}, sources checked ${reviewLabel(place.reviewDate)}.`
 }
 
-const META_LIMIT = 158
+const META_LIMIT = 160
 const META_ITEMS = [
   ['package', 'organised trek'],
   ['ski-pass', 'day ski pass'],
@@ -618,17 +618,44 @@ function roundForMeta(value) {
   return Math.round(value / step) * step
 }
 
-function fitPrices(opening, prices, closing) {
-  const build = (count, tail) => `${opening}${prices.slice(0, count).join(', ')}.${tail}`
-  const attempts = []
-  for (let count = prices.length; count >= Math.min(4, prices.length); count -= 1) attempts.push([count, closing])
-  for (let count = prices.length; count >= 1; count -= 1) attempts.push([count, ''])
-  const fit = attempts.find(([count, tail]) => build(count, tail).length <= META_LIMIT)
-  return fit ? build(...fit) : build(1, '')
+function capitalise(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
-function shortReviewLabel(reviewDate) {
-  return reviewLabel(reviewDate).replace(/^(\w{3})\w+/, '$1')
+function firstSentence(text) {
+  if (!text) return ''
+  return text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0].trim()
+}
+
+function relativeCost(index) {
+  const percent = Math.round(Math.abs(index - 1) * 100)
+  if (percent < 5) return 'close to our city average'
+  return `about ${percent}% ${index > 1 ? 'above' : 'below'} our city average`
+}
+
+// Builds "<intro> <relative>. <prices>." or, without room for the intro,
+// "<name> runs <relative>. <prices>.", fitting as many prices as the limit allows.
+function composeMeta({ name, relative, intro, prices, pricesLead = '', minPrices = 3 }) {
+  const priceText = (count) => {
+    const list = prices.slice(0, count).join(', ')
+    return pricesLead ? `${pricesLead} ${list}.` : `${capitalise(list)}.`
+  }
+  const opening = (withIntro) => {
+    if (!relative) return withIntro ? intro : ''
+    return withIntro ? `${intro} ${capitalise(relative)}.` : `${name} runs ${relative}.`
+  }
+  const build = (count, withIntro) => [opening(withIntro), priceText(count)].filter(Boolean).join(' ')
+  const base = Math.min(minPrices, prices.length)
+  const withIntro = Boolean(intro) && build(base, true).length <= META_LIMIT
+  let count = base
+  while (count < prices.length && build(count + 1, withIntro).length <= META_LIMIT) count += 1
+  return build(count, withIntro)
+}
+
+let defaultRanking
+function catalogueRanking() {
+  defaultRanking ??= siteExpenseIndex(loadCatalogue(repoRoot), loadReferenceRates(repoRoot))
+  return defaultRanking
 }
 
 function sentenceCaseLabel(label, place) {
@@ -655,7 +682,7 @@ export function placeTitle(place, country) {
   return `${place.name}, ${country.name} Prices ${year}: ${topic} | CostThere`
 }
 
-export function placeMetaDescription(place, country) {
+export function placeMetaDescription(place, country, ranking = catalogueRanking()) {
   const byId = new Map(place.items.map((item) => [item.id, item]))
   const named = new Map(META_ITEMS)
   const picked = [
@@ -665,9 +692,22 @@ export function placeMetaDescription(place, country) {
   const prices = picked.map(
     (item) => `${named.get(item.id) ?? sentenceCaseLabel(item.label, place)} ${metaSpan(pricedSpan(item), country)}`,
   )
-  const noun = place.kind === 'trek' ? 'costs' : 'prices'
-  const opening = `${place.name} ${noun} (${country.currency}, ${shortReviewLabel(place.reviewDate)}): `
-  return fitPrices(opening, prices, ' Plus a currency converter.')
+  const entry = ranking.find((row) => row.city.slug === place.slug && row.city.countrySlug === place.countrySlug)
+  if (!entry) return composeMeta({ name: place.name, prices, pricesLead: `${place.name} costs:` })
+  const domestic = ranking.filter((row) => row.city.countrySlug === place.countrySlug)
+  const position = domestic.indexOf(entry) + 1
+  const extreme =
+    domestic.length > 2 && position === 1
+      ? `, the priciest in ${country.name}`
+      : domestic.length > 2 && position === domestic.length
+        ? `, the cheapest in ${country.name}`
+        : ''
+  return composeMeta({
+    name: place.name,
+    relative: `${relativeCost(entry.index)}${extreme}`,
+    intro: firstSentence(place.answer),
+    prices,
+  })
 }
 
 export function countryAverages(cities) {
@@ -689,16 +729,19 @@ export function countryTitle(country, places) {
   return `${country.name} Prices ${countryYear(places)}: Food, Drink & Taxis in ${places.length} Places | CostThere`
 }
 
-export function countryMetaDescription(country, places) {
+export function countryMetaDescription(country, places, ranking = catalogueRanking()) {
   const cities = places.filter((place) => place.kind === 'city')
   const prices = countryAverages(cities).map(
     ({ id, amount }) => `${id} ${metaNumber(roundForMeta(amount), country)}`,
   )
+  const rows = ranking.filter((row) => row.city.countrySlug === country.slug)
+  const relative = rows.length
+    ? relativeCost(Math.exp(rows.reduce((sum, row) => sum + Math.log(row.index), 0) / rows.length))
+    : ''
   const names = [...places].sort((a, b) => a.name.localeCompare(b.name, 'en')).map((place) => place.name)
-  const opening = `${country.name} average prices (${country.currency}, ${countryYear(places)}): `
-  const shown = names.slice(0, 3).join(', ')
-  const closing = ` Price guides for ${shown}${names.length > 3 ? ' and more' : ''}.`
-  return fitPrices(opening, prices, closing)
+  const intro = `Price guides for ${names.slice(0, 3).join(', ')}${names.length > 3 ? ' and more' : ''}.`
+  const core = composeMeta({ name: country.name, relative, prices, pricesLead: 'Averages:', minPrices: 4 })
+  return `${core} ${intro}`.length <= META_LIMIT ? `${core} ${intro}` : core
 }
 
 export function countryShellHtml(indexHtml, { country, places, siteUrl }) {
@@ -795,7 +838,7 @@ export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetH
   const heading = placeHeading(place)
   const lede = placeLede(place, country)
   const title = placeTitle(place, country)
-  const description = placeMetaDescription(place, country)
+  const description = placeMetaDescription(place, country, siteExpenseIndex(catalogue, loadReferenceRates(repoRoot)))
   const placeType = place.kind === 'trek' ? 'TouristAttraction' : 'City'
 
   const sources = place.sources
