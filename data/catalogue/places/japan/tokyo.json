@@ -112,6 +112,34 @@
       "checked": "2026-11-05",
       "check": "verified",
       "searchChecked": false
+    },
+    {
+      "id": "entrance-tokyo-skytree",
+      "label": "Tokyo Skytree adult ticket (starting price)",
+      "low": 1800,
+      "high": 1800,
+      "context": "Official starting price for an adult Tembo Deck ticket. The price depends on the date and how far ahead you buy; tickets bought on the day at the counter or machines carry a service fee",
+      "source": {
+        "title": "Tokyo Skytree official site: Tickets",
+        "url": "https://en.tokyo-skytree.jp/ticket/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "entrance-tokyo-tower",
+      "label": "Tokyo Tower adult ticket, Main Deck",
+      "low": 1500,
+      "high": 1500,
+      "context": "Adult, Main Deck (150m), the same price online or at the ticket counter",
+      "source": {
+        "title": "Tokyo Tower official site: Fees / Business hours",
+        "url": "https://en.tokyotower.co.jp/fee/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -142,6 +170,14 @@
     {
       "title": "https://www.metro.tokyo.lg.jp/information/press/2026/06/2026063001",
       "url": "https://www.metro.tokyo.lg.jp/information/press/2026/06/2026063001"
+    },
+    {
+      "title": "Tokyo Skytree official site: Tickets",
+      "url": "https://en.tokyo-skytree.jp/ticket/"
+    },
+    {
+      "title": "Tokyo Tower official site: Fees / Business hours",
+      "url": "https://en.tokyotower.co.jp/fee/"
     }
   ],
   "answer": "Tokyo is the priciest of Japan's big four for a visitor, though it rarely matches London or New York for everyday spending. The real premium shows up in tourist-district cafés, hotel bars and sit-down dinners, while chain eateries, convenience shops and the subway stay remarkably reasonable. Eat where office workers eat and the capital becomes far more forgiving than its reputation.",
@@ -180,6 +216,24 @@
         "taxi",
         "transit"
       ]
+    },
+    {
+      "heading": "Entry fees",
+      "items": [
+        "entrance-tokyo-skytree",
+        "entrance-tokyo-tower"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "fees",
+      "text": "Tokyo Skytree adds a 500-yen service fee per ticket for purchases made at the 4th-floor ticket counter or ticket vending machines.",
+      "source": {
+        "title": "Tokyo Skytree official site: Tickets",
+        "url": "https://en.tokyo-skytree.jp/ticket/"
+      },
+      "checked": "2026-11-11"
     }
   ]
 }

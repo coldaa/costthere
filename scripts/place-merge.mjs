@@ -6,6 +6,7 @@ export const FACT_TOPICS = {
   cash: 'Cash, cards and ATMs in {place}',
   passes: 'Lift passes in {place}: online, window and age discounts',
   transfer: 'Getting to {place}',
+  fees: 'Entry fees and tickets in {place}',
 }
 
 export function factHeading(topic, placeName) {
@@ -66,7 +67,8 @@ export function mergePlace(current, checked) {
   const merged = {
     ...current,
     ...checked,
-    reviewDate: [current.reviewDate, checked.reviewDate].filter(Boolean).sort().at(-1),
+    // A deepening run checks only what it adds, so the page's own review month stands.
+    reviewDate: current.reviewDate ?? checked.reviewDate,
     items: [...kept, ...added],
     sources: bySourceUrl([...(current.sources ?? []), ...(checked.sources ?? [])]),
     answer: checked.answer ?? current.answer,

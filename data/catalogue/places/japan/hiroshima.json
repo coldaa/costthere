@@ -101,6 +101,20 @@
       "checked": "2026-11-05",
       "check": "verified",
       "searchChecked": false
+    },
+    {
+      "id": "transfer-airport-hiroshima-station",
+      "label": "Airport limousine bus, Hiroshima Airport to Hiroshima Station",
+      "low": 1500,
+      "high": 1500,
+      "context": "Adult one-way ticket to the Shinkansen Gate (north) exit of Hiroshima Station; IC cards accepted",
+      "source": {
+        "title": "Hiroshima Airport: Limousine bus timetable and fares, Hiroshima Station Shinkansen Gate (Hiroshima Electric Railway)",
+        "url": "https://www.hij.airport.jp/en/access/timetable/2.html"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -127,6 +141,10 @@
     {
       "title": "https://www.city.hiroshima.lg.jp/tourism-culture/tourism/1021446/1026907/1051491.html",
       "url": "https://www.city.hiroshima.lg.jp/tourism-culture/tourism/1021446/1026907/1051491.html"
+    },
+    {
+      "title": "Hiroshima Airport: Limousine bus timetable and fares, Hiroshima Station Shinkansen Gate (Hiroshima Electric Railway)",
+      "url": "https://www.hij.airport.jp/en/access/timetable/2.html"
     }
   ],
   "answer": "Hiroshima is among the gentler Japanese cities on a traveller's wallet, with hearty okonomiyaki counters and a single flat streetcar fare doing much of the heavy lifting. The main extras are evening meals at proper restaurants and taxis, which start higher here than in Tokyo or Kyoto. Most visitors find the city noticeably cheaper than the Kansai and Kanto hubs.",
@@ -160,6 +178,12 @@
       "items": [
         "taxi",
         "transit"
+      ]
+    },
+    {
+      "heading": "Getting there",
+      "items": [
+        "transfer-airport-hiroshima-station"
       ]
     }
   ]

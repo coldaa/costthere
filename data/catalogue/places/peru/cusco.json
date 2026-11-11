@@ -135,6 +135,20 @@
       "checked": "2026-10-30",
       "check": "verified",
       "searchChecked": true
+    },
+    {
+      "id": "entrance-boleto-turistico",
+      "label": "Boleto Turístico del Cusco, general ticket",
+      "low": 130,
+      "high": 130,
+      "context": "The integral (general) ticket for all three circuits, valid 10 days. COSITUC does not label it by nationality; it lists the national tourist version of the same ticket separately.",
+      "source": {
+        "title": "Tarifario, COSITUC (Boleto Turístico del Cusco)",
+        "url": "https://cosituccusco.pe/tarifario/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -161,6 +175,10 @@
     {
       "title": "Cusco region tourism statistics, Road Genius",
       "url": "https://roadgenius.com/statistics/tourism/peru/cusco/"
+    },
+    {
+      "title": "Tarifario, COSITUC (Boleto Turístico del Cusco)",
+      "url": "https://cosituccusco.pe/tarifario/"
     }
   ],
   "answer": "Cusco is a tourist city at altitude, and plaza-facing cafés and restaurants charge more than a side-street comedor. Day-to-day eating and getting around still cost a handful of soles rather than a restaurant bill, so a visitor who leaves the Plaza de Armas eats and moves cheaply by Andean-city standards. The Machu Picchu train and ticket sit outside this day-to-day spend.",
@@ -195,6 +213,23 @@
         "taxi",
         "transit"
       ]
+    },
+    {
+      "heading": "Entry fees",
+      "items": [
+        "entrance-boleto-turistico"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "fees",
+      "text": "The general Boleto Turístico del Cusco covers all three circuits (Saqsayhuaman, Ciudad y Valle Sur and Valle Sagrado) and is valid for 10 days.",
+      "source": {
+        "title": "Tarifario, COSITUC (Boleto Turístico del Cusco)",
+        "url": "https://cosituccusco.pe/tarifario/"
+      },
+      "checked": "2026-11-11"
     }
   ]
 }

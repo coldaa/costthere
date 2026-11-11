@@ -2237,3 +2237,217 @@ Fact (transfer): You can pay for the Nagano to Hakuba bus onboard with cash or a
 Source: Nagano ⇆ Hakuba — Alpico Group
 https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter
 Quoted line: You can purchase Nagano Hakuba Line bus tickets with cash or by contactless credit card/debit card onboard the bus.
+
+Accepted 1 of 1.
+
+Boleto Turístico del Cusco, general ticket
+Range: 130 to 130
+Source: Tarifario, COSITUC (Boleto Turístico del Cusco)
+https://cosituccusco.pe/tarifario/
+Quoted line: BOLETO TURÍSTICO DEL CUSCO INTEGRAL
+ BTCI
+
+ CIRCUITO III (Valle Sagrado)
+
+ CIRCUITO II (Ciudad y Valle Sur)
+
+ CIRCUITO I (Saqsayhuaman)
+
+ 10 dias
+
+ S/ 130,00
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 1 of 1.
+
+Fact (fees): The general Boleto Turístico del Cusco covers all three circuits (Saqsayhuaman, Ciudad y Valle Sur and Valle Sagrado) and is valid for 10 days.
+Source: Tarifario, COSITUC (Boleto Turístico del Cusco)
+https://cosituccusco.pe/tarifario/
+Quoted line: BOLETO TURÍSTICO DEL CUSCO INTEGRAL
+ BTCI
+
+ CIRCUITO III (Valle Sagrado)
+
+ CIRCUITO II (Ciudad y Valle Sur)
+
+ CIRCUITO I (Saqsayhuaman)
+
+ 10 dias
+
+ S/ 130,00
+
+Accepted 2 of 2.
+
+Dune buggy and sandboarding tour
+Range: 70 to 70
+Source: Huacachina’s Sunset by Buggy, Nomades.com (booking site listing)
+https://www.denomades.com/en/huacachina/huacachina-sunset-buggy-id1338
+Quoted line: Take the Huacachina’s Sunset by Buggy and live the adventure in the desert, besides being able to practice sandboarding.
+
+Duration:
+
+2 hours
+
+Times:
+
+04:00 pm to 06:00 pm
+
+Meeting Point:
+
+Balneario, Huacachina 178, Ica 11000, Perú
+
+Price:
+ S/ 70.00 per person.
+
+Huacachina tourist tax (dune entry)
+Range: 3.6 to 3.6
+Source: Huacachina’s Sunset by Buggy, Nomades.com (booking site listing)
+https://www.denomades.com/en/huacachina/huacachina-sunset-buggy-id1338
+Quoted line: Tourist tax in Huacachina (s/ 3.60 soles, payment in cash the day of the tour)
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 2 of 2.
+
+Bus, Santa Marta to Cartagena
+Range: 100000 to 100000
+Source: Transportes Marsol, official site
+https://www.marsol.com.co
+Quoted line: Santa Marta → Cartagena
+
+Desde $ 100.000 COP · 5 h · 11 salidas diarias
+
+Private transfer, Santa Marta to Costeño Beach
+Range: 200000 to 230000
+Source: How to get to Costeño Beach Hostal, Costeño Beach Hostel
+https://costenobeach.com/como-llegar-a-costeno-beach-hostal/
+Quoted line: The cost is COP $200,000 per trip (maximum 4 people), and after 6:00 PM it's COP $230,000.
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 0 of 0.
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 1 of 1.
+
+Fact (transfer): Hakuba Valley shuttle buses are free for holders of a Hakuba Valley All-Mountain Season Pass or Day Pass; a Day Pass only counts on a day you use a ski resort.
+Source: Hakuba Valley: Shuttle bus
+https://www.hakubavalley.com/en/access_en/shuttlebus_en/
+Quoted line: Those who have a Hakuba Valley All-Mountain Season Pass or Day Pass can use the shuttle bus for free.
+
+Accepted 2 of 2.
+
+Tokyo Skytree adult ticket, from
+Range: 1800 to 1800
+Source: Tokyo Skytree official site: Tickets
+https://en.tokyo-skytree.jp/ticket/
+Quoted line: Tembo Deck ticket
+
+Take in panoramic views of Tokyo from Floor 350.
+
+ Adults
+(ages 15 and over)
+
+ From JPY 1,800
+
+Tokyo Tower adult ticket, Main Deck
+Range: 1500 to 1500
+Source: Tokyo Tower official site: Fees / Business hours
+https://en.tokyotower.co.jp/fee/
+Quoted line: Adult 
+ High School Student 
+ Child
+ (Elementary or Junior High School) 
+ Child
+ (Age 4 or Older) 
+ 
+ 
+ 
+
+
+ 
+ 
+
+
+
+ 
+
+
+
+ Main Deck
+ (150m) 
+
+ 9:00-23:00 ・
+Last admission 22:30 
+ 
+ 
+ 
+ 
+ 1,500 yen
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 1 of 1.
+
+Fact (fees): Tokyo Skytree adds a 500-yen service fee per ticket for purchases made at the 4th-floor ticket counter or ticket vending machines.
+Source: Tokyo Skytree official site: Tickets
+https://en.tokyo-skytree.jp/ticket/
+Quoted line: A 500-yen service fee per ticket will be added for purchases made at the 4th-floor ticket counter or ticket vending machines.
+
+Accepted 2 of 2.
+
+Shinkansen, Tokyo to Kyoto
+Range: 13850 to 14170
+Source: Tokyo Cheapo: Tokyo to Kyoto, fastest and cheapest ways
+https://tokyocheapo.com/travel/tokyo-to-kyoto-fastest-cheapest-ways/
+Quoted line: A one-way ticket costs &yen; 13,320 for a non-reserved seat. A reserved seat is &yen; 13,850 on the Hikari and Kodama, or &yen; 14,170 on the faster Nozomi in regular season.
+
+JR Special Rapid, Kyoto to Osaka
+Range: 580 to 580
+Source: Osaka Tourism guide: Osaka to Kyoto (fares)
+https://www.osakatourism.org/osaka-to-kyoto/
+Quoted line: You are headed to Kyoto Station and the south of the city: JR Special Rapid. ¥580, about 30 minutes from Osaka Station.
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 1 of 1.
+
+Fact (fees): Kyoto Imperial Palace is free to enter, and walk-in visitors need no registration or prior arrangements.
+Source: Imperial Household Agency: Kyoto Imperial Palace, Visit
+https://kyoto-gosho.kunaicho.go.jp/en/visit
+Quoted line: Kyoto Imperial Palace is open to walk-in visitors all the year round
+ Closed
+
+ Registrations or any other prior arrangements are not required
+Admission is free
+
+Accepted 1 of 1.
+
+Osaka Castle main tower, adult admission
+Range: 1200 to 1200
+Source: Osaka Castle Tenshukaku official site: ご利用案内 (user guide and fees)
+https://www.osakacastle.net/guide/
+Quoted line: 大人 
+ 大学生・高校生 
+ 中学生以下 
+ 
+
+
+ 利用料金 
+ 1,200円
+
+Search check skipped. SerpAPI was not called.
+
+Accepted 1 of 1.
+
+Airport limousine bus, Hiroshima Airport to Hiroshima Station
+Range: 1500 to 1500
+Source: Hiroshima Airport: Limousine bus timetable and fares, Hiroshima Station Shinkansen Gate (Hiroshima Electric Railway)
+https://www.hij.airport.jp/en/access/timetable/2.html
+Quoted line: One-way ticket (You can use transit system IC cards.)
+ Adults:
+ 1,500 yen
+
+Search check skipped. SerpAPI was not called.

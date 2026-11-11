@@ -112,6 +112,34 @@
       "checked": "2026-11-04",
       "check": "verified",
       "searchChecked": true
+    },
+    {
+      "id": "transfer-santa-marta-cartagena",
+      "label": "Bus, Santa Marta to Cartagena",
+      "low": 100000,
+      "high": 100000,
+      "context": "Marsol bus, one way, about 5 hours. Marsol prints this as a \"from\" fare; the day and time change the final price.",
+      "source": {
+        "title": "Transportes Marsol, official site",
+        "url": "https://www.marsol.com.co"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "transfer-santa-marta-costeno-beach",
+      "label": "Private transfer, Santa Marta to Costeño Beach",
+      "low": 200000,
+      "high": 230000,
+      "context": "Costeño Beach Hostel door-to-door car, per trip for up to 4 people. The top figure is the night rate after 6:00 PM.",
+      "source": {
+        "title": "How to get to Costeño Beach Hostal, Costeño Beach Hostel",
+        "url": "https://costenobeach.com/como-llegar-a-costeno-beach-hostal/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -134,6 +162,14 @@
     {
       "title": "Colombia travel budget guide, Hello",
       "url": "https://www.travelwithhello.com/blog/colombia-travel-budget-guide"
+    },
+    {
+      "title": "Transportes Marsol, official site",
+      "url": "https://www.marsol.com.co"
+    },
+    {
+      "title": "How to get to Costeño Beach Hostal, Costeño Beach Hostel",
+      "url": "https://costenobeach.com/como-llegar-a-costeno-beach-hostal/"
     }
   ],
   "answer": "Santa Marta is where you eat and sleep before a day in Tayrona. The bus out to El Zaino is the ride that matters, and a short taxi in town is a separate hop. Lunch in El Rodadero splits between a workers’ corrientazo and a plated meal on the hotel strip. A neighbourhood beer stays a small price, and the park entrance is not part of that bill.",
@@ -167,6 +203,13 @@
       "items": [
         "taxi",
         "transit"
+      ]
+    },
+    {
+      "heading": "Getting there",
+      "items": [
+        "transfer-santa-marta-cartagena",
+        "transfer-santa-marta-costeno-beach"
       ]
     }
   ]
