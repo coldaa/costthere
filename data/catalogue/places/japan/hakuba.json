@@ -9,49 +9,140 @@
       "label": "Coffee",
       "low": 700,
       "high": 700,
-      "context": "Starting price for coffee at the mountaintop Pilar café"
+      "context": "Starting price for coffee at the mountaintop Pilar café",
+      "source": {
+        "title": "Restaurant & Café Pilar — Hakubameshi",
+        "url": "https://hakubameshi.net/en/shop/pilar/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 1600,
       "high": 1600,
-      "context": "Chicken curry with highland vegetables at Pilar café"
+      "context": "Chicken curry with highland vegetables at Pilar café",
+      "source": {
+        "title": "Restaurant & Café Pilar — Hakubameshi",
+        "url": "https://hakubameshi.net/en/shop/pilar/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 1200,
       "high": 1200,
-      "context": "Hotaka Beer at Pilar café"
+      "context": "Hotaka Beer at Pilar café",
+      "source": {
+        "title": "Restaurant & Café Pilar — Hakubameshi",
+        "url": "https://hakubameshi.net/en/shop/pilar/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "taxi",
       "label": "Short taxi hop within Hakuba villages",
       "low": 1500,
       "high": 3500,
-      "context": "Typical local trips within Hakuba villages; longer transfers excluded"
+      "context": "Typical local trips within Hakuba villages; longer transfers excluded",
+      "source": {
+        "title": "How to Book a Taxi in Hakuba – The Right Way — Hakuba Tourism",
+        "url": "https://www.vill.hakuba.nagano.jp/recommendation/how-to-book-a-taxi-in-hakuba/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "transit",
       "label": "Hakuba Valley Line V local shuttle bus",
       "low": 800,
       "high": 800,
-      "context": "Adult Hakuba Valley Line V shuttle fare bought online; pass-holder concessions excluded"
+      "context": "Adult Hakuba Valley Line V shuttle fare bought online; pass-holder concessions excluded",
+      "source": {
+        "title": "シャトルバス — Hakuba Valley",
+        "url": "https://www.hakubavalley.com/access/shuttlebus/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 1000,
       "high": 3000,
-      "context": "Winter dinner price range at Meteor Dining; summer course excluded"
+      "context": "Winter dinner price range at Meteor Dining; summer course excluded",
+      "source": {
+        "title": "Meteor Dining — Hakubameshi",
+        "url": "https://hakubameshi.net/en/shop/meteor-dining/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "ski-pass",
       "label": "Adult day ski pass",
       "low": 11100,
       "high": 11100,
-      "context": "Hakuba Valley All-Mountain adult 1-day lift pass, 2026–27 season; valid at all Hakuba Valley resorts, excluding night skiing"
+      "context": "Hakuba Valley All-Mountain adult 1-day lift pass, 2026–27 season; valid at all Hakuba Valley resorts, excluding night skiing",
+      "source": {
+        "title": "Hakuba Valley — official 2026–27 All-Mountain Day Pass",
+        "url": "https://www.hakubavalley.com/en/ticket_en/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "ski-pass-child",
+      "label": "Child day pass",
+      "low": 6400,
+      "high": 6400,
+      "context": "Hakuba Valley All-Mountain child 1-day pass, 2026–27 season, for ages 6 to 12; under 6 skis free",
+      "source": {
+        "title": "Hakuba Valley — official 2026–27 All-Mountain Day Pass",
+        "url": "https://www.hakubavalley.com/en/ticket_en/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "ski-rental",
+      "label": "Ski hire, one day",
+      "low": 9000,
+      "high": 9000,
+      "context": "Adult standard ski package (skis, poles and boots) for one day at Spicy, a Hakuba hire shop, 2026–27 regular rate; high-performance sets cost more",
+      "source": {
+        "title": "Ski & Snowboard Rental 2026-27 — Spicy Hakuba",
+        "url": "https://spicy.co.jp/en/winter/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "airport-bus",
+      "label": "Bus from Nagano Station to Hakuba Station",
+      "low": 3500,
+      "high": 3500,
+      "context": "Adult one-way fare on the Alpico non-reserved Nagano to Hakuba bus, winter 2026–27; Goryu, Hakuba Station, Happo and Iwatake stops",
+      "source": {
+        "title": "Nagano ⇆ Hakuba — Alpico Group",
+        "url": "https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -78,6 +169,18 @@
     {
       "title": "Hakuba Valley — official 2026–27 All-Mountain Day Pass",
       "url": "https://www.hakubavalley.com/en/ticket_en/"
+    },
+    {
+      "title": "Ski & Snowboard Rental 2026-27 — Spicy Hakuba",
+      "url": "https://spicy.co.jp/en/winter/"
+    },
+    {
+      "title": "Nagano ⇆ Hakuba — Alpico Group",
+      "url": "https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter"
+    },
+    {
+      "title": "Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays",
+      "url": "https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1"
     }
   ],
   "answer": "Hakuba mixes premium mountain cafés with village dining that can be much gentler on the wallet. Staying near the shuttle routes helps contain transport spending, although taxis and meals beside the lifts still add a noticeable visitor premium.",
@@ -98,5 +201,97 @@
       }
     ]
   },
-  "brief": "Hakuba welcomed 2.71 million visitors in calendar 2024, according to the village tourism department as reported by Nippon.com. Nippon.com reports that the lodging industry accounts for around 30 per cent of Hakuba’s economy."
+  "brief": "Hakuba welcomed 2.71 million visitors in calendar 2024, according to the village tourism department as reported by Nippon.com. Nippon.com reports that the lodging industry accounts for around 30 per cent of Hakuba’s economy.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "On the mountain",
+      "items": [
+        "ski-pass",
+        "ski-pass-child",
+        "ski-rental"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit",
+        "airport-bus"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "cash",
+      "text": "Ski Japan Holidays says Hakuba has three ATMs that accept foreign cards, provided the card has a PIN.",
+      "source": {
+        "title": "Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays",
+        "url": "https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "One of the Hakuba ATMs that takes foreign cards is in the Misorano 7-Eleven, which is open 24 hours.",
+      "source": {
+        "title": "Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays",
+        "url": "https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "Another is at the Happo-One Lawson, which is open 24 hours. The third is at Hakuba Post Office near the train station.",
+      "source": {
+        "title": "Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays",
+        "url": "https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "Ski Japan Holidays still recommends buying yen cash before you arrive, even though most places in Hakuba are moving to cashless payment.",
+      "source": {
+        "title": "Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays",
+        "url": "https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "The Hakuba Valley day pass counts ages 13 and over as adults and ages 6 to 12 as children. Children under 6 ski free.",
+      "source": {
+        "title": "Hakuba Valley — official 2026–27 All-Mountain Day Pass",
+        "url": "https://www.hakubavalley.com/en/ticket_en/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "Non-reserved Alpico buses from Nagano Station to Hakuba cannot be booked or bought in advance, even one day ahead. Boarding is first come, first served.",
+      "source": {
+        "title": "Nagano ⇆ Hakuba — Alpico Group",
+        "url": "https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "You can pay for the Nagano to Hakuba bus onboard with cash or a contactless credit or debit card.",
+      "source": {
+        "title": "Nagano ⇆ Hakuba — Alpico Group",
+        "url": "https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter"
+      },
+      "checked": "2026-11-11"
+    }
+  ]
 }

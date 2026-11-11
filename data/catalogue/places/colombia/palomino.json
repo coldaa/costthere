@@ -20,42 +20,84 @@
           "high": 15000,
           "buys": "A specialty latte at a café."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 14000,
       "high": 30000,
-      "context": "A menú del día at a local restaurant: soup, a main, and juice."
+      "context": "A menú del día at a local restaurant: soup, a main, and juice.",
+      "source": {
+        "title": "Palomino cost of living 2026, Aloha Palomino",
+        "url": "https://www.alohapalomino.com/es/post/costo-de-vida-en-palomino-para-n%C3%B3madas-digitales-2026-gu%C3%ADa-de-presupuesto-mensual"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 6000,
       "high": 6000,
-      "context": "A beer from a vendor on the beach. The source does not name the brand."
+      "context": "A beer from a vendor on the beach. The source does not name the brand.",
+      "source": {
+        "title": "Palomino food prices 2026, Aloha Palomino",
+        "url": "https://www.alohapalomino.com/es/post/comida-t%C3%ADpica-de-palomino-fritos-jugos-y-platos-coste%C3%B1os-2026"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 1000,
       "high": 2000,
-      "context": "A litre of a basic bottled water, the Colombia price. The same page tells coastal visitors to stick to bottled water."
+      "context": "A litre of a basic bottled water, the Colombia price. The same page tells coastal visitors to stick to bottled water.",
+      "source": {
+        "title": "Cost of travel in Colombia, South America Backpacker",
+        "url": "https://southamericabackpacker.com/colombia/cost-of-travel/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Mototaxi in town",
       "low": 2000,
       "high": 4000,
-      "context": "A short mototaxi hop. The village is walkable if you are not laden."
+      "context": "A short mototaxi hop. The village is walkable if you are not laden.",
+      "source": {
+        "title": "Palomino Colombia guide, Colombia Move",
+        "url": "https://colombiamove.com/blog/palomino-colombia-guide/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Shared taxi to Santa Marta",
       "low": 10000,
       "high": 18000,
-      "context": "A shared taxi or minibus toward Santa Marta, per person."
+      "context": "A shared taxi or minibus toward Santa Marta, per person.",
+      "source": {
+        "title": "Palomino Colombia guide, Colombia Move",
+        "url": "https://colombiamove.com/blog/palomino-colombia-guide/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
@@ -73,7 +115,14 @@
           "high": 60000,
           "buys": "Dinner at a mid-range restaurant."
         }
-      ]
+      ],
+      "source": {
+        "title": "Palomino food prices 2026, Aloha Palomino",
+        "url": "https://www.alohapalomino.com/es/post/comida-t%C3%ADpica-de-palomino-fritos-jugos-y-platos-coste%C3%B1os-2026"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

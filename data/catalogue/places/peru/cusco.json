@@ -10,7 +10,14 @@
       "label": "Coffee",
       "low": 8,
       "high": 15,
-      "context": "Plaza-facing cafés sit at the top. A side-street cup is closer to the low end."
+      "context": "Plaza-facing cafés sit at the top. A side-street cup is closer to the low end.",
+      "source": {
+        "title": "Currency and cash in Cusco, Rainbow Mountain Peru",
+        "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
@@ -28,7 +35,14 @@
           "high": 90,
           "buys": "A meal at a tourist restaurant."
         }
-      ]
+      ],
+      "source": {
+        "title": "Currency and cash in Cusco, Rainbow Mountain Peru",
+        "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
@@ -46,28 +60,56 @@
           "high": 15,
           "buys": "A grande of Cusqueña at a historic-centre restaurant or bar."
         }
-      ]
+      ],
+      "source": {
+        "title": "How much is a beer in Peru, The Andean Post",
+        "url": "https://cobble.post.edu.pe/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2,
       "high": 4,
-      "context": "A shop bottle. Buy extras here before the trek."
+      "context": "A shop bottle. Buy extras here before the trek.",
+      "source": {
+        "title": "Currency and cash in Cusco, Rainbow Mountain Peru",
+        "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Short taxi",
       "low": 5,
       "high": 10,
-      "context": "A hop within the historic centre. Airport to centre is a different fare."
+      "context": "A hop within the historic centre. Airport to centre is a different fare.",
+      "source": {
+        "title": "Currency and cash in Cusco, Rainbow Mountain Peru",
+        "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Combi / colectivo",
       "low": 1,
       "high": 1,
-      "context": "Local minibus rides inside the city. Sacred Valley vans are a separate fare."
+      "context": "Local minibus rides inside the city. Sacred Valley vans are a separate fare.",
+      "source": {
+        "title": "How to get around Cusco, Ticket Machu Picchu",
+        "url": "https://www.ticketmachupicchu.com/get-around-cusco/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
@@ -85,7 +127,14 @@
           "high": 180,
           "buys": "A dinner at MAP Café or Chicha por Gastón Acurio, including drinks."
         }
-      ]
+      ],
+      "source": {
+        "title": "Best restaurants in Cusco 2026, Yapa Explorers",
+        "url": "https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

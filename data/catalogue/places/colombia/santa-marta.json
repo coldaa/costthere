@@ -9,7 +9,14 @@
       "label": "Coffee",
       "low": 12000,
       "high": 12000,
-      "context": "A regular cappuccino in Santa Marta. It is not a Tayrona entrance fee."
+      "context": "A regular cappuccino in Santa Marta. It is not a Tayrona entrance fee.",
+      "source": {
+        "title": "Numbeo Santa Marta prices, October 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Santa-Marta-Colombia"
+      },
+      "checked": "2026-11-04",
+      "check": "hand-checked",
+      "searchChecked": true
     },
     {
       "id": "lunch",
@@ -27,42 +34,84 @@
           "high": 90000,
           "buys": "A plated lunch in the hotel zone of El Rodadero."
         }
-      ]
+      ],
+      "source": {
+        "title": "El Rodadero lunches, Malokal",
+        "url": "https://malokal.com/es/colombia/santa-marta/a/donde-comen-los-mototaxistas-de-el-rodadero-los-4-corrientazos-que-no-aparecen-en-google-maps"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 3000,
       "high": 6000,
-      "context": "A cold beer at a neighbourhood estadero. The line does not name the brand, and a Zona T bar sits above this."
+      "context": "A cold beer at a neighbourhood estadero. The line does not name the brand, and a Zona T bar sits above this.",
+      "source": {
+        "title": "Neighbourhood bars in Santa Marta, Malokal",
+        "url": "https://malokal.com/es/colombia/santa-marta/a/cerveza-fria-y-salsa-en-la-esquina-los-bares-de-barrio-donde-los-samarios-ven-la-noche-pasar-fuera-del-circuito"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2000,
       "high": 2000,
-      "context": "A 1.5 litre bottle from a Santa Marta shop, before a day out. Not a park ticket."
+      "context": "A 1.5 litre bottle from a Santa Marta shop, before a day out. Not a park ticket.",
+      "source": {
+        "title": "Numbeo Santa Marta prices, October 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Santa-Marta-Colombia"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Short taxi in town",
       "low": 10000,
       "high": 10000,
-      "context": "The posted taxi start tariff in Santa Marta, for a hop in town rather than the ride to El Zaino."
+      "context": "The posted taxi start tariff in Santa Marta, for a hop in town rather than the ride to El Zaino.",
+      "source": {
+        "title": "Numbeo Santa Marta prices, October 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Santa-Marta-Colombia"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Bus to Tayrona (El Zaino)",
       "low": 11000,
       "high": 12000,
-      "context": "The bus from the market toward Palomino, getting off at El Zaino for Tayrona. The park ticket is separate."
+      "context": "The bus from the market toward Palomino, getting off at El Zaino for Tayrona. The park ticket is separate.",
+      "source": {
+        "title": "Bus from Santa Marta to Tayrona, Jasayma",
+        "url": "https://jasaymaparquetayrona.com/en/blog/como-llegar-parque-tayrona-desde-santa-marta"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 10000,
       "high": 25000,
-      "context": "A fritanga or a portion from the grill on a neighbourhood night out."
+      "context": "A fritanga or a portion from the grill on a neighbourhood night out.",
+      "source": {
+        "title": "Neighbourhood bars in Santa Marta, Malokal",
+        "url": "https://malokal.com/es/colombia/santa-marta/a/cerveza-fria-y-salsa-en-la-esquina-los-bares-de-barrio-donde-los-samarios-ven-la-noche-pasar-fuera-del-circuito"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

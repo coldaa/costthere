@@ -50,21 +50,42 @@
           "high": 220,
           "buys": "A three-course dinner at a better-known bistro in Aguas Calientes."
         }
-      ]
+      ],
+      "source": {
+        "title": "A solo Salkantay trek, Machu Picchu Trek",
+        "url": "https://www.machupicchutrek.net/solo-salkantay-trek/"
+      },
+      "checked": "2026-11-02",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water on trail",
       "low": 6,
       "high": 10,
-      "context": "A one-litre bottle at a camp or trail stall when the package does not boil water. Dearer than Cusco, and it adds up across the pass."
+      "context": "A one-litre bottle at a camp or trail stall when the package does not boil water. Dearer than Cusco, and it adds up across the pass.",
+      "source": {
+        "title": "Salkantay trek to Machu Picchu, Machu Picchu Trek",
+        "url": "https://www.machupicchutrek.net/salkantay-trek/"
+      },
+      "checked": "2026-11-02",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "snack",
       "label": "Kiwicha bar",
       "low": 1,
       "high": 1,
-      "context": "A cereal bar from a Cusco corner shop. Buy it before Mollepata; trail stalls charge more."
+      "context": "A cereal bar from a Cusco corner shop. Buy it before Mollepata; trail stalls charge more.",
+      "source": {
+        "title": "A solo Salkantay trek, Machu Picchu Trek",
+        "url": "https://www.machupicchutrek.net/solo-salkantay-trek/"
+      },
+      "checked": "2026-11-02",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
@@ -82,35 +103,70 @@
           "high": 400,
           "buys": "A private car or taxi from Cusco to the trailhead when the package does not include a hotel pickup."
         }
-      ]
+      ],
+      "source": {
+        "title": "A solo Salkantay trek, Machu Picchu Trek",
+        "url": "https://www.machupicchutrek.net/solo-salkantay-trek/"
+      },
+      "checked": "2026-11-02",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "tip",
       "label": "Tips for the crew",
       "low": 170,
       "high": 265,
-      "context": "A pooled tip for the guide, cook, and horsemen on a five-day trek, paid in small notes."
+      "context": "A pooled tip for the guide, cook, and horsemen on a five-day trek, paid in small notes.",
+      "source": {
+        "title": "How much to tip on the Salkantay Trek, Salkantay.org",
+        "url": "https://salkantay.org/blog/salkantay-trek-tipping/"
+      },
+      "checked": "2026-11-02",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "extra",
       "label": "Horse for a tough section",
       "low": 80,
       "high": 100,
-      "context": "Emergency horse or mule hire on the pass. Ask the guide before you need it."
+      "context": "Emergency horse or mule hire on the pass. Ask the guide before you need it.",
+      "source": {
+        "title": "Salkantay trek price guide 2026, Ali Peru Treks",
+        "url": "https://aliperutreks.com/salkantay-trek-price-2026-2027/"
+      },
+      "checked": "2026-11-02",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "entrance",
       "label": "Machu Picchu entrance",
       "low": 152,
       "high": 163,
-      "context": "Foreign adult standard circuit. The top of the range includes the 2026 conservation surcharge."
+      "context": "Foreign adult standard circuit. The top of the range includes the 2026 conservation surcharge.",
+      "source": {
+        "title": "Salkantay trek price guide 2026, Ali Peru Treks",
+        "url": "https://aliperutreks.com/salkantay-trek-price-2026-2027/"
+      },
+      "checked": "2026-11-02",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "gate",
       "label": "Salkantay community ticket",
       "low": 20,
       "high": 20,
-      "context": "Paid at the Mollepata checkpoint on the way in. The fee goes to the community."
+      "context": "Paid at the Mollepata checkpoint on the way in. The fee goes to the community.",
+      "source": {
+        "title": "Salkantay trek to Machu Picchu, Machu Picchu Trek",
+        "url": "https://www.machupicchutrek.net/salkantay-trek/"
+      },
+      "checked": "2026-11-02",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

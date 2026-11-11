@@ -21,7 +21,14 @@
           "high": 15000,
           "buys": "A coffee in a tourist-area café."
         }
-      ]
+      ],
+      "source": {
+        "title": "How much is coffee in Cartagena, SpendSanity",
+        "url": "https://spendsanity.com/colombia/cartagena/coffee"
+      },
+      "checked": "2026-10-29",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
@@ -39,7 +46,14 @@
           "high": 35000,
           "buys": "A set lunch inside the walls."
         }
-      ]
+      ],
+      "source": {
+        "title": "Best restaurants in Cartagena, Cartagena Guide",
+        "url": "https://thecartagena.guide/best-restaurants-cartagena/"
+      },
+      "checked": "2026-10-29",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
@@ -57,7 +71,14 @@
           "high": 18000,
           "buys": "The same beers in a tourist bar."
         }
-      ]
+      ],
+      "source": {
+        "title": "How much is a beer in Cartagena, SpendSanity",
+        "url": "https://spendsanity.com/colombia/cartagena/beer"
+      },
+      "checked": "2026-10-29",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
@@ -75,21 +96,42 @@
           "high": 9421,
           "buys": "A small restaurant bottle."
         }
-      ]
+      ],
+      "source": {
+        "title": "Numbeo Cartagena prices, October 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cartagena"
+      },
+      "checked": "2026-10-29",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Short taxi",
       "low": 12250,
       "high": 18300,
-      "context": "The 2026 city-set minimum for a one-neighbourhood hop. Bocagrande to Manga is the top of this span."
+      "context": "The 2026 city-set minimum for a one-neighbourhood hop. Bocagrande to Manga is the top of this span.",
+      "source": {
+        "title": "Taxi prices in Cartagena, Cartagena Explorer",
+        "url": "https://www.cartagenaexplorer.com/prices-taxis-cartagena-colombia/"
+      },
+      "checked": "2026-10-29",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "City bus",
       "low": 3900,
       "high": 4000,
-      "context": "Official 2026 urban bus and buseta fare. A microbus is the low end of this span."
+      "context": "Official 2026 urban bus and buseta fare. A microbus is the low end of this span.",
+      "source": {
+        "title": "Cartagena official bus fares, January 2026",
+        "url": "https://www.cartagena.gov.co/noticias/estas-son-nuevas-tarifas-transporte-publico-colectivo-cartagena"
+      },
+      "checked": "2026-10-29",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
@@ -113,7 +155,14 @@
           "high": 100000,
           "buys": "A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of food in Cartagena, Two Travel",
+        "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
+      },
+      "checked": "2026-10-29",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

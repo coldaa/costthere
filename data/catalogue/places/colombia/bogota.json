@@ -20,14 +20,28 @@
           "high": 18000,
           "buys": "A third-wave coffee in a Bogotá café."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 12000,
       "high": 22000,
-      "context": "A workers’ menú del día: soup, a main, and a drink."
+      "context": "A workers’ menú del día: soup, a main, and a drink.",
+      "source": {
+        "title": "Cost of living in Bogotá 2026, Ruta Colombia",
+        "url": "https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
@@ -45,28 +59,56 @@
           "high": 15000,
           "buys": "The same Club Colombia, Poker, or Aguila at a bar."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2000,
       "high": 4000,
-      "context": "A small bottle from a shop, not a hotel fridge."
+      "context": "A small bottle from a shop, not a hotel fridge.",
+      "source": {
+        "title": "Numbeo Bogotá prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Bogota"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Short taxi / app ride",
       "low": 15000,
       "high": 35000,
-      "context": "A short app-booked ride. The airport into town is a different fare."
+      "context": "A short app-booked ride. The airport into town is a different fare.",
+      "source": {
+        "title": "Colombia travel budget guide, Hello",
+        "url": "https://www.travelwithhello.com/blog/colombia-travel-budget-guide"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "TransMilenio / SITP",
       "low": 3500,
       "high": 3600,
-      "context": "A one-way ticket on the bus network."
+      "context": "A one-way ticket on the bus network.",
+      "source": {
+        "title": "Numbeo Bogotá prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Bogota"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
@@ -84,7 +126,14 @@
           "high": 800000,
           "buys": "A tasting menu at Criterión, Leo, or Prudencia."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by 0010
 ---
 
 # A merged price is verified

@@ -9,7 +9,14 @@
       "label": "Coffee",
       "low": 7,
       "high": 13,
-      "context": "A regular cappuccino."
+      "context": "A regular cappuccino.",
+      "source": {
+        "title": "Numbeo Arequipa prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Arequipa-Peru"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
@@ -33,42 +40,84 @@
           "high": 130,
           "buys": "A tasting menu at a premium restaurant."
         }
-      ]
+      ],
+      "source": {
+        "title": "Arequipa travel budget 2026, Turismo Liberty",
+        "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 4,
       "high": 12,
-      "context": "A domestic draft. The price survey does not name the beer."
+      "context": "A domestic draft. The price survey does not name the beer.",
+      "source": {
+        "title": "Numbeo Arequipa prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Arequipa-Peru"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2,
       "high": 3,
-      "context": "A 1.5 L bottle."
+      "context": "A 1.5 L bottle.",
+      "source": {
+        "title": "Numbeo Arequipa prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Arequipa-Peru"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Taxi meter start",
       "low": 7,
       "high": 7.28,
-      "context": "The standard flag drop. A longer ride is on top of this."
+      "context": "The standard flag drop. A longer ride is on top of this.",
+      "source": {
+        "title": "Numbeo Arequipa prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Arequipa-Peru"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Combi",
       "low": 1,
       "high": 1.5,
-      "context": "A one-way local ticket. The centre is compact enough to walk."
+      "context": "A one-way local ticket. The centre is compact enough to walk.",
+      "source": {
+        "title": "Numbeo Arequipa prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Arequipa-Peru"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 70,
       "high": 130,
-      "context": "A premium restaurant. A picantería lunch is the cheaper traditional meal."
+      "context": "A premium restaurant. A picantería lunch is the cheaper traditional meal.",
+      "source": {
+        "title": "Arequipa travel budget 2026, Turismo Liberty",
+        "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

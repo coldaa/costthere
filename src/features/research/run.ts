@@ -16,6 +16,8 @@ export function placeRun(input: {
   currentPlace: { answer?: string; items: PriceItem[] }
   comparison: string[]
   brief?: BriefClaim[]
+  checkedOn?: string
+  searchChecked?: boolean
 }): ResearchOutcome {
   const name = input.place.name.trim()
   if (!name) throw new Error('The draft needs a place name')
@@ -32,5 +34,7 @@ export function placeRun(input: {
     currentAnswer: input.currentPlace.answer,
     currentItems: input.currentPlace.items,
     brief: input.brief,
+    checkedOn: input.checkedOn,
+    searchChecked: input.searchChecked,
   })
 }

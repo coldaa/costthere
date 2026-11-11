@@ -20,14 +20,28 @@
           "high": 15000,
           "buys": "A specialty latte at a café."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 12000,
       "high": 18000,
-      "context": "A menú del día: soup, a main, a drink, and sometimes a pudding."
+      "context": "A menú del día: soup, a main, a drink, and sometimes a pudding.",
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
@@ -45,35 +59,70 @@
           "high": 15000,
           "buys": "Club Colombia, Poker, or Aguila at a bar."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2000,
       "high": 8000,
-      "context": "A 1.5 L bottle. The low end is a shop, and the high end is a marked-up stall."
+      "context": "A 1.5 L bottle. The low end is a shop, and the high end is a marked-up stall.",
+      "source": {
+        "title": "Numbeo Medellín prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Medellin"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Short taxi / app ride",
       "low": 5000,
       "high": 15000,
-      "context": "A short to medium city ride. The airport colectivo is a separate fare."
+      "context": "A short to medium city ride. The airport colectivo is a separate fare.",
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Metro",
       "low": 3430,
       "high": 4500,
-      "context": "A one-way ticket. The posted metro ride sits inside this reported spread."
+      "context": "A one-way ticket. The posted metro ride sits inside this reported spread.",
+      "source": {
+        "title": "Numbeo Medellín prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Medellin"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 30000,
       "high": 80000,
-      "context": "A mid-range restaurant. El Poblado sits above this."
+      "context": "A mid-range restaurant. El Poblado sits above this.",
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "hand-checked",
+      "searchChecked": true
     }
   ],
   "sources": [

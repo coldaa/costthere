@@ -1755,3 +1755,485 @@ Niseko bottled water ¥500 (restaurant mineral water at Tsubara Tsubara) was rem
 Adult day ski passes were kept at the drafted window prices after SerpAPI matched the official 2026–27 figures: Niseko United regular-season ¥12,600; Hakuba Valley All-Mountain ¥11,100; Rusutsu counter ¥16,700; Furano regular ¥9,000; Nozawa Onsen ¥7,800; Shiga Kogen ticket-window ¥9,500.
 
 Niseko coffee ¥350 and beer ¥800–1,300, Hakuba Meteor winter dinner ¥1,000–3,000, Rusutsu Horn lunch ¥1,300–1,800, and Shiga Kogen café coffee/lunch/beer were kept after SerpAPI ranges overlapped the menu sources. SerpAPI account searches ran out before a full automated place-run search check, so this pass used `--no-serp` after the manual SerpAPI review of the flagged items.
+
+Accepted 3 of 3.
+
+Child day pass
+Range: 7600 to 7600
+Source: Niseko United All Mountain Pass — official 2026–27 lift prices
+https://www.niseko.ne.jp/en/lift/
+Quoted line: 1-Day ¥12,600 ¥7,600 ¥10,700 ¥10,700
+
+Ski or snowboard hire, one day
+Range: 8500 to 8500
+Source: Niseko Sports ski and snowboard rental — Hanazono Niseko
+https://hanazononiseko.com/en/winter/rental-and-retail/rental-niseko-sports
+Quoted line: 1 day ¥6,500 ¥8,500
+
+Bus from New Chitose Airport
+Range: 6000 to 6000
+Source: Resort Liner - New Chitose Airport & Sapporo Hotels Bus — Niseko Central
+https://www.nisekocentral.com/concierge/niseko-transfers/niseko-transfers-public-bus
+Quoted line: Secure a direct bus from the New Chitose Airport for just ¥6,000 for adult and ¥5,000 for children!
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 7 of 7.
+
+Fact (cash): There is no ATM that takes international cards in Hanazono, Niseko Village or Annupuri. Visitors need to go to Hirafu (Shiki Niseko, in the Supermarket & Deli, open 7am-9pm) or to Kutchan.
+Source: Niseko Need to Know — Powderlife
+https://www.powderlife.com/niseko/need-to-know/
+Quoted line: There is no ATM that will accept international cards in Hanazono, Niseko Village or Annupuri. You have to go to Hirafu (Shiki Niseko, located in the Supermarket & Deli 7am-9pm, Hirafu Upper Village) or Kutchan (post offices, 2x 7-Elevens, Lucky Supermarket)
+
+Fact (cash): International ATMs in Hirafu Niseko are at the Lawson convenience store (until 10:00pm) and Seicomart (until 11:00pm).
+Source: Rusutsu and Niseko FAQs — SkiJapan.com
+https://www.skijapan.com/resorts/rusutsu/faqs
+Quoted line: International ATMs can also be found in Hirafu Niseko at Lawson convenience store (available until 10:00pm and accepting all major credit cards as well as WISE cards) and Seicomart (available until 11:00pm).
+
+Fact (cash): Lift tickets, ski hire and ski lessons in Niseko can be paid for by credit card, and most large restaurants and some small ones accept cards too.
+Source: Niseko Need to Know — Powderlife
+https://www.powderlife.com/niseko/need-to-know/
+Quoted line: Lift tickets, ski hire and ski lessons can all be paid for by credit card. Most large restaurants and some small ones also will accept them
+
+Fact (cash): SkiJapan.com advises bringing yen in cash because many businesses in resort areas like Niseko still do not accept credit cards.
+Source: Rusutsu and Niseko FAQs — SkiJapan.com
+https://www.skijapan.com/resorts/rusutsu/faqs
+Quoted line: many businesses in resort areas like Niseko still do not accept credit cards
+
+Fact (passes): Niseko United says early season passes are not available for purchase online.
+Source: Niseko United All Mountain Pass — official 2026–27 lift prices
+https://www.niseko.ne.jp/en/lift/
+Quoted line: *Early Season Passes are not available for purchase online
+
+Fact (transfer): Niseko Central's Resort Liner airport buses to Niseko run from 1 December 2026 to 30 March 2027.
+Source: Resort Liner - New Chitose Airport & Sapporo Hotels Bus — Niseko Central
+https://www.nisekocentral.com/concierge/niseko-transfers/niseko-transfers-public-bus
+Quoted line: Inbound arrival bus transfers operate from 1 December 2026 to 30 March 2027.
+
+Fact (transfer): Every Resort Liner journey to Niseko needs a reservation, and the bus does not stop where nobody has booked.
+Source: Resort Liner - New Chitose Airport & Sapporo Hotels Bus — Niseko Central
+https://www.nisekocentral.com/concierge/niseko-transfers/niseko-transfers-public-bus
+Quoted line: All journey require a reservation. The bus will not stop at places where there are no reservation.
+
+Accepted 4 of 4.
+
+Adult day pass bought online
+Range: 13200 to 13200
+Source: Rusutsu Resort — official winter lift ticket prices
+https://rusutsu.com/en/winter-lift-tickets
+Quoted line:  1 Day Ticket 
+ 16,700 JPY
+(13,200 JPY) 
+ 12,500 JPY
+(9,800 JPY) 
+ 12,500 JPY
+(9,800 JPY) 
+ 8,300 JPY
+
+Child day pass
+Range: 8300 to 8300
+Source: Rusutsu Resort — official winter lift ticket prices
+https://rusutsu.com/en/winter-lift-tickets
+Quoted line:  1 Day Ticket 
+ 16,700 JPY
+(13,200 JPY) 
+ 12,500 JPY
+(9,800 JPY) 
+ 12,500 JPY
+(9,800 JPY) 
+ 8,300 JPY
+
+Ski or snowboard hire, one day
+Range: 10800 to 10800
+Source: Ski rentals — Rusutsu Resort
+https://rusutsu.com/en/ski-rentals/
+Quoted line:  1 Day 
+ 10,800 JPY
+
+Bus from New Chitose Airport
+Range: 5000 to 5000
+Source: Access: New Chitose Airport to Rusutsu (Bigruns bus) — Rusutsu Resort
+https://rusutsu.com/en/access-shuttle-bus-new-chitose-airport/
+Quoted line: ・Online reservation : 5,000 JPY
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 4 of 4.
+
+Fact (cash): Powderhounds lists a Seven Bank ATM inside the Rusutsu Resort Hotel that accepts cash and credit cards, plus an ATM in the 7-Eleven store.
+Source: Rusutsu Facilities & Services — Powderhounds
+https://www.powderhounds.com/japan/hokkaido/rusutsu/facilities-services.aspx
+Quoted line: There is a Seven Bank ATM located within the Rusutsu Resort Hotel under the stairs to the game world (between the carousel) that accepts cash and credit cards. There is also an ATM in the 7-Eleven store.
+
+Fact (passes): Rusutsu Resort shows its online ticket prices in brackets, and online purchase needs the Rusutsu App.
+Source: Rusutsu Resort — official winter lift ticket prices
+https://rusutsu.com/en/winter-lift-tickets
+Quoted line: *Prices in parentheses ‘( )’ are for online purchases
+
+Fact (passes): Rusutsu lifts are free of charge for children aged 3 and younger.
+Source: Rusutsu Resort — official winter lift ticket prices
+https://rusutsu.com/en/winter-lift-tickets
+Quoted line: ・The lifts are free of charge for children ages 3 and younger.
+
+Fact (transfer): The Rusutsu Bigruns airport bus needs an advance booking, made online no later than 24:00, 7 days before travel.
+Source: Access: New Chitose Airport to Rusutsu (Bigruns bus) — Rusutsu Resort
+https://rusutsu.com/en/access-shuttle-bus-new-chitose-airport/
+Quoted line: ・Online reserve by clicking the “RESERVATION” button no later than 24:00, 7 days before your travel date.
+
+Accepted 3 of 3.
+
+Child day pass
+Range: 4700 to 4700
+Source: Nozawa Onsen: official 2026-2027 lift ticket prices
+https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/
+Quoted line:  1 Day ☆ ￥ 7,800 ￥ 4,700 ￥ 6,300 Valid only on the date of purchase
+
+Ski hire, one day
+Range: 5800 to 5800
+Source: Nozawa Onsen: Resort rental shop (Salomon Station)
+https://en.nozawaski.com/the-mountain/hire/resort-rental-shop/
+Quoted line: Ski + Poles + Boots
+
+ Snowboard Set
+
+ Board + Boots
+
+ Adult
+ ￥ 3,700
+ ￥ 4,800
+ ￥ 5,800
+
+Bus from Iiyama Station (Nozawa Onsen Liner)
+Range: 600 to 600
+Source: Nozawa Onsen Liner: NOZAWA-ONSEN KOTSU INC.
+https://nozawaonsen.info/en/nozawa-onsen-liner/
+Quoted line: Fare (one way)
+
+ Adult
+ 600 yen
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 7 of 7.
+
+Fact (cash): The post office in the centre of Nozawa Onsen village has an ATM that accepts international debit cards.
+Source: Nozawa Onsen Facilities and Services: PowderHounds
+https://www.powderhounds.com/japan/honshu/nozawa-onsen/facilities-services.aspx
+Quoted line: The centrally located post office has an ATM that accepts international debit cards.
+
+Fact (cash): Nozawa Holidays describes the village as still very much a cash society, with only a handful of restaurants taking credit cards.
+Source: New ATM machine in Nozawa Onsen: Nozawa Holidays
+https://www.nozawaholidays.com/?p=31006
+Quoted line: Nozawa is still very much a cash society and only a handful of restaurants in the village accept credit cards
+
+Fact (cash): At the Nozawa Onsen lift ticket counter you can pay by cash, credit card or some pre-paid travel cards. Online purchases accept credit card only.
+Source: Nozawa Onsen: IC lift tickets and payment FAQ
+https://en.nozawaski.com/the-mountain/lift-ticket/ic-lift-tickets/
+Quoted line: A: If you purchase from a lift ticket counter, you can use cash, credit card and some pre-paid travel cards. When purchasing online, you can only pay by credit card.
+
+Fact (passes): At Nozawa Onsen, child tickets cover junior high school age and below, and up to 5 years old one child skis free per paying adult.
+Source: Nozawa Onsen: official 2026-2027 lift ticket prices
+https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/
+Quoted line: Child : Junior high school and below. However up to 5 y/o for one paying adult user one child free.
+
+Fact (passes): Nozawa Onsen senior tickets are for people from 60 years old, and ID is needed when buying.
+Source: Nozawa Onsen: official 2026-2027 lift ticket prices
+https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/
+Quoted line: Senior : From 60 years old. (I.D needed at the time of purchase)
+
+Fact (transfer): The express Nozawa Onsen Liner from Iiyama Station takes about 25 minutes and leaves from bus stop 4.
+Source: Coming by train and bus: Nozawa Onsen
+https://en.nozawaski.com/access/coming-train-bus
+Quoted line: The Nozawa Onsen liner departs from bus stop 4. It’s an express service and runs directly to Nozawa Onsen and takes about 25minutes.
+
+Fact (transfer): Buy Nozawa Onsen Liner tickets from the ticket machine in advance.
+Source: Nozawa Onsen Liner: NOZAWA-ONSEN KOTSU INC.
+https://nozawaonsen.info/en/nozawa-onsen-liner/
+Quoted line: Please buy a ticket at the ticket machine in advance.
+
+Accepted 3 of 3.
+
+Adult day pass bought online
+Range: 8500 to 8500
+Source: 2026-2027 Ski Pass Online Shop: Shiga Kogen Mountain Resort
+https://shigakogen-ski.or.jp/english/ticket/online.html
+Quoted line: 1-day pass
+
+ Adult JPY 8,500-
+
+Child day pass
+Range: 4000 to 4000
+Source: 2026-2027 Ski Pass Ticket Window: Shiga Kogen Mountain Resort
+https://shigakogen-ski.or.jp/english/ticket/
+Quoted line: 1-day pass
+
+ Adult JPY 9,500-
+
+ Senior JPY 6,500-
+
+ Child JPY 4,000-
+
+Bus from Nagano Station (Nagaden Shiga Kogen Express)
+Range: 3000 to 3000
+Source: Shiga Kogen Express Bus Timetable: Snow Monkey Resorts
+https://www.snowmonkeyresorts.com/access/nagaden-shiga-kogen-express-bus-timetable/
+Quoted line: During the winter season, all buses from Nagano Station to Shiga Kogen are JPY3,000 per adult one-way.
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 8 of 8.
+
+Fact (cash): The only ATM on the Shiga Kogen mountain is at the post office near Yamanoeki bus terminal in Hasuike. It is open weekdays 9:00-17:30 and Saturday morning 9:00-12:30.
+Source: FAQ: Shiga Kogen Tourism Association
+https://shigakogen.gr.jp/english/faq/index.html
+Quoted line: This is the only ATM on the mountain but it is only available on weekdays (9:00-17:30) and Saturday morning (9:00-12:30).
+
+Fact (cash): Some Shiga Kogen activities, restaurants and shops take cash only, so bring enough cash for the weekend.
+Source: FAQ: Shiga Kogen Tourism Association
+https://shigakogen.gr.jp/english/faq/index.html
+Quoted line: Some activities, restaurants and shops accept only cash, so please bring enough cash for the weekends.
+
+Fact (cash): Shiga Kogen ticket counters accept cash, credit cards, electronic money and QR code payments.
+Source: 2026-2027 Ski Pass Ticket Window: Shiga Kogen Mountain Resort
+https://shigakogen-ski.or.jp/english/ticket/
+Quoted line: Lift passes can be purchased at ticket counters using cash or credit cards, electronic money, and QR code payment methods shown below.
+
+Fact (passes): Shiga Kogen adult and child pack passes cost less online: a 3 day pack is ￥38,500 online against ￥41,500 at the ticket counter.
+Source: Which lift pass should I buy: Shiga Kogen Tourism Association
+https://shigakogen.gr.jp/english/topics/which-lift-pass-should-i-buy.html
+Quoted line: 3 day lift pass for an adult + a child: ￥41,500 (Ticket counter sales) / ￥38,500 (Online purchase)
+
+Fact (passes): Preschool-aged children ski free at Shiga Kogen with a paying adult, one child per adult. Season passes are not eligible.
+Source: 2026-2027 Ski Pass Ticket Window: Shiga Kogen Mountain Resort
+https://shigakogen-ski.or.jp/english/ticket/
+Quoted line: *Children: Preschool-aged children can ski for free when accompanied by a paying adult, with one preschool-aged child free per paying adult.
+
+Fact (passes): On Kids' Ski Day, the third Sunday of each month from December to April, children aged 12 or under get a free 1-day lift pass at Shiga Kogen.
+Source: 2026-2027 Ski Pass Ticket Window: Shiga Kogen Mountain Resort
+https://shigakogen-ski.or.jp/english/ticket/
+Quoted line: children aged 12 or under can receive a free 1-day lift pass
+
+Fact (transfer): The Nagaden Shiga Kogen Express Bus from Nagano Station is non-reserved, so you queue and board first come, first served.
+Source: Shiga Kogen Express Bus Timetable: Snow Monkey Resorts
+https://www.snowmonkeyresorts.com/access/nagaden-shiga-kogen-express-bus-timetable/
+Quoted line: The Nagaden Shiga Kogen Express Bus is a non-reserved service . You do not need to book in advance; simply line up at the bus stop and board on a first-come, first-served basis.
+
+Fact (transfer): On weekends and public holidays the Shiga Kogen Express Bus is cashless, but cash is accepted on weekdays.
+Source: Shiga Kogen Express Bus Timetable: Snow Monkey Resorts
+https://www.snowmonkeyresorts.com/access/nagaden-shiga-kogen-express-bus-timetable/
+Quoted line: On weekdays, cash is accepted directly on the bus. However, on weekends and public holidays , this service operates as a cashless bus .
+
+Accepted 2 of 2.
+
+Ski or snowboard hire, one day
+Range: 9500 to 9500
+Source: Rental Rates 2026-2027 — Rhythm Japan
+https://www.rhythmjapan.com/rentals
+Quoted line:  Standard Ski & Snowboard Rates 
+ 
+
+
+
+ 
+ 
+ 
+ Remove Boots 
+ 
+ 
+
+ 
+ 
+ 
+ 
+
+
+
+ 
+ 
+
+
+ Duration 
+ Adult 
+ Kids (7-13) 
+ 
+ 
+ 
+
+
+ 1 Day Ski or Snowboard Excl Boots 
+ &yen;7,800 
+ &yen;6,000 
+ 
+
+
+ 2 Days Ski or Snowboard Excl Boots 
+ &yen;13,600 
+ &yen;10,000 
+ 
+
+
+ 3 Days Ski or Snowboard Excl Boots 
+ &yen;19,400 
+ &yen;13,500 
+ 
+ 
+ 
+ 
+ 
+
+
+ Duration 
+ Adult 
+ Kids (7-13) 
+ 
+ 
+ 
+
+
+ 1 Day Ski or Snowboard Incl Boots 
+ &yen;9,500
+
+Bus from New Chitose Airport to Furano
+Range: 5000 to 5000
+Source: New Bus Service from Chitose Airport — Furano Tourism Association
+https://www.furanotourism.com/en/spot/news_D.php?id=2383
+Quoted line: The fare is 5,000 yen for adults, and 2,500 yen for kids up thru 11.
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 7 of 8.
+
+Fact (cash): Furano's tourism association says you can withdraw yen from overseas accounts at 7-Eleven and Lawson convenience stores in the area. This notice dates from 2023.
+Source: Furano ATM News — Furano Tourism Association
+https://www.furanotourism.com/en/spot/news_D.php?id=1687
+Quoted line: Withdrawing money in Yen from your overseas accounts can be done at 7-11 and Lawson convenience stores.
+Flagged fact, not written: the sentence states 2023, which the quoted line does not.
+
+Fact (cash): Powderhounds lists international ATMs with English instructions at the Lawson in Kitanomine, the lobby of the New Furano Prince Hotel and the Hokkaido Bank near Furano Station.
+Source: Furano Ski Hire & Facilities — Powderhounds
+https://www.powderhounds.com/Japan/Hokkaido/Furano/Facilities-Services.aspx
+Quoted line: These are at the Lawson in Kitanomine near the intersection with route 38, the lobby of the New Furano Prince Hotel, and the Hokkaido bank one block from the train station, and a couple of 7-Eleven stores in downtown Furano town.
+
+Fact (cash): Furano takes credit cards for lift tickets, but some restaurants and bars still take cash only.
+Source: Furano Ski Hire & Facilities — Powderhounds
+https://www.powderhounds.com/Japan/Hokkaido/Furano/Facilities-Services.aspx
+Quoted line: Credit cards are accepted for lift ticket purchases, but there are still some restaurants and bars that only accept cash.
+
+Fact (cash): Furano Ski Resort's online lift ticket shop takes credit cards only, so you cannot pay for web tickets with cash.
+Source: Easy and Convenient with Web! Smart Tickets — Furano Ski Resort
+https://www.princehotels.co.jp/ski/furano/winter/lift/advance_tickets/en
+Quoted line: The only accepted payment method is credit card payment.
+
+Fact (passes): Buying Furano Ski Resort lift tickets online saves 500 yen compared with the ticket window.
+Source: Easy and Convenient with Web! Smart Tickets — Furano Ski Resort
+https://www.princehotels.co.jp/ski/furano/winter/lift/advance_tickets/en
+Quoted line: Purchase your lift tickets online for a savings of 500 yen!
+
+Fact (passes): At Furano Ski Resort, lift tickets are free for children up to elementary school age. Collect the free ticket at the ticket counter on the day.
+Source: 富良野スキー場 — official 2026–2027 lift prices
+https://www.princehotels.co.jp/ski/furano/winter/lift/
+Quoted line: ※小学生までのリフト券は無料となります、当日チケット売場で無料券をお求めください。
+
+Fact (passes): Furano Ski Resort gives a senior lift ticket price to people aged 60 or over, and you need to show proof of age.
+Source: 富良野スキー場 — official 2026–2027 lift prices
+https://www.princehotels.co.jp/ski/furano/winter/lift/
+Quoted line: ※シニア料金は60才以上（要証明書）。
+
+Fact (transfer): The Bus Gori Liner Furano from Chitose Airport is reservation only. You can book online up to 2 months ahead and up to 1 hour before departure.
+Source: New Bus Service from Chitose Airport — Furano Tourism Association
+https://www.furanotourism.com/en/spot/news_D.php?id=2383
+Quoted line: This is a reservation-only bus. You can reserve online up to 2 months in advance, and up to 1 hour before departure.
+
+Accepted 3 of 3.
+
+Child day pass
+Range: 6400 to 6400
+Source: Hakuba Valley — official 2026–27 All-Mountain Day Pass
+https://www.hakubavalley.com/en/ticket_en/
+Quoted line: 1 day pass
+ Adult 11,100 yen
+ Child 6,400 yen
+
+Ski hire, one day
+Range: 9000 to 9000
+Source: Ski & Snowboard Rental 2026-27 — Spicy Hakuba
+https://spicy.co.jp/en/winter/
+Quoted line: Ski Package (Skis, Poles & Boots)
+
+ Term
+ Adult
+ Kids (Under 13)
+
+ 1 Day
+ ¥9,000
+
+Bus from Nagano Station to Hakuba Station
+Range: 3500 to 3500
+Source: Nagano ⇆ Hakuba — Alpico Group
+https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter
+Quoted line: The fares below are for adults (one-way).
+
+From Nagano Station
+
+ Winter Season
+
+ Green Season
+
+ To
+
+ Goryu Escal Plaza
+
+ Hakuba Goryu
+
+ Hakuba Station
+
+ Snow Peak LAND STATION
+
+ Happo Bus Terminal
+
+ Hakuba Iwatake Mountain Resort
+
+ Kirikubo
+
+ 3,500 yen
+
+Search check skipped. SerpAPI was not called.
+
+Facts accepted 7 of 7.
+
+Fact (cash): Ski Japan Holidays says Hakuba has three ATMs that accept foreign cards, provided the card has a PIN.
+Source: Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays
+https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1
+Quoted line: Hakuba has three ATM machines which accept foreign cards, as long as the card has a pin number.
+
+Fact (cash): One of the Hakuba ATMs that takes foreign cards is in the Misorano 7-Eleven, which is open 24 hours.
+Source: Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays
+https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1
+Quoted line: Misorano 7-Eleven Convenience Store (open 24 hours).
+
+Fact (cash): Another is at the Happo-One Lawson, which is open 24 hours. The third is at Hakuba Post Office near the train station.
+Source: Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays
+https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1
+Quoted line: Happo-One Lawson (Open 24 hours)
+
+Fact (cash): Ski Japan Holidays still recommends buying yen cash before you arrive, even though most places in Hakuba are moving to cashless payment.
+Source: Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays
+https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1
+Quoted line: While most places in Hakuba are adjusting to cashless payment systems, it is still recommended to purchase Yen cash before you arrive in Japan.
+
+Fact (passes): The Hakuba Valley day pass counts ages 13 and over as adults and ages 6 to 12 as children. Children under 6 ski free.
+Source: Hakuba Valley — official 2026–27 All-Mountain Day Pass
+https://www.hakubavalley.com/en/ticket_en/
+Quoted line: ※ Adult: Ages 13+
+※ Child: Ages 6 to 12
+※ Free entry: Under age 6
+
+Fact (transfer): Non-reserved Alpico buses from Nagano Station to Hakuba cannot be booked or bought in advance, even one day ahead. Boarding is first come, first served.
+Source: Nagano ⇆ Hakuba — Alpico Group
+https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter
+Quoted line: You cannot reserve a seat or buy a ticket in advance, even one day prior. Boarding is on a first-come, first-served basis, and purchasing a ticket does not guarantee that you will be able to board your preferred service.
+
+Fact (transfer): You can pay for the Nagano to Hakuba bus onboard with cash or a contactless credit or debit card.
+Source: Nagano ⇆ Hakuba — Alpico Group
+https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter
+Quoted line: You can purchase Nagano Hakuba Line bus tickets with cash or by contactless credit card/debit card onboard the bus.

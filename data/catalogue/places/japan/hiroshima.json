@@ -9,49 +9,98 @@
       "label": "Coffee",
       "low": 400,
       "high": 500,
-      "context": "A regular coffee at a city-centre café"
+      "context": "A regular coffee at a city-centre café",
+      "source": {
+        "title": "Hiroshima - Travel Guide | Journest",
+        "url": "https://journest.app/en/locations/hiroshima"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 800,
       "high": 1200,
-      "context": "A café or casual restaurant lunch in the city"
+      "context": "A café or casual restaurant lunch in the city",
+      "source": {
+        "title": "Hiroshima - Travel Guide | Journest",
+        "url": "https://journest.app/en/locations/hiroshima"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 495,
       "high": 715,
-      "context": "Sapporo Black Label on draught, small to regular glass"
+      "context": "Sapporo Black Label on draught, small to regular glass",
+      "source": {
+        "title": "[Official] Yakiniku Hakuri Fukuya Hiroshima Ekimae — Drink",
+        "url": "https://yakinikuhakuri-hirosimastation.com/en_us/drink/"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 80,
       "high": 170,
-      "context": "A small bottled water from shops around Hiroshima"
+      "context": "A small bottled water from shops around Hiroshima",
+      "source": {
+        "title": "Cost of Living in Hiroshima. Oct 2026. Prices in Hiroshima",
+        "url": "https://www.numbeo.com/cost-of-living/in/Hiroshima-Japan?displayCurrency=JPY"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "taxi",
       "label": "Short taxi hop inside Hiroshima city",
       "low": 800,
       "high": 800,
-      "context": "Standard-car flag-fall for the first 1.45 km since December 2025"
+      "context": "Standard-car flag-fall for the first 1.45 km since December 2025",
+      "source": {
+        "title": "広島市などのタクシー運賃値上げ 初乗り運賃は1.5キロ・750円から1.45キロ・800円に｜広テレ！NEWS NNN",
+        "url": "https://news.ntv.co.jp/n/htv/category/society/htd61653b32126473088db7bf423eba243"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "transit",
       "label": "Hiroden streetcar flat-fare ride",
       "low": 240,
       "high": 240,
-      "context": "Adult flat fare paid on leaving any Hiroden streetcar"
+      "context": "Adult flat fare paid on leaving any Hiroden streetcar",
+      "source": {
+        "title": "Hiroshima Electric Railway - Service - Streetcar Fares",
+        "url": "https://www.hiroden.co.jp/en/s-fares.html"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 4000,
       "high": 6000,
-      "context": "An evening meal at a sit-down restaurant"
+      "context": "An evening meal at a sit-down restaurant",
+      "source": {
+        "title": "Hiroshima - Travel Guide | Journest",
+        "url": "https://journest.app/en/locations/hiroshima"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

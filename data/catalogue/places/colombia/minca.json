@@ -9,42 +9,84 @@
       "label": "Coffee",
       "low": 3000,
       "high": 5000,
-      "context": "An excellent cup at a village café. A farm tour is a separate ticket, not this price."
+      "context": "An excellent cup at a village café. A farm tour is a separate ticket, not this price.",
+      "source": {
+        "title": "Minca travel guide 2026, Roammate",
+        "url": "https://roammate.com/guides/minca/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 15000,
       "high": 25000,
-      "context": "A lunch plate at an open-air restaurant on the square: rice, chicken, and a juice."
+      "context": "A lunch plate at an open-air restaurant on the square: rice, chicken, and a juice.",
+      "source": {
+        "title": "Minca visitor’s guide, Colombia Move",
+        "url": "https://colombiamove.com/blog/minca-colombia-guide/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 3000,
       "high": 5000,
-      "context": "A beer back at the hostel after dark. The line does not name the brand."
+      "context": "A beer back at the hostel after dark. The line does not name the brand.",
+      "source": {
+        "title": "Minca travel guide 2026, Roammate",
+        "url": "https://roammate.com/guides/minca/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Filtered water",
       "low": 2000,
       "high": 2000,
-      "context": "A hostel filter refill. The same note says the tap is not for drinking, and it does not price a bottle."
+      "context": "A hostel filter refill. The same note says the tap is not for drinking, and it does not price a bottle.",
+      "source": {
+        "title": "Minca guide, Nomad Watch",
+        "url": "https://nomad.watch/cities/CO/minca/guide"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Mototaxi in the village",
       "low": 4000,
       "high": 6000,
-      "context": "A mototaxi up the dirt road toward La Victoria, one way."
+      "context": "A mototaxi up the dirt road toward La Victoria, one way.",
+      "source": {
+        "title": "Minca visitor’s guide, Colombia Move",
+        "url": "https://colombiamove.com/blog/minca-colombia-guide/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Shared jeep from Santa Marta",
       "low": 8000,
       "high": 12000,
-      "context": "The shared jeep or van from Santa Marta’s market up to Minca, per person."
+      "context": "The shared jeep or van from Santa Marta’s market up to Minca, per person.",
+      "source": {
+        "title": "Minca visitor’s guide, Colombia Move",
+        "url": "https://colombiamove.com/blog/minca-colombia-guide/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
@@ -62,7 +104,14 @@
           "high": 30000,
           "buys": "Dinner at Lazy Cat, the treehouse restaurant."
         }
-      ]
+      ],
+      "source": {
+        "title": "Minca travel guide 2026, Roammate",
+        "url": "https://roammate.com/guides/minca/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

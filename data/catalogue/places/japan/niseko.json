@@ -9,35 +9,112 @@
       "label": "Coffee",
       "low": 350,
       "high": 350,
-      "context": "Hot coffee at Tsubara Tsubara in Hirafu"
+      "context": "Hot coffee at Tsubara Tsubara in Hirafu",
+      "source": {
+        "title": "ニセコスープカレーつばらつばら",
+        "url": "https://niseko-soupcurry.com/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 2400,
       "high": 2400,
-      "context": "Chicken and vegetable curry from the lunch menu at Tsubara Tsubara"
+      "context": "Chicken and vegetable curry from the lunch menu at Tsubara Tsubara",
+      "source": {
+        "title": "ニセコスープカレーつばらつばら",
+        "url": "https://niseko-soupcurry.com/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 800,
       "high": 1300,
-      "context": "Asahi draft beer, medium to large, at Tsubara Tsubara"
+      "context": "Asahi draft beer, medium to large, at Tsubara Tsubara",
+      "source": {
+        "title": "ニセコスープカレーつばらつばら",
+        "url": "https://niseko-soupcurry.com/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 5000,
       "high": 5000,
-      "context": "Approximate per-person seafood izakaya or robatayaki dinner in Hirafu"
+      "context": "Approximate per-person seafood izakaya or robatayaki dinner in Hirafu",
+      "source": {
+        "title": "Niseko dinner and izakaya guide — Niseko Tours",
+        "url": "https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "ski-pass",
       "label": "Adult day ski pass",
       "low": 12600,
       "high": 12600,
-      "context": "Niseko United all-mountain adult 1-day lift pass, 2026–27 regular season (12–23 December 2026 and 1–22 March 2027)"
+      "context": "Niseko United all-mountain adult 1-day lift pass, 2026–27 regular season (12–23 December 2026 and 1–22 March 2027)",
+      "source": {
+        "title": "Niseko United All Mountain Pass — official 2026–27 lift prices",
+        "url": "https://www.niseko.ne.jp/en/lift/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "ski-pass-child",
+      "label": "Child day pass",
+      "low": 7600,
+      "high": 7600,
+      "context": "Niseko United all-mountain 1-day lift pass for ages 4 to 12 (listed as Age 4~12), 2026–27 regular season (12–23 December 2026 and 1–22 March 2027)",
+      "source": {
+        "title": "Niseko United All Mountain Pass — official 2026–27 lift prices",
+        "url": "https://www.niseko.ne.jp/en/lift/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "ski-rental",
+      "label": "Ski or snowboard hire, one day",
+      "low": 8500,
+      "high": 8500,
+      "context": "Niseko Sports (Hanazono) adult Sports Economy range, skis or snowboard with boots, one day, 2026–27 season; the premium range costs more and poles come with ski rentals",
+      "source": {
+        "title": "Niseko Sports ski and snowboard rental — Hanazono Niseko",
+        "url": "https://hanazononiseko.com/en/winter/rental-and-retail/rental-niseko-sports"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "airport-bus",
+      "label": "Bus from New Chitose Airport",
+      "low": 6000,
+      "high": 6000,
+      "context": "Adult fare for the direct Resort Liner bus from New Chitose Airport to the Niseko Hirafu Welcome Centre, advertised by Niseko Central for the winter running from 1 December 2026",
+      "source": {
+        "title": "Resort Liner - New Chitose Airport & Sapporo Hotels Bus — Niseko Central",
+        "url": "https://www.nisekocentral.com/concierge/niseko-transfers/niseko-transfers-public-bus"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -56,6 +133,22 @@
     {
       "title": "Niseko United All Mountain Pass — official 2026–27 lift prices",
       "url": "https://www.niseko.ne.jp/en/lift/"
+    },
+    {
+      "title": "Niseko Sports ski and snowboard rental — Hanazono Niseko",
+      "url": "https://hanazononiseko.com/en/winter/rental-and-retail/rental-niseko-sports"
+    },
+    {
+      "title": "Resort Liner - New Chitose Airport & Sapporo Hotels Bus — Niseko Central",
+      "url": "https://www.nisekocentral.com/concierge/niseko-transfers/niseko-transfers-public-bus"
+    },
+    {
+      "title": "Niseko Need to Know — Powderlife",
+      "url": "https://www.powderlife.com/niseko/need-to-know/"
+    },
+    {
+      "title": "Rusutsu and Niseko FAQs — SkiJapan.com",
+      "url": "https://www.skijapan.com/resorts/rusutsu/faqs"
     }
   ],
   "answer": "Niseko can feel expensive around Hirafu, where visitor-focused restaurants and après-ski drinks carry a clear resort premium. Casual curry houses and convenience shopping make everyday spending easier to control, while seafood dinners near the lifts can quickly stretch the budget.",
@@ -72,5 +165,95 @@
       }
     ]
   },
-  "brief": "The Niseko area comprising Kutchan, Niseko and Rankoshi recorded 2.135 million tourist visits during November 2025–March 2026; this is a winter-season regional total, not a full-year Niseko town count. Long stays and high visitor spending are important supports for the Niseko area’s winter tourism economy."
+  "brief": "The Niseko area comprising Kutchan, Niseko and Rankoshi recorded 2.135 million tourist visits during November 2025–March 2026; this is a winter-season regional total, not a full-year Niseko town count. Long stays and high visitor spending are important supports for the Niseko area’s winter tourism economy.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "On the mountain",
+      "items": [
+        "ski-pass",
+        "ski-pass-child",
+        "ski-rental"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "airport-bus"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "cash",
+      "text": "There is no ATM that takes international cards in Hanazono, Niseko Village or Annupuri. Visitors need to go to Hirafu (Shiki Niseko, in the Supermarket & Deli, open 7am-9pm) or to Kutchan.",
+      "source": {
+        "title": "Niseko Need to Know — Powderlife",
+        "url": "https://www.powderlife.com/niseko/need-to-know/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "International ATMs in Hirafu Niseko are at the Lawson convenience store (until 10:00pm) and Seicomart (until 11:00pm).",
+      "source": {
+        "title": "Rusutsu and Niseko FAQs — SkiJapan.com",
+        "url": "https://www.skijapan.com/resorts/rusutsu/faqs"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "Lift tickets, ski hire and ski lessons in Niseko can be paid for by credit card, and most large restaurants and some small ones accept cards too.",
+      "source": {
+        "title": "Niseko Need to Know — Powderlife",
+        "url": "https://www.powderlife.com/niseko/need-to-know/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "SkiJapan.com advises bringing yen in cash because many businesses in resort areas like Niseko still do not accept credit cards.",
+      "source": {
+        "title": "Rusutsu and Niseko FAQs — SkiJapan.com",
+        "url": "https://www.skijapan.com/resorts/rusutsu/faqs"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "Niseko United says early season passes are not available for purchase online.",
+      "source": {
+        "title": "Niseko United All Mountain Pass — official 2026–27 lift prices",
+        "url": "https://www.niseko.ne.jp/en/lift/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "Niseko Central's Resort Liner airport buses to Niseko run from 1 December 2026 to 30 March 2027.",
+      "source": {
+        "title": "Resort Liner - New Chitose Airport & Sapporo Hotels Bus — Niseko Central",
+        "url": "https://www.nisekocentral.com/concierge/niseko-transfers/niseko-transfers-public-bus"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "Every Resort Liner journey to Niseko needs a reservation, and the bus does not stop where nobody has booked.",
+      "source": {
+        "title": "Resort Liner - New Chitose Airport & Sapporo Hotels Bus — Niseko Central",
+        "url": "https://www.nisekocentral.com/concierge/niseko-transfers/niseko-transfers-public-bus"
+      },
+      "checked": "2026-11-11"
+    }
+  ]
 }

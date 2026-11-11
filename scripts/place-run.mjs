@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { loadCatalogue, renderPlacePage, repoRoot } from './render-guides.mjs'
+import { checkFact, factLog, mergePlace } from './place-merge.mjs'
 
 export function comparisonSentences(countrySlug, placeSlug) {
   const catalogue = loadCatalogue(repoRoot)
@@ -478,7 +479,8 @@ async function main() {
   const loaded = await loadResearch()
   try {
     const scrapes = new Map()
-    for (const url of sourceUrlsToScrape(draft.quotes)) {
+    const drafts = Array.isArray(draft.facts) ? draft.facts : []
+    for (const url of sourceUrlsToScrape([...draft.quotes, ...drafts])) {
       scrapes.set(url, await fetchSource(url, { root: repoRoot, refresh }))
     }
     const quotes = draft.quotes.map((quote) => loaded.parse.reFetchedQuote(scrapes.get(quote.sourceUrl), quote))
@@ -504,20 +506,36 @@ async function main() {
       currentPlace: { answer: current.answer, items: current.items ?? [] },
       comparison: comparisonSentences(country.slug, draft.place.slug),
       brief: draft.brief,
+      checkedOn: new Date().toISOString().slice(0, 10),
+      searchChecked: !skipSerp,
     })
     const missing = loaded.quoted.amountsMissingFromQuotedLines(draft.place.items, result.catalogue.items, draft.quotes)
     if (missing.length > 0) {
       const listed = missing.map((entry) => `${entry.itemId} ${entry.amount}`).join(', ')
       throw new Error(`Quoted lines do not contain these prices: ${listed}`)
     }
-    const description = skipSerp ? `${result.description}\n\n${SKIPPED_SERP_NOTE}` : result.description
-    const log = skipSerp ? `${result.log}\n\n${SKIPPED_SERP_NOTE}` : result.log
+    const checkedOn = new Date().toISOString().slice(0, 10)
+    const factResults = drafts.map((fact) => {
+      const scrape = scrapes.get(fact.sourceUrl)
+      const markdown = typeof scrape === 'string' ? scrape : (scrape?.markdown ?? scrape?.data?.markdown ?? '')
+      return { fact, result: checkFact(fact, markdown, checkedOn) }
+    })
+    const facts = factResults.filter(({ result }) => result.accepted).map(({ result }) => result.fact)
+    if (facts.length > 0) {
+      result.catalogue.facts = facts
+      result.catalogue.sources = [...result.catalogue.sources, ...facts.map((fact) => fact.source)]
+    }
+    const factNotes = factResults.map(({ fact, result: checked }) => factLog(fact, checked))
+    const factSummary = drafts.length > 0 ? [`Facts accepted ${facts.length} of ${drafts.length}.`, ...factNotes] : []
+    const withFacts = (text) => [text, ...factSummary].join('\n\n')
+    const description = withFacts(skipSerp ? `${result.description}\n\n${SKIPPED_SERP_NOTE}` : result.description)
+    const log = withFacts(skipSerp ? `${result.log}\n\n${SKIPPED_SERP_NOTE}` : result.log)
     publishPlaceRun({
       root: repoRoot,
       countrySlug: country.slug,
       logPath: path.join(repoRoot, 'research', 'run-log.md'),
       env: process.env,
-      catalogue: result.catalogue,
+      catalogue: mergePlace(fs.existsSync(currentPath) ? current : null, result.catalogue),
       log,
       skipSerp,
     })

@@ -9,7 +9,14 @@
       "label": "Coffee",
       "low": 180,
       "high": 650,
-      "context": "A regular cappuccino, from a basic coffee stand to a sit-down café"
+      "context": "A regular cappuccino, from a basic coffee stand to a sit-down café",
+      "source": {
+        "title": "Cost of Living in Kyoto. Nov 2026. Prices in Kyoto",
+        "url": "https://www.numbeo.com/cost-of-living/in/Kyoto?displayCurrency=JPY"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
@@ -27,7 +34,14 @@
           "high": 4000,
           "buys": "An obanzai lunch at a restaurant in the tourist areas"
         }
-      ]
+      ],
+      "source": {
+        "title": "Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity",
+        "url": "https://spendsanity.com/japan/kyoto"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
@@ -51,35 +65,70 @@
           "high": 1200,
           "buys": "A beer at an upscale bar in the city"
         }
-      ]
+      ],
+      "source": {
+        "title": "How Much Money Do I Need For Kyoto",
+        "url": "https://japaninme.com/blog/kyoto/how-much-money-do-i-need-for-kyoto"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 100,
       "high": 120,
-      "context": "A small bottled water from shops around Kyoto"
+      "context": "A small bottled water from shops around Kyoto",
+      "source": {
+        "title": "Cost of Living in Kyoto. Nov 2026. Prices in Kyoto",
+        "url": "https://www.numbeo.com/cost-of-living/in/Kyoto?displayCurrency=JPY"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "taxi",
       "label": "Short in-city taxi hop around central Kyoto",
       "low": 500,
       "high": 500,
-      "context": "Standard-car flag-fall before the per-distance charge starts"
+      "context": "Standard-car flag-fall before the per-distance charge starts",
+      "source": {
+        "title": "一般社団法人 京都府タクシー協会 オフィシャルWebサイト",
+        "url": "https://kyoto-taxi.or.jp/"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "transit",
       "label": "Kyoto City Bus flat-fare ride",
       "low": 230,
       "high": 230,
-      "context": "Adult fare on city buses inside the flat-fare zone"
+      "context": "Adult fare on city buses inside the flat-fare zone",
+      "source": {
+        "title": "Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+        "url": "https://journest.app/en/locations/kyoto"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 6750,
       "high": 6750,
-      "context": "A typical evening meal at a restaurant rather than a kaiseki splurge"
+      "context": "A typical evening meal at a restaurant rather than a kaiseki splurge",
+      "source": {
+        "title": "Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+        "url": "https://journest.app/en/locations/kyoto"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

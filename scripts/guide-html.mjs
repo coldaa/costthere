@@ -34,6 +34,7 @@ const ITEM_ICON = {
   dinner: 'dinner.png',
   taxi: 'taxi.png',
   transit: 'bus.png',
+  'airport-bus': 'bus.png',
 }
 const ITEM_EMOJI = {
   snack: '🍪',
@@ -42,6 +43,10 @@ const ITEM_EMOJI = {
   entrance: '🎟️',
   rental: '🎒',
   package: '🥾',
+  'ski-pass': '🎿',
+  'ski-pass-online': '🎿',
+  'ski-pass-child': '🎿',
+  'ski-rental': '⛷️',
 }
 
 function renderAmount(low, high, country) {
@@ -82,6 +87,20 @@ function cardHead(label, toggle) {
             </div>`
 }
 
+const CHECK_DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+
+export function checkedLabel(isoDate) {
+  return CHECK_DATE.format(new Date(`${isoDate}T00:00:00Z`))
+}
+
+// Where this one price came from and when it was last re-fetched. A price a
+// person merged over a checker flag says so, rather than claiming "verified".
+export function sourceLine(item, indent = '              ') {
+  if (!item.source || !item.checked) return ''
+  const verb = item.check === 'hand-checked' ? 'Checked by hand against' : 'Verified against'
+  return `\n${indent}<p class="guide-source">${verb} <a href="${escapeHtml(item.source.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(item.source.title)}</a>, <time datetime="${escapeHtml(item.checked)}">${escapeHtml(checkedLabel(item.checked))}</time></p>`
+}
+
 function renderRangedItem(item, country, options) {
   return `        <li class="guide-range">
 ${itemTitle(item)}
@@ -89,7 +108,7 @@ ${itemTitle(item)}
 ${cardHead('Typical range', spendToggle(item, null, options))}
             <div class="guide-band-body">
 ${renderAmount(item.low, item.high, country)}
-              <p>${escapeHtml(item.context)}</p>
+              <p>${escapeHtml(item.context)}</p>${sourceLine(item)}
             </div>
           </div>
         </li>`
@@ -126,7 +145,7 @@ function renderBandedItem(item, country, place, options) {
 ${itemTitle(item)}
           <ol class="guide-bands">
 ${tracks}
-          </ol>
+          </ol>${sourceLine(item, '          ')}
         </li>`
 }
 
