@@ -316,7 +316,13 @@ describe('city page renderer', () => {
     expect(hub).toContain('<link rel="canonical" href="https://costthere.com/colombia" />')
     expect(hub.match(/<title>/g)).toHaveLength(1)
     expect(hub.match(/name="description"/g)).toHaveLength(1)
-    expect(hub).toContain('<div id="root"></div>')
+    expect(hub).not.toContain('<div id="root"></div>')
+    expect(hub).toContain('<h1 class="place-title">Prices in Colombia</h1>')
+    expect(hub).toContain('Colombia uses the Colombian peso (COP).')
+    for (const place of places) expect(hub).toContain(`<a href="/colombia/${place.slug}">`)
+    expect(hub).toContain('<h2>Average prices</h2>')
+    expect(hub).toContain('"@type":"BreadcrumbList"')
+    expect(hub).toContain('"url":"https://costthere.com/colombia/medellin"')
   })
 
   it('marks the trip shell noindex and rewrites hubs and /trip before the landing page', () => {
