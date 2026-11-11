@@ -134,6 +134,34 @@
       "checked": "2026-11-04",
       "check": "verified",
       "searchChecked": true
+    },
+    {
+      "id": "tour-dune-buggy",
+      "label": "Dune buggy and sandboarding tour",
+      "low": 70,
+      "high": 70,
+      "context": "Two-hour sunset buggy tour with sandboarding, per person, shared transport and bilingual guide. Excludes the tourist tax and hotel pickup.",
+      "source": {
+        "title": "Huacachina’s Sunset by Buggy, Nomades.com (booking site listing)",
+        "url": "https://www.denomades.com/en/huacachina/huacachina-sunset-buggy-id1338"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "entrance-huacachina",
+      "label": "Huacachina tourist tax (dune entry)",
+      "low": 3.6,
+      "high": 3.6,
+      "context": "Tourist tax in Huacachina, per person, paid in cash on the day of the tour. Listed as not included in the tour price.",
+      "source": {
+        "title": "Huacachina’s Sunset by Buggy, Nomades.com (booking site listing)",
+        "url": "https://www.denomades.com/en/huacachina/huacachina-sunset-buggy-id1338"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -148,6 +176,10 @@
     {
       "title": "Peru budget prices, The Only Peru Guide",
       "url": "https://www.theonlyperuguide.com/research/peru-budget-real-prices-for-buses-tours-and-food/"
+    },
+    {
+      "title": "Huacachina’s Sunset by Buggy, Nomades.com (booking site listing)",
+      "url": "https://www.denomades.com/en/huacachina/huacachina-sunset-buggy-id1338"
     }
   ],
   "answer": "Huacachina is a short taxi from Ica, and the fare that stands out is the shared dune buggy. Coffee and beer on this page are the oasis price list, printed in soles with the dollar amount beside them. A day-trip review put lunch and dinner at the same level.",
@@ -180,6 +212,18 @@
       "items": [
         "taxi",
         "transit"
+      ]
+    },
+    {
+      "heading": "Entry fees",
+      "items": [
+        "entrance-huacachina"
+      ]
+    },
+    {
+      "heading": "Tours",
+      "items": [
+        "tour-dune-buggy"
       ]
     }
   ]

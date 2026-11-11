@@ -181,6 +181,10 @@
     {
       "title": "Hakuba Valley ATMs, Bank & Cash — Ski Japan Holidays",
       "url": "https://japanspecialists.com/village-info/village-info-for-hakuba-valley-1"
+    },
+    {
+      "title": "Hakuba Valley: Shuttle bus",
+      "url": "https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
     }
   ],
   "answer": "Hakuba mixes premium mountain cafés with village dining that can be much gentler on the wallet. Staying near the shuttle routes helps contain transport spending, although taxis and meals beside the lifts still add a noticeable visitor premium.",
@@ -290,6 +294,15 @@
       "source": {
         "title": "Nagano ⇆ Hakuba — Alpico Group",
         "url": "https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-winter"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "Hakuba Valley shuttle buses are free for holders of a Hakuba Valley All-Mountain Season Pass or Day Pass; a Day Pass only counts on a day you use a ski resort.",
+      "source": {
+        "title": "Hakuba Valley: Shuttle bus",
+        "url": "https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
       },
       "checked": "2026-11-11"
     }

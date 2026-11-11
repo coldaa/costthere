@@ -58,12 +58,24 @@ function renderAmount(low, high, country) {
           </div>`
 }
 
+// Items added by a deepening run are named by kind: entrance-*, transfer-*, restaurant-*.
+const PREFIX_ICON = [
+  ['transfer-', 'bus.png'],
+  ['airport-', 'bus.png'],
+]
+const PREFIX_EMOJI = [
+  ['entrance-', '🎟️'],
+  ['tour-', '🧭'],
+  ['restaurant-', '🍽️'],
+  ['ride-', '🚡'],
+]
+
 function itemMark(item) {
-  const file = ITEM_ICON[item.id]
+  const file = ITEM_ICON[item.id] ?? PREFIX_ICON.find(([prefix]) => item.id.startsWith(prefix))?.[1]
   if (file) {
     return `<img src="/${file}" alt="" width="62" height="62">`
   }
-  return ITEM_EMOJI[item.id] ?? '•'
+  return ITEM_EMOJI[item.id] ?? PREFIX_EMOJI.find(([prefix]) => item.id.startsWith(prefix))?.[1] ?? '•'
 }
 
 function itemTitle(item) {

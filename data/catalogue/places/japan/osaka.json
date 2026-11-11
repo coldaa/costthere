@@ -123,6 +123,20 @@
       "checked": "2026-11-05",
       "check": "verified",
       "searchChecked": false
+    },
+    {
+      "id": "entrance-osaka-castle",
+      "label": "Osaka Castle main tower, adult admission",
+      "low": 1200,
+      "high": 1200,
+      "context": "Adult, main tower (Tenshukaku) normal rate; university and high school students pay less with ID and junior high and under are free",
+      "source": {
+        "title": "Osaka Castle Tenshukaku official site: ご利用案内 (user guide and fees)",
+        "url": "https://www.osakacastle.net/guide/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -157,6 +171,10 @@
     {
       "title": "https://note.com/orcie_1987/n/n19169a6de48d",
       "url": "https://note.com/orcie_1987/n/n19169a6de48d"
+    },
+    {
+      "title": "Osaka Castle Tenshukaku official site: ご利用案内 (user guide and fees)",
+      "url": "https://www.osakacastle.net/guide/"
     }
   ],
   "answer": "Osaka is one of the better-value big cities in Japan, with street food, standing bars and old-style coffee houses that undercut Tokyo for much the same quality. Prices do climb in the neon-lit visitor zones around Dotonbori and the bay, where the same drink or snack can cost noticeably more than a few streets away. Budget sensibly and the city's famous appetite for eating out is easy to indulge.",
@@ -194,6 +212,12 @@
       "items": [
         "taxi",
         "transit"
+      ]
+    },
+    {
+      "heading": "Entry fees",
+      "items": [
+        "entrance-osaka-castle"
       ]
     }
   ]

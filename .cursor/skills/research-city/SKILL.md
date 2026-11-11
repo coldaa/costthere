@@ -12,6 +12,18 @@ The checker is `scripts/place-run.mjs`. It re-fetches each quoted line and check
 
 Work in the checkout that is open. A sibling worktree is outside this workspace.
 
+## 0. Demand
+
+Before deepening places that are already published, find what travellers ask:
+
+```bash
+node scripts/demand-input.mjs --country gb --max-usd 5
+```
+
+It writes `research/demand/<date>-<country>.json`: Google autocomplete money questions per place, from the Apify actor `aitorsm/keyword-fanout` (about $5 for every place at 45 questions each). `APIFY_TOKEN` is read from `.env` and is never printed or committed. Search volume is off: below head terms every tool reports 0 or 10, so Search Console impressions stand in for volume.
+
+Read the questions against each place page and write the gaps to `research/demand/<date>-gaps.md`, grouped by the answer they need (a price, or a sourced fact). Leave head questions ("is Tokyo expensive") to the page's comparison. Then draft with `research/place-deepening-question.md` (or `research/ski-resort-question.md` for a ski resort), check each quote with `node scripts/check-quote.mjs`, and run the draft as in step 3. A deepening draft carries only the new items and facts; the run merges it into the current place.
+
 ## 1. Country sources
 
 Before drafting a country's places, gather its sources once:

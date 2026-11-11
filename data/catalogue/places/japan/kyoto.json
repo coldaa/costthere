@@ -129,6 +129,34 @@
       "checked": "2026-11-05",
       "check": "verified",
       "searchChecked": false
+    },
+    {
+      "id": "transfer-tokyo-kyoto",
+      "label": "Shinkansen, Tokyo to Kyoto",
+      "low": 13850,
+      "high": 14170,
+      "context": "Adult one-way reserved seat, regular season: Hikari or Kodama (low) to Nozomi (high); non-reserved and peak-season fares differ",
+      "source": {
+        "title": "Tokyo Cheapo: Tokyo to Kyoto, fastest and cheapest ways",
+        "url": "https://tokyocheapo.com/travel/tokyo-to-kyoto-fastest-cheapest-ways/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "transfer-kyoto-osaka",
+      "label": "JR Special Rapid, Kyoto to Osaka",
+      "low": 580,
+      "high": 580,
+      "context": "Adult one-way JR Special Rapid between Kyoto Station and Osaka Station, as quoted for the Osaka to Kyoto direction",
+      "source": {
+        "title": "Osaka Tourism guide: Osaka to Kyoto (fares)",
+        "url": "https://www.osakatourism.org/osaka-to-kyoto/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -155,6 +183,18 @@
     {
       "title": "https://www.sankei.com/article/20260619-WT5HDIKPRZKYLDXRMNZMHDFV5M/",
       "url": "https://www.sankei.com/article/20260619-WT5HDIKPRZKYLDXRMNZMHDFV5M/"
+    },
+    {
+      "title": "Tokyo Cheapo: Tokyo to Kyoto, fastest and cheapest ways",
+      "url": "https://tokyocheapo.com/travel/tokyo-to-kyoto-fastest-cheapest-ways/"
+    },
+    {
+      "title": "Osaka Tourism guide: Osaka to Kyoto (fares)",
+      "url": "https://www.osakatourism.org/osaka-to-kyoto/"
+    },
+    {
+      "title": "Imperial Household Agency: Kyoto Imperial Palace, Visit",
+      "url": "https://kyoto-gosho.kunaicho.go.jp/en/visit"
     }
   ],
   "answer": "Kyoto is moderately priced by Japanese standards, but the temple districts and Gion's lanes carry a clear visitor premium on lunches, drinks and anything served with a garden view. Away from the headline sights, neighbourhood canteens, the flat-fare buses and supermarket drinks keep a day's spending firmly in check. The city rewards travellers who eat one stop beyond the crowds.",
@@ -197,6 +237,24 @@
         "taxi",
         "transit"
       ]
+    },
+    {
+      "heading": "Getting there",
+      "items": [
+        "transfer-tokyo-kyoto",
+        "transfer-kyoto-osaka"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "fees",
+      "text": "Kyoto Imperial Palace is free to enter, and walk-in visitors need no registration or prior arrangements.",
+      "source": {
+        "title": "Imperial Household Agency: Kyoto Imperial Palace, Visit",
+        "url": "https://kyoto-gosho.kunaicho.go.jp/en/visit"
+      },
+      "checked": "2026-11-11"
     }
   ]
 }
