@@ -19,6 +19,13 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
+    # Playwright's image ships the browsers and their system packages, so the
+    # job does not depend on Ubuntu's apt mirrors. Keep its tag in step with
+    # @playwright/test in package-lock.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --user 1001
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,5 +33,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
