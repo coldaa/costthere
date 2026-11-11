@@ -13,16 +13,18 @@
     "test:e2e": "playwright test",
     "research": "node scripts/place-run.mjs",
     "research:country": "node scripts/country-sources.mjs",
-    "start": "serve dist -l ${PORT:-3000}"
+    "start": "node scripts/serve.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/fraunces": "^5.3.0",
+    "compression": "^1.8.1",
     "framer-motion": "^14.7.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.3",
-    "serve": "^14.2.6"
+    "serve": "^14.2.6",
+    "serve-handler": "^6.1.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

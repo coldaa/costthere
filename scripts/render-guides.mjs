@@ -758,11 +758,91 @@ export function countryShellHtml(indexHtml, { country, places, siteUrl }) {
     `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="en_GB" />`,
+    jsonLdScript(countryJsonLd(country, places, siteUrl, canonical)),
   ].join('\n    ')
+  const root = '<div id="root"></div>'
+  if (!indexHtml.includes(root)) throw new Error('App shell has no empty root')
   return indexHtml
     .replace(descriptionTag, `<meta name="description" content="${escapeHtml(description)}" />`)
     .replace(titleTag, head)
     .replace(/<html lang="en-GB" data-country="[^"]*">/, `<html lang="en-GB" data-country="${escapeHtml(country.slug)}">`)
+    .replace(root, `<div id="root">${countryHubBodyHtml(country, places)}</div>`)
+}
+
+function countryJsonLd(country, places, siteUrl, canonical) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'CostThere', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: country.name, item: canonical },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: `Price guides in ${country.name}`,
+        itemListElement: orderedPlaces(places, country.slug).map((place, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: `${place.name} prices`,
+          url: `${siteUrl}/${place.countrySlug}/${place.slug}`,
+        })),
+      },
+    ],
+  }
+}
+
+// The hub is a React page. This static copy is what a crawler reads before
+// any script runs, and React replaces it when the app mounts.
+export function countryHubBodyHtml(country, places) {
+  const cities = places.filter((place) => place.kind === 'city')
+  const labels = new Map(cities.flatMap((city) => (city.items ?? []).map((item) => [item.id, item.label])).reverse())
+  const averages = countryAverages(cities)
+  const links = orderedPlaces(places, country.slug)
+    .map(
+      (place) =>
+        `            <li><a href="/${escapeHtml(place.countrySlug)}/${escapeHtml(place.slug)}">${escapeHtml(place.name)}</a></li>`,
+    )
+    .join('\n')
+  const rows = averages
+    .map(
+      ({ id, amount }) => `          <li>
+            <div class="guide-row">
+              <span>${escapeHtml(labels.get(id) ?? id)}</span>
+              <strong>${escapeHtml(formatAmount(roundTo(amount, country.minorUnits), country))}</strong>
+            </div>
+          </li>`,
+    )
+    .join('\n')
+  const averageSection = rows
+    ? `
+        <h2>Average prices</h2>
+        <ol class="guide-list">
+${rows}
+        </ol>
+        <p class="guide-note">Averages across the city guides. Typical ranges, not live.</p>`
+    : ''
+  return `
+    <main class="app-shell" data-country="${escapeHtml(country.slug)}">
+      <header class="masthead home-masthead">
+        ${wordmarkHtml()}
+      </header>
+      <h1 class="place-title">Prices in ${escapeHtml(country.name)}</h1>
+      <p class="guide-note">${escapeHtml(
+        `${country.name} uses the ${country.currencyName} (${country.currency}). Each city has a price guide of typical local prices so you can judge a quote, and a converter to see specific prices in your home currency.`,
+      )}</p>
+      <section class="country-hub">
+        <h2>Select a city</h2>
+        <nav aria-label="City price guides">
+          <ul class="city-guides">
+${links}
+          </ul>
+        </nav>${averageSection}
+      </section>
+    </main>
+  `
 }
 
 export function placeCanonical(place, siteUrl) {
