@@ -3,9 +3,13 @@
 // a price is checked: its quoted line must re-fetch exactly from its source.
 
 export const FACT_TOPICS = {
-  cash: 'Cash, cards and ATMs',
-  passes: 'Lift passes: online, at the window, and by age',
-  transfer: 'Getting there',
+  cash: 'Cash, cards and ATMs in {place}',
+  passes: 'Lift passes in {place}: online, window and age discounts',
+  transfer: 'Getting to {place}',
+}
+
+export function factHeading(topic, placeName) {
+  return FACT_TOPICS[topic].replace('{place}', placeName)
 }
 
 function numbersIn(text) {

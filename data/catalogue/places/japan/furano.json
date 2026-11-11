@@ -87,6 +87,34 @@
       "checked": "2026-11-09",
       "check": "verified",
       "searchChecked": false
+    },
+    {
+      "id": "ski-rental",
+      "label": "Ski or snowboard hire, one day",
+      "low": 9500,
+      "high": 9500,
+      "context": "Adult ski or snowboard with boots for one day at Rhythm, which has a Furano store, 2026–27 standard rate; premium sets cost more",
+      "source": {
+        "title": "Rental Rates 2026-2027 — Rhythm Japan",
+        "url": "https://www.rhythmjapan.com/rentals"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "airport-bus",
+      "label": "Bus from New Chitose Airport to Furano",
+      "low": 5000,
+      "high": 5000,
+      "context": "Adult fare on the year-round Bus Gori Liner Furano from Chitose Airport, reservation only; Furano Tourism Association notice of August 2026",
+      "source": {
+        "title": "New Bus Service from Chitose Airport — Furano Tourism Association",
+        "url": "https://www.furanotourism.com/en/spot/news_D.php?id=2383"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -109,6 +137,22 @@
     {
       "title": "富良野スキー場 — official 2026–2027 lift prices",
       "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/"
+    },
+    {
+      "title": "Rental Rates 2026-2027 — Rhythm Japan",
+      "url": "https://www.rhythmjapan.com/rentals"
+    },
+    {
+      "title": "New Bus Service from Chitose Airport — Furano Tourism Association",
+      "url": "https://www.furanotourism.com/en/spot/news_D.php?id=2383"
+    },
+    {
+      "title": "Furano Ski Hire & Facilities — Powderhounds",
+      "url": "https://www.powderhounds.com/Japan/Hokkaido/Furano/Facilities-Services.aspx"
+    },
+    {
+      "title": "Easy and Convenient with Web! Smart Tickets — Furano Ski Resort",
+      "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/advance_tickets/en"
     }
   ],
   "answer": "Furano gives visitors more scope to spend like a local than a self-contained ski resort does, with town cafés and simple meals alongside the ski-area hotels. The lift-base area still carries a convenience premium, and frequent taxis between town and the slopes can undo savings made on food.",
@@ -125,5 +169,95 @@
       }
     ]
   },
-  "brief": "Furano city reports more than 1.85 million tourist visits in fiscal 2024, meaning April 2024–March 2025. Concentrated summer and winter tourism demand makes it difficult for Furano to secure year-round staffing."
+  "brief": "Furano city reports more than 1.85 million tourist visits in fiscal 2024, meaning April 2024–March 2025. Concentrated summer and winter tourism demand makes it difficult for Furano to secure year-round staffing.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "On the mountain",
+      "items": [
+        "ski-pass",
+        "ski-rental"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "transit",
+        "airport-bus"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "cash",
+      "text": "Powderhounds lists international ATMs with English instructions at the Lawson in Kitanomine, the lobby of the New Furano Prince Hotel and the Hokkaido Bank near Furano Station.",
+      "source": {
+        "title": "Furano Ski Hire & Facilities — Powderhounds",
+        "url": "https://www.powderhounds.com/Japan/Hokkaido/Furano/Facilities-Services.aspx"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "Furano takes credit cards for lift tickets, but some restaurants and bars still take cash only.",
+      "source": {
+        "title": "Furano Ski Hire & Facilities — Powderhounds",
+        "url": "https://www.powderhounds.com/Japan/Hokkaido/Furano/Facilities-Services.aspx"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "Furano Ski Resort's online lift ticket shop takes credit cards only, so you cannot pay for web tickets with cash.",
+      "source": {
+        "title": "Easy and Convenient with Web! Smart Tickets — Furano Ski Resort",
+        "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/advance_tickets/en"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "Buying Furano Ski Resort lift tickets online saves 500 yen compared with the ticket window.",
+      "source": {
+        "title": "Easy and Convenient with Web! Smart Tickets — Furano Ski Resort",
+        "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/advance_tickets/en"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "At Furano Ski Resort, lift tickets are free for children up to elementary school age. Collect the free ticket at the ticket counter on the day.",
+      "source": {
+        "title": "富良野スキー場 — official 2026–2027 lift prices",
+        "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "Furano Ski Resort gives a senior lift ticket price to people aged 60 or over, and you need to show proof of age.",
+      "source": {
+        "title": "富良野スキー場 — official 2026–2027 lift prices",
+        "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "The Bus Gori Liner Furano from Chitose Airport is reservation only. You can book online up to 2 months ahead and up to 1 hour before departure.",
+      "source": {
+        "title": "New Bus Service from Chitose Airport — Furano Tourism Association",
+        "url": "https://www.furanotourism.com/en/spot/news_D.php?id=2383"
+      },
+      "checked": "2026-11-11"
+    }
+  ]
 }

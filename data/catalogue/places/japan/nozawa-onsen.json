@@ -73,6 +73,48 @@
       "checked": "2026-11-09",
       "check": "verified",
       "searchChecked": false
+    },
+    {
+      "id": "ski-pass-child",
+      "label": "Child day pass",
+      "low": 4700,
+      "high": 4700,
+      "context": "Nozawa Onsen child (under 15) 1 Day lift ticket, 2026–27 winter fares; the page defines a child as junior high school age and below",
+      "source": {
+        "title": "Nozawa Onsen: official 2026-2027 lift ticket prices",
+        "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "ski-rental",
+      "label": "Ski hire, one day",
+      "low": 5800,
+      "high": 5800,
+      "context": "Adult ski set (skis, poles and boots) for 1 Day at the official resort rental shop, Salomon Station at Nagasaka Gondola, 2026–27 season",
+      "source": {
+        "title": "Nozawa Onsen: Resort rental shop (Salomon Station)",
+        "url": "https://en.nozawaski.com/the-mountain/hire/resort-rental-shop/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "airport-bus",
+      "label": "Bus from Iiyama Station (Nozawa Onsen Liner)",
+      "low": 600,
+      "high": 600,
+      "context": "One-way adult fare on the express Nozawa Onsen Liner from Iiyama Station to the village, about 25 minutes; the liner does not run from Nagano Station",
+      "source": {
+        "title": "Nozawa Onsen Liner: NOZAWA-ONSEN KOTSU INC.",
+        "url": "https://nozawaonsen.info/en/nozawa-onsen-liner/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -99,6 +141,30 @@
     {
       "title": "Nozawa Onsen — official 2026–2027 lift ticket prices",
       "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/"
+    },
+    {
+      "title": "Nozawa Onsen: Resort rental shop (Salomon Station)",
+      "url": "https://en.nozawaski.com/the-mountain/hire/resort-rental-shop/"
+    },
+    {
+      "title": "Nozawa Onsen Liner: NOZAWA-ONSEN KOTSU INC.",
+      "url": "https://nozawaonsen.info/en/nozawa-onsen-liner/"
+    },
+    {
+      "title": "Nozawa Onsen Facilities and Services: PowderHounds",
+      "url": "https://www.powderhounds.com/japan/honshu/nozawa-onsen/facilities-services.aspx"
+    },
+    {
+      "title": "New ATM machine in Nozawa Onsen: Nozawa Holidays",
+      "url": "https://www.nozawaholidays.com/?p=31006"
+    },
+    {
+      "title": "Nozawa Onsen: IC lift tickets and payment FAQ",
+      "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ic-lift-tickets/"
+    },
+    {
+      "title": "Coming by train and bus: Nozawa Onsen",
+      "url": "https://en.nozawaski.com/access/coming-train-bus"
     }
   ],
   "answer": "Nozawa Onsen balances a lively visitor dining scene with a compact village that is easy to explore on foot. Casual lunches are easier on the budget than long evenings with drinks, while cafés beside the gondola trade on their convenient location.",
@@ -115,5 +181,95 @@
       }
     ]
   },
-  "brief": "Tourism is Nozawa Onsen village’s main industry, according to the official account of Inagi city’s mayoral visit. Snownavi’s July 2025 ski-area ranking reports 405,294 skier visits to Nozawa Onsen for the preceding winter season; these are visits, not unique annual village visitors."
+  "brief": "Tourism is Nozawa Onsen village’s main industry, according to the official account of Inagi city’s mayoral visit. Snownavi’s July 2025 ski-area ranking reports 405,294 skier visits to Nozawa Onsen for the preceding winter season; these are visits, not unique annual village visitors.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "On the mountain",
+      "items": [
+        "ski-pass",
+        "ski-pass-child",
+        "ski-rental"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "taxi",
+        "airport-bus"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "cash",
+      "text": "The post office in the centre of Nozawa Onsen village has an ATM that accepts international debit cards.",
+      "source": {
+        "title": "Nozawa Onsen Facilities and Services: PowderHounds",
+        "url": "https://www.powderhounds.com/japan/honshu/nozawa-onsen/facilities-services.aspx"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "Nozawa Holidays describes the village as still very much a cash society, with only a handful of restaurants taking credit cards.",
+      "source": {
+        "title": "New ATM machine in Nozawa Onsen: Nozawa Holidays",
+        "url": "https://www.nozawaholidays.com/?p=31006"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "At the Nozawa Onsen lift ticket counter you can pay by cash, credit card or some pre-paid travel cards. Online purchases accept credit card only.",
+      "source": {
+        "title": "Nozawa Onsen: IC lift tickets and payment FAQ",
+        "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ic-lift-tickets/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "At Nozawa Onsen, child tickets cover junior high school age and below, and up to 5 years old one child skis free per paying adult.",
+      "source": {
+        "title": "Nozawa Onsen: official 2026-2027 lift ticket prices",
+        "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "Nozawa Onsen senior tickets are for people from 60 years old, and ID is needed when buying.",
+      "source": {
+        "title": "Nozawa Onsen: official 2026-2027 lift ticket prices",
+        "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "The express Nozawa Onsen Liner from Iiyama Station takes about 25 minutes and leaves from bus stop 4.",
+      "source": {
+        "title": "Coming by train and bus: Nozawa Onsen",
+        "url": "https://en.nozawaski.com/access/coming-train-bus"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "Buy Nozawa Onsen Liner tickets from the ticket machine in advance.",
+      "source": {
+        "title": "Nozawa Onsen Liner: NOZAWA-ONSEN KOTSU INC.",
+        "url": "https://nozawaonsen.info/en/nozawa-onsen-liner/"
+      },
+      "checked": "2026-11-11"
+    }
+  ]
 }

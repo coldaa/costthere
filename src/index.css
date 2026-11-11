@@ -1844,9 +1844,12 @@ a.home-country-option:hover {
   margin-top: 0.85rem;
 }
 
-.place-fact > p:first-child {
+.place-fact > .guide-note {
   margin: 0;
-  line-height: 1.5;
+}
+
+.place-facts .guide-source {
+  margin-top: 0.3rem;
 }
 
 .expense-meter {

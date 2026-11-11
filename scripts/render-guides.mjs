@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { checkedLabel, escapeHtml, formatAmount, formatRange, renderGuideSection, sourceLine } from './guide-html.mjs'
-import { FACT_TOPICS } from './place-merge.mjs'
+import { FACT_TOPICS, factHeading } from './place-merge.mjs'
 import { applyOfferLinks } from './offer-links.mjs'
 
 export { escapeHtml, formatAmount, formatRange, renderGuideSection }
@@ -587,14 +587,14 @@ export function renderFacts(place) {
   return topics
     .map((topic) => {
       const facts = place.facts.filter((fact) => fact.topic === topic)
-      const where = topic === 'transfer' ? `to ${place.name}` : `in ${place.name}`
+      const heading = factHeading(topic, place.name)
       return `
-      <section class="place-facts" aria-label="${escapeHtml(FACT_TOPICS[topic])}">
-        <h2>${escapeHtml(FACT_TOPICS[topic])} ${escapeHtml(where)}</h2>
+      <section class="place-facts" aria-label="${escapeHtml(heading)}">
+        <h2>${escapeHtml(heading)}</h2>
 ${facts
   .map(
     (fact) => `        <div class="place-fact">
-          <p>${escapeHtml(fact.text)}</p>${sourceLine({ ...fact, check: 'verified' }, '          ')}
+          <p class="guide-note">${escapeHtml(fact.text)}</p>${sourceLine({ ...fact, check: 'verified' }, '          ')}
         </div>`,
   )
   .join('\n')}

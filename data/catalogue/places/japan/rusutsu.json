@@ -73,6 +73,62 @@
       "checked": "2026-11-09",
       "check": "verified",
       "searchChecked": false
+    },
+    {
+      "id": "ski-pass-online",
+      "label": "Adult day pass bought online",
+      "low": 13200,
+      "high": 13200,
+      "context": "Rusutsu Resort adult (ages 19-64) 1 Day Ticket bought online through the Rusutsu App, 2026–27 regular season (19 December 2026–14 March 2027); well below the ticket window price",
+      "source": {
+        "title": "Rusutsu Resort — official winter lift ticket prices",
+        "url": "https://rusutsu.com/en/winter-lift-tickets"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "ski-pass-child",
+      "label": "Child day pass",
+      "low": 8300,
+      "high": 8300,
+      "context": "Rusutsu Resort child (ages 4-12) 1 Day Ticket at the ticket window, 2026–27 regular season (19 December 2026–14 March 2027)",
+      "source": {
+        "title": "Rusutsu Resort — official winter lift ticket prices",
+        "url": "https://rusutsu.com/en/winter-lift-tickets"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "ski-rental",
+      "label": "Ski or snowboard hire, one day",
+      "low": 10800,
+      "high": 10800,
+      "context": "Rusutsu Resort adult Standard Ski set (skis, boots and poles), one day, winter 2026–27; expert skis at the premium stations cost more",
+      "source": {
+        "title": "Ski rentals — Rusutsu Resort",
+        "url": "https://rusutsu.com/en/ski-rentals/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "airport-bus",
+      "label": "Bus from New Chitose Airport",
+      "low": 5000,
+      "high": 5000,
+      "context": "Rusutsu Resort Bigruns bus from New Chitose Airport, one-way per seat, online reservation, tax included, same fare for adults and children; booking another way costs a little more",
+      "source": {
+        "title": "Access: New Chitose Airport to Rusutsu (Bigruns bus) — Rusutsu Resort",
+        "url": "https://rusutsu.com/en/access-shuttle-bus-new-chitose-airport/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -99,6 +155,18 @@
     {
       "title": "Rusutsu Resort — official winter lift ticket prices",
       "url": "https://rusutsu.com/en/winter-lift-tickets"
+    },
+    {
+      "title": "Ski rentals — Rusutsu Resort",
+      "url": "https://rusutsu.com/en/ski-rentals/"
+    },
+    {
+      "title": "Access: New Chitose Airport to Rusutsu (Bigruns bus) — Rusutsu Resort",
+      "url": "https://rusutsu.com/en/access-shuttle-bus-new-chitose-airport/"
+    },
+    {
+      "title": "Rusutsu Facilities & Services — Powderhounds",
+      "url": "https://www.powderhounds.com/japan/hokkaido/rusutsu/facilities-services.aspx"
     }
   ],
   "answer": "Rusutsu is a resort-centred stay, so hotel dining and evening drinks can dominate the budget more than village shopping does. Casual food at the ski base offers a useful alternative to hotel buffets, but going off-resort for cheaper meals takes more planning than in a larger town.",
@@ -115,5 +183,69 @@
       }
     ]
   },
-  "brief": "Rusutsu village identifies tourism and agriculture as its core industries. Kurashigoto’s village profile describes approximately 1.6 million tourist visits annually to Rusutsu village; its profile was first published in 2016 and gives no reference year for this figure, so it is not a verified 2025–26 total."
+  "brief": "Rusutsu village identifies tourism and agriculture as its core industries. Kurashigoto’s village profile describes approximately 1.6 million tourist visits annually to Rusutsu village; its profile was first published in 2016 and gives no reference year for this figure, so it is not a verified 2025–26 total.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer",
+        "dinner"
+      ]
+    },
+    {
+      "heading": "On the mountain",
+      "items": [
+        "ski-pass",
+        "ski-pass-online",
+        "ski-pass-child",
+        "ski-rental"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "airport-bus"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "cash",
+      "text": "Powderhounds lists a Seven Bank ATM inside the Rusutsu Resort Hotel that accepts cash and credit cards, plus an ATM in the 7-Eleven store.",
+      "source": {
+        "title": "Rusutsu Facilities & Services — Powderhounds",
+        "url": "https://www.powderhounds.com/japan/hokkaido/rusutsu/facilities-services.aspx"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "Rusutsu Resort shows its online ticket prices in brackets, and online purchase needs the Rusutsu App.",
+      "source": {
+        "title": "Rusutsu Resort — official winter lift ticket prices",
+        "url": "https://rusutsu.com/en/winter-lift-tickets"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "Rusutsu lifts are free of charge for children aged 3 and younger.",
+      "source": {
+        "title": "Rusutsu Resort — official winter lift ticket prices",
+        "url": "https://rusutsu.com/en/winter-lift-tickets"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "The Rusutsu Bigruns airport bus needs an advance booking, made online no later than 24:00, 7 days before travel.",
+      "source": {
+        "title": "Access: New Chitose Airport to Rusutsu (Bigruns bus) — Rusutsu Resort",
+        "url": "https://rusutsu.com/en/access-shuttle-bus-new-chitose-airport/"
+      },
+      "checked": "2026-11-11"
+    }
+  ]
 }

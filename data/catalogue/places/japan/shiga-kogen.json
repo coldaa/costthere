@@ -59,6 +59,48 @@
       "checked": "2026-11-09",
       "check": "verified",
       "searchChecked": false
+    },
+    {
+      "id": "ski-pass-online",
+      "label": "Adult day pass bought online",
+      "low": 8500,
+      "high": 8500,
+      "context": "Shiga Kogen All-Mountain adult 1-day pass from the official online shop, 2026–27 season; cheaper than the ticket-window price",
+      "source": {
+        "title": "2026-2027 Ski Pass Online Shop: Shiga Kogen Mountain Resort",
+        "url": "https://shigakogen-ski.or.jp/english/ticket/online.html"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "ski-pass-child",
+      "label": "Child day pass",
+      "low": 4000,
+      "high": 4000,
+      "context": "Shiga Kogen All-Mountain child 1-day pass at the ticket window, 2026–27; children aged 12 or under, with preschool-aged children free",
+      "source": {
+        "title": "2026-2027 Ski Pass Ticket Window: Shiga Kogen Mountain Resort",
+        "url": "https://shigakogen-ski.or.jp/english/ticket/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
+    },
+    {
+      "id": "airport-bus",
+      "label": "Bus from Nagano Station (Nagaden Shiga Kogen Express)",
+      "low": 3000,
+      "high": 3000,
+      "context": "One-way adult winter fare from Nagano Station East Exit to Shiga Kogen on the Nagaden express, 2026–27 winter timetable",
+      "source": {
+        "title": "Shiga Kogen Express Bus Timetable: Snow Monkey Resorts",
+        "url": "https://www.snowmonkeyresorts.com/access/nagaden-shiga-kogen-express-bus-timetable/"
+      },
+      "checked": "2026-11-11",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [
@@ -77,6 +119,22 @@
     {
       "title": "Shiga Kogen — official 2026–2027 ticket-window prices",
       "url": "https://shigakogen-ski.or.jp/english/ticket/"
+    },
+    {
+      "title": "2026-2027 Ski Pass Online Shop: Shiga Kogen Mountain Resort",
+      "url": "https://shigakogen-ski.or.jp/english/ticket/online.html"
+    },
+    {
+      "title": "Shiga Kogen Express Bus Timetable: Snow Monkey Resorts",
+      "url": "https://www.snowmonkeyresorts.com/access/nagaden-shiga-kogen-express-bus-timetable/"
+    },
+    {
+      "title": "FAQ: Shiga Kogen Tourism Association",
+      "url": "https://shigakogen.gr.jp/english/faq/index.html"
+    },
+    {
+      "title": "Which lift pass should I buy: Shiga Kogen Tourism Association",
+      "url": "https://shigakogen.gr.jp/english/topics/which-lift-pass-should-i-buy.html"
     }
   ],
   "answer": "Shiga Kogen is more a collection of mountain hotel bases than a conventional shopping town, making meals near the slopes an important part of the budget. Simple café lunches and local beer can keep daytime spending manageable, but there is less scope to rely on neighbourhood shops than in a larger resort village.",
@@ -93,5 +151,103 @@
       }
     ]
   },
-  "brief": "Shiga Kogen recorded a revised 628,000 visits in the 2025–26 winter season, using resort gate-system data rather than estimated lift rides. Shiga Kogen’s tourism consortium is using marketing and labour-saving measures to increase revenue and reduce costs as part of sustainable regional management."
+  "brief": "Shiga Kogen recorded a revised 628,000 visits in the 2025–26 winter season, using resort gate-system data rather than estimated lift rides. Shiga Kogen’s tourism consortium is using marketing and labour-saving measures to increase revenue and reduce costs as part of sustainable regional management.",
+  "groups": [
+    {
+      "heading": "Food and drink",
+      "items": [
+        "coffee",
+        "lunch",
+        "beer"
+      ]
+    },
+    {
+      "heading": "On the mountain",
+      "items": [
+        "ski-pass",
+        "ski-pass-online",
+        "ski-pass-child"
+      ]
+    },
+    {
+      "heading": "Getting around",
+      "items": [
+        "airport-bus"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "topic": "cash",
+      "text": "The only ATM on the Shiga Kogen mountain is at the post office near Yamanoeki bus terminal in Hasuike. It is open weekdays 9:00-17:30 and Saturday morning 9:00-12:30.",
+      "source": {
+        "title": "FAQ: Shiga Kogen Tourism Association",
+        "url": "https://shigakogen.gr.jp/english/faq/index.html"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "Some Shiga Kogen activities, restaurants and shops take cash only, so bring enough cash for the weekend.",
+      "source": {
+        "title": "FAQ: Shiga Kogen Tourism Association",
+        "url": "https://shigakogen.gr.jp/english/faq/index.html"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "cash",
+      "text": "Shiga Kogen ticket counters accept cash, credit cards, electronic money and QR code payments.",
+      "source": {
+        "title": "2026-2027 Ski Pass Ticket Window: Shiga Kogen Mountain Resort",
+        "url": "https://shigakogen-ski.or.jp/english/ticket/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "Shiga Kogen adult and child pack passes cost less online: a 3 day pack is ￥38,500 online against ￥41,500 at the ticket counter.",
+      "source": {
+        "title": "Which lift pass should I buy: Shiga Kogen Tourism Association",
+        "url": "https://shigakogen.gr.jp/english/topics/which-lift-pass-should-i-buy.html"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "Preschool-aged children ski free at Shiga Kogen with a paying adult, one child per adult. Season passes are not eligible.",
+      "source": {
+        "title": "2026-2027 Ski Pass Ticket Window: Shiga Kogen Mountain Resort",
+        "url": "https://shigakogen-ski.or.jp/english/ticket/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "passes",
+      "text": "On Kids' Ski Day, the third Sunday of each month from December to April, children aged 12 or under get a free 1-day lift pass at Shiga Kogen.",
+      "source": {
+        "title": "2026-2027 Ski Pass Ticket Window: Shiga Kogen Mountain Resort",
+        "url": "https://shigakogen-ski.or.jp/english/ticket/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "The Nagaden Shiga Kogen Express Bus from Nagano Station is non-reserved, so you queue and board first come, first served.",
+      "source": {
+        "title": "Shiga Kogen Express Bus Timetable: Snow Monkey Resorts",
+        "url": "https://www.snowmonkeyresorts.com/access/nagaden-shiga-kogen-express-bus-timetable/"
+      },
+      "checked": "2026-11-11"
+    },
+    {
+      "topic": "transfer",
+      "text": "On weekends and public holidays the Shiga Kogen Express Bus is cashless, but cash is accepted on weekdays.",
+      "source": {
+        "title": "Shiga Kogen Express Bus Timetable: Snow Monkey Resorts",
+        "url": "https://www.snowmonkeyresorts.com/access/nagaden-shiga-kogen-express-bus-timetable/"
+      },
+      "checked": "2026-11-11"
+    }
+  ]
 }
