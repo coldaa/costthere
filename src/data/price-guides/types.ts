@@ -20,6 +20,14 @@ export type PriceBand = {
 type PriceItemBase = {
   id: string
   label: string
+  /** The page the price was quoted from. */
+  source?: PriceSource
+  /** ISO date the quoted line was last re-fetched. */
+  checked?: string
+  /** verified: the checker re-fetched the quote and nothing conflicted. hand-checked: a person merged it over a flag. */
+  check?: 'verified' | 'hand-checked'
+  /** False when the run skipped the search-price conflict check. */
+  searchChecked?: boolean
 }
 
 export type RangedPriceItem = PriceItemBase & {

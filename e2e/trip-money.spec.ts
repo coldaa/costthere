@@ -528,9 +528,10 @@ test('a further place still shows its full guide', async ({ page }) => {
   await expect(guide.getByText('Typical dinner', { exact: true })).toBeVisible()
   await expect(
     page.getByRole('region', { name: 'Sources' }).getByText(
-      'Verified against Cost of living in Colombia, Colombia Magico, Palomino cost of living 2026, Aloha Palomino, Palomino food prices 2026, Aloha Palomino, Palomino Colombia guide, Colombia Move, and Cost of travel in Colombia, South America Backpacker, sources checked November 2026.',
+      'Each price names the page it was quoted from and the date that quote was last re-fetched',
     ),
   ).toBeVisible()
+  await expect(guide.getByText(/^Verified against .+, \d{1,2} [A-Z][a-z]{2} 2026$/).first()).toBeVisible()
 })
 
 test('with no kept trip, Bogotá offers keeping and sending these guides', async ({ page }) => {
@@ -815,8 +816,9 @@ test('serves Bogotá prices in the HTML without the app shell', async ({ request
   expect(html).not.toContain('Casual lunch is COP 12,000 to 22,000')
   expect(html).toContain('https://costthere.com/colombia/bogota')
   expect(html).toContain(
-    'Verified against Cost of living in Colombia, Colombia Magico, Cost of living in Bogotá 2026, Ruta Colombia, Numbeo Bogotá prices, November 2026, and Colombia travel budget guide, Hello, sources checked November 2026.',
+    'Each price names the page it was quoted from and the date that quote was last re-fetched',
   )
+  expect(html).toMatch(/<p class="guide-source">(Verified|Checked by hand) against <a href="https:\/\//)
   expect(html.toLowerCase()).not.toContain('live price')
   expect(html.toLowerCase()).not.toContain('will be charged')
   expect(html).not.toContain('id="root"')
@@ -919,7 +921,9 @@ test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s curre
   await expect(
     guestPage.getByRole('region', { name: 'Trip total' }).getByText("No total yet. Pick a day's spending on a stop's guide."),
   ).toBeVisible()
-  expect((await guestPage.locator('body').innerText()).toLowerCase()).not.toContain('verified')
+  // "Verified" appears only on a price's own source line, beside its source and date.
+  const verifiedMentions = ((await guestPage.locator('body').innerText()).toLowerCase().match(/verified/g) ?? []).length
+  expect(verifiedMentions).toBe(await guestPage.locator('.guide-source', { hasText: 'Verified against' }).count())
   await guest.close()
 })
 

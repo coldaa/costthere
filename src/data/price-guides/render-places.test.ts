@@ -11,7 +11,7 @@ import {
   placeYear,
   renderPlacePage,
   repoRoot,
-  reviewLabel,
+  verifiedSentence,
   siteExpenseIndex,
 } from '../../../scripts/render-guides.mjs'
 
@@ -54,11 +54,16 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
       expect(html).toContain(`<meta property="og:description" content="${escapeHtml(description)}" />`)
       expect(html).toContain(`"description":${JSON.stringify(lede)}`)
       expect(html).toContain(`href="https://costthere.com/${country.slug}/${place.slug}"`)
-      expect(sourcesNote).toContain(`sources checked ${reviewLabel(place.reviewDate)}`)
-      expect(html.split('Verified against').length - 1).toBe(1)
+      expect(sourcesNote).toContain(escapeHtml(verifiedSentence(place)))
       for (const source of place.sources) {
-        expect(sourcesNote).toContain(escapeHtml(source.title))
+        expect(html).toContain(escapeHtml(source.title))
         expect(html).toContain(escapeHtml(source.url))
+      }
+      for (const item of place.items) {
+        if (!item.source || !item.checked) continue
+        const verb = item.check === 'hand-checked' ? 'Checked by hand against' : 'Verified against'
+        expect(guide).toContain(`${verb} <a href="${escapeHtml(item.source.url)}"`)
+        expect(guide).toContain(`<time datetime="${item.checked}">`)
       }
       if (place.answer) {
         const where = place.kind === 'trek' ? 'for' : 'in'

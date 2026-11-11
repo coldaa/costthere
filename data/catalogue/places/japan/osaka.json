@@ -20,14 +20,28 @@
           "high": 1000,
           "buys": "Kissaten coffee in the busy visitor zones"
         }
-      ]
+      ],
+      "source": {
+        "title": "Osaka Prices 2026: What Locals Pay vs Tourists | SpendSanity",
+        "url": "https://spendsanity.com/japan/osaka"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 700,
       "high": 1500,
-      "context": "A meal at an inexpensive local restaurant"
+      "context": "A meal at an inexpensive local restaurant",
+      "source": {
+        "title": "Cost of Living in Osaka. Nov 2026. Prices in Osaka",
+        "url": "https://www.numbeo.com/cost-of-living/in/Osaka?displayCurrency=JPY"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
@@ -45,35 +59,70 @@
           "high": 800,
           "buys": "The same Asahi draught at a mid-tier izakaya"
         }
-      ]
+      ],
+      "source": {
+        "title": "Kushikatsu, Beer, and a Night Out in Osaka – Drinking Japan",
+        "url": "https://drinkingjapan.com/osaka-eat-drink-guide/"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 100,
       "high": 170,
-      "context": "A small bottled water from shops around Osaka"
+      "context": "A small bottled water from shops around Osaka",
+      "source": {
+        "title": "Cost of Living in Osaka. Nov 2026. Prices in Osaka",
+        "url": "https://www.numbeo.com/cost-of-living/in/Osaka?displayCurrency=JPY"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "taxi",
       "label": "Short taxi hop within central Osaka",
       "low": 600,
       "high": 600,
-      "context": "Standard-car flag-fall for the first 1.2 km"
+      "context": "Standard-car flag-fall for the first 1.2 km",
+      "source": {
+        "title": "タクシー運賃料金表｜一般社団法人大阪タクシー協会",
+        "url": "https://www.osakataxi.or.jp/fare/"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "transit",
       "label": "Osaka Metro subway single ride",
       "low": 190,
       "high": 240,
-      "context": "Adult single fare for zone 1 or zone 2 on Osaka Metro"
+      "context": "Adult single fare for zone 1 or zone 2 on Osaka Metro",
+      "source": {
+        "title": "乗車・定期運賃（地下鉄・大阪シティバス）｜Osaka Metro",
+        "url": "https://subway.osakametro.co.jp/guide/fare/fare/price.php"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 5250,
       "high": 5250,
-      "context": "A typical evening meal at a sit-down restaurant"
+      "context": "A typical evening meal at a sit-down restaurant",
+      "source": {
+        "title": "Osaka, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+        "url": "https://journest.app/en/locations/osaka"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

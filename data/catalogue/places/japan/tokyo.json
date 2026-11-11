@@ -20,49 +20,98 @@
           "high": 1200,
           "buys": "A cup at a café in a busy tourist district"
         }
-      ]
+      ],
+      "source": {
+        "title": "Tokyo Prices 2026: ¥12k–25k/Day — Fair or Tourist Trap? | SpendSanity",
+        "url": "https://spendsanity.com/japan/tokyo"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 1000,
       "high": 2000,
-      "context": "Per-person lunch at a family restaurant, izakaya or casual ethnic spot"
+      "context": "Per-person lunch at a family restaurant, izakaya or casual ethnic spot",
+      "source": {
+        "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
+        "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 500,
       "high": 500,
-      "context": "Cold draft Asahi Super Dry at a counter izakaya"
+      "context": "Cold draft Asahi Super Dry at a counter izakaya",
+      "source": {
+        "title": "Drinking Tokyo: Where to Drink Across the City – Drinking Japan",
+        "url": "https://drinkingjapan.com/tokyo-bars-and-drinks/"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 110,
       "high": 200,
-      "context": "A small bottled water from shops around Tokyo"
+      "context": "A small bottled water from shops around Tokyo",
+      "source": {
+        "title": "Cost of Living in Tokyo. Nov 2026. Prices in Tokyo",
+        "url": "https://www.numbeo.com/cost-of-living/in/Tokyo?displayCurrency=JPY"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "taxi",
       "label": "Short taxi hop across central Tokyo",
       "low": 500,
       "high": 500,
-      "context": "Flag-fall covering the shortened first kilometre"
+      "context": "Flag-fall covering the shortened first kilometre",
+      "source": {
+        "title": "タクシー運賃の値上げについて（2026年4月20日適用） – 天龍交通株式会社 東京無線タクシーグループ",
+        "url": "https://www.tenryu-taxi.com/blog/2902"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "transit",
       "label": "Tokyo Metro subway single ride",
       "low": 180,
       "high": 210,
-      "context": "Paper ticket denominations sold at Tokyo Metro stations"
+      "context": "Paper ticket denominations sold at Tokyo Metro stations",
+      "source": {
+        "title": "Tokyo Metro | Regular Tickets",
+        "url": "https://www.tokyometro.jp/en/ticket/regular/index.html"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 3000,
       "high": 6000,
-      "context": "Per-person dinner at a mid-range sit-down restaurant or izakaya"
+      "context": "Per-person dinner at a mid-range sit-down restaurant or izakaya",
+      "source": {
+        "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
+        "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
+      },
+      "checked": "2026-11-05",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

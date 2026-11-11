@@ -9,42 +9,84 @@
       "label": "Coffee",
       "low": 570,
       "high": 570,
-      "context": "Home-roasted coffee at Cafe Goryo"
+      "context": "Home-roasted coffee at Cafe Goryo",
+      "source": {
+        "title": "Cafe Goryo -Furano Hokkaido-",
+        "url": "https://www.goryo.info/cafe/en/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 1430,
       "high": 1430,
-      "context": "Daily lunch dish at Cafe Goryo, without the drink combination"
+      "context": "Daily lunch dish at Cafe Goryo, without the drink combination",
+      "source": {
+        "title": "Cafe Goryo -Furano Hokkaido-",
+        "url": "https://www.goryo.info/cafe/en/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "taxi",
       "label": "Short taxi hop from Furano Station to Kitanomine",
       "low": 1500,
       "high": 2000,
-      "context": "Estimated taxi fare from Furano Station to Kitanomine"
+      "context": "Estimated taxi fare from Furano Station to Kitanomine",
+      "source": {
+        "title": "Furano Taxis — Samurai Snow",
+        "url": "https://www.samuraisnow.com/furano/getting-around/furano-taxis"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "transit",
       "label": "Furano town-to-slopes ski shuttle bus",
       "low": 500,
       "high": 500,
-      "context": "Furano Station to the ski resort on the winter ski shuttle"
+      "context": "Furano Station to the ski resort on the winter ski shuttle",
+      "source": {
+        "title": "New Ski Shuttle Service — Furano Tourism Association",
+        "url": "https://www.furanotourism.com/en/spot/news_D.php?id=2401"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 1430,
       "high": 1430,
-      "context": "Daily dinner dish at Cafe Goryo; early dining only as the café closes in the early evening"
+      "context": "Daily dinner dish at Cafe Goryo; early dining only as the café closes in the early evening",
+      "source": {
+        "title": "Cafe Goryo -Furano Hokkaido-",
+        "url": "https://www.goryo.info/cafe/en/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "ski-pass",
       "label": "Adult day ski pass",
       "low": 9000,
       "high": 9000,
-      "context": "Furano Ski Area adult 1-day lift ticket, general non-member price for the 2026–27 regular season (5 December 2026–22 March 2027)"
+      "context": "Furano Ski Area adult 1-day lift ticket, general non-member price for the 2026–27 regular season (5 December 2026–22 March 2027)",
+      "source": {
+        "title": "富良野スキー場 — official 2026–2027 lift prices",
+        "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

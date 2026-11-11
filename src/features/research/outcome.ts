@@ -69,6 +69,10 @@ export function researchOutcome(input: {
   comparison?: string[]
   brief?: BriefClaim[]
   currentItems?: PriceItem[]
+  /** ISO date of this run. Written onto each item as the day its quote was re-fetched. */
+  checkedOn?: string
+  /** False when the run skipped the search-price conflict check. */
+  searchChecked?: boolean
 }): ResearchOutcome {
   const flaggedPrices: FlaggedPrice[] = []
   const described: string[] = []
@@ -121,11 +125,34 @@ export function researchOutcome(input: {
       input.place,
       answer,
       brief.text,
-      catalogueItems(input.place.items, input.currentItems),
+      catalogueItems(input.place.items, input.currentItems).map((item) =>
+        withProvenance(item, input, flaggedPrices),
+      ),
     ),
     flaggedPrices,
     description: described.join('\n\n'),
     log: [`Accepted ${accepted} of ${input.place.items.length}.`, ...logged].join('\n\n'),
+  }
+}
+
+// A drafted item carries the quote it was checked against. An item kept from
+// the current catalogue (an illegal band) keeps its own provenance.
+function withProvenance(
+  item: PriceItem,
+  input: { place: DraftedPlace; quotes: ReFetchedQuote[]; checkedOn?: string; searchChecked?: boolean },
+  flaggedPrices: FlaggedPrice[],
+): PriceItem {
+  const drafted = input.place.items.find((candidate) => candidate.id === item.id)
+  const quote = input.quotes.find((candidate) => candidate.itemId === item.id)
+  if (!drafted || illegalBandReason(drafted) || !quote || !input.checkedOn) return item
+  if (!quote.refetched) return item
+  const flagged = flaggedPrices.some((price) => price.itemId === item.id)
+  return {
+    ...item,
+    source: { title: quote.sourceTitle, url: quote.sourceUrl },
+    checked: input.checkedOn,
+    check: flagged ? 'hand-checked' : 'verified',
+    searchChecked: input.searchChecked ?? true,
   }
 }
 

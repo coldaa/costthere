@@ -9,35 +9,70 @@
       "label": "Coffee",
       "low": 350,
       "high": 350,
-      "context": "Hot coffee at Tsubara Tsubara in Hirafu"
+      "context": "Hot coffee at Tsubara Tsubara in Hirafu",
+      "source": {
+        "title": "ニセコスープカレーつばらつばら",
+        "url": "https://niseko-soupcurry.com/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 2400,
       "high": 2400,
-      "context": "Chicken and vegetable curry from the lunch menu at Tsubara Tsubara"
+      "context": "Chicken and vegetable curry from the lunch menu at Tsubara Tsubara",
+      "source": {
+        "title": "ニセコスープカレーつばらつばら",
+        "url": "https://niseko-soupcurry.com/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 800,
       "high": 1300,
-      "context": "Asahi draft beer, medium to large, at Tsubara Tsubara"
+      "context": "Asahi draft beer, medium to large, at Tsubara Tsubara",
+      "source": {
+        "title": "ニセコスープカレーつばらつばら",
+        "url": "https://niseko-soupcurry.com/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 5000,
       "high": 5000,
-      "context": "Approximate per-person seafood izakaya or robatayaki dinner in Hirafu"
+      "context": "Approximate per-person seafood izakaya or robatayaki dinner in Hirafu",
+      "source": {
+        "title": "Niseko dinner and izakaya guide — Niseko Tours",
+        "url": "https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "ski-pass",
       "label": "Adult day ski pass",
       "low": 12600,
       "high": 12600,
-      "context": "Niseko United all-mountain adult 1-day lift pass, 2026–27 regular season (12–23 December 2026 and 1–22 March 2027)"
+      "context": "Niseko United all-mountain adult 1-day lift pass, 2026–27 regular season (12–23 December 2026 and 1–22 March 2027)",
+      "source": {
+        "title": "Niseko United All Mountain Pass — official 2026–27 lift prices",
+        "url": "https://www.niseko.ne.jp/en/lift/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

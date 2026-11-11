@@ -9,28 +9,56 @@
       "label": "Coffee",
       "low": 500,
       "high": 500,
-      "context": "Coffee of the day at Shiga Kogen Cafe"
+      "context": "Coffee of the day at Shiga Kogen Cafe",
+      "source": {
+        "title": "志賀高原カフェ Shiga kogen cafe",
+        "url": "https://yadoroku.jp/shigakogen-cafe/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 1000,
       "high": 1000,
-      "context": "Shinshu beef-tendon curry at Shiga Kogen Cafe"
+      "context": "Shinshu beef-tendon curry at Shiga Kogen Cafe",
+      "source": {
+        "title": "志賀高原カフェ Shiga kogen cafe",
+        "url": "https://yadoroku.jp/shigakogen-cafe/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 700,
       "high": 700,
-      "context": "Shiga Kogen Beer in a 330 ml bottle at Shiga Kogen Cafe"
+      "context": "Shiga Kogen Beer in a 330 ml bottle at Shiga Kogen Cafe",
+      "source": {
+        "title": "志賀高原カフェ Shiga kogen cafe",
+        "url": "https://yadoroku.jp/shigakogen-cafe/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "ski-pass",
       "label": "Adult day ski pass",
       "low": 9500,
       "high": 9500,
-      "context": "Shiga Kogen All-Mountain adult 1-day Common Lift Pass, 2026–27 ticket-window price; covers all 18 ski areas and excludes early-morning and night skiing"
+      "context": "Shiga Kogen All-Mountain adult 1-day Common Lift Pass, 2026–27 ticket-window price; covers all 18 ski areas and excludes early-morning and night skiing",
+      "source": {
+        "title": "Shiga Kogen — official 2026–2027 ticket-window prices",
+        "url": "https://shigakogen-ski.or.jp/english/ticket/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

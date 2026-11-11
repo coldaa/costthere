@@ -9,35 +9,70 @@
       "label": "Coffee",
       "low": 350,
       "high": 500,
-      "context": "Published guide range for coffee at The Craft Room below Nagasaka Gondola"
+      "context": "Published guide range for coffee at The Craft Room below Nagasaka Gondola",
+      "source": {
+        "title": "Best Breakfast Nozawa Onsen — Nozawa Holidays",
+        "url": "https://www.nozawaholidays.com/nozawa-onsen-food/best-breakfasts-in-nozawa-onsen/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 1000,
       "high": 2000,
-      "context": "Approximate per-person café or casual lunch in the village"
+      "context": "Approximate per-person café or casual lunch in the village",
+      "source": {
+        "title": "Where to eat in Nozawa Onsen — Nozawa Hospitality",
+        "url": "https://nozawahospitality.com/restaurants"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "taxi",
       "label": "Short taxi hop within Nozawa Onsen village",
       "low": 700,
       "high": 700,
-      "context": "Regular taxi starting fare for a local hop up to the first 1.06 km"
+      "context": "Regular taxi starting fare for a local hop up to the first 1.06 km",
+      "source": {
+        "title": "taxi — NOZAWA-ONSEN KOTSU INC.",
+        "url": "https://nozawaonsen.info/en/taxi/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 3000,
       "high": 6000,
-      "context": "Relaxed dinner with drinks in Nozawa Onsen, per person"
+      "context": "Relaxed dinner with drinks in Nozawa Onsen, per person",
+      "source": {
+        "title": "Where to eat in Nozawa Onsen — Nozawa Hospitality",
+        "url": "https://nozawahospitality.com/restaurants"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "ski-pass",
       "label": "Adult day ski pass",
       "low": 7800,
       "high": 7800,
-      "context": "Nozawa Onsen adult 1 Day gondola and lift ticket, 2026–27 regular season (19 December 2026–28 March 2027), excluding night skiing"
+      "context": "Nozawa Onsen adult 1 Day gondola and lift ticket, 2026–27 regular season (19 December 2026–28 March 2027), excluding night skiing",
+      "source": {
+        "title": "Nozawa Onsen — official 2026–2027 lift ticket prices",
+        "url": "https://en.nozawaski.com/the-mountain/lift-ticket/ticket-prices/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

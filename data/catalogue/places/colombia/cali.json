@@ -9,14 +9,28 @@
       "label": "Coffee",
       "low": 5000,
       "high": 15259,
-      "context": "A regular cappuccino. This is the contributor spread for that one cup, not a separate street tinto."
+      "context": "A regular cappuccino. This is the contributor spread for that one cup, not a separate street tinto.",
+      "source": {
+        "title": "Numbeo Cali prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cali"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 17000,
       "high": 18000,
-      "context": "A meal at an inexpensive restaurant."
+      "context": "A meal at an inexpensive restaurant.",
+      "source": {
+        "title": "Numbeo Cali prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cali"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
@@ -34,28 +48,56 @@
           "high": 15000,
           "buys": "A half-litre draft in a restaurant. The list does not name the brand."
         }
-      ]
+      ],
+      "source": {
+        "title": "Numbeo Cali prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cali"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2500,
       "high": 3251,
-      "context": "A 1.5 litre bottle from a shop."
+      "context": "A 1.5 litre bottle from a shop.",
+      "source": {
+        "title": "Numbeo Cali prices, November 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Cali"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Short taxi",
       "low": 5000,
       "high": 5000,
-      "context": "The posted minimum fare for a yellow cab. The airport transfer is a separate fare."
+      "context": "The posted minimum fare for a yellow cab. The airport transfer is a separate fare.",
+      "source": {
+        "title": "How to get around Cali, My Trip to Colombia",
+        "url": "https://mytriptocolombia.com/how-to-get-around-cali/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "MIO",
       "low": 2200,
       "high": 3500,
-      "context": "A one-way ride on the MIO. Cash is the lower fare and the rechargeable card is the higher."
+      "context": "A one-way ride on the MIO. Cash is the lower fare and the rechargeable card is the higher.",
+      "source": {
+        "title": "How to get around Cali, My Trip to Colombia",
+        "url": "https://mytriptocolombia.com/how-to-get-around-cali/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
@@ -73,7 +115,14 @@
           "high": 69900,
           "buys": "A composed plate at Paladar."
         }
-      ]
+      ],
+      "source": {
+        "title": "Ofelia at Hotel 9.5 San Fernando",
+        "url": "https://nuevepuntocincohotel.com/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

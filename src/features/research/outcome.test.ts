@@ -32,6 +32,38 @@ function coffeePlace() {
 }
 
 describe('research outcome', () => {
+  it('writes the source, check date and check status onto each re-fetched item', () => {
+    const quote = { itemId: 'coffee', sourceTitle: source.title, sourceUrl: source.url, quotedLine, refetched: true }
+    const run = (featuredSnippet: number | 'no price', searchChecked: boolean) =>
+      researchOutcome({
+        place: coffeePlace(),
+        quotes: [quote],
+        searchPrices: [{ itemId: 'coffee', featuredSnippet, aiOverview: 'no price' }],
+        checkedOn: '2026-11-12',
+        searchChecked,
+      }).catalogue.items[0]
+
+    expect(run(15000, true)).toMatchObject({
+      source: { title: source.title, url: source.url },
+      checked: '2026-11-12',
+      check: 'verified',
+      searchChecked: true,
+    })
+    expect(run(90000, true)).toMatchObject({ check: 'hand-checked' })
+    expect(run('no price', false)).toMatchObject({ check: 'verified', searchChecked: false })
+  })
+
+  it('leaves an item without provenance when its quote was not re-fetched', () => {
+    const item = researchOutcome({
+      place: coffeePlace(),
+      quotes: [{ itemId: 'coffee', sourceTitle: source.title, sourceUrl: source.url, quotedLine, refetched: false }],
+      searchPrices: [{ itemId: 'coffee', featuredSnippet: 'no price', aiOverview: 'no price' }],
+      checkedOn: '2026-11-12',
+    }).catalogue.items[0]
+    expect(item).not.toHaveProperty('source')
+    expect(item).not.toHaveProperty('checked')
+  })
+
   it('accepts a re-fetched quoted line when the snippet is inside the range and the overview states no price', () => {
     const place = coffeePlace()
     const result = researchOutcome({

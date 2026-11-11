@@ -9,7 +9,14 @@
       "label": "Coffee",
       "low": 9,
       "high": 15,
-      "context": "A regular cappuccino. Miraflores cafés sit at the top of the range."
+      "context": "A regular cappuccino. Miraflores cafés sit at the top of the range.",
+      "source": {
+        "title": "Numbeo Lima prices, October 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Lima"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
@@ -27,7 +34,14 @@
           "high": 25,
           "buys": "A set lunch menú in Miraflores: starter, main, and a drink."
         }
-      ]
+      ],
+      "source": {
+        "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
+        "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
@@ -45,28 +59,56 @@
           "high": 15,
           "buys": "A chopp of Cusqueña or Pilsen Callao in a Miraflores bar."
         }
-      ]
+      ],
+      "source": {
+        "title": "Numbeo Lima prices, October 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Lima"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2,
       "high": 4,
-      "context": "A 1.5 L bottle from a shop, not a hotel fridge."
+      "context": "A 1.5 L bottle from a shop, not a hotel fridge.",
+      "source": {
+        "title": "Numbeo Lima prices, October 2026",
+        "url": "https://www.numbeo.com/cost-of-living/in/Lima"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Short taxi / Uber",
       "low": 8,
       "high": 18,
-      "context": "An Uber or InDrive hop across town. Airport to Miraflores is a different fare."
+      "context": "An Uber or InDrive hop across town. Airport to Miraflores is a different fare.",
+      "source": {
+        "title": "Peru travel costs 2026, The Peru Guides",
+        "url": "https://www.theperuguides.com/practical/peru-travel-costs/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Metropolitano",
       "low": 3.2,
       "high": 3.5,
-      "context": "Trunk fare, or trunk plus a feeder. Cheapest way across town."
+      "context": "Trunk fare, or trunk plus a feeder. Cheapest way across town.",
+      "source": {
+        "title": "Tarifas del Metropolitano Lima 2026, MetroLima",
+        "url": "https://metrolima.info/metropolitano/tarifas/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
@@ -90,7 +132,14 @@
           "high": 700,
           "buys": "A tasting-menu night at a headline restaurant."
         }
-      ]
+      ],
+      "source": {
+        "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
+        "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
+      },
+      "checked": "2026-10-30",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

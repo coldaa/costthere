@@ -9,35 +9,70 @@
       "label": "Coffee",
       "low": 500,
       "high": 500,
-      "context": "Coffee at Horn, at the foot of West Mountain"
+      "context": "Coffee at Horn, at the foot of West Mountain",
+      "source": {
+        "title": "Horn (Menu) — Rusutsu Resort",
+        "url": "https://rusutsu.com/en/dining/horn/menu/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 1300,
       "high": 1800,
-      "context": "Beef curry through ginger pork meal set at Horn"
+      "context": "Beef curry through ginger pork meal set at Horn",
+      "source": {
+        "title": "Horn (Menu) — Rusutsu Resort",
+        "url": "https://rusutsu.com/en/dining/horn/menu/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "beer",
       "label": "Local beer",
       "low": 1000,
       "high": 1000,
-      "context": "Sapporo Classic draft beer at Main Bar Obrist; separate table charge applies"
+      "context": "Sapporo Classic draft beer at Main Bar Obrist; separate table charge applies",
+      "source": {
+        "title": "Main Bar - Obrist (Menu) — Rusutsu Resort",
+        "url": "https://rusutsu.com/en/dining/obrist/menu/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 7000,
       "high": 7000,
-      "context": "Adult dinner buffet at Crescent Hall, tax included; seasonal operation"
+      "context": "Adult dinner buffet at Crescent Hall, tax included; seasonal operation",
+      "source": {
+        "title": "Crescent Hall — Rusutsu Resort",
+        "url": "https://rusutsu.com/en/dining/crescent-hall/"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     },
     {
       "id": "ski-pass",
       "label": "Adult day ski pass",
       "low": 16700,
       "high": 16700,
-      "context": "Rusutsu Resort adult 1 Day Ticket at the ticket window, 2026–27 regular season (19 December 2026–14 March 2027)"
+      "context": "Rusutsu Resort adult 1 Day Ticket at the ticket window, 2026–27 regular season (19 December 2026–14 March 2027)",
+      "source": {
+        "title": "Rusutsu Resort — official winter lift ticket prices",
+        "url": "https://rusutsu.com/en/winter-lift-tickets"
+      },
+      "checked": "2026-11-09",
+      "check": "verified",
+      "searchChecked": false
     }
   ],
   "sources": [

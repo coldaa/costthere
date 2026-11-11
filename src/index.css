@@ -1836,6 +1836,19 @@ a.home-country-option:hover {
   margin-top: 0.6rem;
 }
 
+.place-facts {
+  margin: 2rem 0 1.5rem;
+}
+
+.place-fact {
+  margin-top: 0.85rem;
+}
+
+.place-fact > p:first-child {
+  margin: 0;
+  line-height: 1.5;
+}
+
 .expense-meter {
   margin: 1.5rem 0.35rem 0.75rem;
 }
@@ -3025,6 +3038,20 @@ a.home-country-option:hover {
   font-size: 0.95rem;
   line-height: 1.45;
   overflow-wrap: break-word;
+}
+
+.guide-column .guide-source {
+  margin: 0.5rem 0 0;
+  color: var(--on-surface-variant);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.guide-column .guide-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .guide-column .guide-band-missing .guide-band-body {

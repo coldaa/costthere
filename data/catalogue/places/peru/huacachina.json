@@ -20,7 +20,14 @@
           "high": 17,
           "buys": "A regular cappuccino. The price list prints 3.10 dollars beside this range."
         }
-      ]
+      ],
+      "source": {
+        "title": "Prices in Huacachina 2026, HikersBay",
+        "url": "https://hikersbay.com/prices/peru/huacachina?lang=en"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
@@ -38,7 +45,14 @@
           "high": 70,
           "buys": "A lunch with a starter and dessert, from one reviewer."
         }
-      ]
+      ],
+      "source": {
+        "title": "Paracas and Huacachina trip costs, Paracas Peru",
+        "url": "https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
@@ -56,35 +70,70 @@
           "high": 15,
           "buys": "A half-litre draught. The price list prints 2.30 dollars beside this range, and does not name a brand."
         }
-      ]
+      ],
+      "source": {
+        "title": "Prices in Huacachina 2026, HikersBay",
+        "url": "https://hikersbay.com/prices/peru/huacachina?lang=en"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2.2,
       "high": 5.5,
-      "context": "A 1.5 litre bottle. The price list prints 0.91 dollars beside the average."
+      "context": "A 1.5 litre bottle. The price list prints 0.91 dollars beside the average.",
+      "source": {
+        "title": "Prices in Huacachina 2026, HikersBay",
+        "url": "https://hikersbay.com/prices/peru/huacachina?lang=en"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Ica to Huacachina taxi",
       "low": 10,
       "high": 15,
-      "context": "One taxi between Ica and the lagoon."
+      "context": "One taxi between Ica and the lagoon.",
+      "source": {
+        "title": "Paracas and Huacachina trip costs, Paracas Peru",
+        "url": "https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Dune buggy / sandboard",
       "low": 50,
       "high": 65,
-      "context": "A shared dune-buggy ride with sandboarding."
+      "context": "A shared dune-buggy ride with sandboarding.",
+      "source": {
+        "title": "Peru budget prices, The Only Peru Guide",
+        "url": "https://www.theonlyperuguide.com/research/peru-budget-real-prices-for-buses-tours-and-food/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 35,
       "high": 35,
-      "context": "The same day-trip reviews priced dinner at that lunch."
+      "context": "The same day-trip reviews priced dinner at that lunch.",
+      "source": {
+        "title": "Paracas and Huacachina trip costs, Paracas Peru",
+        "url": "https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     }
   ],
   "sources": [

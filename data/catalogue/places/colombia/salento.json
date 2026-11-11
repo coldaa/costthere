@@ -20,14 +20,28 @@
           "high": 15000,
           "buys": "A specialty latte at a café, from the country price guide."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "lunch",
       "label": "Casual lunch",
       "low": 10000,
       "high": 15000,
-      "context": "A plaza set lunch: soup, a main, juice, and a pudding."
+      "context": "A plaza set lunch: soup, a main, juice, and a pudding.",
+      "source": {
+        "title": "Salento guide 2026, Roammate",
+        "url": "https://roammate.com/guides/salento/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "beer",
@@ -45,35 +59,70 @@
           "high": 15000,
           "buys": "Club Colombia, Poker, or Aguila at a bar. A Salento menu was not priced."
         }
-      ]
+      ],
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "water",
       "label": "Bottled water",
       "low": 2500,
       "high": 2500,
-      "context": "A 600 ml bottle in the country food guide. Salento shops were not priced on their own."
+      "context": "A 600 ml bottle in the country food guide. Salento shops were not priced on their own.",
+      "source": {
+        "title": "Cost of travel in Colombia, Go Backpacking",
+        "url": "https://gobackpacking.com/travel-guides/colombia/money-costs/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "taxi",
       "label": "Willys jeep",
       "low": 4000,
       "high": 8000,
-      "context": "A shared jeep from the plaza toward Cocora or Filandia, per person."
+      "context": "A shared jeep from the plaza toward Cocora or Filandia, per person.",
+      "source": {
+        "title": "Salento guide 2026, Roammate",
+        "url": "https://roammate.com/guides/salento/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "transit",
       "label": "Local jeep / bus",
       "low": 4000,
       "high": 8000,
-      "context": "The same Willys network is the town transport. There is no metro."
+      "context": "The same Willys network is the town transport. There is no metro.",
+      "source": {
+        "title": "Salento guide 2026, Roammate",
+        "url": "https://roammate.com/guides/salento/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
     },
     {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 30000,
       "high": 80000,
-      "context": "A mid-range restaurant dinner from the country guide. It is not a counted trout menu."
+      "context": "A mid-range restaurant dinner from the country guide. It is not a counted trout menu.",
+      "source": {
+        "title": "Cost of living in Colombia, Colombia Magico",
+        "url": "https://colombiamagico.com/living/cost-of-living"
+      },
+      "checked": "2026-11-04",
+      "check": "hand-checked",
+      "searchChecked": true
     }
   ],
   "sources": [

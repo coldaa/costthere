@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { escapeHtml, formatAmount, formatRange, renderGuideSection } from './guide-html.mjs'
+import { checkedLabel, escapeHtml, formatAmount, formatRange, renderGuideSection, sourceLine } from './guide-html.mjs'
+import { FACT_TOPICS } from './place-merge.mjs'
 import { applyOfferLinks } from './offer-links.mjs'
 
 export { escapeHtml, formatAmount, formatRange, renderGuideSection }
@@ -141,6 +142,13 @@ export function validateCatalogue(catalogue) {
       for (const id of TREK_ITEM_IDS) {
         if (!ids.has(id)) errors.push(`${label} is missing ${id}`)
       }
+    }
+
+    for (const fact of place.facts ?? []) {
+      if (!FACT_TOPICS[fact.topic]) errors.push(`${label} has a fact with unknown topic ${fact.topic}`)
+      if ((fact.text ?? '').length <= 20) errors.push(`${label} has a fact that needs more text`)
+      if (!/^https:\/\//.test(fact.source?.url ?? '')) errors.push(`${label} has a fact without an https source`)
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(fact.checked ?? '')) errors.push(`${label} has a fact without a check date`)
     }
 
     for (const item of place.items ?? []) {
@@ -572,9 +580,44 @@ function joinSourceTitles(titles) {
   return `${titles.slice(0, -1).join(', ')}, and ${titles[titles.length - 1]}`
 }
 
-function verifiedSentence(place) {
+// Sourced answers that are not prices: where the ATMs are, whether cards
+// work, how a lift pass is cheaper. Each sentence shows its own source.
+export function renderFacts(place) {
+  const topics = Object.keys(FACT_TOPICS).filter((topic) => (place.facts ?? []).some((fact) => fact.topic === topic))
+  return topics
+    .map((topic) => {
+      const facts = place.facts.filter((fact) => fact.topic === topic)
+      const where = topic === 'transfer' ? `to ${place.name}` : `in ${place.name}`
+      return `
+      <section class="place-facts" aria-label="${escapeHtml(FACT_TOPICS[topic])}">
+        <h2>${escapeHtml(FACT_TOPICS[topic])} ${escapeHtml(where)}</h2>
+${facts
+  .map(
+    (fact) => `        <div class="place-fact">
+          <p>${escapeHtml(fact.text)}</p>${sourceLine({ ...fact, check: 'verified' }, '          ')}
+        </div>`,
+  )
+  .join('\n')}
+      </section>`
+    })
+    .join('')
+}
+
+export function latestCheck(place) {
+  return [...(place.items ?? []), ...(place.facts ?? [])].map((entry) => entry.checked).filter(Boolean).sort().at(-1) ?? null
+}
+
+export function verifiedSentence(place) {
   const source = joinSourceTitles(place.sources.map((entry) => entry.title))
-  return `Verified against ${source}, sources checked ${reviewLabel(place.reviewDate)}.`
+  const items = place.items ?? []
+  const traced = items.filter((item) => item.source && item.checked)
+  if (traced.length === 0) {
+    return `Prices gathered from ${source} in ${reviewLabel(place.reviewDate)}. They have not been through the quoted-line check yet.`
+  }
+  const latest = checkedLabel(latestCheck(place))
+  const untraced = items.length - traced.length
+  const rest = untraced > 0 ? ` ${untraced === 1 ? 'One price has' : `${untraced} prices have`} not been through that check yet.` : ''
+  return `Each price names the page it was quoted from and the date that quote was last re-fetched, most recently ${latest}.${rest}`
 }
 
 export function placeHeading(place) {
@@ -1019,7 +1062,7 @@ ${renderBrief(place)}
       <div id="place-picker"></div>
 ${renderGuideSection(place, country, { spend: true, offer: placeOffer(place, country) })}
       <div id="daily-spend"></div>
-${renderExpense(place, siteExpenseIndex(catalogue, loadReferenceRates(repoRoot)))}
+${renderExpense(place, siteExpenseIndex(catalogue, loadReferenceRates(repoRoot)))}${renderFacts(place)}
       <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
 ${siblingNav}
@@ -1329,6 +1372,11 @@ ${catalogueSections}
 `
 }
 
+// A page changes when one of its quotes is re-fetched, not when a month turns.
+export function placeLastmod(place) {
+  return latestCheck(place) ?? `${place.reviewDate}-01`
+}
+
 export function renderSitemap({ countries, places }, siteUrl) {
   const origin = siteUrl.replace(/\/$/, '')
   const countryUrls = [...countries]
@@ -1336,14 +1384,14 @@ export function renderSitemap({ countries, places }, siteUrl) {
     .map((country) => {
       const lastmod = places
         .filter((place) => place.countrySlug === country.slug)
-        .map((place) => place.reviewDate)
+        .map((place) => placeLastmod(place))
         .sort()
         .at(-1)
-      return `  <url><loc>${escapeHtml(`${origin}/${country.slug}`)}</loc><lastmod>${lastmod}-01</lastmod></url>`
+      return `  <url><loc>${escapeHtml(`${origin}/${country.slug}`)}</loc><lastmod>${lastmod}</lastmod></url>`
     })
   const placeUrls = places.map((place) => {
     const loc = placeCanonical(place, siteUrl)
-    return `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${place.reviewDate}-01</lastmod></url>`
+    return `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${placeLastmod(place)}</lastmod></url>`
   })
   const homeUrl = `  <url><loc>${escapeHtml(`${origin}/`)}</loc></url>`
   return `<?xml version="1.0" encoding="UTF-8"?>
