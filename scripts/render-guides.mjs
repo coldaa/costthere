@@ -892,6 +892,31 @@ export function placeCanonical(place, siteUrl) {
   return `${siteUrl}/${place.countrySlug}/${place.slug}`
 }
 
+export function homeJsonLd(origin, description) {
+  const url = `${origin}/`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${url}#organization`,
+        name: 'CostThere',
+        url,
+        logo: `${origin}/apple-touch-icon.png`,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${url}#website`,
+        name: 'CostThere',
+        url,
+        description,
+        inLanguage: 'en-GB',
+        publisher: { '@id': `${url}#organization` },
+      },
+    ],
+  }
+}
+
 function jsonLdScript(data) {
   const json = JSON.stringify(data).replaceAll('<', '\\u003c')
   return `<script type="application/ld+json">${json}</script>`
@@ -1320,6 +1345,13 @@ ${links}
     <title>Know what things cost before you get there | CostThere</title>
     <meta name="description" content="${escapeHtml(description)}" />
     <link rel="canonical" href="${escapeHtml(`${origin}/`)}" />
+    <meta property="og:title" content="Know what things cost before you get there" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:url" content="${escapeHtml(`${origin}/`)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CostThere" />
+    <meta property="og:locale" content="en_GB" />
+    ${jsonLdScript(homeJsonLd(origin, description))}
     <link rel="stylesheet" href="${escapeHtml(stylesheetHref)}" />
   </head>
   <body>
