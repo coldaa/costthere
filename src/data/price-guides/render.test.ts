@@ -367,6 +367,14 @@ describe('home page', () => {
     document.body.innerHTML = ''
   })
 
+  it('gives crawlers and link previews the site name and an Open Graph card', () => {
+    expect(html).toContain('<meta property="og:url" content="https://costthere.com/" />')
+    expect(html).toContain('<meta property="og:site_name" content="CostThere" />')
+    const json = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]
+    const types = JSON.parse(json ?? '{}')['@graph']?.map((node: { '@type': string }) => node['@type'])
+    expect(types).toEqual(['Organization', 'WebSite'])
+  })
+
   it('explains the guides, links every place, and prerenders dollars', () => {
     expect(html).toContain('Know what things <span class="home-hero-accent">cost</span> before you get <span class="home-hero-accent">there.</span>')
     expect(html).toContain('Coffee')

@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { redirectTarget } from './serve.mjs'
+import { redirectTarget, trailingSlashTarget } from './serve.mjs'
+
+describe('trailing slash redirect', () => {
+  it('drops the trailing slash and keeps the query', () => {
+    expect(trailingSlashTarget('/colombia/bogota/')).toBe('/colombia/bogota')
+    expect(trailingSlashTarget('/peru//?ref=x')).toBe('/peru?ref=x')
+  })
+
+  it('leaves the root and slashless paths alone', () => {
+    expect(trailingSlashTarget('/')).toBeNull()
+    expect(trailingSlashTarget('/?ref=x')).toBeNull()
+    expect(trailingSlashTarget('/colombia/bogota')).toBeNull()
+  })
+})
 
 describe('host redirect', () => {
   it('sends the Railway host to costthere.com with the same path', () => {

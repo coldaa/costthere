@@ -16,11 +16,26 @@ export function redirectTarget(host, url, siteUrl = DEFAULT_SITE_URL) {
   return `${siteUrl.replace(/\/$/, '')}${url || '/'}`
 }
 
+// /colombia/bogota/ and /colombia/bogota served the same page. The address
+// without the slash is the canonical one, so the slash form redirects to it.
+export function trailingSlashTarget(url) {
+  const [pathname, query] = splitQuery(url || '/')
+  if (pathname === '/' || !pathname.endsWith('/')) return null
+  const trimmed = pathname.replace(/\/+$/, '') || '/'
+  return `${trimmed}${query}`
+}
+
+function splitQuery(url) {
+  const index = url.indexOf('?')
+  return index === -1 ? [url, ''] : [url.slice(0, index), url.slice(index)]
+}
+
 export function createServer({ publicDir, siteUrl = DEFAULT_SITE_URL }) {
   const config = JSON.parse(fs.readFileSync(path.join(publicDir, 'serve.json'), 'utf8'))
   const compress = promisify(compression())
   return http.createServer(async (request, response) => {
-    const target = redirectTarget(request.headers.host, request.url, siteUrl)
+    const slashless = trailingSlashTarget(request.url)
+    const target = redirectTarget(request.headers.host, slashless ?? request.url, siteUrl) ?? slashless
     if (target) {
       response.writeHead(301, { Location: target, 'Cache-Control': 'public, max-age=86400' })
       response.end()
