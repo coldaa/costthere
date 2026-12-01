@@ -12,6 +12,14 @@ describe('trailing slash redirect', () => {
     expect(trailingSlashTarget('/?ref=x')).toBeNull()
     expect(trailingSlashTarget('/colombia/bogota')).toBeNull()
   })
+
+  // A Location of //evil.com or /\evil.com is read by browsers as another site.
+  it('never redirects to another site', () => {
+    expect(trailingSlashTarget('//evil.example/')).toBe('/evil.example')
+    expect(trailingSlashTarget('///evil.example/x/?a=1')).toBe('/evil.example/x?a=1')
+    expect(trailingSlashTarget('/\\evil.example/')).toBe('/evil.example')
+    expect(trailingSlashTarget('/\\/evil.example/')).toBe('/evil.example')
+  })
 })
 
 describe('host redirect', () => {
