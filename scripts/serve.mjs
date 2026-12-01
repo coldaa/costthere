@@ -21,7 +21,9 @@ export function redirectTarget(host, url, siteUrl = DEFAULT_SITE_URL) {
 export function trailingSlashTarget(url) {
   const [pathname, query] = splitQuery(url || '/')
   if (pathname === '/' || !pathname.endsWith('/')) return null
-  const trimmed = pathname.replace(/\/+$/, '') || '/'
+  // Leading slashes and backslashes collapse to one, or //evil.com/ would
+  // redirect to //evil.com, which a browser reads as another site.
+  const trimmed = pathname.replace(/\/+$/, '').replace(/^[/\\]+/, '/') || '/'
   return `${trimmed}${query}`
 }
 
