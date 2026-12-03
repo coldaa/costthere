@@ -17,6 +17,30 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  # Fast checks that fail in seconds with a precise message. The e2e job's
+  # build also runs tsc -b, but a type error there is buried in a slow log.
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -b
+
   e2e:
     runs-on: ubuntu-latest
     # Playwright's image ships the browsers and their system packages, so the
