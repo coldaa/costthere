@@ -41,6 +41,9 @@ export function SiteMenu() {
             {`${item.name} prices`}
           </a>
         ))}
+        <a className="home-menu-minor" href="/privacy">
+          Privacy and cookies
+        </a>
       </nav>
     </div>
   )

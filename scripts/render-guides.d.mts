@@ -30,3 +30,14 @@ export function renderPlacePage(options: {
 }): string
 
 export function renderNotFound(options: { stylesheetHref: string }): string
+
+export const PRIVACY_PATH: string
+export const PRIVACY_UPDATED: string
+export const KLOOK_PRIVACY_URL: string
+
+export function renderPrivacyPage(options: {
+  catalogue: Catalogue
+  stylesheetHref: string
+  siteUrl: string
+  menuScriptHref?: string
+}): string

@@ -96,6 +96,7 @@ describe('CountryPage', () => {
     expect(screen.getByRole('link', { name: 'My Trips' })).toHaveAttribute('href', '/trip')
     expect(screen.getByRole('link', { name: 'Colombia prices' })).toHaveAttribute('href', '/colombia')
     expect(screen.getByRole('link', { name: 'Peru prices' })).toHaveAttribute('href', '/peru')
+    expect(screen.getByRole('link', { name: 'Privacy and cookies' })).toHaveAttribute('href', '/privacy')
 
     await user.keyboard('{Escape}')
     expect(screen.queryByRole('link', { name: 'My Trips' })).not.toBeInTheDocument()

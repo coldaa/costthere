@@ -96,6 +96,7 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
       expect(html).toContain('class="masthead home-masthead"')
       expect(html).toContain('class="home-menu-trigger"')
       expect(html).toContain('href="/trip">My Trips</a>')
+      expect(html).toContain('href="/privacy">Privacy and cookies</a>')
       expect(html).toContain('src="/logo-mark.png"')
       expect(html).not.toContain('>Trip Money</a>')
       expect(html).not.toContain('| Trip Money')

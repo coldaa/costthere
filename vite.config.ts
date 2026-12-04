@@ -5,7 +5,16 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig, type Plugin } from 'vitest/config'
-import { DEFAULT_SITE_URL, loadCatalogue, renderHomePage, renderNotFound, renderPlacePage, repoRoot } from './scripts/render-guides.mjs'
+import {
+  DEFAULT_SITE_URL,
+  loadCatalogue,
+  PRIVACY_PATH,
+  renderHomePage,
+  renderNotFound,
+  renderPlacePage,
+  renderPrivacyPage,
+  repoRoot,
+} from './scripts/render-guides.mjs'
 import { isAppShellPath, isLandingPath, isViteAssetPath } from './scripts/surface.mjs'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -22,6 +31,7 @@ export default defineConfig({
         main: path.resolve(root, 'index.html'),
         place: path.resolve(root, 'place.html'),
         homeTrip: path.resolve(root, 'src/home-trip.ts'),
+        siteMenu: path.resolve(root, 'src/site-menu.ts'),
       },
     },
   },
@@ -89,17 +99,16 @@ function landingPage(): Plugin {
     name: 'landing-page',
     generateBundle(_options, bundle) {
       const css = Object.values(bundle).find((item) => item.type === 'asset' && item.fileName.endsWith('.css'))
-      const tripScript = Object.values(bundle).find(
-        (item) =>
-          item.type === 'chunk' &&
-          typeof item.facadeModuleId === 'string' &&
-          item.facadeModuleId.replace(/\\/g, '/').endsWith('/src/home-trip.ts'),
-      )
+      const tripScript = entryChunk(bundle, 'src/home-trip.ts')
+      const menuScript = entryChunk(bundle, 'src/site-menu.ts')
       if (!css || css.type !== 'asset') {
         throw new Error('landing page needs a CSS asset')
       }
-      if (!tripScript || tripScript.type !== 'chunk') {
+      if (!tripScript) {
         throw new Error('landing page needs the home-trip script')
+      }
+      if (!menuScript) {
+        throw new Error('privacy page needs the site-menu script')
       }
       this.emitFile({
         type: 'asset',
@@ -108,6 +117,16 @@ function landingPage(): Plugin {
           catalogue,
           stylesheetHref: `/${css.fileName}`,
           tripScriptHref: `/${tripScript.fileName}`,
+          siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
+        }),
+      })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'privacy.html',
+        source: renderPrivacyPage({
+          catalogue,
+          stylesheetHref: `/${css.fileName}`,
+          menuScriptHref: `/${menuScript.fileName}`,
           siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
         }),
       })
@@ -131,6 +150,18 @@ function landingPage(): Plugin {
           res.end(placePage)
           return
         }
+        if (pathname.replace(/\/$/, '') === PRIVACY_PATH) {
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(
+            renderPrivacyPage({
+              catalogue,
+              stylesheetHref: '/src/index.css',
+              siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL,
+            }),
+          )
+          return
+        }
         if (isLandingPath(pathname)) {
           res.statusCode = 200
           res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -151,6 +182,17 @@ function landingPage(): Plugin {
       })
     },
   }
+}
+
+type BundleItem = { type: string; fileName: string; facadeModuleId?: string | null }
+
+function entryChunk(bundle: Record<string, BundleItem>, entry: string) {
+  return Object.values(bundle).find(
+    (item) =>
+      item.type === 'chunk' &&
+      typeof item.facadeModuleId === 'string' &&
+      item.facadeModuleId.replace(/\\/g, '/').endsWith(`/${entry}`),
+  )
 }
 
 function placePageHtml(catalogue: ReturnType<typeof loadCatalogue>, pathname: string) {
