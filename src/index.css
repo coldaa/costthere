@@ -3378,6 +3378,223 @@ a.home-country-option:hover {
   }
 }
 
+/* Things to do: a ticket the visitor tears to load Klook's listings in place. */
+.place-tours {
+  margin: 2rem 0 1.5rem;
+}
+
+.place-tours > h2 {
+  margin-bottom: 0.75rem;
+}
+
+.tours-ticket {
+  position: relative;
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--outline-variant);
+  border-radius: 1.15rem;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-short) var(--ease-out-quart),
+    background-color var(--duration-short) var(--ease-out-quart);
+}
+
+.tours-ticket-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.15rem 1.3rem;
+}
+
+.tours-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 1.1rem;
+  background: var(--surface-container);
+  font-size: 1.9rem;
+  line-height: 1;
+  rotate: -4deg;
+}
+
+.tours-ticket-text {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.tours-kicker {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.tours-teaser {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variation-settings: 'SOFT' 30, 'WONK' 1;
+  text-wrap: balance;
+}
+
+.tours-ticket-stub {
+  position: relative;
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.15rem;
+  border-top: 2px dashed var(--outline-variant);
+}
+
+/* The notches bite the card where the perforation meets its edge. */
+.tours-ticket-stub::before,
+.tours-ticket-stub::after {
+  content: '';
+  position: absolute;
+  top: calc(-0.65rem - 1px);
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.tours-ticket-stub::before {
+  left: calc(-0.65rem - 1px);
+  clip-path: inset(0 0 0 50%);
+}
+
+.tours-ticket-stub::after {
+  right: calc(-0.65rem - 1px);
+  clip-path: inset(0 50% 0 0);
+}
+
+.tours-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--shape-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  transition: background-color var(--duration-short) var(--ease-out-quart);
+}
+
+.tours-consent {
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.tours-ticket:focus-visible,
+.tours-frame:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.tours-ticket:active {
+  background: var(--surface-container-low);
+}
+
+@media (hover: hover) {
+  .tours-ticket:hover {
+    box-shadow:
+      0 1px 2px color-mix(in oklch, var(--shadow) 40%, transparent),
+      0 14px 28px color-mix(in oklch, var(--shadow) 75%, transparent);
+  }
+
+  .tours-ticket:hover .tours-cta {
+    background: color-mix(in oklch, var(--primary) 85%, var(--on-surface));
+  }
+}
+
+.tours-frame:focus {
+  outline: none;
+}
+
+/* The frame stays a full-width block: Klook sizes its iframe from the width it finds. */
+.tours-status {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  border: 1.5px dashed var(--outline);
+  border-radius: var(--shape-md);
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.tours-frame[aria-busy='true'] .tours-status {
+  min-height: 18rem;
+}
+
+.place-tours .tours-privacy {
+  margin: 0.6rem 0.35rem 0;
+  font-size: 0.8125rem;
+}
+
+.place-tours .tours-privacy a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.place-tours .tours-note {
+  margin: 0.6rem 0.35rem 0;
+}
+
+@media (min-width: 64rem) {
+  .tours-ticket {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+
+  .tours-ticket-top {
+    gap: 1.25rem;
+    padding: 1.4rem 1.5rem;
+  }
+
+  .tours-teaser {
+    font-size: 1.45rem;
+  }
+
+  .tours-ticket-stub {
+    align-content: center;
+    padding: 1.25rem 1.5rem;
+    border-top: 0;
+    border-left: 2px dashed var(--outline-variant);
+  }
+
+  .tours-ticket-stub::before {
+    clip-path: inset(50% 0 0 0);
+  }
+
+  .tours-ticket-stub::after {
+    top: auto;
+    right: auto;
+    bottom: calc(-0.65rem - 1px);
+    left: calc(-0.65rem - 1px);
+    clip-path: inset(0 0 50% 0);
+  }
+}
+
 .spend-toggle {
   position: relative;
   display: inline-flex;

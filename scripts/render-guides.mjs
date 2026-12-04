@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { checkedLabel, escapeHtml, formatAmount, formatRange, renderGuideSection, sourceLine } from './guide-html.mjs'
+import { renderTours, toursErrors } from './tours-html.mjs'
 import { FACT_TOPICS, factHeading } from './place-merge.mjs'
 import { applyOfferLinks } from './offer-links.mjs'
 import { countryHubSections } from './country-hub.mjs'
@@ -137,6 +138,7 @@ export function validateCatalogue(catalogue) {
         errors.push(`${label} has an offer link but ${place.countrySlug} has no offer`)
       }
     }
+    errors.push(...toursErrors(place, label))
     if (slugs.has(place.slug)) errors.push(`Duplicate place slug ${place.slug}`)
     slugs.add(place.slug)
 
@@ -1023,7 +1025,7 @@ ${renderGuideSection(place, country, { spend: true, offer: placeOffer(place, cou
 ${renderExpense(place, ranking)}${renderFacts(place)}
       <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
-${siblingNav}
+${renderTours(place)}${siblingNav}
       <section class="place-sources" aria-label="Sources">
         <p class="guide-note">${escapeHtml(verifiedSentence(place))}</p>
         <ul class="sources">

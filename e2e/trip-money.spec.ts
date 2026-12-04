@@ -485,6 +485,43 @@ test('Salkantay Trek shows the price guide before the converter', async ({ page 
   await expect(page.getByText(/budgeting/i)).toHaveCount(0)
 })
 
+// The stub stands in for the Travelpayouts script: it puts an iframe beside itself, as the real one does.
+const KLOOK_HOSTS = /^https:\/\/([a-z0-9-]+\.)?(tpwidg\.com|klook\.com|tpo\.gg)\//
+
+test('Cusco asks nothing of Klook until the tours ticket is tapped', async ({ page }) => {
+  const partnerRequests: string[] = []
+  page.on('request', (request) => {
+    if (KLOOK_HOSTS.test(request.url())) partnerRequests.push(request.url())
+  })
+  await page.route('https://tpwidg.com/**', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: "document.currentScript.after(Object.assign(document.createElement('iframe'), { title: 'Klook listings' }))",
+    }),
+  )
+  await page.goto('/peru/cusco')
+  await page.waitForLoadState('networkidle')
+  const ticket = page.getByRole('button', { name: 'Show activities and tours in Cusco' })
+  await expect(ticket).toHaveAccessibleDescription(/Klook may set cookies\.$/)
+  expect(partnerRequests).toEqual([])
+
+  await ticket.click()
+  const listings = page.getByRole('region', { name: 'Activities and tours from Klook' })
+  await expect(listings.locator('iframe[title="Klook listings"]')).toHaveCount(1)
+  await expect(listings).toBeFocused()
+  await expect(listings.getByRole('status')).toHaveCount(0)
+  expect(partnerRequests).toEqual([expect.stringMatching(/^https:\/\/tpwidg\.com\/content\?.*city_id=96624/)])
+})
+
+test('Cusco says so when the Klook listings are blocked', async ({ page }) => {
+  await page.route('https://tpwidg.com/**', (route) => route.abort('blockedbyclient'))
+  await page.goto('/peru/cusco')
+  await page.getByRole('button', { name: 'Show activities and tours in Cusco' }).click()
+  await expect(page.getByRole('region', { name: 'Activities and tours from Klook' }).getByRole('status')).toHaveText(
+    'Klook’s listings did not load. An ad blocker or a weak connection can stop them.',
+  )
+})
+
 test('a kept trip that omits Cartagena can add it after the guide', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(

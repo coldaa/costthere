@@ -123,7 +123,7 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
       expect(html.toLowerCase()).not.toContain('live price')
       expect(html.toLowerCase()).not.toContain('will be charged')
       expect(html).not.toContain('noindex')
-      expect(html).not.toContain('?currency')
+      expect(html).not.toMatch(/href="[^"]*\?currency/)
       expect(html).not.toContain('id="root"')
     })
 

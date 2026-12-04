@@ -4,6 +4,10 @@
   "kind": "city",
   "reviewDate": "2026-10",
   "offerLink": "https://airalo.tpo.lv/raz3GDN6",
+  "tours": {
+    "teaser": "Machu Picchu trips, Rainbow Mountain hikes and cooking classes",
+    "widget": "https://tpwidg.com/content?currency=USD&trs=598643&shmarker=803564&locale=en-US&city_id=96624&category=3&amount=3&powered_by=false&campaign_id=137&promo_id=4497"
+  },
   "items": [
     {
       "id": "coffee",
