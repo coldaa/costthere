@@ -64,11 +64,26 @@ describe('CountryPage', () => {
     ])
     expect(screen.getByText(/^Averaged across 8 Colombia price guides, a meal out costs about COP 25,400 \(US\$8\.04\)/)).toBeVisible()
     expect(screen.getByText('COP 10,600')).toBeVisible()
-    expect(screen.getByText(/Dollars at the reference rate of 27 Oct 2026\./)).toBeVisible()
+    expect(screen.getByText(/Dollars at the mid-market rate of 27 Oct 2026\./)).toBeVisible()
     expect(screen.queryByText(/to 14,000/)).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Price guide/ })).not.toBeInTheDocument()
     expect(screen.queryByText('TransMilenio / SITP')).not.toBeInTheDocument()
     expect(screen.queryByText('Metro')).not.toBeInTheDocument()
+  })
+
+  it('prices the hub at the rate it was built with when that is newer than the rate in hand', () => {
+    const script = document.createElement('script')
+    script.type = 'application/json'
+    script.id = 'usd-rates'
+    script.textContent = JSON.stringify({ date: '2026-12-04', rates: { USD: 1, COP: 4000, PEN: 3.7, JPY: 150 } })
+    document.head.append(script)
+    try {
+      renderCountry('colombia')
+      expect(screen.getByText(/a meal out costs about COP 25,400 \(US\$6\.34\)/)).toBeVisible()
+      expect(screen.getByText(/Dollars at the mid-market rate of 4 Dec 2026\./)).toBeVisible()
+    } finally {
+      script.remove()
+    }
   })
 
   it('opens the same trip and country links as the home menu', async () => {

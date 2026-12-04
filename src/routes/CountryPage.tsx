@@ -10,22 +10,23 @@ import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
 import { planTripPath, tripPath, type Trip } from '../features/trip/trip'
 import { countries, placeBySlug, placesForCountry, publishedPlaces, type CatalogueCountry } from '../data/catalogue'
-import { REFERENCE_RATE_DATE, REFERENCE_RATES } from '../features/rates/reference-rates'
+import { FALLBACK_RATES } from '../features/rates/fallback-rates'
+import { newestUsdRates, readBuildUsdRates, snapshotUsdRates, type UsdRates } from '../features/rates/usd-rates'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
 import { readHomeCurrency, type HomeCurrency } from '../features/converter/home-currency'
 
 // The priced sections are the same HTML the build writes into the static hub
-// (scripts/country-hub.mjs), so the page reads the same before and after React mounts.
+// (scripts/country-hub.mjs). Their dollars use the newest rate the page has:
+// the day's rate once it loads, or the rate the page was built with until then.
 const HUB_PLACES = publishedPlaces().map((place) => ({ ...place, countrySlug: place.country }))
-let ranking: ReturnType<typeof siteExpenseIndex> | null = null
 
-function hubSections(country: CatalogueCountry) {
-  ranking ??= siteExpenseIndex({ countries: countries(), places: HUB_PLACES }, REFERENCE_RATES)
+function hubSections(country: CatalogueCountry, usdRates: UsdRates) {
+  const ranking = siteExpenseIndex({ countries: countries(), places: HUB_PLACES }, usdRates.rates)
   return countryHubSections(
     country,
     HUB_PLACES.filter((place) => place.countrySlug === country.slug),
-    { ranking, rates: REFERENCE_RATES, rateDate: REFERENCE_RATE_DATE },
+    { ranking, rates: usdRates.rates, rateDate: usdRates.date },
   )
 }
 
@@ -39,7 +40,12 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
   const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
     readHomeCurrency(window.localStorage, navigator.language),
   )
-  const sections = useMemo(() => hubSections(country), [country])
+  const [buildRates] = useState(() => readBuildUsdRates())
+  const usdRates = useMemo(
+    () => newestUsdRates(snapshotUsdRates(rates.snapshot ?? FALLBACK_RATES), buildRates),
+    [rates.snapshot, buildRates],
+  )
+  const sections = useMemo(() => hubSections(country, usdRates), [country, usdRates])
   const stored = readStoredTrip()
   const showCallout = stored.state !== 'ok' || visits(stored.trip, country.slug)
   const [editor, setEditor] = useState<{ baseline: Trip; draft: Trip } | null>(null)

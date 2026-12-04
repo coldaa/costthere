@@ -5,6 +5,7 @@ import { checkedLabel, escapeHtml, formatAmount, formatRange, renderGuideSection
 import { FACT_TOPICS, factHeading } from './place-merge.mjs'
 import { applyOfferLinks } from './offer-links.mjs'
 import { countryHubSections } from './country-hub.mjs'
+import { fetchUsdRates, usdRatesScript } from './usd-rates.mjs'
 import {
   COMPARE_ITEM_IDS,
   compareItem,
@@ -352,18 +353,32 @@ function readFallbackRates(root) {
   return fs.readFileSync(path.join(root, 'src/features/rates/fallback-rates.ts'), 'utf8')
 }
 
-// The day the reference rates were taken, which every dollar figure is dated to.
-export function loadReferenceRateDate(root) {
-  const match = readFallbackRates(root).match(/^\s*date: '(\d{4}-\d{2}-\d{2})',?$/m)
-  if (!match) throw new Error('No date on the reference rates')
-  return match[1]
-}
-
+// The converter's saved fallback rates, as units of each currency per dollar.
+// Tests render with these so their dollar figures do not move from day to day.
 export function loadReferenceRates(root) {
   const source = readFallbackRates(root)
   const rates = { USD: 1 }
   for (const match of source.matchAll(/^\s*([a-z]{3}): ([\d.]+),?$/gm)) rates[match[1].toUpperCase()] = Number(match[2])
   return rates
+}
+
+export function referenceUsdRates(root) {
+  const match = readFallbackRates(root).match(/^\s*date: '(\d{4}-\d{2}-\d{2})',?$/m)
+  if (!match) throw new Error('No date on the fallback rates')
+  return { date: match[1], rates: loadReferenceRates(root) }
+}
+
+// The day's rates for a build. Without the network the build still runs, on
+// the fallback rates, and every page names their date.
+export async function buildUsdRates(root, catalogue, { fetchFn, warn = console.warn } = {}) {
+  const currencies = [...new Set(catalogue.countries.map((country) => country.currency))]
+  try {
+    return await fetchUsdRates(currencies, { fetchFn })
+  } catch (error) {
+    const fallback = referenceUsdRates(root)
+    warn(`Could not fetch the day's dollar rates (${error.message}). Using the fallback rates of ${fallback.date}.`)
+    return fallback
+  }
 }
 
 const COMPARE_ITEM_WORDS = { coffee: 'a coffee', lunch: 'a casual lunch', beer: 'a local beer', dinner: 'a typical dinner' }
@@ -710,9 +725,12 @@ export function countryMetaDescription(country, places, ranking = catalogueRanki
   return `${core} ${intro}`.length <= META_LIMIT ? `${core} ${intro}` : core
 }
 
-export function countryShellHtml(indexHtml, { country, places, siteUrl }) {
+export function countryShellHtml(
+  indexHtml,
+  { country, places, siteUrl, usdRates = referenceUsdRates(repoRoot), ranking = catalogueRanking() },
+) {
   const title = countryTitle(country, places)
-  const description = countryMetaDescription(country, places)
+  const description = countryMetaDescription(country, places, ranking)
   const canonical = `${siteUrl}/${country.slug}`
   const titleTag = /<title>[^<]*<\/title>/
   const descriptionTag = /<meta\s+name="description"\s+content="[^"]*"\s*\/>/
@@ -727,6 +745,7 @@ export function countryShellHtml(indexHtml, { country, places, siteUrl }) {
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="en_GB" />`,
     jsonLdScript(countryJsonLd(country, places, siteUrl, canonical)),
+    usdRatesScript(usdRates),
   ].join('\n    ')
   const root = '<div id="root"></div>'
   if (!indexHtml.includes(root)) throw new Error('App shell has no empty root')
@@ -734,7 +753,7 @@ export function countryShellHtml(indexHtml, { country, places, siteUrl }) {
     .replace(descriptionTag, `<meta name="description" content="${escapeHtml(description)}" />`)
     .replace(titleTag, head)
     .replace(/<html lang="en-GB" data-country="[^"]*">/, `<html lang="en-GB" data-country="${escapeHtml(country.slug)}">`)
-    .replace(root, `<div id="root">${countryHubBodyHtml(country, places)}</div>`)
+    .replace(root, `<div id="root">${countryHubBodyHtml(country, places, { ranking, usdRates })}</div>`)
 }
 
 function countryJsonLd(country, places, siteUrl, canonical) {
@@ -766,10 +785,11 @@ function countryJsonLd(country, places, siteUrl, canonical) {
 // any script runs, and React replaces it when the app mounts. The priced
 // sections come from country-hub.mjs, which the React hub renders too.
 export function countryHubBodyHtml(country, places, options = {}) {
+  const usdRates = options.usdRates ?? referenceUsdRates(repoRoot)
   const sections = countryHubSections(country, places, {
     ranking: options.ranking ?? catalogueRanking(),
-    rates: options.rates ?? loadReferenceRates(repoRoot),
-    rateDate: options.rateDate ?? loadReferenceRateDate(repoRoot),
+    rates: usdRates.rates,
+    rateDate: usdRates.date,
   })
   const links = orderedPlaces(places, country.slug)
     .map(
@@ -888,7 +908,16 @@ export function placeOffer(place, country) {
   return { ...country.offer, countryName: country.name, link: place.offerLink }
 }
 
-export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetHref, converterTags, cities }) {
+export function renderPlacePage({
+  place,
+  country,
+  siblings,
+  siteUrl,
+  stylesheetHref,
+  converterTags,
+  cities,
+  ranking = catalogueRanking(),
+}) {
   const catalogue = loadCatalogue(repoRoot)
   const comparisonCities = (cities ?? catalogue.places.filter((entry) => entry.countrySlug === country.slug)).filter(
     (entry) => entry.kind === 'city',
@@ -897,7 +926,7 @@ export function renderPlacePage({ place, country, siblings, siteUrl, stylesheetH
   const heading = placeHeading(place)
   const lede = placeLede(place, country)
   const title = placeTitle(place, country)
-  const description = placeMetaDescription(place, country, siteExpenseIndex(catalogue, loadReferenceRates(repoRoot)))
+  const description = placeMetaDescription(place, country, ranking)
   const placeType = place.kind === 'trek' ? 'TouristAttraction' : 'City'
 
   const sources = place.sources
@@ -999,7 +1028,7 @@ ${renderBrief(place)}
       <div id="place-picker"></div>
 ${renderGuideSection(place, country, { spend: true, offer: placeOffer(place, country) })}
       <div id="daily-spend"></div>
-${renderExpense(place, siteExpenseIndex(catalogue, loadReferenceRates(repoRoot)))}${renderFacts(place)}
+${renderExpense(place, ranking)}${renderFacts(place)}
       <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
 ${siblingNav}
@@ -1408,9 +1437,10 @@ export function stylesheetHrefFromIndex(html) {
   return href[1]
 }
 
-export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
+export function renderDist({ root, siteUrl = DEFAULT_SITE_URL, usdRates = referenceUsdRates(root) } = {}) {
   const catalogue = loadCatalogue(root)
   validateCatalogue(catalogue)
+  const ranking = siteExpenseIndex(catalogue, usdRates.rates)
   const dist = path.join(root, 'dist')
   const indexHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
   const stylesheetHref = stylesheetHrefFromIndex(indexHtml)
@@ -1423,7 +1453,7 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
     const siblings = catalogue.places
       .filter((other) => other.countrySlug === place.countrySlug && other.slug !== place.slug)
       .sort((a, b) => a.name.localeCompare(b.name, 'en'))
-    const html = renderPlacePage({ place, country, siblings, siteUrl: origin, stylesheetHref, converterTags })
+    const html = renderPlacePage({ place, country, siblings, siteUrl: origin, stylesheetHref, converterTags, ranking })
     const dir = path.join(dist, place.countrySlug, place.slug)
     fs.mkdirSync(dir, { recursive: true })
     fs.writeFileSync(path.join(dir, 'index.html'), html)
@@ -1433,7 +1463,7 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
     const places = catalogue.places.filter((place) => place.countrySlug === country.slug)
     const dir = path.join(dist, country.slug)
     fs.mkdirSync(dir, { recursive: true })
-    fs.writeFileSync(path.join(dir, 'index.html'), countryShellHtml(indexHtml, { country, places, siteUrl: origin }))
+    fs.writeFileSync(path.join(dir, 'index.html'), countryShellHtml(indexHtml, { country, places, siteUrl: origin, usdRates, ranking }))
   }
 
   fs.mkdirSync(path.join(dist, 'trip'), { recursive: true })
@@ -1450,5 +1480,7 @@ export function renderDist({ root, siteUrl = DEFAULT_SITE_URL } = {}) {
 
 const entry = process.argv[1] ? pathToFileURL(process.argv[1]).href : ''
 if (import.meta.url === entry) {
-  renderDist({ root: repoRoot, siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL })
+  const usdRates = await buildUsdRates(repoRoot, loadCatalogue(repoRoot))
+  console.log(`Dollar figures at the rates of ${usdRates.date}.`)
+  renderDist({ root: repoRoot, siteUrl: process.env.SITE_URL || DEFAULT_SITE_URL, usdRates })
 }

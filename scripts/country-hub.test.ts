@@ -66,7 +66,7 @@ describe('country hub sections', () => {
     )
     // Filtered water is not bottled water, so only Cheapville prices it.
     expect(prices).toContain('Priced in <a href="/testland/cheap">Cheapville</a> only.')
-    expect(prices).toContain('Dollars at the reference rate of 27 Oct 2026.')
+    expect(prices).toContain('Dollars at the mid-market rate of 27 Oct 2026.')
   })
 
   it('orders places cheapest first against the country average, with the prices the order rests on', () => {

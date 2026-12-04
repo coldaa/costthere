@@ -160,7 +160,7 @@ function figures(amountHtml, usdHtml) {
 }
 
 function rateNote(rateDate) {
-  return `Dollars at the reference rate of ${escapeHtml(checkedLabel(rateDate))}. Cards, ATMs and exchanges will cost more.`
+  return `Dollars at the mid-market rate of ${escapeHtml(checkedLabel(rateDate))}. Cards, ATMs and exchanges will cost more.`
 }
 
 function renderFoodPrices(country, places, rates, rateDate) {

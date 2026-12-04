@@ -101,7 +101,7 @@ The "How expensive is {place}?" block on a city page. It holds sourced sentences
 _Avoid_: cost of living, FAQ
 
 **Site rank**:
-Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the reference rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks and ski resorts are excluded.
+Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the day's rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks and ski resorts are excluded.
 _Avoid_: league table, cost of living index
 
 **Source**:
@@ -135,7 +135,7 @@ The currency the traveller thinks in. On a place page it is the translation besi
 _Avoid_: base currency, from currency, display currency
 
 **Rate**:
-A mid-market reference for converting between a home currency and a local currency. Cards, ATMs, and street exchanges will be worse. When the phone is offline, the last saved rate still converts.
+A mid-market reference for converting between a home currency and a local currency, for one day. Cards, ATMs, and street exchanges will be worse. When the phone is offline, the last saved rate still converts. A build fetches the day's rate for the dollar figures and site rank it prints, and falls back to the saved fallback rate without the network.
 _Avoid_: live FX, bank rate, verified rate
 
 ## Trip

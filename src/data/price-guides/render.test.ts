@@ -5,6 +5,7 @@ import { placesForCountry } from '../catalogue'
 import { CITY_ITEM_IDS, TREK_ITEM_IDS } from './types'
 import {
   CITY_ITEM_IDS as SCRIPT_CITY_IDS,
+  buildUsdRates,
   countryShellHtml,
   loadCatalogue,
   renderHomePage,
@@ -323,10 +324,33 @@ describe('city page renderer', () => {
     expect(hub).toContain('Averaged across 8 Colombia price guides, a meal out costs about COP\u00a025,400 (US$8.04) for a casual lunch')
     expect(hub).toContain('<h2 id="country-prices-heading">Food and drink prices in Colombia</h2>')
     expect(hub).toContain('<h2 id="country-compare-heading">Cheapest to most expensive places in Colombia</h2>')
-    expect(hub).toContain('Dollars at the reference rate of 27 Oct 2026.')
+    expect(hub).toContain('Dollars at the mid-market rate of 27 Oct 2026.')
+    expect(hub).toContain('<script type="application/json" id="usd-rates">{"date":"2026-10-27","rates":{"USD":1,"COP":3154.42,')
     expect(hub).not.toContain('country-ski-heading')
     expect(hub).toContain('"@type":"BreadcrumbList"')
     expect(hub).toContain('"url":"https://costthere.com/colombia/medellin"')
+  })
+
+  it('prints the hub in the day’s dollars, and names the date of the rate it used', () => {
+    const shellHtml = readFileSync('index.html', 'utf8')
+    const places = catalogue.places.filter((place) => place.countrySlug === 'colombia')
+    if (!colombia) throw new Error('Colombia missing')
+    const usdRates = { date: '2026-12-04', rates: { USD: 1, COP: 4000, PEN: 3.7, JPY: 150 } }
+    const hub = countryShellHtml(shellHtml, { country: colombia, places, siteUrl: 'https://costthere.com', usdRates })
+    expect(hub).toContain('a meal out costs about COP\u00a025,400 (US$6.34) for a casual lunch')
+    expect(hub).toContain('Dollars at the mid-market rate of 4 Dec 2026.')
+    expect(hub).toContain('{"date":"2026-12-04","rates":{"USD":1,"COP":4000,"PEN":3.7,"JPY":150}}')
+  })
+
+  it('builds on the fallback rates, with a warning, when the day’s rates cannot be fetched', async () => {
+    const warn = vi.fn()
+    const fetchFn = vi.fn(async () => {
+      throw new Error('getaddrinfo ENOTFOUND')
+    })
+    const usdRates = await buildUsdRates(root, catalogue, { fetchFn, warn })
+    expect(usdRates.date).toBe('2026-10-27')
+    expect(usdRates.rates.COP).toBe(3154.42)
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('Using the fallback rates of 2026-10-27'))
   })
 
   it('marks the trip shell noindex and rewrites hubs and /trip before the landing page', () => {

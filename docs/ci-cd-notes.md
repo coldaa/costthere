@@ -35,6 +35,7 @@ Nothing stops a red PR being merged: the repo is private on GitHub's free plan, 
 ## Things worth knowing
 
 - **The full build already runs in CI.** Playwright's `webServer` in `playwright.config.ts` runs `npm run build` before the e2e tests. It needs no secrets: without `TP_API`, `scripts/fetch-offer-links.mjs` prints a warning and skips the eSIM offer links. Node does not read `.env` on its own, so the local `.env` file plays no part.
+- **The build fetches the day's dollar rate.** `scripts/render-guides.mjs` asks the converter's rate API for the day's rate and prints the country hubs' dollar figures and the site rank at it. Without the network it warns and builds on `src/features/rates/fallback-rates.ts`, so a build never fails for want of a rate. Tests render with the fallback rates, so their figures do not move.
 - **Lint warnings do not fail the check.** `oxlint` exits 0 with warnings and only fails on errors. Two warnings exist today, in `src/hooks/useRates.ts` and `src/place-converter.tsx`.
 - **`typecheck` duplicates part of `e2e`.** `npm run build` also runs `tsc -b`. The separate job is there for speed and a clear message, not extra coverage.
 - **A weekly snapshot commits straight to `main`.** `.github/workflows/search-console.yml` adds a Search Console snapshot under `research/search-console/` every Monday. A push made with the workflow's own token does not start `test.yml`, so that commit carries no checks, and Railway redeploys the same code.
