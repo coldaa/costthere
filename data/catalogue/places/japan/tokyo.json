@@ -35,16 +35,34 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 1000,
-      "high": 2000,
-      "context": "Per-person lunch at a family restaurant, izakaya or casual ethnic spot",
-      "source": {
-        "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
-        "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1180,
+          "high": 1180,
+          "buys": "A bowl of Ichiran tonkotsu ramen at its Kabukichō branch in Shinjuku.",
+          "source": {
+            "title": "ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)",
+            "url": "https://ichiran.com/shop/tokyo/kabukicho/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
+        },
+        {
+          "name": "mid-range",
+          "low": 1980,
+          "high": 1980,
+          "buys": "Gyopao Shinjuku's all-you-can-eat gyoza lunch, five dishes, tax included, served from noon to 5pm.",
+          "source": {
+            "title": "Gyopao Gyoza Shinjuku (official site)",
+            "url": "https://gyopao-shinjuku.com/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
+        }
+      ]
     },
     {
       "id": "beer",
@@ -105,16 +123,34 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 3000,
-      "high": 6000,
-      "context": "Per-person dinner at a mid-range sit-down restaurant or izakaya",
-      "source": {
-        "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
-        "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1180,
+          "high": 1180,
+          "buys": "A bowl of Ichiran tonkotsu ramen at its Kabukichō branch in Shinjuku.",
+          "source": {
+            "title": "ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)",
+            "url": "https://ichiran.com/shop/tokyo/kabukicho/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
+        },
+        {
+          "name": "mid-range",
+          "low": 3000,
+          "high": 6000,
+          "buys": "Dinner at a mid-range sit-down restaurant or izakaya.",
+          "source": {
+            "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
+            "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
+        }
+      ]
     },
     {
       "id": "entrance-tokyo-skytree",
@@ -181,6 +217,14 @@
     {
       "title": "Tokyo Tower official site: Fees / Business hours",
       "url": "https://en.tokyotower.co.jp/fee/"
+    },
+    {
+      "title": "ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)",
+      "url": "https://ichiran.com/shop/tokyo/kabukicho/"
+    },
+    {
+      "title": "Gyopao Gyoza Shinjuku (official site)",
+      "url": "https://gyopao-shinjuku.com/"
     }
   ],
   "answer": "Tokyo is the priciest of Japan's big four for a visitor, though it rarely matches London or New York for everyday spending. The real premium shows up in tourist-district cafés, hotel bars and sit-down dinners, while chain eateries, convenience shops and the subway stay remarkably reasonable. Eat where office workers eat and the capital becomes far more forgiving than its reputation.",

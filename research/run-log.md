@@ -2578,3 +2578,26 @@ Quoted line (mid-range): - A mid-range rooftop dinner with cocktails: 90 to 150 
 Source (luxury): Best restaurants in Lima for budget travelers 2026, Huacachina.com
 https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
 Quoted line (luxury): - A headline tasting menu: 700 soles and up, per person.
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 1180 to 1980
+Source (budget): ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)
+https://ichiran.com/shop/tokyo/kabukicho/
+Quoted line (budget):  天然とんこつラーメン（創業以来） （
+ 1180円）
+Source (mid-range): Gyopao Gyoza Shinjuku (official site)
+https://gyopao-shinjuku.com/
+Quoted line (mid-range): 餃包食べ放題！お腹も心も大満足♪／全5品 税込1,980円
+12:00〜17:00の限定プラン！
+
+Typical dinner
+Range: 1180 to 6000
+Source (budget): ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)
+https://ichiran.com/shop/tokyo/kabukicho/
+Quoted line (budget):  天然とんこつラーメン（創業以来） （
+ 1180円）
+Source (mid-range): How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing
+https://e-housing.jp/post/how-much-does-food-really-cost
+Quoted line (mid-range): 3,000–¥6,000
