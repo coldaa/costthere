@@ -144,28 +144,42 @@
           "name": "budget",
           "low": 15000,
           "high": 25000,
-          "buys": "A main at a casual local restaurant in Getsemaní."
+          "buys": "A main at a casual local restaurant in Getsemaní.",
+          "source": {
+            "title": "Cost of food in Cartagena, Two Travel",
+            "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
         },
         {
           "name": "mid-range",
           "low": 45000,
           "high": 65000,
-          "buys": "A main at a mid-range restaurant in the Walled City or Getsemaní."
+          "buys": "A main at a mid-range restaurant in the Walled City or Getsemaní.",
+          "source": {
+            "title": "Cost of food in Cartagena, Two Travel",
+            "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
         },
         {
           "name": "luxury",
-          "low": 60000,
-          "high": 100000,
-          "buys": "A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop."
+          "low": 90000,
+          "high": 90000,
+          "buys": "Crab rice with coconut at El Curato, Álvaro Clavijo's Latin bistro in the Walled City.",
+          "source": {
+            "title": "El Curato, Cartagena: the menu (official site)",
+            "url": "https://elcurato.co/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
         }
-      ],
-      "source": {
-        "title": "Cost of food in Cartagena, Two Travel",
-        "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
-      },
-      "checked": "2026-10-29",
-      "check": "verified",
-      "searchChecked": true
+      ]
     }
   ],
   "sources": [
@@ -208,6 +222,10 @@
     {
       "title": "Corpoturismo 2025 visitor balance, El Universal",
       "url": "https://www.eluniversal.com.co/cartagena/2025/12/26/corpoturismo-presenta-balance-2025-55-millones-de-visitantes-en-cartagena/"
+    },
+    {
+      "title": "El Curato, Cartagena: the menu (official site)",
+      "url": "https://elcurato.co/"
     }
   ],
   "answer": "Cartagena is the dearest city in Colombia for a tourist. The Walled City and Getsemaní charge more for the same plate than a neighbourhood table, and a tourist bar can charge several times a tienda beer. Day-to-day eating and getting around still cost tens of thousands of pesos rather than hundreds of thousands, so it is expensive by Colombian standards and cheap by Caribbean-resort ones.",

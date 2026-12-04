@@ -2601,3 +2601,19 @@ Quoted line (budget):  天然とんこつラーメン（創業以来） （
 Source (mid-range): How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing
 https://e-housing.jp/post/how-much-does-food-really-cost
 Quoted line (mid-range): 3,000–¥6,000
+
+Accepted 1 of 1.
+
+Typical dinner
+Range: 15000 to 90000
+Source (budget): Cost of food in Cartagena, Two Travel
+https://two.travel/cartagena/cost-of-food-cartagena-colombia/
+Quoted line (budget): The cost of food in Cartagena, Colombia at casual local restaurants usually ranges from 15,000 to 25,000 COP for a main dish
+Source (mid-range): Cost of food in Cartagena, Two Travel
+https://two.travel/cartagena/cost-of-food-cartagena-colombia/
+Quoted line (mid-range): The average cost of a meal at a mid-range restaurant in Cartagena ranges from 45,000 to 65,000 COP per person for a main course
+Source (luxury): El Curato, Cartagena: the menu (official site)
+https://elcurato.co/
+Quoted line (luxury): ARROZ DE CANGREJO
+Arroz de coco, ajo frito & salsa de coco
+$90.000
