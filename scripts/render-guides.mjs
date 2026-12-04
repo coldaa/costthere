@@ -172,6 +172,17 @@ export function validateCatalogue(catalogue) {
           names.add(band.name)
           if (!(band.low > 0) || !(band.high >= band.low)) errors.push(`${label} ${item.id} ${band.name} has a bad range`)
           if ((band.buys ?? '').length <= 12) errors.push(`${label} ${item.id} ${band.name} needs more on what it buys`)
+          if (band.source || band.checked) {
+            if (!/^https:\/\//.test(band.source?.url ?? '')) {
+              errors.push(`${label} ${item.id} ${band.name} has a source without an https URL`)
+            }
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(band.checked ?? '')) {
+              errors.push(`${label} ${item.id} ${band.name} has a source without a check date`)
+            }
+          }
+        }
+        if (item.source && item.bands.some((band) => band.source)) {
+          errors.push(`${label} ${item.id} has a source on the item and on its bands`)
         }
         continue
       }
@@ -558,14 +569,25 @@ ${facts
     .join('')
 }
 
+// Every price that carries its own check: an item, or each band quoted from its own page.
+function checkedPrices(place) {
+  return (place.items ?? []).flatMap((item) => [item, ...(item.bands ?? [])])
+}
+
 export function latestCheck(place) {
-  return [...(place.items ?? []), ...(place.facts ?? [])].map((entry) => entry.checked).filter(Boolean).sort().at(-1) ?? null
+  return [...checkedPrices(place), ...(place.facts ?? [])].map((entry) => entry.checked).filter(Boolean).sort().at(-1) ?? null
+}
+
+// An item is traced when it names its source, or when every band names its own.
+export function isTraced(item) {
+  if (item.source && item.checked) return true
+  return Boolean(item.bands?.length) && item.bands.every((band) => band.source && band.checked)
 }
 
 export function verifiedSentence(place) {
   const source = joinSourceTitles(place.sources.map((entry) => entry.title))
   const items = place.items ?? []
-  const traced = items.filter((item) => item.source && item.checked)
+  const traced = items.filter(isTraced)
   if (traced.length === 0) {
     return `Prices gathered from ${source} in ${reviewLabel(place.reviewDate)}. They have not been through the quoted-line check yet.`
   }

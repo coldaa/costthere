@@ -56,3 +56,32 @@ describe('quoted lines cover the prices a run writes', () => {
     ).toEqual([])
   })
 })
+
+describe('a band quoted from its own page', () => {
+  const draft = [
+    {
+      id: 'lunch',
+      label: 'Casual lunch',
+      bands: [
+        { name: 'budget' as const, low: 700, high: 1000, buys: 'Focaccia at Focaccino.' },
+        { name: 'mid-range' as const, low: 1700, high: 1900, buys: 'A burger at Calico.' },
+      ],
+    },
+  ]
+
+  it('checks each band only against its own quoted line', () => {
+    const quotes = [
+      { itemId: 'lunch', band: 'budget' as const, quotedLine: 'Margherita ¥700 … Bologna Sausage & Mozzarella ¥1,000' },
+      { itemId: 'lunch', band: 'mid-range' as const, quotedLine: 'ダブルダウン 1,900円 スマッシュファラフェルバーガー 1,700円' },
+    ]
+    expect(amountsMissingFromQuotedLines(draft, draft, quotes)).toEqual([])
+  })
+
+  it('does not let one band borrow an amount from another band’s page', () => {
+    const quotes = [
+      { itemId: 'lunch', band: 'budget' as const, quotedLine: 'Margherita ¥700, and a burger elsewhere at 1,900円' },
+      { itemId: 'lunch', band: 'mid-range' as const, quotedLine: 'ダブルダウン 1,900円 Bologna ¥1,000 スマッシュファラフェルバーガー 1,700円' },
+    ]
+    expect(amountsMissingFromQuotedLines(draft, draft, quotes)).toEqual([{ itemId: 'lunch', amount: 1000 }])
+  })
+})

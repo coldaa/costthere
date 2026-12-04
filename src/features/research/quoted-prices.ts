@@ -1,7 +1,7 @@
 import type { DraftedItem } from './outcome'
-import type { PriceItem } from '../../data/price-guides/types'
+import type { PriceBand, PriceItem } from '../../data/price-guides/types'
 
-type Quoted = { itemId: string; quotedLine: string }
+type Quoted = { itemId: string; band?: PriceBand['name']; quotedLine: string }
 
 function amounts(item: { low?: number; high?: number; bands?: { low: number; high: number }[] }): number[] {
   if (item.bands && item.bands.length > 0) return item.bands.flatMap((band) => [band.low, band.high])
@@ -33,10 +33,21 @@ export function amountsMissingFromQuotedLines(
   for (const draft of draftItems) {
     const written = writtenItems.find((item) => item.id === draft.id)
     if (!written || !sameAmounts(draft, written)) continue
-    const text = quotes
-      .filter((quote) => quote.itemId === draft.id)
-      .map((quote) => quote.quotedLine)
-      .join('\n')
+    const own = quotes.filter((quote) => quote.itemId === draft.id)
+    // A band quoted from its own page must find its amounts on that page alone.
+    if ('bands' in written && own.some((quote) => quote.band)) {
+      for (const band of written.bands) {
+        const text = own
+          .filter((quote) => quote.band === band.name)
+          .map((quote) => quote.quotedLine)
+          .join('\n')
+        for (const amount of [band.low, band.high]) {
+          if (!amountAppears(amount, text)) missing.push({ itemId: draft.id, amount })
+        }
+      }
+      continue
+    }
+    const text = own.map((quote) => quote.quotedLine).join('\n')
     for (const amount of amounts(written)) {
       if (!amountAppears(amount, text)) missing.push({ itemId: draft.id, amount })
     }

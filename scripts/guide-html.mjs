@@ -107,6 +107,7 @@ export function checkedLabel(isoDate) {
 
 // Where this one price came from and when it was last re-fetched. A price a
 // person merged over a checker flag says so, rather than claiming "verified".
+// A band quoted from its own page carries its own line (ADR 0012).
 export function sourceLine(item, indent = '              ') {
   if (!item.source || !item.checked) return ''
   const verb = item.check === 'hand-checked' ? 'Checked by hand against' : 'Verified against'
@@ -132,7 +133,7 @@ function renderBandCard(item, band, country, options) {
 ${cardHead(BAND_LABEL[band.name], spendToggle(item, band.name, options))}
             <div class="guide-band-body">
 ${renderAmount(band.low, band.high, country)}
-              <p>${escapeHtml(band.buys)}</p>
+              <p>${escapeHtml(band.buys)}</p>${sourceLine(band)}
             </div>
           </li>`
 }

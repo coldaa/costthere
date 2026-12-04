@@ -1158,3 +1158,87 @@ function currentCartagenaAnswer(): string {
   if (typeof place.answer !== 'string') throw new Error('Cartagena is missing its answer')
   return place.answer
 }
+
+describe('a band with its own source', () => {
+  const focaccino = { title: 'Focaccino, Hakuba (official site)', url: 'https://www.focaccinohakuba.com/' }
+  const calico = { title: 'Calico, Hakuba: Nagano Komachi', url: 'https://www.web-komachi.com/?p=146680' }
+  const budgetLine = ' Margherita ¥700\n Blue Cheese & Honey ¥700\n\nFocaccia Sandwiches\n\n Bologna Sausage & Mozzarella ¥1,000'
+  const midLine = 'ダブルダウン　　1,900円\nスマッシュファラフェルバーガー　　1,700円'
+
+  function lunchPlace() {
+    return {
+      slug: 'hakuba',
+      name: 'Hakuba',
+      kind: 'city' as const,
+      reviewDate: '2026-12',
+      items: [
+        {
+          id: 'lunch',
+          label: 'Casual lunch',
+          bands: [
+            { name: 'budget' as const, low: 700, high: 1000, buys: 'Focaccia at Focaccino, by JR Hakuba Station.' },
+            { name: 'mid-range' as const, low: 1700, high: 1900, buys: 'A burger at Calico in Echoland.' },
+          ],
+        },
+      ],
+      sources: [focaccino, calico],
+    }
+  }
+
+  function bandQuotes(midRefetched = true) {
+    return [
+      { itemId: 'lunch', band: 'budget' as const, sourceTitle: focaccino.title, sourceUrl: focaccino.url, quotedLine: budgetLine, refetched: true },
+      { itemId: 'lunch', band: 'mid-range' as const, sourceTitle: calico.title, sourceUrl: calico.url, quotedLine: midLine, refetched: midRefetched },
+    ]
+  }
+
+  it('writes each band its own source, check date and check status, and none on the item', () => {
+    const result = researchOutcome({
+      place: lunchPlace(),
+      quotes: bandQuotes(),
+      searchPrices: [{ itemId: 'lunch', featuredSnippet: 'no price', aiOverview: 'no price' }],
+      checkedOn: '2026-12-04',
+      searchChecked: true,
+    })
+    const [lunch] = result.catalogue.items
+    expect(result.flaggedPrices).toEqual([])
+    expect(lunch).not.toHaveProperty('source')
+    expect(lunch).toMatchObject({
+      bands: [
+        { name: 'budget', source: focaccino, checked: '2026-12-04', check: 'verified', searchChecked: true },
+        { name: 'mid-range', source: calico, checked: '2026-12-04', check: 'verified', searchChecked: true },
+      ],
+    })
+    expect(result.log).toContain('Accepted 1 of 1.')
+    expect(result.description).toContain(`Source (budget): ${focaccino.title}`)
+    expect(result.description).toContain(`Source (mid-range): ${calico.title}`)
+    expect(result.description).toContain(midLine)
+  })
+
+  it('flags the item when one band quote was not re-fetched, and leaves that band without a source', () => {
+    const result = researchOutcome({
+      place: lunchPlace(),
+      quotes: bandQuotes(false),
+      searchPrices: [{ itemId: 'lunch', featuredSnippet: 'no price', aiOverview: 'no price' }],
+      checkedOn: '2026-12-04',
+    })
+    expect(result.flaggedPrices).toMatchObject([
+      { itemId: 'lunch', sourceUrl: calico.url, quotedLine: midLine, quotedLineRefetched: false },
+    ])
+    expect(result.description).toContain('Flagged for review. The mid-range quoted line was not re-fetched.')
+    const [lunch] = result.catalogue.items as { bands: Record<string, unknown>[] }[]
+    expect(lunch.bands[0]).toMatchObject({ source: focaccino, check: 'hand-checked' })
+    expect(lunch.bands[1]).not.toHaveProperty('source')
+    expect(result.log).toContain('Accepted 0 of 1.')
+  })
+
+  it('refuses a draft that gives some bands a quote and leaves one without', () => {
+    expect(() =>
+      researchOutcome({
+        place: lunchPlace(),
+        quotes: bandQuotes().slice(0, 1),
+        searchPrices: [{ itemId: 'lunch', featuredSnippet: 'no price', aiOverview: 'no price' }],
+      }),
+    ).toThrow('Missing quoted line for lunch mid-range')
+  })
+})

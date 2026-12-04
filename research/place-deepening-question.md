@@ -14,10 +14,15 @@ Prices are items. Name a new item's id by kind:
 | Getting somewhere | `transfer-<from>-<to>` | Shinkansen, Tokyo to Kyoto |
 | Tour or activity | `tour-<thing>` | Dune buggy and sandboarding tour |
 | Lift, ropeway or gondola ride | `ride-<thing>` | Furano Ropeway, one ride |
-| A named restaurant | `restaurant-<name>` | Central tasting menu |
 | Taxi starting fare | `taxi` | Taxi starting fare |
 
 Every item needs `low`, `high`, a `context` of more than 12 characters (adult or child, season, one-way or return, reserved or not, exactly as the source says), and one quote with `sourceTitle`, `sourceUrl` and a `quotedLine` that contains every stored amount.
+
+## Restaurant menus
+
+A restaurant's own menu is the best source for `lunch` and `dinner`. Do not add an item per restaurant. Band lunch and dinner from menus instead: each band's buys line names its restaurant and what the money buys there, and each band has its own quote with `"band": "budget"`, `"mid-range"` or `"luxury"` (ADR 0012). That quote's line must contain the band's low and high. When one band of an item has its own quote, every band needs one. A draft that bands an existing item replaces the whole item, so carry over any current band you keep, with its quote re-checked.
+
+`node scripts/venue-input.mjs <country>/<slug> --venue "<name>"` lists a place's restaurants and cafés with their websites and menu links, and writes `research/venues/<date>-<slug>.json`. Use it to find menus; never cite Google Maps, a review or a menu photo.
 
 Answers that are not a price are facts:
 
@@ -41,7 +46,7 @@ The checker accepts a quote only when the fetched page text contains it exactly.
 {
   "countrySlug": "",
   "place": { "slug": "", "name": "", "kind": "city", "reviewDate": "2026-11", "items": [], "sources": [{ "title": "", "url": "" }] },
-  "quotes": [{ "itemId": "", "sourceTitle": "", "sourceUrl": "", "quotedLine": "" }],
+  "quotes": [{ "itemId": "", "sourceTitle": "", "sourceUrl": "", "quotedLine": "" }, { "itemId": "lunch", "band": "budget", "sourceTitle": "", "sourceUrl": "", "quotedLine": "" }],
   "facts": []
 }
 ```

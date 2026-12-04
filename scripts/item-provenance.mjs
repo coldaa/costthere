@@ -102,6 +102,7 @@ function main() {
     let changed = false
     for (const item of raw.items) {
       if (item.source && item.checked) continue
+      if (item.bands?.length && item.bands.every((band) => band.source && band.checked)) continue
       const record = matchRecord(item, raw, records)
       if (!record) {
         missing.push(`${place.countrySlug}/${place.slug} ${item.id}`)

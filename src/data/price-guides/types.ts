@@ -10,16 +10,8 @@ export const CITY_ITEM_IDS = [
 
 export const TREK_ITEM_IDS = ['meal', 'water', 'snack', 'tip', 'extra'] as const
 
-export type PriceBand = {
-  name: 'budget' | 'mid-range' | 'luxury'
-  low: number
-  high: number
-  buys: string
-}
-
-type PriceItemBase = {
-  id: string
-  label: string
+/** Where one price was quoted from and how it was checked (ADR 0010). */
+export type PriceProvenance = {
   /** The page the price was quoted from. */
   source?: PriceSource
   /** ISO date the quoted line was last re-fetched. */
@@ -28,6 +20,19 @@ type PriceItemBase = {
   check?: 'verified' | 'hand-checked'
   /** False when the run skipped the search-price conflict check. */
   searchChecked?: boolean
+}
+
+/** A band may carry its own provenance when it was quoted from its own page (ADR 0012). */
+export type PriceBand = PriceProvenance & {
+  name: 'budget' | 'mid-range' | 'luxury'
+  low: number
+  high: number
+  buys: string
+}
+
+type PriceItemBase = PriceProvenance & {
+  id: string
+  label: string
 }
 
 export type RangedPriceItem = PriceItemBase & {

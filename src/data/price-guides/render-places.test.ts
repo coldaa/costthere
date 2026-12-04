@@ -59,11 +59,11 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
         expect(html).toContain(escapeHtml(source.title))
         expect(html).toContain(escapeHtml(source.url))
       }
-      for (const item of place.items) {
-        if (!item.source || !item.checked) continue
-        const verb = item.check === 'hand-checked' ? 'Checked by hand against' : 'Verified against'
-        expect(guide).toContain(`${verb} <a href="${escapeHtml(item.source.url)}"`)
-        expect(guide).toContain(`<time datetime="${item.checked}">`)
+      for (const priced of place.items.flatMap((item) => [item, ...('bands' in item ? item.bands : [])])) {
+        if (!priced.source || !priced.checked) continue
+        const verb = priced.check === 'hand-checked' ? 'Checked by hand against' : 'Verified against'
+        expect(guide).toContain(`${verb} <a href="${escapeHtml(priced.source.url)}"`)
+        expect(guide).toContain(`<time datetime="${priced.checked}">`)
       }
       if (place.answer) {
         const where = place.kind === 'trek' ? 'for' : 'in'
