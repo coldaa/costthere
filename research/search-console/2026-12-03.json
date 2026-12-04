@@ -1,0 +1,2125 @@
+{
+  "site": "sc-domain:costthere.com",
+  "pulledAt": "2026-12-04T20:20:44.825Z",
+  "windows": {
+    "current": {
+      "start": "2026-11-06",
+      "end": "2026-12-03"
+    },
+    "previous": {
+      "start": "2026-10-09",
+      "end": "2026-11-05"
+    },
+    "trend": {
+      "start": "2026-09-05",
+      "end": "2026-12-03"
+    }
+  },
+  "totals": {
+    "clicks": 5,
+    "impressions": 688,
+    "ctr": 0.0073,
+    "position": 22.2
+  },
+  "previousTotals": {
+    "clicks": 0,
+    "impressions": 56,
+    "ctr": 0,
+    "position": 20.6
+  },
+  "daily": [
+    {
+      "date": "2026-10-25",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0
+    },
+    {
+      "date": "2026-10-26",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0
+    },
+    {
+      "date": "2026-10-27",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 37.5
+    },
+    {
+      "date": "2026-10-28",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 25.8
+    },
+    {
+      "date": "2026-10-29",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 34.4
+    },
+    {
+      "date": "2026-10-30",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "date": "2026-10-31",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "date": "2026-11-01",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 51.7
+    },
+    {
+      "date": "2026-11-02",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 6.7
+    },
+    {
+      "date": "2026-11-03",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.2
+    },
+    {
+      "date": "2026-11-04",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 12.7
+    },
+    {
+      "date": "2026-11-05",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "date": "2026-11-06",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "date": "2026-11-07",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 23.1
+    },
+    {
+      "date": "2026-11-08",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "date": "2026-11-09",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 12.5
+    },
+    {
+      "date": "2026-11-10",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 14
+    },
+    {
+      "date": "2026-11-11",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 27.1
+    },
+    {
+      "date": "2026-11-12",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 35.9
+    },
+    {
+      "date": "2026-11-13",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 11.6
+    },
+    {
+      "date": "2026-11-14",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 8.6
+    },
+    {
+      "date": "2026-11-15",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 20.8
+    },
+    {
+      "date": "2026-11-16",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 16.2
+    },
+    {
+      "date": "2026-11-17",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "date": "2026-11-18",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0
+    },
+    {
+      "date": "2026-11-19",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0
+    },
+    {
+      "date": "2026-11-20",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0
+    },
+    {
+      "date": "2026-11-21",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 7.6
+    },
+    {
+      "date": "2026-11-22",
+      "clicks": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 25.3
+    },
+    {
+      "date": "2026-11-23",
+      "clicks": 0,
+      "impressions": 35,
+      "ctr": 0,
+      "position": 21.1
+    },
+    {
+      "date": "2026-11-24",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 11.8
+    },
+    {
+      "date": "2026-11-25",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 17.3
+    },
+    {
+      "date": "2026-11-26",
+      "clicks": 0,
+      "impressions": 43,
+      "ctr": 0,
+      "position": 14.2
+    },
+    {
+      "date": "2026-11-27",
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 25.6
+    },
+    {
+      "date": "2026-11-28",
+      "clicks": 0,
+      "impressions": 56,
+      "ctr": 0,
+      "position": 24.1
+    },
+    {
+      "date": "2026-11-29",
+      "clicks": 1,
+      "impressions": 55,
+      "ctr": 0.0182,
+      "position": 29.1
+    },
+    {
+      "date": "2026-11-30",
+      "clicks": 2,
+      "impressions": 58,
+      "ctr": 0.0345,
+      "position": 27.9
+    },
+    {
+      "date": "2026-12-01",
+      "clicks": 1,
+      "impressions": 57,
+      "ctr": 0.0175,
+      "position": 29.3
+    },
+    {
+      "date": "2026-12-02",
+      "clicks": 1,
+      "impressions": 68,
+      "ctr": 0.0147,
+      "position": 27
+    },
+    {
+      "date": "2026-12-03",
+      "clicks": 0,
+      "impressions": 51,
+      "ctr": 0,
+      "position": 17
+    }
+  ],
+  "pages": [
+    {
+      "page": "https://costthere.com/colombia/cartagena",
+      "clicks": 2,
+      "impressions": 30,
+      "ctr": 0.0667,
+      "position": 10.9
+    },
+    {
+      "page": "https://costthere.com/japan/hakuba",
+      "clicks": 1,
+      "impressions": 95,
+      "ctr": 0.0105,
+      "position": 22.5
+    },
+    {
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 1,
+      "impressions": 50,
+      "ctr": 0.02,
+      "position": 25.5
+    },
+    {
+      "page": "https://costthere.com/peru/lima",
+      "clicks": 1,
+      "impressions": 55,
+      "ctr": 0.0182,
+      "position": 9.3
+    },
+    {
+      "page": "https://costthere.com/",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 3.4
+    },
+    {
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 100,
+      "ctr": 0,
+      "position": 16.6
+    },
+    {
+      "page": "https://costthere.com/colombia/bogota",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.3
+    },
+    {
+      "page": "https://costthere.com/colombia/cali",
+      "clicks": 0,
+      "impressions": 67,
+      "ctr": 0,
+      "position": 12.8
+    },
+    {
+      "page": "https://costthere.com/colombia/medellin",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "page": "https://costthere.com/colombia/palomino",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "page": "https://costthere.com/colombia/salento",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 23.6
+    },
+    {
+      "page": "https://costthere.com/colombia/santa-marta",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 16.6
+    },
+    {
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 68,
+      "ctr": 0,
+      "position": 63.7
+    },
+    {
+      "page": "https://costthere.com/japan/furano",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 42.1
+    },
+    {
+      "page": "https://costthere.com/japan/hiroshima",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 4.9
+    },
+    {
+      "page": "https://costthere.com/japan/kyoto",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 10.2
+    },
+    {
+      "page": "https://costthere.com/japan/niseko",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 11.3
+    },
+    {
+      "page": "https://costthere.com/japan/osaka",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 12.8
+    },
+    {
+      "page": "https://costthere.com/japan/rusutsu",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 36.9
+    },
+    {
+      "page": "https://costthere.com/peru",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "position": 11.4
+    },
+    {
+      "page": "https://costthere.com/peru/arequipa",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "page": "https://costthere.com/peru/cusco",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 16.8
+    },
+    {
+      "page": "https://costthere.com/peru/huacachina",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "page": "https://costthere.com/peru/salkantay",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 11
+    }
+  ],
+  "previousPages": [
+    {
+      "page": "https://costthere.com/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "page": "https://costthere.com/colombia/bogota",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 12.1
+    },
+    {
+      "page": "https://costthere.com/colombia/cartagena",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 58.3
+    },
+    {
+      "page": "https://costthere.com/colombia/medellin",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://costthere.com/colombia/palomino",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "page": "https://costthere.com/colombia/salento",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "page": "https://costthere.com/peru",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "page": "https://costthere.com/peru/arequipa",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.8
+    },
+    {
+      "page": "https://costthere.com/peru/colca",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "page": "https://costthere.com/peru/cusco",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "page": "https://costthere.com/peru/huacachina",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 5.7
+    },
+    {
+      "page": "https://costthere.com/peru/lima",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 16.4
+    },
+    {
+      "page": "https://costthere.com/peru/salkantay",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 40.5
+    }
+  ],
+  "queries": [
+    {
+      "query": "average cost of coffee in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "query": "average meal cost in colombia",
+      "page": "https://costthere.com/colombia/cali",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "calico hakuba",
+      "page": "https://costthere.com/japan/hakuba",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 56.5
+    },
+    {
+      "query": "cartagena colombia cost of living",
+      "page": "https://costthere.com/colombia/cartagena",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 61
+    },
+    {
+      "query": "cena lima",
+      "page": "https://costthere.com/peru/lima",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 41
+    },
+    {
+      "query": "colombia cost",
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 96
+    },
+    {
+      "query": "colombia precios",
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 69
+    },
+    {
+      "query": "colombia prices",
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 83
+    },
+    {
+      "query": "common prices in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 71.5
+    },
+    {
+      "query": "cost of food in colombia in u.s. dollars",
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 58.8
+    },
+    {
+      "query": "cost of food in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 75
+    },
+    {
+      "query": "cost of food in medellin colombia",
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 61
+    },
+    {
+      "query": "cost of food in tokyo",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 64
+    },
+    {
+      "query": "cost there",
+      "page": "https://costthere.com/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "costa cali",
+      "page": "https://costthere.com/colombia/cali",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 37.5
+    },
+    {
+      "query": "costs in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 100
+    },
+    {
+      "query": "food price in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 67
+    },
+    {
+      "query": "food price japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 69
+    },
+    {
+      "query": "food prices in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 67
+    },
+    {
+      "query": "food prices japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 68
+    },
+    {
+      "query": "furano",
+      "page": "https://costthere.com/japan/furano",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 46
+    },
+    {
+      "query": "furano city centre",
+      "page": "https://costthere.com/japan/furano",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "query": "furano town",
+      "page": "https://costthere.com/japan/furano",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 91.3
+    },
+    {
+      "query": "hakuba",
+      "page": "https://costthere.com/japan/hakuba",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "harga makanan di jepang berapa yen",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 77
+    },
+    {
+      "query": "harga makanan di jepun",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 72
+    },
+    {
+      "query": "hokuba",
+      "page": "https://costthere.com/japan/hakuba",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "query": "how much are beers",
+      "page": "https://costthere.com/japan/hakuba",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "how much is a beer in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 78
+    },
+    {
+      "query": "how much is a coffee in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 84
+    },
+    {
+      "query": "how much is a coffee in japan",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 67
+    },
+    {
+      "query": "how much is a coke in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 59
+    },
+    {
+      "query": "how much is a meal in peru in sol",
+      "page": "https://costthere.com/peru",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.1
+    },
+    {
+      "query": "how much is food in tokyo japan",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 60
+    },
+    {
+      "query": "hyrbid hakuba",
+      "page": "https://costthere.com/japan/hakuba",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 58
+    },
+    {
+      "query": "in us dollars",
+      "page": "https://costthere.com/japan/rusutsu",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "is cartagena expensive",
+      "page": "https://costthere.com/colombia/cartagena",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 61
+    },
+    {
+      "query": "japan cost",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 91
+    },
+    {
+      "query": "japan food price",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 79
+    },
+    {
+      "query": "japan food prices",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 69.5
+    },
+    {
+      "query": "japan price",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 71
+    },
+    {
+      "query": "japan price",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "query": "japan prices",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "japanese prices",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 77
+    },
+    {
+      "query": "japani hintataso",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 86
+    },
+    {
+      "query": "japonya da su kaç yen",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 73
+    },
+    {
+      "query": "japonya fiyatlar",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 82
+    },
+    {
+      "query": "japonya market fiyatları",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+    },
+    {
+      "query": "kawahiro nozawa onsen",
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "query": "kosten japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 96
+    },
+    {
+      "query": "kyoto currency",
+      "page": "https://costthere.com/japan/kyoto",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 39
+    },
+    {
+      "query": "minimum in cali",
+      "page": "https://costthere.com/colombia/cali",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 100
+    },
+    {
+      "query": "nozawa",
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 23
+    },
+    {
+      "query": "nozawa lift pass",
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 63
+    },
+    {
+      "query": "nozawa onsen lift pass",
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 64
+    },
+    {
+      "query": "nozawa onsen lift tickets",
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 58
+    },
+    {
+      "query": "nozawa onsen ski pass",
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 63.5
+    },
+    {
+      "query": "nozawa ski pass",
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 61
+    },
+    {
+      "query": "osaka hintataso",
+      "page": "https://costthere.com/japan/osaka",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 29
+    },
+    {
+      "query": "peru costs",
+      "page": "https://costthere.com/peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 96
+    },
+    {
+      "query": "peru precio",
+      "page": "https://costthere.com/peru",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 58
+    },
+    {
+      "query": "precios colombianos",
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 84
+    },
+    {
+      "query": "preço das coisas na colômbia",
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 65
+    },
+    {
+      "query": "price",
+      "page": "https://costthere.com/colombia/cartagena",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "price in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 58
+    },
+    {
+      "query": "price japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 66.5
+    },
+    {
+      "query": "price of food in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 67
+    },
+    {
+      "query": "price of food in tokyo",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 58
+    },
+    {
+      "query": "price of food japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 81
+    },
+    {
+      "query": "price per person",
+      "page": "https://costthere.com/japan/osaka",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "price tokyo",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 42.5
+    },
+    {
+      "query": "prices in japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 90.5
+    },
+    {
+      "query": "pricing in japan",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+    },
+    {
+      "query": "priser i japan",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 88
+    },
+    {
+      "query": "que se puede comprar",
+      "page": "https://costthere.com/colombia",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "query": "salento coffee menu",
+      "page": "https://costthere.com/colombia/salento",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 86
+    },
+    {
+      "query": "tatsumi nozawa onsen",
+      "page": "https://costthere.com/japan/nozawa-onsen",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 68
+    },
+    {
+      "query": "tokyo cost",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 73.5
+    },
+    {
+      "query": "tokyo food cost",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 62
+    },
+    {
+      "query": "tokyo food prices",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 66
+    },
+    {
+      "query": "tokyo price",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 75
+    },
+    {
+      "query": "tokyo prices",
+      "page": "https://costthere.com/japan/tokyo",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 84
+    },
+    {
+      "query": "what is the cost there?",
+      "page": "https://costthere.com/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "är det dyrt",
+      "page": "https://costthere.com/peru/lima",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "стоимость еды в японии",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 77
+    },
+    {
+      "query": "קניות ביפן מחירים",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 91
+    },
+    {
+      "query": "هيروشيما",
+      "page": "https://costthere.com/japan/hiroshima",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "일본 가격",
+      "page": "https://costthere.com/japan",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 69
+    }
+  ],
+  "countries": [
+    {
+      "country": "aus",
+      "clicks": 1,
+      "impressions": 93,
+      "ctr": 0.0108,
+      "position": 21
+    },
+    {
+      "country": "col",
+      "clicks": 1,
+      "impressions": 68,
+      "ctr": 0.0147,
+      "position": 8.4
+    },
+    {
+      "country": "fin",
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333,
+      "position": 41
+    },
+    {
+      "country": "gbr",
+      "clicks": 1,
+      "impressions": 51,
+      "ctr": 0.0196,
+      "position": 15
+    },
+    {
+      "country": "usa",
+      "clicks": 1,
+      "impressions": 147,
+      "ctr": 0.0068,
+      "position": 22.2
+    },
+    {
+      "country": "abw",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "country": "are",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 33.7
+    },
+    {
+      "country": "arg",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 62.9
+    },
+    {
+      "country": "aut",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "country": "aze",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 92
+    },
+    {
+      "country": "bel",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "country": "bgd",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 18.3
+    },
+    {
+      "country": "bhr",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 99
+    },
+    {
+      "country": "blr",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 60
+    },
+    {
+      "country": "blz",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "country": "bol",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 72
+    },
+    {
+      "country": "bra",
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 54.3
+    },
+    {
+      "country": "can",
+      "clicks": 0,
+      "impressions": 41,
+      "ctr": 0,
+      "position": 24.7
+    },
+    {
+      "country": "che",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "country": "chl",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 24.7
+    },
+    {
+      "country": "civ",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 59
+    },
+    {
+      "country": "cri",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 3.8
+    },
+    {
+      "country": "cze",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 3.3
+    },
+    {
+      "country": "deu",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+    },
+    {
+      "country": "dnk",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "country": "dza",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+    },
+    {
+      "country": "ecu",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "country": "egy",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "country": "esp",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5.3
+    },
+    {
+      "country": "est",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "country": "fra",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "country": "grc",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 27
+    },
+    {
+      "country": "hkg",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 73
+    },
+    {
+      "country": "hrv",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "country": "idn",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 31.2
+    },
+    {
+      "country": "ind",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 50.4
+    },
+    {
+      "country": "irl",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.8
+    },
+    {
+      "country": "irq",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "country": "isr",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 42.8
+    },
+    {
+      "country": "ita",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "country": "jpn",
+      "clicks": 0,
+      "impressions": 33,
+      "ctr": 0,
+      "position": 12.8
+    },
+    {
+      "country": "ken",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 55
+    },
+    {
+      "country": "kna",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "country": "kor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 69
+    },
+    {
+      "country": "lbn",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 23
+    },
+    {
+      "country": "lso",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 68
+    },
+    {
+      "country": "lux",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "country": "mar",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 24
+    },
+    {
+      "country": "mex",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 52.8
+    },
+    {
+      "country": "mys",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 42.3
+    },
+    {
+      "country": "nga",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 1
+    },
+    {
+      "country": "nld",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 28.5
+    },
+    {
+      "country": "nor",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "country": "npl",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 62.5
+    },
+    {
+      "country": "nzl",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "country": "omn",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 68
+    },
+    {
+      "country": "pak",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 40.2
+    },
+    {
+      "country": "per",
+      "clicks": 0,
+      "impressions": 48,
+      "ctr": 0,
+      "position": 7.4
+    },
+    {
+      "country": "phl",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 19.5
+    },
+    {
+      "country": "pry",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "country": "qat",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "country": "rus",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 45.7
+    },
+    {
+      "country": "sau",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 98
+    },
+    {
+      "country": "sgp",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 13.9
+    },
+    {
+      "country": "svk",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "country": "swe",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 21.8
+    },
+    {
+      "country": "tca",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "country": "tha",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "country": "tun",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "country": "tur",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 69
+    },
+    {
+      "country": "twn",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6
+    },
+    {
+      "country": "ukr",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 44
+    },
+    {
+      "country": "ury",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "country": "uzb",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 90
+    },
+    {
+      "country": "ven",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 43
+    },
+    {
+      "country": "vnm",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 37.7
+    },
+    {
+      "country": "zaf",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 30.7
+    },
+    {
+      "country": "zwe",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 53
+    }
+  ],
+  "devices": [
+    {
+      "device": "MOBILE",
+      "clicks": 4,
+      "impressions": 440,
+      "ctr": 0.0091,
+      "position": 15.6
+    },
+    {
+      "device": "DESKTOP",
+      "clicks": 1,
+      "impressions": 248,
+      "ctr": 0.004,
+      "position": 33.8
+    }
+  ],
+  "sitemaps": [
+    {
+      "path": "https://costthere.com/sitemap.xml",
+      "lastSubmitted": "2026-10-26T20:38:47.728Z",
+      "isPending": false,
+      "isSitemapsIndex": false,
+      "type": "sitemap",
+      "lastDownloaded": "2026-12-02T20:31:58.579Z",
+      "warnings": "0",
+      "errors": "0",
+      "contents": [
+        {
+          "type": "web",
+          "submitted": "28",
+          "indexed": "0"
+        }
+      ]
+    }
+  ],
+  "inspection": [
+    {
+      "url": "https://costthere.com/",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-30T22:10:01Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/",
+      "userCanonical": "https://costthere.com/"
+    },
+    {
+      "url": "https://costthere.com/colombia",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-22T06:38:37Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia",
+      "userCanonical": "https://costthere.com/colombia"
+    },
+    {
+      "url": "https://costthere.com/japan",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-24T11:29:21Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan",
+      "userCanonical": "https://costthere.com/japan"
+    },
+    {
+      "url": "https://costthere.com/peru",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-18T20:36:52Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/peru",
+      "userCanonical": "https://costthere.com/peru"
+    },
+    {
+      "url": "https://costthere.com/colombia/bogota",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-27T13:04:29Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia/bogota",
+      "userCanonical": "https://costthere.com/colombia/bogota"
+    },
+    {
+      "url": "https://costthere.com/colombia/cali",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-28T02:00:15Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia/cali",
+      "userCanonical": "https://costthere.com/colombia/cali"
+    },
+    {
+      "url": "https://costthere.com/colombia/cartagena",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-25T17:52:04Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia/cartagena",
+      "userCanonical": "https://costthere.com/colombia/cartagena"
+    },
+    {
+      "url": "https://costthere.com/colombia/medellin",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-27T05:06:24Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia/medellin",
+      "userCanonical": "https://costthere.com/colombia/medellin"
+    },
+    {
+      "url": "https://costthere.com/colombia/minca",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-03T17:00:26Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia/minca",
+      "userCanonical": "https://costthere.com/colombia/minca"
+    },
+    {
+      "url": "https://costthere.com/colombia/palomino",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-25T18:27:10Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia/palomino",
+      "userCanonical": "https://costthere.com/colombia/palomino"
+    },
+    {
+      "url": "https://costthere.com/colombia/salento",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-27T12:37:50Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia/salento",
+      "userCanonical": "https://costthere.com/colombia/salento"
+    },
+    {
+      "url": "https://costthere.com/colombia/santa-marta",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-25T18:20:25Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/colombia/santa-marta",
+      "userCanonical": "https://costthere.com/colombia/santa-marta"
+    },
+    {
+      "url": "https://costthere.com/japan/furano",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-10T02:16:02Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/furano",
+      "userCanonical": "https://costthere.com/japan/furano"
+    },
+    {
+      "url": "https://costthere.com/japan/hakuba",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-02T13:51:03Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/hakuba",
+      "userCanonical": "https://costthere.com/japan/hakuba"
+    },
+    {
+      "url": "https://costthere.com/japan/hiroshima",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-19T12:45:50Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/hiroshima",
+      "userCanonical": "https://costthere.com/japan/hiroshima"
+    },
+    {
+      "url": "https://costthere.com/japan/kyoto",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-06T12:06:57Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/kyoto",
+      "userCanonical": "https://costthere.com/japan/kyoto"
+    },
+    {
+      "url": "https://costthere.com/japan/niseko",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-10T02:15:17Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/niseko",
+      "userCanonical": "https://costthere.com/japan/niseko"
+    },
+    {
+      "url": "https://costthere.com/japan/nozawa-onsen",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-23T01:07:56Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/nozawa-onsen",
+      "userCanonical": "https://costthere.com/japan/nozawa-onsen"
+    },
+    {
+      "url": "https://costthere.com/japan/osaka",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-06T12:09:26Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/osaka",
+      "userCanonical": "https://costthere.com/japan/osaka"
+    },
+    {
+      "url": "https://costthere.com/japan/rusutsu",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-10T02:30:48Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/rusutsu",
+      "userCanonical": "https://costthere.com/japan/rusutsu"
+    },
+    {
+      "url": "https://costthere.com/japan/shiga-kogen",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-10T02:15:46Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/shiga-kogen",
+      "userCanonical": "https://costthere.com/japan/shiga-kogen"
+    },
+    {
+      "url": "https://costthere.com/japan/tokyo",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-30T16:51:59Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/japan/tokyo",
+      "userCanonical": "https://costthere.com/japan/tokyo"
+    },
+    {
+      "url": "https://costthere.com/peru/arequipa",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-27T00:02:07Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/peru/arequipa",
+      "userCanonical": "https://costthere.com/peru/arequipa"
+    },
+    {
+      "url": "https://costthere.com/peru/colca",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-27T00:00:58Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/peru/colca",
+      "userCanonical": "https://costthere.com/peru/colca"
+    },
+    {
+      "url": "https://costthere.com/peru/cusco",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-03T16:48:46Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/peru/cusco",
+      "userCanonical": "https://costthere.com/peru/cusco"
+    },
+    {
+      "url": "https://costthere.com/peru/huacachina",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-12-02T00:43:57Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/peru/huacachina",
+      "userCanonical": "https://costthere.com/peru/huacachina"
+    },
+    {
+      "url": "https://costthere.com/peru/lima",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-11-30T21:08:10Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/peru/lima",
+      "userCanonical": "https://costthere.com/peru/lima"
+    },
+    {
+      "url": "https://costthere.com/peru/salkantay",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "lastCrawlTime": "2026-10-27T00:01:03Z",
+      "crawledAs": "MOBILE",
+      "googleCanonical": "https://costthere.com/peru/salkantay",
+      "userCanonical": "https://costthere.com/peru/salkantay"
+    }
+  ]
+}
