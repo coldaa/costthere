@@ -2525,3 +2525,56 @@ Quoted line (luxury): ## CEVICHE DE CORVINA
 
 72.000
 Smaller disagreement: AI overview states 8000. The scraped range still stands.
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 10 to 27.9
+Source (budget): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (budget): - Set lunch _menú_ in Miraflores: 15 to 25 soles, around USD 4 to 7.
+- Set lunch _menú_ in less touristed districts: 10 to 15 soles.
+Source (mid-range): Tip Top, Lima: online menu (official site)
+http://www.tiptop.com.pe/
+Quoted line (mid-range): 1/4 de Pollo Oferta
+ Ofertas con papas y chicha , Promociones
+
+ 1/4 de pollo acompañado de papas fritas y ensalada de lechuga, tomate, rabanito, pepino y&hellip;
+ Añadir al carrito
+
+ S/ 27.90
+
+Typical dinner
+Range: 35 to 700
+Source (budget): Antica Pizzería, Lima: seasonal dishes (official site)
+http://www.anticapizzeria.com.pe/
+Quoted line (budget): OSSOBUCO CON FETTUCCINE
+Salsa Alfredo, pomodoro, aglio olio o pesto.
+
+ S/. 58
+
+PIZZA SANDRITA
+Tocino crocante, tomate en cuadritos, chorizo y arúgula.
+
+ S/. 45
+
+CROCANTE DE MANZANA CON HELADO
+Pie en base a manzana y canela acompañado de helado de vainilla.
+
+ S/. 20
+
+BRUSCHETTA ANTICA
+Gorgonzola, berenjena, provolone, arúgula y reducción de balsámico.
+
+ S/. 25
+
+FETUCCINE ALFREDO
+Crema de leche, parmesano y jamón inglés
+
+ S/. 35
+Source (mid-range): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (mid-range): - A mid-range rooftop dinner with cocktails: 90 to 150 soles per person.
+Source (luxury): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (luxury): - A headline tasting menu: 700 soles and up, per person.

@@ -28,23 +28,30 @@
         {
           "name": "budget",
           "low": 10,
-          "high": 15,
-          "buys": "A set lunch menú inland from the tourist core: starter, main, and a drink."
+          "high": 25,
+          "buys": "A set lunch menú of starter, main and usually a drink: 10 to 15 soles inland, 15 to 25 in Miraflores.",
+          "source": {
+            "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
+            "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
         },
         {
           "name": "mid-range",
-          "low": 15,
-          "high": 25,
-          "buys": "A set lunch menú in Miraflores: starter, main, and a drink."
+          "low": 27.9,
+          "high": 27.9,
+          "buys": "A quarter chicken with chips, salad and chicha morada at Tip Top, the Lima diner chain.",
+          "source": {
+            "title": "Tip Top, Lima: online menu (official site)",
+            "url": "http://www.tiptop.com.pe/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
         }
-      ],
-      "source": {
-        "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
-        "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
-      },
-      "checked": "2026-10-30",
-      "check": "verified",
-      "searchChecked": true
+      ]
     },
     {
       "id": "beer",
@@ -119,30 +126,44 @@
       "bands": [
         {
           "name": "budget",
-          "low": 40,
-          "high": 70,
-          "buys": "A sit-down dinner with a drink at a neighbourhood restaurant."
+          "low": 35,
+          "high": 58,
+          "buys": "A pasta or pizza at Antica Pizzería, from fettuccine Alfredo to ossobuco with fettuccine.",
+          "source": {
+            "title": "Antica Pizzería, Lima: seasonal dishes (official site)",
+            "url": "http://www.anticapizzeria.com.pe/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
         },
         {
           "name": "mid-range",
           "low": 90,
           "high": 150,
-          "buys": "A rooftop dinner with cocktails in Miraflores."
+          "buys": "A rooftop dinner with cocktails in Miraflores.",
+          "source": {
+            "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
+            "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
         },
         {
           "name": "luxury",
           "low": 700,
           "high": 700,
-          "buys": "A tasting-menu night at a headline restaurant."
+          "buys": "A tasting-menu night at a headline restaurant.",
+          "source": {
+            "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
+            "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
+          },
+          "checked": "2026-12-04",
+          "check": "verified",
+          "searchChecked": true
         }
-      ],
-      "source": {
-        "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
-        "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
-      },
-      "checked": "2026-10-30",
-      "check": "verified",
-      "searchChecked": true
+      ]
     }
   ],
   "sources": [
@@ -173,6 +194,14 @@
     {
       "title": "Peru tourism arrivals September 2026, Tourism Review",
       "url": "https://www.tourism-review.com/perus-tourism-sector-reported-continued-decrease-news15688"
+    },
+    {
+      "title": "Tip Top, Lima: online menu (official site)",
+      "url": "http://www.tiptop.com.pe/"
+    },
+    {
+      "title": "Antica Pizzería, Lima: seasonal dishes (official site)",
+      "url": "http://www.anticapizzeria.com.pe/"
     }
   ],
   "answer": "Lima is a large coastal capital where tourist districts charge more than a neighbourhood table. Miraflores and Barranco price cafés, dinners, and taxis for visitors, while a weekday menú inland still costs little. Crossing town on the Metropolitano is cheap; eating in the hotel districts is where the bill grows. Day-to-day spend is in soles, and a visitor can eat well without spending like a tasting-menu night.",
