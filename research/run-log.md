@@ -2451,3 +2451,14 @@ Quoted line: One-way ticket (You can use transit system IC cards.)
  1,500 yen
 
 Search check skipped. SerpAPI was not called.
+
+Huacachina, checked by hand on 2026-12-04 (Firecrawl was not available; the page was read directly)
+
+Uber or inDrive to Ica bus station
+Range: 15 to 20
+Source: Uber and taxi apps in Ica and Huacachina, Huacachina.com
+https://www.huacachina.com/travel-tips/uber-and-taxi-apps-in-ica-and-huacachina-do-they-actually-work/
+Quoted line: For the specific Ica-to-Huacachina hop, whether you use an app or a street taxi, the fair rate for the whole car is around S/15–20 (roughly $4–5) for the 10–15 minute ride.
+Also on the page: Drivers who catch you at an Ica bus terminal often open at S/30–40, which is exactly where an app’s upfront, pre-agreed fare can save you the haggle — when a car is available.
+
+Search check skipped. SerpAPI was not called.

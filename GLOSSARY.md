@@ -84,6 +84,10 @@ _Avoid_: category, section page
 The lede on a place page that has one: a few sentences on how expensive that place is for a tourist, in local currency. It does not repeat the lows and highs printed in the guide. The trip page does not show it.
 _Avoid_: FAQ, intro, price list
 
+**Country answer**:
+The lede on a country hub: what a meal, a coffee and a beer cost on average across the country's guides, in local currency with a dated dollar figure beside each, and which place is cheapest and which most expensive by site rank. It is calculated from the catalogue, not written.
+_Avoid_: FAQ, intro, summary
+
 **Brief**:
 Sourced sentences on a place page about tourism in that place: how prevalent it is in the local economy, and how many tourists visit. It is not the answer. The trip page does not show it.
 _Avoid_: background, overview, about
@@ -97,7 +101,7 @@ The "How expensive is {place}?" block on a city page. It holds sourced sentences
 _Avoid_: cost of living, FAQ
 
 **Site rank**:
-Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the reference rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks and ski resorts are excluded.
+Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the day's rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks are excluded; a ski resort is ranked on its everyday items like any town.
 _Avoid_: league table, cost of living index
 
 **Source**:
@@ -117,7 +121,7 @@ A typical amount for one item across that country's city guides: the mid-range w
 _Avoid_: mean price, national price
 
 **Cheapest city**:
-The city in a country with the lowest sum of the coffee, lunch, beer, and dinner midpoints. A midpoint is the middle of the mid-range where the item has bands, otherwise the middle of the single range. Treks and ski resorts are excluded. Cities on the same sum are all the cheapest.
+The city in a country with the lowest site rank index, so a place page and the country hub name the same one. Treks are excluded. Cities on the same index are all the cheapest.
 _Avoid_: cheapest place, budget city
 
 ## Converter
@@ -131,7 +135,7 @@ The currency the traveller thinks in. On a place page it is the translation besi
 _Avoid_: base currency, from currency, display currency
 
 **Rate**:
-A mid-market reference for converting between a home currency and a local currency. Cards, ATMs, and street exchanges will be worse. When the phone is offline, the last saved rate still converts.
+A mid-market reference for converting between a home currency and a local currency, for one day. Cards, ATMs, and street exchanges will be worse. When the phone is offline, the last saved rate still converts. A build fetches the day's rate for the dollar figures and site rank it prints, and falls back to the saved fallback rate without the network.
 _Avoid_: live FX, bank rate, verified rate
 
 ## Trip
@@ -183,7 +187,7 @@ The unauthenticated home at `/`. It is not a country hub and not a trip.
 _Avoid_: homepage (when you mean the hub), marketing site
 
 **Country hub**:
-The page at `/{country}`. Converter, local currency, country averages, and links to that country's places. A saved trip does not pick a place here.
+The page at `/{country}`. The country answer, food and drink country averages with a dated dollar figure beside each, the country's places from cheapest to most expensive by site rank, a comparison of its ski resorts where it has any, the converter, and links to that country's places. A saved trip does not pick a place here.
 _Avoid_: country page, destination home, index
 
 **Place page**:

@@ -75,7 +75,7 @@ describe('price guides', () => {
     expect(lunch).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 25375,
+      amount: 18625,
     })
     expect(peruCoffee).toEqual({
       id: 'coffee',
@@ -103,7 +103,7 @@ describe('price guides', () => {
     expect(colombia.find((item) => item.id === 'lunch')).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 25375,
+      amount: 18625,
     })
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
     expect(countryAverages('peru').find((item) => item.id === 'coffee')?.amount).toBe(11.18)

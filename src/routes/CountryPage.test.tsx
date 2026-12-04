@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -52,17 +52,38 @@ describe('CountryPage', () => {
       ),
     ).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Currency converter' })).toBeVisible()
-    expect(screen.getByRole('heading', { name: 'Average prices' })).toBeVisible()
     expect(screen.queryByRole('heading', { name: 'Typical prices' })).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Select a city' })).toBeVisible()
     expect(
       screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
-    ).toEqual(['Currency converter', 'Select a city', 'Average prices'])
-    expect(screen.getByText('COP 10,579')).toBeVisible()
+    ).toEqual([
+      'Food and drink prices in Colombia',
+      'Cheapest to most expensive places in Colombia',
+      'Currency converter',
+      'Select a city',
+    ])
+    expect(screen.getByText(/^Averaged across 8 Colombia price guides, a meal out costs about COP 18,600 \(US\$5\.90\)/)).toBeVisible()
+    expect(screen.getByText('COP 10,600')).toBeVisible()
+    expect(screen.getByText(/Dollars at the mid-market rate of 27 Oct 2026\./)).toBeVisible()
     expect(screen.queryByText(/to 14,000/)).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Price guide/ })).not.toBeInTheDocument()
     expect(screen.queryByText('TransMilenio / SITP')).not.toBeInTheDocument()
     expect(screen.queryByText('Metro')).not.toBeInTheDocument()
+  })
+
+  it('prices the hub at the rate it was built with when that is newer than the rate in hand', () => {
+    const script = document.createElement('script')
+    script.type = 'application/json'
+    script.id = 'usd-rates'
+    script.textContent = JSON.stringify({ date: '2026-12-04', rates: { USD: 1, COP: 4000, PEN: 3.7, JPY: 150 } })
+    document.head.append(script)
+    try {
+      renderCountry('colombia')
+      expect(screen.getByText(/a meal out costs about COP 18,600 \(US\$4\.66\)/)).toBeVisible()
+      expect(screen.getByText(/Dollars at the mid-market rate of 4 Dec 2026\./)).toBeVisible()
+    } finally {
+      script.remove()
+    }
   })
 
   it('opens the same trip and country links as the home menu', async () => {
@@ -83,8 +104,9 @@ describe('CountryPage', () => {
   it('links every catalogue city so the hub can be crawled', () => {
     renderCountry('colombia')
 
+    const guides = within(screen.getByRole('navigation', { name: 'City price guides' }))
     for (const stop of placesForCountry('colombia')) {
-      expect(screen.getByRole('link', { name: stop.name })).toHaveAttribute('href', `/colombia/${stop.id}`)
+      expect(guides.getByRole('link', { name: stop.name })).toHaveAttribute('href', `/colombia/${stop.id}`)
     }
   })
 
@@ -98,9 +120,26 @@ describe('CountryPage', () => {
       ),
     ).toBeVisible()
     expect(screen.queryByRole('navigation', { name: 'Country' })).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Lima' })).toHaveAttribute('href', '/peru/lima')
-    expect(screen.getByRole('link', { name: 'Salkantay Trek' })).toHaveAttribute('href', '/peru/salkantay')
+    const guides = within(screen.getByRole('navigation', { name: 'City price guides' }))
+    expect(guides.getByRole('link', { name: 'Lima' })).toHaveAttribute('href', '/peru/lima')
+    expect(guides.getByRole('link', { name: 'Salkantay Trek' })).toHaveAttribute('href', '/peru/salkantay')
     expect(screen.queryByText('Metropolitano')).not.toBeInTheDocument()
+  })
+
+  it('compares the Japan ski resorts, cheapest day pass first', () => {
+    renderCountry('japan')
+    const ski = screen.getByRole('heading', { name: 'Ski resorts in Japan' }).closest('section')
+    if (!ski) throw new Error('No ski section')
+    const resorts = within(ski).getAllByRole('heading', { level: 3 })
+    expect(resorts).toHaveLength(6)
+    expect(resorts[0]).toHaveAccessibleName('Nozawa Onsen')
+    expect(resorts.at(-1)).toHaveAccessibleName('Rusutsu')
+    expect(within(ski).getAllByRole('link', { name: 'Hakuba' })[0]).toHaveAttribute('href', '/japan/hakuba')
+  })
+
+  it.each(['colombia', 'peru'] as const)('has no ski section on the %s hub', (slug) => {
+    renderCountry(slug)
+    expect(screen.queryByRole('heading', { name: /^Ski resorts/ })).not.toBeInTheDocument()
   })
 
   it.each(['colombia', 'japan', 'peru'] as const)('offers to plan a trip on the %s hub until this phone keeps one', (slug) => {

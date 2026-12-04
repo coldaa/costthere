@@ -1,5 +1,6 @@
-import { useLayoutEffect, useState } from 'react'
-import { countryAverages } from '../data/price-guides'
+import { useLayoutEffect, useMemo, useState } from 'react'
+import { countryHubSections } from '../../scripts/country-hub.mjs'
+import { siteExpenseIndex } from '../../scripts/price-index.mjs'
 import { Converter } from '../components/Converter'
 import { OfferList } from '../components/OfferCard'
 import { FreshnessBanner } from '../components/FreshnessBanner'
@@ -7,12 +8,31 @@ import { SiteMenu } from '../components/SiteMenu'
 import { Wordmark } from '../components/Wordmark'
 import { TripCallout } from '../components/TripCallout'
 import { TripEditor } from '../components/TripEditor'
-import { formatLocal } from '../features/converter/conversion'
 import { planTripPath, tripPath, type Trip } from '../features/trip/trip'
-import { placeBySlug, placesForCountry, type CatalogueCountry } from '../data/catalogue'
+import { countries, placeBySlug, placesForCountry, publishedPlaces, type CatalogueCountry } from '../data/catalogue'
+import { FALLBACK_RATES } from '../features/rates/fallback-rates'
+import { newestUsdRates, readBuildUsdRates, snapshotUsdRates, type UsdRates } from '../features/rates/usd-rates'
 import { clearStoredTrip, readStoredTrip, writeStoredTrip } from '../features/trip/trip-storage'
 import { useRates } from '../hooks/useRates'
 import { readHomeCurrency, type HomeCurrency } from '../features/converter/home-currency'
+
+// The priced sections are the same HTML the build writes into the static hub
+// (scripts/country-hub.mjs). Their dollars use the newest rate the page has:
+// the day's rate once it loads, or the rate the page was built with until then.
+const HUB_PLACES = publishedPlaces().map((place) => ({ ...place, countrySlug: place.country }))
+
+function hubSections(country: CatalogueCountry, usdRates: UsdRates) {
+  const ranking = siteExpenseIndex({ countries: countries(), places: HUB_PLACES }, usdRates.rates)
+  return countryHubSections(
+    country,
+    HUB_PLACES.filter((place) => place.countrySlug === country.slug),
+    { ranking, rates: usdRates.rates, rateDate: usdRates.date },
+  )
+}
+
+function Section({ html }: { html: string }) {
+  return html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : null
+}
 
 export function CountryPage({ country }: { country: CatalogueCountry }) {
   const destinations = placesForCountry(country.slug)
@@ -20,7 +40,12 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
   const [homeCurrency, setHomeCurrency] = useState<HomeCurrency>(() =>
     readHomeCurrency(window.localStorage, navigator.language),
   )
-  const averages = countryAverages(country.slug)
+  const [buildRates] = useState(() => readBuildUsdRates())
+  const usdRates = useMemo(
+    () => newestUsdRates(snapshotUsdRates(rates.snapshot ?? FALLBACK_RATES), buildRates),
+    [rates.snapshot, buildRates],
+  )
+  const sections = useMemo(() => hubSections(country, usdRates), [country, usdRates])
   const stored = readStoredTrip()
   const showCallout = stored.state !== 'ok' || visits(stored.trip, country.slug)
   const [editor, setEditor] = useState<{ baseline: Trip; draft: Trip } | null>(null)
@@ -56,9 +81,15 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
       </header>
 
       <h1 className="place-title">{`Prices in ${country.name}`}</h1>
+      <Section html={sections.answer} />
       <p className="guide-note">
         {`${country.name} uses the ${country.currencyName} (${country.currency}). Each city has a price guide of typical local prices so you can judge a quote, and a converter to see specific prices in your home currency.`}
       </p>
+
+      <Section html={sections.prices} />
+      <OfferList countries={[country]} link="countryLink" rates={rates.snapshot} home={homeCurrency} />
+      <Section html={sections.comparison} />
+      <Section html={sections.skiResorts} />
 
       <h2>Currency converter</h2>
       <Converter
@@ -86,22 +117,6 @@ export function CountryPage({ country }: { country: CatalogueCountry }) {
             ))}
           </ul>
         </nav>
-
-        <h2>Average prices</h2>
-        <ol className="guide-list">
-          {averages.map((item) => (
-            <li key={item.id}>
-              <div className="guide-row">
-                <span>{item.label}</span>
-                <strong>{formatLocal(item.amount, country)}</strong>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <OfferList countries={[country]} link="countryLink" rates={rates.snapshot} home={homeCurrency} />
-        <p className="guide-note">
-          Averages across the city guides. Typical ranges, not live.
-        </p>
       </section>
       {editor ? (
         <TripEditor baseline={editor.baseline} draft={editor.draft} onSave={saveTrip} onCancel={() => setEditor(null)} />

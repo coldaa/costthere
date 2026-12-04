@@ -1918,6 +1918,157 @@ a.home-country-option:hover {
   font-size: 0.82rem;
 }
 
+/* Country hub: the answer, food and drink averages, the cheapest-to-dearest
+   list and the ski resorts. The same HTML is static and React-rendered. */
+.country-answer {
+  margin: 0.2rem 0 1.5rem;
+}
+
+.country-answer-text {
+  margin: 0 0.35rem 0.6rem;
+  max-width: 65ch;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.country-answer a,
+.country-prices li > p a,
+.country-ski .guide-note a {
+  color: var(--primary);
+}
+
+.country-prices,
+.country-compare,
+.country-ski {
+  margin: 2rem 0 1.5rem;
+}
+
+.country-prices h2,
+.country-compare h2,
+.country-ski h2 {
+  margin-bottom: 0.6rem;
+}
+
+.country-prices h3.guide-item-title,
+.country-ski h3.guide-item-title {
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+}
+
+.country-prices .guide-item-mark,
+.country-ski .guide-item-mark {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+}
+
+.country-prices .guide-item-mark img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.country-ski h3.guide-item-title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.country-ski .guide-row + .guide-row {
+  margin-top: 0.35rem;
+}
+
+.country-compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  border-radius: var(--shape-lg);
+  background: var(--surface-container-low);
+}
+
+.country-compare-list > li {
+  padding: 0.6rem 1.15rem 0.85rem;
+}
+
+.country-compare-list > li + li {
+  border-top: 1px solid var(--outline-variant);
+}
+
+.country-compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.country-compare-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary);
+  font-variation-settings: 'SOFT' 30, 'WONK' 1;
+}
+
+.country-compare-head span {
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* One neutral hue both ways: the bar says how far from average, the words say
+   which way. Colour does not say whether a place is good value. */
+.country-compare-bar {
+  position: relative;
+  height: 0.5rem;
+  margin: 0.2rem 0 0.5rem;
+  border-radius: var(--shape-full);
+  background: var(--surface-container-high);
+}
+
+.country-compare-bar::after {
+  content: '';
+  position: absolute;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  left: 50%;
+  width: 2px;
+  background: var(--on-surface-variant);
+  transform: translateX(-50%);
+}
+
+.country-compare-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--on-surface-variant);
+  opacity: 0.6;
+}
+
+.country-compare-fill.is-below {
+  border-radius: 4px 0 0 4px;
+}
+
+.country-compare-fill.is-above {
+  border-radius: 0 4px 4px 0;
+}
+
+.country-compare-list p span {
+  white-space: nowrap;
+}
+
+.country-compare-list p {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .place-sources .guide-note {
   margin-top: 0;
 }
@@ -2895,7 +3046,9 @@ a.home-country-option:hover {
 }
 
 .guide-column .guide h3.guide-item-title,
-.guide-offers h3.guide-item-title {
+.guide-offers h3.guide-item-title,
+.country-prices h3.guide-item-title,
+.country-ski h3.guide-item-title {
   display: flex;
   align-items: center;
   gap: 0.9rem;

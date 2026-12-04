@@ -39,7 +39,7 @@ describe('eSIM offer on the country page', () => {
     localStorage.setItem(HOME_CURRENCY_KEY, 'GBP')
   })
 
-  it('ends Average prices with the Peru offer on the Peru country-page link', () => {
+  it('follows the food and drink prices with the Peru offer on the Peru country-page link', () => {
     renderCountry('peru')
     const [link] = esimLinks()
     expect(esimLinks()).toHaveLength(1)
@@ -49,8 +49,8 @@ describe('eSIM offer on the country page', () => {
     expect(within(link).getByText('£3.37 to £21.70')).toBeVisible()
     expect(within(link).getByText('Partner link')).toBeVisible()
 
-    const averages = screen.getByRole('heading', { name: 'Average prices' })
-    expect(averages.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const prices = screen.getByRole('heading', { name: 'Food and drink prices in Peru' })
+    expect(prices.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('uses the Colombia country-page link on Colombia', () => {
