@@ -9,17 +9,6 @@ export { escapeHtml, formatAmount, formatRange, renderGuideSection }
 
 export const DEFAULT_SITE_URL = 'https://costthere.com'
 
-// Travelpayouts affiliate script, added to the head of every generated page.
-export const TRAVELPAYOUTS_SCRIPT = `<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
-  (function () {
-      var script = document.createElement("script");
-      script.async = 1;
-      script.setAttribute("data-cmp-ab","2");
-      script.src = 'https://emrldco.com/NTk4NjQz.js?t=598643';
-      document.head.appendChild(script);
-  })();
-</script>`
-
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 export const CITY_ITEM_IDS = ['coffee', 'lunch', 'beer', 'water', 'taxi', 'transit', 'dinner']
@@ -1051,7 +1040,6 @@ ${siblingLinks}
 <html lang="en-GB" data-country="${escapeHtml(country.slug)}" data-currency="${escapeHtml(country.currency)}">
   <head>
     <meta charset="UTF-8" />
-    ${TRAVELPAYOUTS_SCRIPT}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
@@ -1337,7 +1325,6 @@ ${links}
 <html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
-    ${TRAVELPAYOUTS_SCRIPT}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -1456,7 +1443,6 @@ export function renderNotFound({ stylesheetHref }) {
 <html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
-    ${TRAVELPAYOUTS_SCRIPT}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
