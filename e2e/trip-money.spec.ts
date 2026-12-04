@@ -17,15 +17,12 @@ test.beforeEach(async ({ page }) => {
   await stubRates(page)
 })
 
-// The Travelpayouts affiliate script on every page. Tests never load it, and it is the one other host a page may ask for.
-const AFFILIATE_HOST = /^https?:\/\/emrldco\.com\//
-
+// Pages request nothing from other hosts, so a third-party script added to a page fails these checks.
 function unexpectedHosts(urls: string[]) {
-  return urls.filter((url) => !url.startsWith('http://127.0.0.1:4174') && !AFFILIATE_HOST.test(url))
+  return urls.filter((url) => !url.startsWith('http://127.0.0.1:4174'))
 }
 
 async function stubRates(page: Page) {
-  await page.route(AFFILIATE_HOST, (route) => route.abort())
   await page.route('https://api.frankfurter.dev/**', async (route) => {
     await route.fulfill({ json: RATES })
   })
