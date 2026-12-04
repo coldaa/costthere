@@ -2462,3 +2462,43 @@ Quoted line: For the specific Ica-to-Huacachina hop, whether you use an app or a
 Also on the page: Drivers who catch you at an Ica bus terminal often open at S/30–40, which is exactly where an app’s upfront, pre-agreed fare can save you the haggle — when a car is available.
 
 Search check skipped. SerpAPI was not called.
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 700 to 5000
+Source (budget): Focaccino, Hakuba: what's on today (official site)
+https://www.focaccinohakuba.com/
+Quoted line (budget):  Margherita ¥700
+ Blue Cheese & Honey ¥700
+
+Focaccia Sandwiches
+
+ Bologna Sausage & Mozzarella ¥1,000
+Source (mid-range): Calico (カリコ), Hakuba: Nagano Komachi magazine, February 2024 issue
+https://www.web-komachi.com/?p=146680
+Quoted line (mid-range): ダブルダウン　　1,900円
+スマッシュファラフェルバーガー　　1,700円
+Source (luxury): La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce
+https://hakubameshi.net/en/shop/la-vigne-dining-fudo/
+Quoted line (luxury): Lunch ¥3,000–¥5,000 / Dinner ¥15,000–¥25,000
+
+Typical dinner
+Range: 1000 to 25000
+Source (budget): Hakuba SORA 8 menu (official site)
+https://hakubasora8.com/
+Quoted line (budget): マルゲリータ L ¥1,800
+M ¥1,500
+S ¥1,000
+Source (mid-range): Cafe & Pub Goldy's, Hakuba (official site)
+https://goldyshakuba.com/
+Quoted line (mid-range): ### Goldy's Cheeseburger
+
+ゴールディーズチーズバーガー
+
+¥2,600
+
+Tax included
+Source (luxury): La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce
+https://hakubameshi.net/en/shop/la-vigne-dining-fudo/
+Quoted line (luxury): Lunch ¥3,000–¥5,000 / Dinner ¥15,000–¥25,000
