@@ -36,8 +36,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'apple-touch-icon.png', 'logo-mark.png'],
       manifest: {
-        name: 'Trip Money',
-        short_name: 'Trip Money',
+        name: 'CostThere',
+        short_name: 'CostThere',
         description: 'Colombian peso and Peruvian sol prices, with a converter beside them.',
         theme_color: '#003893',
         background_color: '#f4e27a',

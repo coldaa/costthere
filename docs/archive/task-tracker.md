@@ -2,7 +2,7 @@
 
 ## Free Colombia trip
 
-Spec: [2026-10-26-free-colombia-trip-draft.md](superpowers/specs/2026-10-26-free-colombia-trip-draft.md). These start once that draft is accepted. Each step stays shippable, and its tests fail before the behaviour exists.
+Spec: [2026-10-26-free-colombia-trip-draft.md](2026-10-26-free-colombia-trip-draft.md). These start once that draft is accepted. Each step stays shippable, and its tests fail before the behaviour exists.
 
 - [x] `colombia-trip.ts` and its unit tests, including Other, list order, `moveStop`, and `formatTripSpan`. No UI.
 - [x] `trip-storage.ts` and its unit tests.
