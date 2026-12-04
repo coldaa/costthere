@@ -73,7 +73,7 @@ describe('tours ticket on a place page', () => {
   })
 
   it('leaves a place with no widget alone', () => {
-    const html = renderPlace(placeEntry('lima'))
+    const html = renderPlace(placeEntry('arequipa'))
     expect(parse(html).querySelector('.place-tours')).toBeNull()
     expect(html).not.toContain('tours-ticket')
   })
