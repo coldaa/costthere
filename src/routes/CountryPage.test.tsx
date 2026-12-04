@@ -62,7 +62,7 @@ describe('CountryPage', () => {
       'Currency converter',
       'Select a city',
     ])
-    expect(screen.getByText(/^Averaged across 8 Colombia price guides, a meal out costs about COP 25,400 \(US\$8\.04\)/)).toBeVisible()
+    expect(screen.getByText(/^Averaged across 8 Colombia price guides, a meal out costs about COP 18,600 \(US\$5\.90\)/)).toBeVisible()
     expect(screen.getByText('COP 10,600')).toBeVisible()
     expect(screen.getByText(/Dollars at the mid-market rate of 27 Oct 2026\./)).toBeVisible()
     expect(screen.queryByText(/to 14,000/)).not.toBeInTheDocument()
@@ -79,7 +79,7 @@ describe('CountryPage', () => {
     document.head.append(script)
     try {
       renderCountry('colombia')
-      expect(screen.getByText(/a meal out costs about COP 25,400 \(US\$6\.34\)/)).toBeVisible()
+      expect(screen.getByText(/a meal out costs about COP 18,600 \(US\$4\.66\)/)).toBeVisible()
       expect(screen.getByText(/Dollars at the mid-market rate of 4 Dec 2026\./)).toBeVisible()
     } finally {
       script.remove()

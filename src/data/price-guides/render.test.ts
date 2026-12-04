@@ -8,11 +8,13 @@ import {
   buildUsdRates,
   countryShellHtml,
   loadCatalogue,
+  loadReferenceRates,
   renderHomePage,
   renderNotFound,
   renderPlacePage,
   renderSitemap,
   serveRewrites,
+  siteExpenseIndex,
   tripShellHtml,
   repoRoot,
   TREK_ITEM_IDS as SCRIPT_TREK_IDS,
@@ -101,11 +103,11 @@ describe('city page renderer', () => {
 
     expect(html).toContain('<title>Bogotá, Colombia Prices 2026: Food, Drink &amp; Taxis | CostThere</title>')
     expect(html).toContain(
-      '<meta name="description" content="Bogotá is 17% above our Colombia average. Coffee 7,000–18,000, lunch 12,000–22,000, beer 8,000–15,000, dinner 30,000–80,000, short taxi 15,000–35,000." />',
+      '<meta name="description" content="Bogotá is 23% above our Colombia average. Coffee 7,000–18,000, lunch 12,000–22,000, beer 8,000–15,000, dinner 30,000–80,000, short taxi 15,000–35,000." />',
     )
     expect(html).toContain(`"description":"${lede}"`)
     expect(region(body, 'Comparison')).toContain(
-      'The country average is COP 10,579 for coffee, COP 25,375 for lunch, COP 9,500 for beer, and COP 41,688 for dinner.',
+      'The country average is COP 10,579 for coffee, COP 18,625 for lunch, COP 9,500 for beer, and COP 41,688 for dinner.',
     )
     expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
     expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('id="place-picker"'))
@@ -157,7 +159,7 @@ describe('city page renderer', () => {
     )
   })
 
-  it('links every city on a tied cheapest sum, and not the page itself', () => {
+  it('links every city tied for cheapest by site rank, and not the page itself', () => {
     if (!bogota) throw new Error('Bogotá missing from catalogue')
     const priced = (id: string, amount: number) => ({
       id,
@@ -176,7 +178,7 @@ describe('city page renderer', () => {
       items: (['coffee', 'lunch', 'beer', 'dinner'] as const).map((id, index) => priced(id, amounts[index])),
     })
     const alpha = city('alpha', 'Alpha', [1, 2, 3, 4])
-    const beta = city('beta', 'Beta', [4, 3, 2, 1])
+    const beta = city('beta', 'Beta', [1, 2, 3, 4])
     const gamma = city('gamma', 'Gamma', [10, 10, 10, 10])
     const cities = [alpha, beta, gamma]
 
@@ -312,7 +314,7 @@ describe('city page renderer', () => {
     const hub = countryShellHtml(shellHtml, { country: colombia, places, siteUrl: 'https://costthere.com' })
     expect(hub).toContain('<title>Colombia Prices 2026: Food, Drink &amp; Taxis in 8 Places | CostThere</title>')
     expect(hub).toContain(
-      '<meta name="description" content="Colombia is 22% below our overall average. Averages: coffee 10,600, lunch 25,400, beer 9,500, dinner 41,700. Price guides for Bogotá, Cali, Cartagena and more." />',
+      '<meta name="description" content="Colombia is 23% below our overall average. Averages: coffee 10,600, lunch 18,600, beer 9,500, dinner 41,700. Price guides for Bogotá, Cali, Cartagena and more." />',
     )
     expect(hub).toContain('<link rel="canonical" href="https://costthere.com/colombia" />')
     expect(hub.match(/<title>/g)).toHaveLength(1)
@@ -321,7 +323,7 @@ describe('city page renderer', () => {
     expect(hub).toContain('<h1 class="place-title">Prices in Colombia</h1>')
     expect(hub).toContain('Colombia uses the Colombian peso (COP).')
     for (const place of places) expect(hub).toContain(`<a href="/colombia/${place.slug}">`)
-    expect(hub).toContain('Averaged across 8 Colombia price guides, a meal out costs about COP\u00a025,400 (US$8.04) for a casual lunch')
+    expect(hub).toContain('Averaged across 8 Colombia price guides, a meal out costs about COP\u00a018,600 (US$5.90) for a casual lunch')
     expect(hub).toContain('<h2 id="country-prices-heading">Food and drink prices in Colombia</h2>')
     expect(hub).toContain('<h2 id="country-compare-heading">Cheapest to most expensive places in Colombia</h2>')
     expect(hub).toContain('Dollars at the mid-market rate of 27 Oct 2026.')
@@ -337,7 +339,7 @@ describe('city page renderer', () => {
     if (!colombia) throw new Error('Colombia missing')
     const usdRates = { date: '2026-12-04', rates: { USD: 1, COP: 4000, PEN: 3.7, JPY: 150 } }
     const hub = countryShellHtml(shellHtml, { country: colombia, places, siteUrl: 'https://costthere.com', usdRates })
-    expect(hub).toContain('a meal out costs about COP\u00a025,400 (US$6.34) for a casual lunch')
+    expect(hub).toContain('a meal out costs about COP\u00a018,600 (US$4.66) for a casual lunch')
     expect(hub).toContain('Dollars at the mid-market rate of 4 Dec 2026.')
     expect(hub).toContain('{"date":"2026-12-04","rates":{"USD":1,"COP":4000,"PEN":3.7,"JPY":150}}')
   })
@@ -565,10 +567,19 @@ function renderPublished(
   const siblings = catalogue.places.filter(
     (item) => item.countrySlug === place.countrySlug && item.slug !== place.slug,
   )
+  // Fixture cities stand in for the country's places in the site rank too.
+  const cities = extras.cities as typeof catalogue.places | undefined
+  const ranking = cities
+    ? siteExpenseIndex(
+        { ...catalogue, places: [...catalogue.places.filter((item) => item.countrySlug !== place.countrySlug), ...cities] },
+        loadReferenceRates(root),
+      )
+    : undefined
   return renderPlacePage({
     place,
     country,
     siblings,
+    ranking,
     siteUrl: 'https://costthere.com',
     stylesheetHref: '/assets/index.css',
     converterTags: '<script type="module" src="/assets/place.js"></script>',

@@ -22,4 +22,4 @@ The dollar figures, and the site rank between countries, move with the rate even
 
 The priced sections are built in `scripts/country-hub.mjs` and the React hub renders the same HTML, so what a crawler reads before scripts run is what a traveller sees after.
 
-The cheapest-to-most-expensive list follows the site rank. A place page's comparison still names the cheapest city by the sum of four midpoints, which leaves out a guide missing an item, so in Japan the two can name different places. Aligning them is open.
+The cheapest-to-most-expensive list follows the site rank, and a place page names its country's cheapest city by the same rank, so the two always agree.

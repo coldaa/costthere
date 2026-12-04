@@ -95,27 +95,13 @@
     },
     {
       "id": "taxi",
-      "label": "Ica to Huacachina taxi",
+      "label": "Taxi to Ica bus station",
       "low": 10,
       "high": 15,
-      "context": "One taxi between Ica and the lagoon.",
+      "context": "One taxi between the lagoon and Ica, where the long-distance buses stop.",
       "source": {
         "title": "Paracas and Huacachina trip costs, Paracas Peru",
         "url": "https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/"
-      },
-      "checked": "2026-11-04",
-      "check": "verified",
-      "searchChecked": true
-    },
-    {
-      "id": "transit",
-      "label": "Dune buggy / sandboard",
-      "low": 50,
-      "high": 65,
-      "context": "A shared dune-buggy ride with sandboarding.",
-      "source": {
-        "title": "Peru budget prices, The Only Peru Guide",
-        "url": "https://www.theonlyperuguide.com/research/peru-budget-real-prices-for-buses-tours-and-food/"
       },
       "checked": "2026-11-04",
       "check": "verified",
@@ -130,6 +116,20 @@
       "source": {
         "title": "Paracas and Huacachina trip costs, Paracas Peru",
         "url": "https://www.paracasperu.com/guides/what-a-paracas-huacachina-trip-from-lima-costs-in-total-every-fee-listed/"
+      },
+      "checked": "2026-11-04",
+      "check": "verified",
+      "searchChecked": true
+    },
+    {
+      "id": "tour-dune-buggy-shared",
+      "label": "Shared dune buggy and sandboarding",
+      "low": 50,
+      "high": 65,
+      "context": "A shared dune-buggy ride with sandboarding, per person.",
+      "source": {
+        "title": "Peru budget prices, The Only Peru Guide",
+        "url": "https://www.theonlyperuguide.com/research/peru-budget-real-prices-for-buses-tours-and-food/"
       },
       "checked": "2026-11-04",
       "check": "verified",
@@ -182,7 +182,7 @@
       "url": "https://www.denomades.com/en/huacachina/huacachina-sunset-buggy-id1338"
     }
   ],
-  "answer": "Huacachina is a short taxi from Ica, and the fare that stands out is the shared dune buggy. Coffee and beer on this page are the oasis price list, printed in soles with the dollar amount beside them. A day-trip review put lunch and dinner at the same level.",
+  "answer": "Huacachina is a short taxi from Ica, and the price that stands out is the shared dune buggy. Coffee and beer on this page are the oasis price list, printed in soles with the dollar amount beside them. A day-trip review put lunch and dinner at the same level.",
   "expense": {
     "text": "Huacachina is a small oasis where most of the spending is on the desert itself. A hostel dorm is about S/ 25 to 40 a night and a private room averages around S/ 160. A two-hour dune buggy and sandboarding trip is about S/ 70, with food and drink not included.",
     "sources": [
@@ -210,8 +210,7 @@
     {
       "heading": "Getting around",
       "items": [
-        "taxi",
-        "transit"
+        "taxi"
       ]
     },
     {
@@ -221,8 +220,9 @@
       ]
     },
     {
-      "heading": "Tours",
+      "heading": "Activities",
       "items": [
+        "tour-dune-buggy-shared",
         "tour-dune-buggy"
       ]
     }

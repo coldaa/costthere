@@ -262,25 +262,17 @@ function countryAverageSentence(cities, country) {
   return `The country average is ${joinWithAnd(parts)}.`
 }
 
-function citySum(city) {
-  let total = 0
-  for (const id of COMPARE_ITEM_IDS) {
-    const item = compareItem(city, id)
-    if (!item) return null
-    total += midpoint(item)
-  }
-  return total
-}
+const placeKey = (place) => `${place.countrySlug}/${place.slug}`
 
-function cheapestCities(cities) {
-  const ranked = cities
-    .map((city) => ({ city, sum: citySum(city) }))
-    .filter((entry) => entry.sum != null)
-  if (ranked.length === 0) return []
-  const lowest = Math.min(...ranked.map((entry) => entry.sum))
-  return ranked
-    .filter((entry) => entry.sum === lowest)
-    .map((entry) => entry.city)
+// The cheapest of these cities by site rank, the order the country hub lists.
+function cheapestCities(cities, ranking) {
+  const keys = new Set(cities.map(placeKey))
+  const rows = ranking.filter((row) => keys.has(placeKey(row.city)))
+  if (rows.length === 0) return []
+  const lowest = Math.min(...rows.map((row) => row.index))
+  return rows
+    .filter((row) => row.index <= lowest * (1 + 1e-9))
+    .map((row) => row.city)
     .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 }
 
@@ -337,9 +329,9 @@ function orientationSentence(place, country) {
   return `Use this page to judge a price in ${place.name}. The guide is a typical range in ${country.currencyName}, and the converter puts an amount into your home currency.`
 }
 
-function renderComparison(place, country, cities) {
+function renderComparison(place, country, cities, ranking) {
   if (place.kind === 'trek' || cities.length === 0) return ''
-  const cheapest = cheapestCities(cities)
+  const cheapest = cheapestCities(cities, ranking)
   const cheapestNote =
     cheapest.length === 0
       ? ''
@@ -1018,7 +1010,7 @@ ${homeMenuHtml(catalogue.countries)}
       <div class="place-intro is-collapsed">
         <div class="place-intro-body" id="place-intro">
           <p class="guide-note">${escapeHtml(lede)}</p>
-${renderComparison(place, country, comparisonCities)}
+${renderComparison(place, country, comparisonCities, ranking)}
 ${renderBrief(place)}
           <p class="guide-note">${escapeHtml(orientationSentence(place, country))}</p>
         </div>

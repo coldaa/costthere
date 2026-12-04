@@ -101,7 +101,7 @@ The "How expensive is {place}?" block on a city page. It holds sourced sentences
 _Avoid_: cost of living, FAQ
 
 **Site rank**:
-Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the day's rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks and ski resorts are excluded.
+Where a city sits among every city on CostThere for everyday spending. Each of coffee, lunch, beer and dinner is priced at its midpoint, converted to dollars at the day's rate, and divided by the site median for that item; a city's index is the geometric mean of those ratios, so a guide missing an item is compared on the items it prices. Treks are excluded; a ski resort is ranked on its everyday items like any town.
 _Avoid_: league table, cost of living index
 
 **Source**:
@@ -121,7 +121,7 @@ A typical amount for one item across that country's city guides: the mid-range w
 _Avoid_: mean price, national price
 
 **Cheapest city**:
-The city in a country with the lowest sum of the coffee, lunch, beer, and dinner midpoints. A midpoint is the middle of the mid-range where the item has bands, otherwise the middle of the single range. Treks and ski resorts are excluded. Cities on the same sum are all the cheapest.
+The city in a country with the lowest site rank index, so a place page and the country hub name the same one. Treks are excluded. Cities on the same index are all the cheapest.
 _Avoid_: cheapest place, budget city
 
 ## Converter

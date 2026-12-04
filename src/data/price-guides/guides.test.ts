@@ -39,7 +39,9 @@ describe('price guides', () => {
     for (const id of CITY_DESTINATIONS) {
       const guide = getGuide(id)
       const itemIds = guide.items.map((item) => item.id)
-      expect(itemIds).toEqual(expect.arrayContaining([...CITY_ITEM_IDS]))
+      // Huacachina has no sourced bus or app fare yet: its one ride is the taxi to Ica.
+      const basket = CITY_ITEM_IDS.filter((item) => !(id === 'huacachina' && item === 'transit'))
+      expect(itemIds).toEqual(expect.arrayContaining(basket))
       expect(guide.reviewDate).toBe(
         id === 'cartagena' || id === 'lima' || id === 'cusco' ? '2026-10' : '2026-11',
       )
@@ -75,7 +77,7 @@ describe('price guides', () => {
     expect(lunch).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 25375,
+      amount: 18625,
     })
     expect(peruCoffee).toEqual({
       id: 'coffee',
@@ -103,7 +105,7 @@ describe('price guides', () => {
     expect(colombia.find((item) => item.id === 'lunch')).toEqual({
       id: 'lunch',
       label: 'Casual lunch',
-      amount: 25375,
+      amount: 18625,
     })
     expect(countryAverages('peru').some((item) => item.id === 'meal')).toBe(false)
     expect(countryAverages('peru').find((item) => item.id === 'coffee')?.amount).toBe(11.18)

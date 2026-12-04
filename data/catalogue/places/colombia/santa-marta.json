@@ -23,13 +23,13 @@
       "label": "Casual lunch",
       "bands": [
         {
-          "name": "budget",
+          "name": "mid-range",
           "low": 12000,
           "high": 15000,
           "buys": "A corrientazo in El Rodadero, the workers’ set lunch off the hotel strip."
         },
         {
-          "name": "mid-range",
+          "name": "luxury",
           "low": 45000,
           "high": 90000,
           "buys": "A plated lunch in the hotel zone of El Rodadero."
