@@ -95,7 +95,7 @@ Every decision that would be hard to reverse, or surprising without context, is 
 
 ## How it's built
 
-I build with AI agents: Cursor for most of the project, and Claude Code more recently. The model writes most of the code. My job is deciding what to build, keeping the design coherent and checking the result:
+I build with AI agents. I used Cursor for most of the project, then switched back to Claude Code when I found Opus 5.5 much stronger than Grok 4.7 on this codebase. The model writes most of the code. My job is deciding what to build, keeping the design coherent and checking the result:
 
 1. **Each piece of work starts as a GitHub issue** with acceptance criteria, labelled `ready-for-agent` or `ready-for-human` ([`docs/agents`](docs/agents)).
 2. **The agent works on a branch** and opens a pull request that says what changed, why, how it was tested and how to roll it back.
