@@ -1,6 +1,6 @@
 # CostThere (costthere.com): what we publish today and how the research pipeline works (state at 11 Nov 2026)
 
-Repo root below is `/Users/dave/Documents/claude/Projects/currency-converter` (abbreviated `$R`). "Live" means curl on 11 Nov 2026 with a Googlebot UA. Citations are repo paths with line numbers or live URLs. Read-only audit: no pipeline run, no Firecrawl, no repo edits other than this file.
+Paths below are relative to the repository root (abbreviated `$R`). "Live" means curl on 11 Nov 2026 with a Googlebot UA. Citations are repo paths with line numbers or live URLs. Read-only audit: no pipeline run, no Firecrawl, no repo edits other than this file.
 
 ## 1. Content inventory: indexable pages and what each answers
 

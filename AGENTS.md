@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues live in GitHub Issues for `coldaa/currency-converter`. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues for `coldaa/costthere`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
