@@ -1,0 +1,47 @@
+name: search-console
+
+# Weekly Search Console snapshot, committed to research/search-console/ so any
+# session can read what Google shows without holding a key. Setup and the
+# secret it needs: docs/search-console.md.
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-console
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The script uses only Node built-ins, so there is no npm ci.
+      - name: Pull Search Console
+        env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+        run: |
+          if [ -z "$GSC_SERVICE_ACCOUNT" ]; then
+            echo "::notice::GSC_SERVICE_ACCOUNT is not set; see docs/search-console.md."
+            exit 0
+          fi
+          node scripts/search-console.mjs
+      - name: Commit the snapshot
+        run: |
+          git add research/search-console
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Search Console snapshot to $(ls research/search-console/*.md | sort | tail -1 | xargs basename -s .md)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
