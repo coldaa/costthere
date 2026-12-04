@@ -1207,6 +1207,7 @@ function homeMenuHtml(countryList) {
           <nav id="home-menu-panel" class="home-menu-panel" aria-label="Menu" hidden>
             <a href="/trip">My Trips</a>
 ${links}
+            <a class="home-menu-minor" href="${PRIVACY_PATH}">Privacy and cookies</a>
           </nav>
         </div>`
 }
@@ -1358,9 +1359,10 @@ export function renderSitemap({ countries, places }, siteUrl) {
     return `  <url><loc>${escapeHtml(loc)}</loc><lastmod>${placeLastmod(place)}</lastmod></url>`
   })
   const homeUrl = `  <url><loc>${escapeHtml(`${origin}/`)}</loc></url>`
+  const privacyUrl = `  <url><loc>${escapeHtml(`${origin}${PRIVACY_PATH}`)}</loc><lastmod>${PRIVACY_UPDATED}</lastmod></url>`
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[homeUrl, ...countryUrls, ...placeUrls].join('\n')}
+${[homeUrl, ...countryUrls, ...placeUrls, privacyUrl].join('\n')}
 </urlset>
 `
 }
@@ -1405,6 +1407,131 @@ export function renderNotFound({ stylesheetHref }) {
       <p>CostThere doesn't have a page at this address.</p>
       <p><a href="/">Back to the start</a></p>
     </main>
+  </body>
+</html>
+`
+}
+
+export const PRIVACY_PATH = '/privacy'
+// The day the privacy page last changed in substance. The sitemap carries it.
+export const PRIVACY_UPDATED = '2026-12-04'
+export const KLOOK_PRIVACY_URL = 'https://www.klook.com/en-GB/policy/'
+
+// What the site keeps in the visitor's browser. A test holds these keys to the
+// ones the app reads and writes.
+const BROWSER_STORAGE = [
+  ['Your home currency.', 'trip-money-home-currency'],
+  ['Your saved trip: its stops and dates.', 'trip-money.colombia-trip.v1'],
+  ['What you add to a day’s spending on a place page.', 'trip-money.daily-spend.v1'],
+  ['The last exchange rates fetched, so the converter works without a signal.', 'trip-money-rates'],
+]
+
+// The cookies Klook's iframe set once the tours ticket was tapped, read from a
+// browser on 4 December 2026. Chrome caps a cookie's life at 400 days.
+const KLOOK_COOKIES = [
+  ['_ga', 'Google Analytics, for Klook', '13 months'],
+  ['_gid', 'Google Analytics, for Klook', '24 hours'],
+  ['_gat_…', 'Google Analytics, for Klook', '1 minute'],
+  ['kepler_id', 'Klook', '13 months'],
+  ['__cf_bm', 'Cloudflare security, for Klook', '30 minutes'],
+  ['_cfuvid', 'Cloudflare security, for Klook', 'Until you close the browser'],
+]
+
+function longDate(isoDate) {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  return `${day} ${MONTHS[month - 1]} ${year}`
+}
+
+export function renderPrivacyPage({ catalogue, stylesheetHref, siteUrl, menuScriptHref = '/src/site-menu.ts' }) {
+  const canonical = `${siteUrl.replace(/\/$/, '')}${PRIVACY_PATH}`
+  const title = 'Privacy and cookies | CostThere'
+  const description =
+    'CostThere sets no cookies of its own and has no accounts. What the site keeps on your phone, and the partner cookies that load only when you ask.'
+  const storage = BROWSER_STORAGE.map(
+    ([what, key]) => `          <li>${escapeHtml(what)} <code>${escapeHtml(key)}</code></li>`,
+  ).join('\n')
+  const cookies = KLOOK_COOKIES.map(
+    ([name, owner, life]) =>
+      `            <tr><th scope="row"><code>${escapeHtml(name)}</code></th><td>${escapeHtml(owner)}</td><td>${escapeHtml(life)}</td></tr>`,
+  ).join('\n')
+
+  return `<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#003893" />
+    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(description)}" />
+    <link rel="canonical" href="${escapeHtml(canonical)}" />
+    <meta property="og:title" content="Privacy and cookies" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:url" content="${escapeHtml(canonical)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CostThere" />
+    <meta property="og:locale" content="en_GB" />
+    <link rel="stylesheet" href="${escapeHtml(stylesheetHref)}" />
+  </head>
+  <body>
+    <main class="app-shell place-shell privacy">
+      <header class="masthead home-masthead">
+        ${wordmarkHtml()}
+${homeMenuHtml(catalogue.countries)}
+      </header>
+      <h1 class="place-title">Privacy and cookies</h1>
+      <p class="privacy-lede">CostThere sets no cookies of its own and has no accounts. The only cookies come from Klook, and only after you tap to see its activities and tours.</p>
+      <p class="privacy-updated">Updated <time datetime="${PRIVACY_UPDATED}">${longDate(PRIVACY_UPDATED)}</time>.</p>
+
+      <section aria-labelledby="privacy-phone">
+        <h2 id="privacy-phone">What stays on your phone</h2>
+        <p>The site keeps a few things in your browser, so it opens the way you left it:</p>
+        <ul class="privacy-list">
+${storage}
+        </ul>
+        <p>A service worker also keeps a copy of the site’s code and the latest exchange rates, so it works offline.</p>
+        <p>CostThere has no server that collects any of this, and clearing this site’s data in your browser settings removes it. The one exception is a trip: its stops and dates are written into the trip page’s web address, so they travel with that link, and anyone you send it to can see them.</p>
+      </section>
+
+      <section aria-labelledby="privacy-rates">
+        <h2 id="privacy-rates">Exchange rates</h2>
+        <p>The converter fetches the day’s rates from Frankfurter, a free public service at <code>api.frankfurter.dev</code>. The request asks for rates and nothing else, though like any web request it carries your IP address.</p>
+      </section>
+
+      <section aria-labelledby="privacy-visits">
+        <h2 id="privacy-visits">Counting visits</h2>
+        <p>Guide and trip pages load Cloudflare Web Analytics, which counts visits without cookies and stores nothing in your browser.</p>
+      </section>
+
+      <section aria-labelledby="privacy-esim">
+        <h2 id="privacy-esim">eSIM links</h2>
+        <p>The Compare plans card links to Airalo through Travelpayouts (<code>tpo.lv</code>), a partner network. It is a plain link, so nothing loads until you follow it. When you do, Travelpayouts records the click, so that a purchase can be credited to CostThere, and sends you on to Airalo.</p>
+      </section>
+
+      <section id="klook" aria-labelledby="privacy-klook">
+        <h2 id="privacy-klook">Activities and tours from Klook</h2>
+        <p>Some place pages have a card that says “Show activities and tours in” and the place’s name. Nothing from Klook or Travelpayouts loads until you tap it. The card says that Klook may set cookies, so tapping it is your go-ahead. The choice is not remembered: each page asks again.</p>
+        <p>After the tap, Klook’s listings load in a frame from <code>klook.com</code>, which sets these cookies. They belong to <code>klook.com</code>, so CostThere cannot read them.</p>
+        <table class="privacy-cookies">
+          <caption class="sr-only">Cookies set by Klook’s frame</caption>
+          <thead>
+            <tr><th scope="col">Cookie</th><th scope="col">Set for</th><th scope="col">Lasts</th></tr>
+          </thead>
+          <tbody>
+${cookies}
+          </tbody>
+        </table>
+        <p>Klook’s frame also tells Google Analytics which CostThere page it appeared on, and Travelpayouts receives a request at <code>tpo.gg</code> with that page’s address. If you book, Klook may pay CostThere a commission.</p>
+        <p><a href="${KLOOK_PRIVACY_URL}">Read Klook’s privacy policy</a></p>
+      </section>
+
+      <section aria-labelledby="privacy-banner">
+        <h2 id="privacy-banner">Why there is no cookie banner</h2>
+        <p>Nothing that needs your consent loads until you ask for it. CostThere’s own pages set no cookies, and Klook’s arrive only after you tap a card that says so. A banner on every page would ask about cookies that are not there.</p>
+      </section>
+    </main>
+    <script type="module" src="${escapeHtml(menuScriptHref)}"></script>
   </body>
 </html>
 `

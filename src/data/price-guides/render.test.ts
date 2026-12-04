@@ -297,8 +297,9 @@ describe('city page renderer', () => {
   it('lists each country hub and place once in the sitemap, with no currency variant', () => {
     const xml = renderSitemap(catalogue, 'https://trip-money.up.railway.app')
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-    expect(locs).toHaveLength(catalogue.countries.length + catalogue.places.length + 1)
+    expect(locs).toHaveLength(catalogue.countries.length + catalogue.places.length + 2)
     expect(locs).toContain('https://trip-money.up.railway.app/')
+    expect(locs).toContain('https://trip-money.up.railway.app/privacy')
     expect(locs).toContain('https://trip-money.up.railway.app/colombia')
     expect(locs).toContain('https://trip-money.up.railway.app/peru')
     expect(locs).toContain('https://trip-money.up.railway.app/peru/salkantay')
@@ -453,6 +454,7 @@ describe('home page', () => {
     expect(html).toContain('href="/colombia">Colombia prices</a>')
     expect(html).toContain('href="/japan">Japan prices</a>')
     expect(html).toContain('href="/peru">Peru prices</a>')
+    expect(html).toContain('href="/privacy">Privacy and cookies</a>')
     expect(html).toContain('<h3><a href="/colombia">Colombia</a></h3>')
     expect(html).toContain('<h3><a href="/japan">Japan</a></h3>')
     expect(html).toContain('<h3><a href="/peru">Peru</a></h3>')

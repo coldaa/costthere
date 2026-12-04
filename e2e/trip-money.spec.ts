@@ -340,6 +340,29 @@ test('home city menu opens a city page', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Prices in Lima' })).toBeVisible()
 })
 
+test('the menu opens the privacy page, which sets no cookies and loads nothing from other hosts', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (request) => requests.push(request.url()))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await page.getByRole('link', { name: 'Privacy and cookies' }).click()
+  await expect(page).toHaveURL(/\/privacy$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy and cookies' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Read Klook’s privacy policy' })).toHaveAttribute(
+    'href',
+    'https://www.klook.com/en-GB/policy/',
+  )
+  await expect(page.getByRole('table', { name: 'Cookies set by Klook’s frame' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await expect(page.getByRole('link', { name: 'My Trips' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('link', { name: 'My Trips' })).toBeHidden()
+
+  expect(unexpectedHosts(requests)).toEqual([])
+  expect(await page.context().cookies()).toEqual([])
+})
+
 test('an unknown path is a 404', async ({ page }) => {
   const response = await page.goto('/france')
   expect(response?.status()).toBe(404)
