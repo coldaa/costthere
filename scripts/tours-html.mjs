@@ -38,6 +38,7 @@ export function renderTours(place) {
               <span class="tours-consent" id="tours-consent">Shows Klook’s prices and reviews here. Klook may set cookies.</span>
             </span>
           </button>
+          <p class="guide-note tours-privacy"><a href="/privacy">What Klook’s cookies do</a></p>
         </div>
       </section>
 ${toursScript()}
@@ -54,6 +55,10 @@ function toursScript() {
   var ticket = slot && slot.querySelector('.tours-ticket')
   var src = slot && slot.getAttribute('data-widget')
   if (!ticket || !src) return
+  // Klook prices in the saved home currency where it can. It has no euros, so those stay in dollars.
+  var home = null
+  try { home = localStorage.getItem('trip-money-home-currency') } catch (e) {}
+  if (home === 'GBP' || home === 'AUD' || home === 'CAD') src = src.replace(/([?&]currency=)[A-Z]{3}/, '$1' + home)
   ticket.addEventListener('click', function () {
     var frame = document.createElement('div')
     frame.className = 'tours-frame'

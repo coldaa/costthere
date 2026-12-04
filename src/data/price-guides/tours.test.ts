@@ -147,3 +147,42 @@ describe('tapping the tours ticket', () => {
     expect(frame.querySelector('[role="status"]')?.textContent).toMatch(/did not load/)
   })
 })
+
+describe('tours in the home currency', () => {
+  afterEach(() => {
+    localStorage.clear()
+    document.body.innerHTML = ''
+  })
+
+  function tappedSrc(home: string | null) {
+    if (home) localStorage.setItem('trip-money-home-currency', home)
+    const doc = parse(renderPlace(placeEntry('cusco')))
+    const script = [...doc.querySelectorAll('script')].find((element) => element.textContent?.includes('tours-slot'))!
+    document.body.innerHTML = doc.querySelector('section.place-tours')!.outerHTML
+    new Function(script.textContent!)()
+    document.querySelector<HTMLButtonElement>('button.tours-ticket')!.click()
+    return document.querySelector('.tours-frame script')!.getAttribute('src')!
+  }
+
+  it('asks Klook for pounds, Australian or Canadian dollars when that is the saved currency', () => {
+    expect(tappedSrc('GBP')).toBe(CUSCO_WIDGET.replace('currency=USD', 'currency=GBP'))
+    localStorage.clear()
+    expect(tappedSrc('AUD')).toContain('currency=AUD&')
+  })
+
+  it('keeps dollars for euros, which Klook does not offer, and when nothing is saved', () => {
+    expect(tappedSrc('EUR')).toBe(CUSCO_WIDGET)
+    localStorage.clear()
+    expect(tappedSrc(null)).toBe(CUSCO_WIDGET)
+  })
+})
+
+describe('tours on Tokyo', () => {
+  it('shows the Tokyo ticket with the general teaser and a privacy link', () => {
+    const doc = parse(renderPlace(placeEntry('tokyo')))
+    expect(doc.getElementById('tours-cta')?.textContent).toBe('Show activities and tours in Tokyo')
+    expect(doc.getElementById('tours-teaser')?.textContent).toBe('Day trips, tours and classes, with prices and reviews')
+    expect(doc.querySelector('.tours-slot')?.getAttribute('data-widget')).toContain('city_id=28&')
+    expect(doc.querySelector('.tours-privacy a')?.getAttribute('href')).toBe('/privacy')
+  })
+})

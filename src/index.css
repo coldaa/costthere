@@ -3547,6 +3547,16 @@ a.home-country-option:hover {
   min-height: 18rem;
 }
 
+.place-tours .tours-privacy {
+  margin: 0.6rem 0.35rem 0;
+  font-size: 0.8125rem;
+}
+
+.place-tours .tours-privacy a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
 .place-tours .tours-note {
   margin: 0.6rem 0.35rem 0;
 }
