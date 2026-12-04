@@ -2502,3 +2502,26 @@ Tax included
 Source (luxury): La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce
 https://hakubameshi.net/en/shop/la-vigne-dining-fudo/
 Quoted line (luxury): Lunch ¥3,000–¥5,000 / Dinner ¥15,000–¥25,000
+
+Accepted 1 of 1.
+
+Casual lunch
+Range: 15000 to 72000
+Source (budget): Numbeo Cali prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$17,000.00
+
+15,000.00 - 17,000.00
+Source (mid-range): Milagro de Junio, Café de Origen: menu (fu.do)
+https://menu.fu.do/milagrodejuniocafe/qr-menu
+Quoted line (mid-range): Pan masa madre tostado, guacamole de la casa, hogao, queso para asar y dos huevos caseros..\\
+\\
+$31.900,00
+Source (luxury): Nuestro Sueño Cocina Peruana: menu (menupp)
+https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2
+Quoted line (luxury): ## CEVICHE DE CORVINA
+
+![](https://menupp.co/svg-alergens/dairy.svg)
+
+72.000
+Smaller disagreement: AI overview states 8000. The scraped range still stands.
