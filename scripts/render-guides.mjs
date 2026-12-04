@@ -4,8 +4,21 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { checkedLabel, escapeHtml, formatAmount, formatRange, renderGuideSection, sourceLine } from './guide-html.mjs'
 import { FACT_TOPICS, factHeading } from './place-merge.mjs'
 import { applyOfferLinks } from './offer-links.mjs'
+import { countryHubSections } from './country-hub.mjs'
+import {
+  COMPARE_ITEM_IDS,
+  compareItem,
+  countryAverages,
+  geometricMean,
+  midpoint,
+  pricedSpan,
+  roundForDisplay as roundForMeta,
+  roundTo,
+  siteExpenseIndex,
+} from './price-index.mjs'
 
 export { escapeHtml, formatAmount, formatRange, renderGuideSection }
+export { countryAverages, siteExpenseIndex }
 
 export const DEFAULT_SITE_URL = 'https://costthere.com'
 
@@ -229,35 +242,10 @@ const EURO_LANGUAGES = [
   'de', 'el', 'es', 'et', 'fi', 'fr', 'ga', 'hr', 'it', 'lt', 'lv', 'mt', 'nl', 'pt', 'sk', 'sl',
 ]
 
-function pricedSpan(item) {
-  if (item.bands) {
-    const mid = item.bands.find((band) => band.name === 'mid-range')
-    if (!mid) throw new Error(`Missing mid-range on ${item.id}`)
-    return mid
-  }
-  return item
-}
-
-const COMPARE_ITEM_IDS = ['coffee', 'lunch', 'beer', 'dinner']
-
-function midpoint(item) {
-  const span = pricedSpan(item)
-  return (span.low + span.high) / 2
-}
-
-function roundTo(value, decimals) {
-  const factor = 10 ** decimals
-  return Math.round(value * factor) / factor
-}
-
 function joinWithAnd(parts) {
   if (parts.length <= 1) return parts.join('')
   if (parts.length === 2) return `${parts[0]} and ${parts[1]}`
   return `${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}`
-}
-
-function compareItem(city, id) {
-  return (city.items ?? []).find((entry) => entry.id === id) ?? null
 }
 
 function countryAverageSentence(cities, country) {
@@ -360,53 +348,22 @@ function renderComparison(place, country, cities) {
       </section>`
 }
 
+function readFallbackRates(root) {
+  return fs.readFileSync(path.join(root, 'src/features/rates/fallback-rates.ts'), 'utf8')
+}
+
+// The day the reference rates were taken, which every dollar figure is dated to.
+export function loadReferenceRateDate(root) {
+  const match = readFallbackRates(root).match(/^\s*date: '(\d{4}-\d{2}-\d{2})',?$/m)
+  if (!match) throw new Error('No date on the reference rates')
+  return match[1]
+}
+
 export function loadReferenceRates(root) {
-  const source = fs.readFileSync(path.join(root, 'src/features/rates/fallback-rates.ts'), 'utf8')
+  const source = readFallbackRates(root)
   const rates = { USD: 1 }
   for (const match of source.matchAll(/^\s*([a-z]{3}): ([\d.]+),?$/gm)) rates[match[1].toUpperCase()] = Number(match[2])
   return rates
-}
-
-function itemMidpointUsd(city, id, countries, rates) {
-  const item = compareItem(city, id)
-  if (!item) return null
-  const currency = countries.get(city.countrySlug)?.currency
-  const rate = rates[currency]
-  if (!rate) throw new Error(`No reference rate for ${currency}`)
-  return midpoint(item) / rate
-}
-
-function median(values) {
-  const sorted = [...values].sort((a, b) => a - b)
-  const middle = Math.floor(sorted.length / 2)
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
-}
-
-/**
- * Ranks every city on the site by everyday spend. Each compared item is priced in
- * dollars at the reference rate and divided by the site median for that item; a
- * city's index is the geometric mean of those ratios, so a guide that leaves out
- * an item is still compared on the items it prices.
- */
-export function siteExpenseIndex(catalogue, rates) {
-  const countries = new Map(catalogue.countries.map((country) => [country.slug, country]))
-  const cities = catalogue.places.filter((place) => place.kind === 'city')
-  const medians = new Map(
-    COMPARE_ITEM_IDS.map((id) => {
-      const values = cities.map((city) => itemMidpointUsd(city, id, countries, rates)).filter((value) => value != null)
-      return [id, median(values)]
-    }),
-  )
-  return cities
-    .map((city) => {
-      const ids = COMPARE_ITEM_IDS.filter((id) => compareItem(city, id))
-      if (ids.length < 2) return null
-      const logs = ids.map((id) => Math.log(itemMidpointUsd(city, id, countries, rates) / medians.get(id)))
-      return { city, ids, index: Math.exp(logs.reduce((sum, value) => sum + value, 0) / logs.length) }
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.index - a.index)
-    .map((entry, position) => ({ ...entry, rank: position + 1 }))
 }
 
 const COMPARE_ITEM_WORDS = { coffee: 'a coffee', lunch: 'a casual lunch', beer: 'a local beer', dinner: 'a typical dinner' }
@@ -644,12 +601,6 @@ function metaSpan(span, country) {
   return `${metaNumber(span.low, country)}–${metaNumber(span.high, country)}`
 }
 
-function roundForMeta(value) {
-  if (value < 100) return Math.round(value)
-  const step = 10 ** (Math.floor(Math.log10(value)) - 2)
-  return Math.round(value / step) * step
-}
-
 function capitalise(text) {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
@@ -657,10 +608,6 @@ function capitalise(text) {
 function firstSentence(text) {
   if (!text) return ''
   return text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0].trim()
-}
-
-function geometricMean(values) {
-  return Math.exp(values.reduce((sum, value) => sum + Math.log(value), 0) / values.length)
 }
 
 function relativeCost(index, average) {
@@ -740,17 +687,6 @@ export function placeMetaDescription(place, country, ranking = catalogueRanking(
   })
 }
 
-export function countryAverages(cities) {
-  return COMPARE_ITEM_IDS.flatMap((id) => {
-    const amounts = cities.flatMap((city) => {
-      const item = compareItem(city, id)
-      return item ? [midpoint(item)] : []
-    })
-    if (amounts.length === 0) return []
-    return [{ id, amount: amounts.reduce((sum, value) => sum + value, 0) / amounts.length }]
-  })
-}
-
 function countryYear(places) {
   return places.map((place) => placeYear(place)).sort().at(-1)
 }
@@ -827,51 +763,39 @@ function countryJsonLd(country, places, siteUrl, canonical) {
 }
 
 // The hub is a React page. This static copy is what a crawler reads before
-// any script runs, and React replaces it when the app mounts.
-export function countryHubBodyHtml(country, places) {
-  const cities = places.filter((place) => place.kind === 'city')
-  const labels = new Map(cities.flatMap((city) => (city.items ?? []).map((item) => [item.id, item.label])).reverse())
-  const averages = countryAverages(cities)
+// any script runs, and React replaces it when the app mounts. The priced
+// sections come from country-hub.mjs, which the React hub renders too.
+export function countryHubBodyHtml(country, places, options = {}) {
+  const sections = countryHubSections(country, places, {
+    ranking: options.ranking ?? catalogueRanking(),
+    rates: options.rates ?? loadReferenceRates(repoRoot),
+    rateDate: options.rateDate ?? loadReferenceRateDate(repoRoot),
+  })
   const links = orderedPlaces(places, country.slug)
     .map(
       (place) =>
         `            <li><a href="/${escapeHtml(place.countrySlug)}/${escapeHtml(place.slug)}">${escapeHtml(place.name)}</a></li>`,
     )
     .join('\n')
-  const rows = averages
-    .map(
-      ({ id, amount }) => `          <li>
-            <div class="guide-row">
-              <span>${escapeHtml(labels.get(id) ?? id)}</span>
-              <strong>${escapeHtml(formatAmount(roundTo(amount, country.minorUnits), country))}</strong>
-            </div>
-          </li>`,
-    )
-    .join('\n')
-  const averageSection = rows
-    ? `
-        <h2>Average prices</h2>
-        <ol class="guide-list">
-${rows}
-        </ol>
-        <p class="guide-note">Averages across the city guides. Typical ranges, not live.</p>`
-    : ''
+  const priced = [sections.prices, sections.comparison, sections.skiResorts].filter(Boolean).join('\n')
   return `
     <main class="app-shell" data-country="${escapeHtml(country.slug)}">
       <header class="masthead home-masthead">
         ${wordmarkHtml()}
       </header>
       <h1 class="place-title">Prices in ${escapeHtml(country.name)}</h1>
+${sections.answer}
       <p class="guide-note">${escapeHtml(
         `${country.name} uses the ${country.currencyName} (${country.currency}). Each city has a price guide of typical local prices so you can judge a quote, and a converter to see specific prices in your home currency.`,
       )}</p>
+${priced}
       <section class="country-hub">
         <h2>Select a city</h2>
         <nav aria-label="City price guides">
           <ul class="city-guides">
 ${links}
           </ul>
-        </nav>${averageSection}
+        </nav>
       </section>
     </main>
   `

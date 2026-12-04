@@ -84,6 +84,10 @@ _Avoid_: category, section page
 The lede on a place page that has one: a few sentences on how expensive that place is for a tourist, in local currency. It does not repeat the lows and highs printed in the guide. The trip page does not show it.
 _Avoid_: FAQ, intro, price list
 
+**Country answer**:
+The lede on a country hub: what a meal, a coffee and a beer cost on average across the country's guides, in local currency with a dated dollar figure beside each, and which place is cheapest and which most expensive by site rank. It is calculated from the catalogue, not written.
+_Avoid_: FAQ, intro, summary
+
 **Brief**:
 Sourced sentences on a place page about tourism in that place: how prevalent it is in the local economy, and how many tourists visit. It is not the answer. The trip page does not show it.
 _Avoid_: background, overview, about
@@ -183,7 +187,7 @@ The unauthenticated home at `/`. It is not a country hub and not a trip.
 _Avoid_: homepage (when you mean the hub), marketing site
 
 **Country hub**:
-The page at `/{country}`. Converter, local currency, country averages, and links to that country's places. A saved trip does not pick a place here.
+The page at `/{country}`. The country answer, food and drink country averages with a dated dollar figure beside each, the country's places from cheapest to most expensive by site rank, a comparison of its ski resorts where it has any, the converter, and links to that country's places. A saved trip does not pick a place here.
 _Avoid_: country page, destination home, index
 
 **Place page**:

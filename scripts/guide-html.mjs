@@ -70,7 +70,7 @@ const PREFIX_EMOJI = [
   ['ride-', '🚡'],
 ]
 
-function itemMark(item) {
+export function itemMark(item) {
   const file = ITEM_ICON[item.id] ?? PREFIX_ICON.find(([prefix]) => item.id.startsWith(prefix))?.[1]
   if (file) {
     return `<img src="/${file}" alt="" width="62" height="62">`
