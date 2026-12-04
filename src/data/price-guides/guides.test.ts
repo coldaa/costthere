@@ -39,9 +39,7 @@ describe('price guides', () => {
     for (const id of CITY_DESTINATIONS) {
       const guide = getGuide(id)
       const itemIds = guide.items.map((item) => item.id)
-      // Huacachina has no sourced bus or app fare yet: its one ride is the taxi to Ica.
-      const basket = CITY_ITEM_IDS.filter((item) => !(id === 'huacachina' && item === 'transit'))
-      expect(itemIds).toEqual(expect.arrayContaining(basket))
+      expect(itemIds).toEqual(expect.arrayContaining([...CITY_ITEM_IDS]))
       expect(guide.reviewDate).toBe(
         id === 'cartagena' || id === 'lima' || id === 'cusco' ? '2026-10' : '2026-11',
       )

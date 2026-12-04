@@ -108,6 +108,20 @@
       "searchChecked": true
     },
     {
+      "id": "transit",
+      "label": "Uber or inDrive to Ica bus station",
+      "low": 15,
+      "high": 20,
+      "context": "The fair fare for the whole car between the lagoon and Ica, by app or street taxi, for the 10 to 15 minute ride. Drivers waiting at the bus terminals open higher.",
+      "source": {
+        "title": "Uber and taxi apps in Ica and Huacachina, Huacachina.com",
+        "url": "https://www.huacachina.com/travel-tips/uber-and-taxi-apps-in-ica-and-huacachina-do-they-actually-work/"
+      },
+      "checked": "2026-12-04",
+      "check": "hand-checked",
+      "searchChecked": false
+    },
+    {
       "id": "dinner",
       "label": "Typical dinner",
       "low": 35,
@@ -180,6 +194,10 @@
     {
       "title": "Huacachina’s Sunset by Buggy, Nomades.com (booking site listing)",
       "url": "https://www.denomades.com/en/huacachina/huacachina-sunset-buggy-id1338"
+    },
+    {
+      "title": "Uber and taxi apps in Ica and Huacachina, Huacachina.com",
+      "url": "https://www.huacachina.com/travel-tips/uber-and-taxi-apps-in-ica-and-huacachina-do-they-actually-work/"
     }
   ],
   "answer": "Huacachina is a short taxi from Ica, and the price that stands out is the shared dune buggy. Coffee and beer on this page are the oasis price list, printed in soles with the dollar amount beside them. A day-trip review put lunch and dinner at the same level.",
@@ -210,7 +228,8 @@
     {
       "heading": "Getting around",
       "items": [
-        "taxi"
+        "taxi",
+        "transit"
       ]
     },
     {
