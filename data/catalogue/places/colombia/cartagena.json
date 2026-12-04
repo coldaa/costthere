@@ -3,6 +3,9 @@
   "name": "Cartagena",
   "kind": "city",
   "reviewDate": "2026-10",
+  "tours": {
+    "widget": "https://tpwidg.com/content?currency=USD&trs=598643&shmarker=803564&locale=en-US&city_id=28987&category=3&amount=3&powered_by=false&campaign_id=137&promo_id=4497"
+  },
   "offerLink": "https://airalo.tpo.lv/uY5gkmFt",
   "items": [
     {
