@@ -165,9 +165,13 @@ function renderGuideItem(item, country, place, options) {
   return item.bands ? renderBandedItem(item, country, place, options) : renderRangedItem(item, country, options)
 }
 
-function renderGuideLists(place, country, options) {
-  const groups = place.groups ?? []
+// A group of tours or activities sits below the eSIM offer, after the everyday prices.
+const isTourGroup = (group) => group.items.every((id) => id.startsWith('tour-'))
+
+function renderGuideLists(place, country, options, which = (group) => !isTourGroup(group)) {
+  const groups = (place.groups ?? []).filter(which)
   if (groups.length === 0) {
+    if (place.groups?.length) return ''
     return `        <ol class="guide-list">
 ${place.items.map((item) => renderGuideItem(item, country, place, options)).join('\n')}
         </ol>`
@@ -236,6 +240,7 @@ ${renderOfferCard(options.offer)}
 export function renderGuideSection(place, country, options = {}) {
   return `      <section class="guide" aria-label="${escapeHtml(place.name)} price guide">
 ${renderGuideLists(place, country, options)}${renderOfferList(options)}
+${place.groups?.length ? renderGuideLists(place, country, options, isTourGroup) : ''}
         <p class="guide-note">Typical ranges, not a live menu.</p>
       </section>`
 }

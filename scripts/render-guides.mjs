@@ -868,7 +868,9 @@ function orderedBands(item) {
 export function guideItems(place) {
   if (!place.groups?.length) return place.items
   const byId = new Map(place.items.map((item) => [item.id, item]))
-  return place.groups.flatMap((group) => group.items.map((id) => byId.get(id)))
+  const tours = (group) => group.items.every((id) => id.startsWith('tour-'))
+  const ordered = [...place.groups.filter((group) => !tours(group)), ...place.groups.filter(tours)]
+  return ordered.flatMap((group) => group.items.map((id) => byId.get(id)))
 }
 
 function ldOffer(name, low, high, description, currency) {
