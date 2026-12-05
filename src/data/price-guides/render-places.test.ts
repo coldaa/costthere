@@ -130,7 +130,8 @@ describe.each(catalogue.places.map((place) => [place.countrySlug, place.slug]))(
       expect(guideStart).toBeGreaterThan(-1)
       if (place.groups?.length) {
         let headingAt = -1
-        for (const group of place.groups) {
+        const tours = (group: { items: string[] }) => group.items.every((id) => id.startsWith('tour-'))
+        for (const group of [...place.groups.filter((group) => !tours(group)), ...place.groups.filter(tours)]) {
           const next = guide.indexOf(`<h2>${escapeHtml(group.heading)}</h2>`, headingAt + 1)
           expect(next).toBeGreaterThan(headingAt)
           headingAt = next
