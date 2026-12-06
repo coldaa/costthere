@@ -36,16 +36,16 @@ function withCuscoTours(tours: unknown) {
 }
 
 describe('tours ticket on a place page', () => {
-  it('sits after the converter and before the other places, and loads nothing until tapped', () => {
+  it('sits right after the price guide and its eSIM card, before the converter, and loads nothing until tapped', () => {
     const html = renderPlace(placeEntry('cusco'))
     const doc = parse(html)
     const section = doc.querySelector('section.place-tours')
     expect(section?.querySelector('h2')?.textContent).toBe('Things to do in Cusco')
 
+    const guide = doc.querySelector('section.guide')!
     const converter = doc.getElementById('converter-root')!
-    const others = doc.querySelector('nav[aria-label="Other places in Peru"]')!
-    expect(converter.compareDocumentPosition(section!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(section!.compareDocumentPosition(others) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(guide.nextElementSibling).toBe(section)
+    expect(section!.compareDocumentPosition(converter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 
     expect(section!.querySelector('.tours-slot')?.getAttribute('data-widget')).toBe(CUSCO_WIDGET)
     expect(html).not.toMatch(/src="https:\/\/tpwidg\.com/)
