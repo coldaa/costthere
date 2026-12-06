@@ -1023,11 +1023,11 @@ ${renderBrief(place)}
       ${placeIntroScript()}
       <div id="place-picker"></div>
 ${renderGuideSection(place, country, { spend: true, offer: placeOffer(place, country) })}
-      <div id="daily-spend"></div>
+${renderTours(place)}      <div id="daily-spend"></div>
 ${renderExpense(place, ranking)}${renderFacts(place)}
       <h2>Currency converter</h2>
       <div id="converter-root" data-currency="${escapeHtml(country.currency)}" data-place="${escapeHtml(place.slug)}"></div>
-${renderTours(place)}${siblingNav}
+${siblingNav}
       <section class="place-sources" aria-label="Sources">
         <p class="guide-note">${escapeHtml(verifiedSentence(place))}</p>
         <ul class="sources">
