@@ -2645,3 +2645,88 @@ Quoted line (mid-range): A main course at a mid-range tourist-facing restaurant:
 Source (luxury): Best restaurants in Cusco 2026, Yapa Explorers
 https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/
 Quoted line (luxury): A main course at a mid-range tourist-facing restaurant: S/35–70 ($9–18 USD). A full dinner at MAP Café or Chicha por Gastón Acurio: S/100–180 per person including drinks ($26–47 USD).
+
+Accepted 1 of 1.
+
+Casual lunch
+Range: 15000 to 72000
+Source (budget): Numbeo Cali prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$17,000.00
+
+15,000.00 - 17,000.00
+Source (mid-range): Nuestro Sueño Cocina Peruana: menu (menupp)
+https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2
+Quoted line (mid-range): ## CHAUFA DE VEGETALES
+
+![](https://menupp.co/svg-alergens/vegetarian.svg)
+
+Arroz frito salteado al wok a fuego alto con vegetales frescos, salsas oscuras de la casa y tortilla de huevo. Homenaje a la herencia nikkei del Perú.
+
+50.000
+Source (luxury): Nuestro Sueño Cocina Peruana: menu (menupp)
+https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2
+Quoted line (luxury): ## CEVICHE DE CORVINA
+
+![](https://menupp.co/svg-alergens/dairy.svg)
+
+72.000
+Smaller disagreement: AI overview states 8000. The scraped range still stands.
+
+Accepted 1 of 1.
+
+Typical dinner
+Range: 1000 to 10000
+Source (budget): Hakuba SORA 8 menu (official site)
+https://hakubasora8.com/
+Quoted line (budget): マルゲリータ L ¥1,800
+M ¥1,500
+S ¥1,000
+Source (mid-range): Cafe & Pub Goldy's, Hakuba (official site)
+https://goldyshakuba.com/
+Quoted line (mid-range): ### Goldy's Cheeseburger
+
+ゴールディーズチーズバーガー
+
+¥2,600
+
+Tax included
+Source (luxury): WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce
+https://hakubameshi.net/en/shop/wagyu-hot-pot/
+Quoted line (luxury): Price
+ ¥8,000 - ¥10,000
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 10 to 27.9
+Source (budget): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (budget): - Set lunch _menú_ in Miraflores: 15 to 25 soles, around USD 4 to 7.
+- Set lunch _menú_ in less touristed districts: 10 to 15 soles.
+Source (mid-range): Tip Top, Lima: online menu (official site)
+https://www.tiptop.com.pe/
+Quoted line (mid-range): 1/4 de Pollo Oferta
+ Ofertas con papas y chicha , Promociones
+
+ 1/4 de pollo acompañado de papas fritas y ensalada de lechuga, tomate, rabanito, pepino y&hellip;
+ Añadir al carrito
+
+ S/ 27.90
+
+Typical dinner
+Range: 47 to 700
+Source (budget): Zen Sushi Bar, San Isidro: carta (official site)
+https://www.zensushibarperu.com/
+Quoted line (budget): LOMITO MAKI
+ S/. 63.00
+ Langostino empanizado, crocante de tempura, cebolla salteada, con tomate y por fuera l&aacute;minas de lomito fino flambeado, y papitas al hilo.
+
+ FUTOMAKI
+ S/. 47.00
+Source (mid-range): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (mid-range): - A mid-range rooftop dinner with cocktails: 90 to 150 soles per person.
+Source (luxury): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (luxury): - A headline tasting menu: 700 soles and up, per person.

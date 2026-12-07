@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { actorInput, cleanUrl, findPlace, isMenuImage, readArgs, unknownInputFields, venueRows } from './venue-input.mjs'
+import { actorInput, cleanUrl, findPlace, isMenuImage, ratingScreen, readArgs, unknownInputFields, venueRows } from './venue-input.mjs'
 
 const hakuba = { place: { name: 'Hakuba' }, country: { name: 'Japan' } }
 
@@ -78,6 +78,7 @@ describe('venue input', () => {
       url: 'https://www.google.com/maps/search/?api=1&query=Calico&query_place_id=ChIJe_j0R9zR918RMhKzKG_0pHQ',
       price: '¥2,000–3,000',
       reviewsCount: 387,
+      totalScore: 4.6,
       website: 'https://www.calicosocial.co/',
       imageCategories: ['All', 'Menu', 'Food & drink'],
       imageUrls: ['https://lh3.googleusercontent.com/a'],
@@ -99,6 +100,7 @@ describe('venue input', () => {
         googleMapsUrl: calico.url,
         price: '¥2,000–3,000',
         ratingCount: 387,
+        screen: 'passed',
         website: 'https://www.calicosocial.co/',
         menuUrl: null,
         menuPhotos: [{ url: 'https://lh3.googleusercontent.com/menu', uploadedAt: '2026-10-16' }],
@@ -111,5 +113,16 @@ describe('venue input', () => {
     const written = JSON.stringify(rows)
     expect(written).not.toContain('Reviewer')
     expect(written).not.toContain('smash burger')
+    expect(written).not.toContain('4.6')
+  })
+
+  it('screens a venue on its rating without keeping the score', () => {
+    expect(ratingScreen({ totalScore: 4.6, reviewsCount: 387 })).toBe('passed')
+    expect(ratingScreen({ totalScore: 4.0, reviewsCount: 50 })).toBe('passed')
+    expect(ratingScreen({ totalScore: 4.9, reviewsCount: 18 })).toBe('corroborate')
+    expect(ratingScreen({ totalScore: 3.9, reviewsCount: 1337 })).toBe('failed')
+    expect(ratingScreen({ totalScore: 3.5, reviewsCount: 12 })).toBe('failed')
+    expect(ratingScreen({ totalScore: null, reviewsCount: null })).toBe('unrated')
+    expect(ratingScreen({})).toBe('unrated')
   })
 })

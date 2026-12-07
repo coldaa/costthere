@@ -118,7 +118,7 @@
             "title": "Hakuba SORA 8 menu (official site)",
             "url": "https://hakubasora8.com/"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         },
@@ -131,20 +131,20 @@
             "title": "Cafe & Pub Goldy's, Hakuba (official site)",
             "url": "https://goldyshakuba.com/"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         },
         {
           "name": "luxury",
-          "low": 15000,
-          "high": 25000,
-          "buys": "Dinner at La Vigne Dining Fudo, a French and teppanyaki restaurant, as Hakubameshi lists it.",
+          "low": 8000,
+          "high": 10000,
+          "buys": "Shinshu Premium Beef shabu-shabu at WAGYU Hot Pot in Tsugaike Kogen, as Hakubameshi lists it.",
           "source": {
-            "title": "La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce",
-            "url": "https://hakubameshi.net/en/shop/la-vigne-dining-fudo/"
+            "title": "WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce",
+            "url": "https://hakubameshi.net/en/shop/wagyu-hot-pot/"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         }
@@ -267,6 +267,10 @@
     {
       "title": "Cafe & Pub Goldy's, Hakuba (official site)",
       "url": "https://goldyshakuba.com/"
+    },
+    {
+      "title": "WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce",
+      "url": "https://hakubameshi.net/en/shop/wagyu-hot-pot/"
     }
   ],
   "answer": "Hakuba mixes premium mountain cafés with village dining that can be much gentler on the wallet. Staying near the shuttle routes helps contain transport spending, although taxis and meals beside the lifts still add a noticeable visitor premium.",

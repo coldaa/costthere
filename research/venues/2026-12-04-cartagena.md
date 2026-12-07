@@ -35,3 +35,9 @@ Sambal's menu page lists dishes and tasting menus without prices. Di Silvio, Cas
 ## Leads only (not published)
 
 None: no menu photos were requested (`maxImages: 0`), and no reviews.
+
+## Rating screen (added 2026-12-07)
+
+A venue is cited only if Google rates it 4.0 or more. One with fewer than 50 ratings is cited only when an independent guide figure agrees with its price. The scores themselves stay out of the repo (Google's terms); the screen picks which venue to quote and is never a source.
+
+El Curato (dinner luxury) passed. The other dinner bands quote Two Travel, a guide.

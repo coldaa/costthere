@@ -31,20 +31,20 @@
             "title": "Numbeo Cali prices, December 2026",
             "url": "https://www.numbeo.com/cost-of-living/in/Cali"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         },
         {
           "name": "mid-range",
-          "low": 31900,
-          "high": 31900,
-          "buys": "The Montadito El Criollo at Milagro de Junio, a speciality coffee café in Pance: sourdough toast with guacamole, hogao, grilled cheese and two eggs.",
+          "low": 50000,
+          "high": 50000,
+          "buys": "Wok-fried vegetable chaufa with egg at Nuestro Sueño, a Peruvian restaurant in Ciudad Jardín.",
           "source": {
-            "title": "Milagro de Junio, Café de Origen: menu (fu.do)",
-            "url": "https://menu.fu.do/milagrodejuniocafe/qr-menu"
+            "title": "Nuestro Sueño Cocina Peruana: menu (menupp)",
+            "url": "https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         },
@@ -57,7 +57,7 @@
             "title": "Nuestro Sueño Cocina Peruana: menu (menupp)",
             "url": "https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         }
@@ -176,10 +176,6 @@
     {
       "title": "Things to do in Cali, My Trip to Colombia",
       "url": "https://mytriptocolombia.com/best-things-to-do-in-cali/"
-    },
-    {
-      "title": "Milagro de Junio, Café de Origen: menu (fu.do)",
-      "url": "https://menu.fu.do/milagrodejuniocafe/qr-menu"
     },
     {
       "title": "Nuestro Sueño Cocina Peruana: menu (menupp)",

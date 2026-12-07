@@ -38,7 +38,7 @@ function bandSourcedLunch(overrides: Record<string, unknown> = {}) {
         high: 1900,
         buys: 'A burger at Calico in Echoland.',
         source: calico,
-        checked: '2026-12-05',
+        checked: '2027-01-05',
         check: 'hand-checked',
         searchChecked: true,
       },
@@ -76,7 +76,7 @@ describe('a band with its own source', () => {
     const untraced = place.items.filter((item: { source?: unknown; bands?: unknown }) => !item.source && !item.bands).length
     expect(untraced).toBe(0)
     expect(verifiedSentence(place)).not.toContain('not been through that check yet')
-    expect(latestCheck(place)).toBe('2026-12-05')
+    expect(latestCheck(place)).toBe('2027-01-05')
   })
 
   it('counts the item as unchecked when one band has no source', () => {

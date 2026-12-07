@@ -34,7 +34,7 @@
             "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
             "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         },
@@ -45,9 +45,9 @@
           "buys": "A quarter chicken with chips, salad and chicha morada at Tip Top, the Lima diner chain.",
           "source": {
             "title": "Tip Top, Lima: online menu (official site)",
-            "url": "http://www.tiptop.com.pe/"
+            "url": "https://www.tiptop.com.pe/"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         }
@@ -126,14 +126,14 @@
       "bands": [
         {
           "name": "budget",
-          "low": 35,
-          "high": 58,
-          "buys": "A pasta or pizza at Antica Pizzería, from fettuccine Alfredo to ossobuco with fettuccine.",
+          "low": 47,
+          "high": 63,
+          "buys": "A maki roll at Zen Sushi Bar, a Nikkei sushi bar in San Isidro, from the futomaki to the lomito maki.",
           "source": {
-            "title": "Antica Pizzería, Lima: seasonal dishes (official site)",
-            "url": "http://www.anticapizzeria.com.pe/"
+            "title": "Zen Sushi Bar, San Isidro: carta (official site)",
+            "url": "https://www.zensushibarperu.com/"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         },
@@ -146,7 +146,7 @@
             "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
             "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         },
@@ -159,7 +159,7 @@
             "title": "Best restaurants in Lima for budget travelers 2026, Huacachina.com",
             "url": "https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/"
           },
-          "checked": "2026-12-04",
+          "checked": "2026-12-07",
           "check": "verified",
           "searchChecked": true
         }
@@ -197,11 +197,11 @@
     },
     {
       "title": "Tip Top, Lima: online menu (official site)",
-      "url": "http://www.tiptop.com.pe/"
+      "url": "https://www.tiptop.com.pe/"
     },
     {
-      "title": "Antica Pizzería, Lima: seasonal dishes (official site)",
-      "url": "http://www.anticapizzeria.com.pe/"
+      "title": "Zen Sushi Bar, San Isidro: carta (official site)",
+      "url": "https://www.zensushibarperu.com/"
     }
   ],
   "answer": "Lima is a large coastal capital where tourist districts charge more than a neighbourhood table. Miraflores and Barranco price cafés, dinners, and taxis for visitors, while a weekday menú inland still costs little. Crossing town on the Metropolitano is cheap; eating in the hotel districts is where the bill grows. Day-to-day spend is in soles, and a visitor can eat well without spending like a tasting-menu night.",

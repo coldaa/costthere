@@ -16,6 +16,12 @@
 // name, Maps URL, price label, rating count, website, menu URL and menu
 // photos. It never holds review text or reviewer names.
 //
+// Each venue also carries a rating screen, never the score itself (Google's
+// terms keep its ratings off our pages). A venue rated under 4.0 is not cited;
+// one with fewer than 50 ratings is cited only when an independent guide
+// figure agrees with its price. The screen chooses which venue to quote; it
+// is not a source.
+//
 // --print-input prints the actor input and exits, so a run made another way
 // (the Apify connector in a Claude session) uses the same input. --dataset
 // summarises a raw dataset saved from such a run, without calling Apify.
@@ -107,6 +113,16 @@ export function cleanUrl(value) {
   }
 }
 
+export const SCREEN_MIN_SCORE = 4.0
+export const SCREEN_MIN_RATINGS = 50
+
+export function ratingScreen(item) {
+  if (typeof item.totalScore !== 'number') return 'unrated'
+  if (item.totalScore < SCREEN_MIN_SCORE) return 'failed'
+  if ((item.reviewsCount ?? 0) < SCREEN_MIN_RATINGS) return 'corroborate'
+  return 'passed'
+}
+
 export function venueRows(items) {
   const seen = new Set()
   const rows = []
@@ -125,6 +141,7 @@ export function venueRows(items) {
       googleMapsUrl: item.url ?? null,
       price: item.price ?? null,
       ratingCount: item.reviewsCount ?? null,
+      screen: ratingScreen(item),
       website: cleanUrl(item.website),
       menuUrl: cleanUrl(typeof item.menu === 'string' ? item.menu : item.menu?.url),
       menuPhotos,
