@@ -2617,3 +2617,31 @@ https://elcurato.co/
 Quoted line (luxury): ARROZ DE CANGREJO
 Arroz de coco, ajo frito & salsa de coco
 $90.000
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 10 to 90
+Source (budget): Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line (budget): A local restaurant lunch menu runs about 10 to 20 soles.
+Source (mid-range): Blackbird Club San Blas, Cusco (official site)
+https://blackbirdclubsanblas.com/
+Quoted line (mid-range): Menú turístico
+Entrada, bebida y un fondo a elegir entre cuatro por S/25, al mediodía.
+Source (luxury): Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line (luxury): Meanwhile, a tourist restaurant meal runs 50 to 90 soles.
+
+Typical dinner
+Range: 30 to 180
+Source (budget): Bah Bah Persian Garden, Cusco: menu (official site)
+https://bahbahrestaurant.com/
+Quoted line (budget): Fesenjoon S/ 30
+Pomegranate stew with peanuts and eggplant, with rice.
+Source (mid-range): Best restaurants in Cusco 2026, Yapa Explorers
+https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/
+Quoted line (mid-range): A main course at a mid-range tourist-facing restaurant: S/35–70 ($9–18 USD). A full dinner at MAP Café or Chicha por Gastón Acurio: S/100–180 per person including drinks ($26–47 USD).
+Source (luxury): Best restaurants in Cusco 2026, Yapa Explorers
+https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/
+Quoted line (luxury): A main course at a mid-range tourist-facing restaurant: S/35–70 ($9–18 USD). A full dinner at MAP Café or Chicha por Gastón Acurio: S/100–180 per person including drinks ($26–47 USD).
