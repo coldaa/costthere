@@ -101,3 +101,62 @@ describe('a band with its own source', () => {
     )
   })
 })
+
+const sora8 = { title: 'Hakuba SORA 8 menu (official site)', url: 'https://hakubasora8.com/' }
+const goldys = { title: "Cafe & Pub Goldy's, Hakuba (official site)", url: 'https://goldyshakuba.com/' }
+
+// A band set from several restaurants carries each as a point (ADR 0013).
+function pointedLunch(points = [
+  { source: focaccino, low: 700, high: 1000, checked: '2026-12-04', check: 'verified' },
+  { source: sora8, low: 1000, high: 1800, checked: '2026-12-07', check: 'verified' },
+]) {
+  const lunch = bandSourcedLunch()
+  const [budget, mid] = lunch.bands
+  const { source: _source, checked: _checked, check: _check, searchChecked: _searched, ...rest } = budget
+  return { ...lunch, bands: [{ ...rest, low: 700, high: 1800, buys: 'Focaccia at Focaccino, or a margherita at SORA 8.', points }, mid] }
+}
+
+describe('a band set from several restaurants', () => {
+  it('names every restaurant it spans, with its price, inside the band', () => {
+    const { place } = withLunch(pointedLunch())
+    const html = renderPlacePage({
+      place,
+      country: japan,
+      siblings: [],
+      siteUrl: 'https://costthere.com',
+      stylesheetHref: '/assets/index.css',
+      converterTags: '',
+    })
+    const budget = html.slice(html.indexOf('guide-band guide-band-budget'), html.indexOf('guide-band guide-band-mid'))
+    expect(budget).toContain(`<a href="${escapeHtml(focaccino.url)}"`)
+    expect(budget).toContain(`<a href="${escapeHtml(sora8.url)}"`)
+    expect(budget).toContain('¥ 700 to 1,000')
+    expect(budget).toContain('¥ 1,000 to 1,800')
+    expect(budget).toContain('<time datetime="2026-12-07">7 Dec 2026</time>')
+  })
+
+  it('counts the band as checked and dates it by its newest point', () => {
+    const { place } = withLunch(pointedLunch())
+    expect(verifiedSentence(place)).not.toContain('not been through that check yet')
+    expect(latestCheck({ ...place, items: [place.items.find((item: { id: string }) => item.id === 'lunch')] })).toBe('2027-01-05')
+    const onlyPoints = { ...place, items: [{ ...pointedLunch(), bands: [pointedLunch().bands[0]] }] }
+    expect(latestCheck(onlyPoints)).toBe('2026-12-07')
+  })
+
+  it('accepts points whose span is the band, and refuses one that is not', () => {
+    expect(() => validateCatalogue(withLunch(pointedLunch()))).not.toThrow()
+    expect(() =>
+      validateCatalogue(withLunch(pointedLunch([{ source: focaccino, low: 700, high: 1000, checked: '2026-12-04', check: 'verified' }, { source: goldys, low: 2600, high: 2600, checked: '2026-12-07', check: 'verified' }]))),
+    ).toThrow('japan/hakuba lunch budget runs 700 to 1800, not the 700 to 2600 its points span')
+    expect(() =>
+      validateCatalogue(withLunch(pointedLunch([{ source: focaccino, low: 700, high: 1800, checked: '2026-12-04', check: 'verified' }]))),
+    ).toThrow('japan/hakuba lunch budget has one point')
+    expect(() =>
+      validateCatalogue(withLunch(pointedLunch([{ source: { title: 'x', url: 'http://x' }, low: 700, high: 1000, checked: '2026-12-04', check: 'verified' }, { source: sora8, low: 1000, high: 1800, checked: '', check: 'verified' }]))),
+    ).toThrow(/a point without an https URL[\s\S]*a point without a check date/)
+    const lunch = pointedLunch()
+    expect(() =>
+      validateCatalogue(withLunch({ ...lunch, bands: [{ ...lunch.bands[0], source: focaccino, checked: '2026-12-04' }, lunch.bands[1]] })),
+    ).toThrow('japan/hakuba lunch budget has a source and points')
+  })
+})

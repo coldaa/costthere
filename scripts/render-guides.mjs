@@ -172,6 +172,21 @@ export function validateCatalogue(catalogue) {
           names.add(band.name)
           if (!(band.low > 0) || !(band.high >= band.low)) errors.push(`${label} ${item.id} ${band.name} has a bad range`)
           if ((band.buys ?? '').length <= 12) errors.push(`${label} ${item.id} ${band.name} needs more on what it buys`)
+          if (band.points) {
+            const where = `${label} ${item.id} ${band.name}`
+            if (band.source) errors.push(`${where} has a source and points`)
+            if (band.points.length < 2) errors.push(`${where} has one point`)
+            for (const point of band.points) {
+              if (!/^https:\/\//.test(point.source?.url ?? '')) errors.push(`${where} has a point without an https URL`)
+              if (!/^\d{4}-\d{2}-\d{2}$/.test(point.checked ?? '')) errors.push(`${where} has a point without a check date`)
+              if (!(point.low > 0) || !(point.high >= point.low)) errors.push(`${where} has a point with a bad range`)
+            }
+            const low = Math.min(...band.points.map((point) => point.low))
+            const high = Math.max(...band.points.map((point) => point.high))
+            if (band.low !== low || band.high !== high) {
+              errors.push(`${where} runs ${band.low} to ${band.high}, not the ${low} to ${high} its points span`)
+            }
+          }
           if (band.source || band.checked) {
             if (!/^https:\/\//.test(band.source?.url ?? '')) {
               errors.push(`${label} ${item.id} ${band.name} has a source without an https URL`)
@@ -571,17 +586,23 @@ ${facts
 
 // Every price that carries its own check: an item, or each band quoted from its own page.
 function checkedPrices(place) {
-  return (place.items ?? []).flatMap((item) => [item, ...(item.bands ?? [])])
+  return (place.items ?? []).flatMap((item) => [item, ...(item.bands ?? []).flatMap((band) => [band, ...(band.points ?? [])])])
 }
 
 export function latestCheck(place) {
   return [...checkedPrices(place), ...(place.facts ?? [])].map((entry) => entry.checked).filter(Boolean).sort().at(-1) ?? null
 }
 
-// An item is traced when it names its source, or when every band names its own.
+// An item is traced when it names its source, or when every band names its own
+// page or the restaurants it spans.
+export function isBandTraced(band) {
+  if (band.points?.length) return band.points.every((point) => point.source && point.checked)
+  return Boolean(band.source && band.checked)
+}
+
 export function isTraced(item) {
   if (item.source && item.checked) return true
-  return Boolean(item.bands?.length) && item.bands.every((band) => band.source && band.checked)
+  return Boolean(item.bands?.length) && item.bands.every(isBandTraced)
 }
 
 export function verifiedSentence(place) {

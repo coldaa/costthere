@@ -22,12 +22,26 @@ export type PriceProvenance = {
   searchChecked?: boolean
 }
 
-/** A band may carry its own provenance when it was quoted from its own page (ADR 0012). */
+/** One restaurant's price inside a band, quoted from its own page (ADR 0013). */
+export type BandPoint = {
+  source: PriceSource
+  low: number
+  high: number
+  checked: string
+  check: 'verified' | 'hand-checked'
+}
+
+/**
+ * A band may carry its own provenance when it was quoted from its own page
+ * (ADR 0012), or points when it spans several restaurants (ADR 0013): then it
+ * runs from its lowest point to its highest and has no source of its own.
+ */
 export type PriceBand = PriceProvenance & {
   name: 'budget' | 'mid-range' | 'luxury'
   low: number
   high: number
   buys: string
+  points?: BandPoint[]
 }
 
 type PriceItemBase = PriceProvenance & {

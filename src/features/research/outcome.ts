@@ -31,6 +31,9 @@ export type ReFetchedQuote = {
   itemId: string
   /** Set when this quote prices one band of the item from that band's own page (ADR 0012). */
   band?: PriceBand['name']
+  /** One restaurant's own price, when a band is set from several (ADR 0013). */
+  low?: number
+  high?: number
   sourceTitle: string
   sourceUrl: string
   quotedLine: string
@@ -150,6 +153,7 @@ function withProvenance(
   const drafted = input.place.items.find((candidate) => candidate.id === item.id)
   const quote = input.quotes.find((candidate) => candidate.itemId === item.id)
   if (!drafted || illegalBandReason(drafted) || !quote || !input.checkedOn) return item
+  const checkedOn = input.checkedOn
   const flagged = flaggedPrices.some((price) => price.itemId === item.id)
   const provenance = (from: ReFetchedQuote) => ({
     source: { title: from.sourceTitle, url: from.sourceUrl },
@@ -161,8 +165,16 @@ function withProvenance(
     return {
       ...item,
       bands: item.bands.map((band) => {
-        const own = input.quotes.find((candidate) => candidate.itemId === item.id && candidate.band === band.name)
-        return own?.refetched ? { ...band, ...provenance(own) } : band
+        const own = input.quotes.filter((candidate) => candidate.itemId === item.id && candidate.band === band.name)
+        if (own.length === 0 || own.some((quote) => !quote.refetched)) return band
+        if (own.length === 1) return { ...band, ...provenance(own[0]) }
+        return {
+          ...band,
+          points: own.map((quote) => {
+            const { source, check } = provenance(quote)
+            return { source, low: quote.low ?? band.low, high: quote.high ?? band.high, checked: checkedOn, check }
+          }),
+        }
       }),
     }
   }
@@ -178,10 +190,10 @@ function hasBandQuotes(quotes: ReFetchedQuote[], itemId: string): boolean {
 // per band. A draft that quotes some bands must quote them all.
 function quotesFor(quotes: ReFetchedQuote[], item: DraftedItem): ReFetchedQuote[] {
   if (item.bands && hasBandQuotes(quotes, item.id)) {
-    return item.bands.map((band) => {
-      const quote = quotes.find((candidate) => candidate.itemId === item.id && candidate.band === band.name)
-      if (!quote) throw new Error(`Missing quoted line for ${item.id} ${band.name}`)
-      return quote
+    return item.bands.flatMap((band) => {
+      const own = quotes.filter((candidate) => candidate.itemId === item.id && candidate.band === band.name)
+      if (own.length === 0) throw new Error(`Missing quoted line for ${item.id} ${band.name}`)
+      return own
     })
   }
   const quote = quotes.find((candidate) => candidate.itemId === item.id)

@@ -85,3 +85,53 @@ describe('a band quoted from its own page', () => {
     expect(amountsMissingFromQuotedLines(draft, draft, quotes)).toEqual([{ itemId: 'lunch', amount: 1000 }])
   })
 })
+
+describe('a band set from several restaurants', () => {
+  const draft = [
+    {
+      id: 'lunch',
+      label: 'Casual lunch',
+      bands: [
+        { name: 'budget' as const, low: 700, high: 1800, buys: 'Focaccia or a margherita.' },
+        { name: 'mid-range' as const, low: 1700, high: 1900, buys: 'A burger at Calico.' },
+      ],
+    },
+  ]
+  const mid = { itemId: 'lunch', band: 'mid-range' as const, quotedLine: 'ダブルダウン 1,900円 スマッシュ 1,700円' }
+
+  it('checks each point against its own line, and the band against the span of its points', () => {
+    const quotes = [
+      { itemId: 'lunch', band: 'budget' as const, low: 700, high: 1000, quotedLine: 'Margherita ¥700 … Bologna ¥1,000' },
+      { itemId: 'lunch', band: 'budget' as const, low: 1000, high: 1800, quotedLine: 'マルゲリータ L ¥1,800\nS ¥1,000' },
+      mid,
+    ]
+    expect(amountsMissingFromQuotedLines(draft, draft, quotes)).toEqual([])
+  })
+
+  it('does not let a point borrow an amount from another point', () => {
+    const quotes = [
+      { itemId: 'lunch', band: 'budget' as const, low: 700, high: 1800, quotedLine: 'Margherita ¥700 … Bologna ¥1,000' },
+      { itemId: 'lunch', band: 'budget' as const, low: 1000, high: 1800, quotedLine: 'マルゲリータ L ¥1,800\nS ¥1,000' },
+      mid,
+    ]
+    expect(amountsMissingFromQuotedLines(draft, draft, quotes)).toEqual([{ itemId: 'lunch', amount: 1800 }])
+  })
+
+  it('refuses a band that is not the span of its points, or a point without its own price', () => {
+    const narrow = [
+      { itemId: 'lunch', band: 'budget' as const, low: 700, high: 1000, quotedLine: 'Margherita ¥700 … Bologna ¥1,000' },
+      { itemId: 'lunch', band: 'budget' as const, low: 1000, high: 1500, quotedLine: 'マルゲリータ M ¥1,500\nS ¥1,000 L ¥1,800' },
+      mid,
+    ]
+    expect(amountsMissingFromQuotedLines(draft, draft, narrow)).toEqual([{ itemId: 'lunch', amount: 1800 }])
+    const unpriced = [
+      { itemId: 'lunch', band: 'budget' as const, quotedLine: 'Margherita ¥700 … Bologna ¥1,000' },
+      { itemId: 'lunch', band: 'budget' as const, low: 1000, high: 1800, quotedLine: 'マルゲリータ L ¥1,800\nS ¥1,000' },
+      mid,
+    ]
+    expect(amountsMissingFromQuotedLines(draft, draft, unpriced)).toEqual([
+      { itemId: 'lunch', amount: 700 },
+      { itemId: 'lunch', amount: 1800 },
+    ])
+  })
+})

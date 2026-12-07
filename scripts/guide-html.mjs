@@ -108,10 +108,24 @@ export function checkedLabel(isoDate) {
 // Where this one price came from and when it was last re-fetched. A price a
 // person merged over a checker flag says so, rather than claiming "verified".
 // A band quoted from its own page carries its own line (ADR 0012).
-export function sourceLine(item, indent = '              ') {
+export function sourceLine(item, indent = '              ', country = null) {
+  if (item.points?.length && country) return pointsLine(item.points, indent, country)
   if (!item.source || !item.checked) return ''
   const verb = item.check === 'hand-checked' ? 'Checked by hand against' : 'Verified against'
   return `\n${indent}<p class="guide-source">${verb} <a href="${escapeHtml(item.source.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(item.source.title)}</a>, <time datetime="${escapeHtml(item.checked)}">${escapeHtml(checkedLabel(item.checked))}</time></p>`
+}
+
+// A band set from several restaurants names each one with its own price, and
+// the date of the newest re-fetch (ADR 0013).
+function pointsLine(points, indent, country) {
+  const verb = points.some((point) => point.check === 'hand-checked') ? 'Checked by hand against' : 'Verified against'
+  const named = points.map(
+    (point) =>
+      `<a href="${escapeHtml(point.source.url)}" rel="nofollow noopener" target="_blank">${escapeHtml(point.source.title)}</a> (${escapeHtml(formatRange(point.low, point.high, country))})`,
+  )
+  const list = named.length > 1 ? `${named.slice(0, -1).join(', ')} and ${named.at(-1)}` : named[0]
+  const latest = points.map((point) => point.checked).sort().at(-1)
+  return `\n${indent}<p class="guide-source">${verb} ${list}, <time datetime="${escapeHtml(latest)}">${escapeHtml(checkedLabel(latest))}</time></p>`
 }
 
 function renderRangedItem(item, country, options) {
@@ -133,7 +147,7 @@ function renderBandCard(item, band, country, options) {
 ${cardHead(BAND_LABEL[band.name], spendToggle(item, band.name, options))}
             <div class="guide-band-body">
 ${renderAmount(band.low, band.high, country)}
-              <p>${escapeHtml(band.buys)}</p>${sourceLine(band)}
+              <p>${escapeHtml(band.buys)}</p>${sourceLine(band, undefined, country)}
             </div>
           </li>`
 }
