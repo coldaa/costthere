@@ -2730,3 +2730,73 @@ Quoted line (mid-range): - A mid-range rooftop dinner with cocktails: 90 to 150 
 Source (luxury): Best restaurants in Lima for budget travelers 2026, Huacachina.com
 https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
 Quoted line (luxury): - A headline tasting menu: 700 soles and up, per person.
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 700 to 5500
+Source (budget): Focaccino, Hakuba: what's on today (official site)
+https://www.focaccinohakuba.com/
+Quoted line (budget):  Margherita ¥700
+ Blue Cheese & Honey ¥700
+
+Focaccia Sandwiches
+
+ Bologna Sausage & Mozzarella ¥1,000
+Source (budget): Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line (budget): Mixed Pizza: ¥1,000
+
+Hot Dog: ¥1,000
+Source (mid-range): Calico (カリコ), Hakuba: Nagano Komachi magazine, February 2024 issue
+https://www.web-komachi.com/?p=146680
+Quoted line (mid-range): ダブルダウン　　1,900円
+スマッシュファラフェルバーガー　　1,700円
+Source (mid-range): Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line (mid-range): Plate Lunch with Homemade Bread: from ¥1,800
+
+Refreshing Chicken Curry with Highland Vegetables: ¥1,600
+Source (luxury): La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce
+https://hakubameshi.net/en/shop/la-vigne-dining-fudo/
+Quoted line (luxury): Lunch ¥3,000–¥5,000 / Dinner ¥15,000–¥25,000
+Source (luxury): Restaurant & Café Pilar — Hakubameshi
+https://hakubameshi.net/en/shop/pilar/
+Quoted line (luxury): Pasta Course: ¥3,300
+
+Main Course: ¥5,500
+
+Typical dinner
+Range: 1000 to 10000
+Source (budget): Hakuba SORA 8 menu (official site)
+https://hakubasora8.com/
+Quoted line (budget): マルゲリータ L ¥1,800
+M ¥1,500
+S ¥1,000
+Source (budget): Numbeo Japan prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+
+780.00 - 2,000.00
+Source (mid-range): Cafe & Pub Goldy's, Hakuba (official site)
+https://goldyshakuba.com/
+Quoted line (mid-range): ### Goldy's Cheeseburger
+
+ゴールディーズチーズバーガー
+
+¥2,600
+
+Tax included
+Source (mid-range): Hakuba SORA 8 menu (official site)
+https://hakubasora8.com/
+Quoted line (mid-range): 炭火肉・牛ヒレ 100g ¥2,400
+
+ 炭火肉・牛ヒレ 200g ¥4,600
+Source (luxury): WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce
+https://hakubameshi.net/en/shop/wagyu-hot-pot/
+Quoted line (luxury): Price
+ ¥8,000 - ¥10,000
+Source (luxury): YOSHINIKI: Hakubameshi, Hakuba Chamber of Commerce
+https://hakubameshi.net/en/shop/yoshiniki/
+Quoted line (luxury): Price
+ ¥4000~¥10000

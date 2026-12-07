@@ -26,40 +26,85 @@
           "name": "budget",
           "low": 700,
           "high": 1000,
-          "buys": "A topped focaccia or a focaccia sandwich at Focaccino, the counter at JR Hakuba Station.",
-          "source": {
-            "title": "Focaccino, Hakuba: what's on today (official site)",
-            "url": "https://www.focaccinohakuba.com/"
-          },
-          "checked": "2026-12-04",
-          "check": "verified",
-          "searchChecked": true
+          "buys": "A topped focaccia or a focaccia sandwich at Focaccino by JR Hakuba Station, or a pizza or hot dog at Pilar's café on the Happo-one slopes.",
+          "points": [
+            {
+              "source": {
+                "title": "Focaccino, Hakuba: what's on today (official site)",
+                "url": "https://www.focaccinohakuba.com/"
+              },
+              "low": 700,
+              "high": 1000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Restaurant & Café Pilar — Hakubameshi",
+                "url": "https://hakubameshi.net/en/shop/pilar/"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "mid-range",
-          "low": 1700,
+          "low": 1600,
           "high": 1900,
-          "buys": "A burger at Calico in Echoland, from the smash falafel burger to the Double Down, at Nagano Komachi's February 2024 prices.",
-          "source": {
-            "title": "Calico (カリコ), Hakuba: Nagano Komachi magazine, February 2024 issue",
-            "url": "https://www.web-komachi.com/?p=146680"
-          },
-          "checked": "2026-12-04",
-          "check": "verified",
-          "searchChecked": true
+          "buys": "A burger at Calico in Echoland (Nagano Komachi's February 2024 prices), or a curry or plate lunch at Pilar.",
+          "points": [
+            {
+              "source": {
+                "title": "Calico (カリコ), Hakuba: Nagano Komachi magazine, February 2024 issue",
+                "url": "https://www.web-komachi.com/?p=146680"
+              },
+              "low": 1700,
+              "high": 1900,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Restaurant & Café Pilar — Hakubameshi",
+                "url": "https://hakubameshi.net/en/shop/pilar/"
+              },
+              "low": 1600,
+              "high": 1800,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "luxury",
           "low": 3000,
-          "high": 5000,
-          "buys": "Lunch at La Vigne Dining Fudo, a French and teppanyaki restaurant, as Hakubameshi lists it.",
-          "source": {
-            "title": "La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce",
-            "url": "https://hakubameshi.net/en/shop/la-vigne-dining-fudo/"
-          },
-          "checked": "2026-12-04",
-          "check": "verified",
-          "searchChecked": true
+          "high": 5500,
+          "buys": "Lunch at La Vigne Dining Fudo, French and teppanyaki, or a pasta or main course at Pilar's restaurant.",
+          "points": [
+            {
+              "source": {
+                "title": "La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce",
+                "url": "https://hakubameshi.net/en/shop/la-vigne-dining-fudo/"
+              },
+              "low": 3000,
+              "high": 5000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Restaurant & Café Pilar — Hakubameshi",
+                "url": "https://hakubameshi.net/en/shop/pilar/"
+              },
+              "low": 3300,
+              "high": 5500,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
         }
       ]
     },
@@ -113,40 +158,85 @@
           "name": "budget",
           "low": 1000,
           "high": 1800,
-          "buys": "A margherita pizza, small to large, at Hakuba SORA 8, an Italian and charcoal-grill dining bar.",
-          "source": {
-            "title": "Hakuba SORA 8 menu (official site)",
-            "url": "https://hakubasora8.com/"
-          },
-          "checked": "2026-12-07",
-          "check": "verified",
-          "searchChecked": true
+          "buys": "A margherita pizza, small to large, at Hakuba SORA 8, in line with Numbeo's inexpensive meal for Japan.",
+          "points": [
+            {
+              "source": {
+                "title": "Hakuba SORA 8 menu (official site)",
+                "url": "https://hakubasora8.com/"
+              },
+              "low": 1000,
+              "high": 1800,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Japan prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "mid-range",
-          "low": 2600,
-          "high": 2600,
-          "buys": "A cheeseburger with fries, or the chicken parmigiana, at Goldy's cafe and pub, tax included.",
-          "source": {
-            "title": "Cafe & Pub Goldy's, Hakuba (official site)",
-            "url": "https://goldyshakuba.com/"
-          },
-          "checked": "2026-12-07",
-          "check": "verified",
-          "searchChecked": true
+          "low": 2400,
+          "high": 4600,
+          "buys": "A cheeseburger with fries at Goldy's, or charcoal-grilled beef fillet at SORA 8, 100g to 200g.",
+          "points": [
+            {
+              "source": {
+                "title": "Cafe & Pub Goldy's, Hakuba (official site)",
+                "url": "https://goldyshakuba.com/"
+              },
+              "low": 2600,
+              "high": 2600,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Hakuba SORA 8 menu (official site)",
+                "url": "https://hakubasora8.com/"
+              },
+              "low": 2400,
+              "high": 4600,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "luxury",
-          "low": 8000,
+          "low": 4000,
           "high": 10000,
-          "buys": "Shinshu Premium Beef shabu-shabu at WAGYU Hot Pot in Tsugaike Kogen, as Hakubameshi lists it.",
-          "source": {
-            "title": "WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce",
-            "url": "https://hakubameshi.net/en/shop/wagyu-hot-pot/"
-          },
-          "checked": "2026-12-07",
-          "check": "verified",
-          "searchChecked": true
+          "buys": "Wagyu shabu-shabu at WAGYU Hot Pot in Tsugaike, or Kagoshima-style beef and clam hotpot at YOSHINIKI in Goryu, as Hakubameshi lists them.",
+          "points": [
+            {
+              "source": {
+                "title": "WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce",
+                "url": "https://hakubameshi.net/en/shop/wagyu-hot-pot/"
+              },
+              "low": 8000,
+              "high": 10000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "YOSHINIKI: Hakubameshi, Hakuba Chamber of Commerce",
+                "url": "https://hakubameshi.net/en/shop/yoshiniki/"
+              },
+              "low": 4000,
+              "high": 10000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
         }
       ]
     },
@@ -271,6 +361,14 @@
     {
       "title": "WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce",
       "url": "https://hakubameshi.net/en/shop/wagyu-hot-pot/"
+    },
+    {
+      "title": "Numbeo Japan prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+    },
+    {
+      "title": "YOSHINIKI: Hakubameshi, Hakuba Chamber of Commerce",
+      "url": "https://hakubameshi.net/en/shop/yoshiniki/"
     }
   ],
   "answer": "Hakuba mixes premium mountain cafés with village dining that can be much gentler on the wallet. Staying near the shuttle routes helps contain transport spending, although taxis and meals beside the lifts still add a noticeable visitor premium.",
