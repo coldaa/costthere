@@ -2,7 +2,7 @@
 
 What things cost where you're going, in the local currency, with every price checked against a source.
 
-**Live at [costthere.com](https://costthere.com)** · 24 price guides across Colombia, Japan and Peru · about 2,500 visitors in the 30 days to 4 December 2026
+**Live at [costthere.com](https://costthere.com)** · 24 price guides across Colombia, Japan and Peru · 3,320 visitors in the 30 days to 7 December 2026
 
 <p align="center">
   <img src="docs/screenshots/home.png" alt="Home page with floating local prices: a coffee in Bogotá, pho in Hanoi, a taxi in Cartagena" width="250" />
@@ -51,7 +51,11 @@ There is no database and no account system. The published prices are JSON files 
 - **Static pages.** `npm run build` type-checks, builds the app with Vite, then [`scripts/render-guides.mjs`](scripts/render-guides.mjs) writes HTML for every place, country, the home page and the sitemap. Every page a search engine can index reads without JavaScript.
 - **The app.** React and TypeScript on top of those pages: the converter, the trip planner and home currency. It installs on a phone and keeps converting offline with the last saved rate from [Frankfurter](https://frankfurter.dev).
 - **Trips.** A trip is a list of stops and dates held in the URL, so you share it by sending the link. Nothing about a traveller is stored on a server.
-- **Offers.** Each country can show one partner offer, an eSIM, labelled as a partner link with `rel="sponsored"`. The links are generated through the Travelpayouts API at build ([`scripts/fetch-offer-links.mjs`](scripts/fetch-offer-links.mjs)).
+- **Offers.** Two kinds of partner offer, both labelled as partner content:
+  - **eSIM.** Each country can show one eSIM offer, a partner link with `rel="sponsored"`. The links are generated through the Travelpayouts API at build ([`scripts/fetch-offer-links.mjs`](scripts/fetch-offer-links.mjs)).
+  - **Klook activities and tours.** Seven places (Cusco, Lima, Cartagena, Tokyo, Kyoto, Osaka and Hiroshima) show a "Things to do" card below the eSIM offer. The page ships no partner script: Klook's widget, and the cookies it sets, load only when the visitor taps for them, so there is no consent banner ([ADR 0012](docs/adr/0012-partner-listings-load-on-tap.md)). An end-to-end test checks nothing is requested from Travelpayouts or Klook before the tap. Prices in the widget follow the visitor's saved home currency.
+- **Country hubs.** Each country page answers "how much is food in {country}" with local prices and a US dollar figure beside them at that day's rate, dated, because the searches that reach the hubs ask in dollars ([ADR 0011](docs/adr/0011-the-country-hub-prints-dated-dollars.md)).
+- **Privacy.** A [privacy and cookies page](https://costthere.com/privacy) says what the site and its partners store.
 - **Server.** [`scripts/serve.mjs`](scripts/serve.mjs) serves the build on Railway, with compression and canonical redirects.
 
 ### Where to look
@@ -63,7 +67,7 @@ There is no database and no account system. The published prices are JSON files 
 | [`src/features/trip`](src/features/trip) | Trips across countries, the trip total and storage |
 | [`src/routes`](src/routes), [`src/components`](src/components) | App pages and UI |
 | [`src/data`](src/data) | Catalogue loading, types and the rules it must follow |
-| [`scripts`](scripts) | Research runs, static page rendering, partner links and the production server |
+| [`scripts`](scripts) | Research runs, static page rendering, partner links, the tours card and the production server |
 | [`research`](research) | The researcher and checker prompts, the run log, country sources and search demand |
 | [`docs/adr`](docs/adr) | Decisions, with the options that were rejected |
 | [`e2e`](e2e) | Playwright tests against the built site |
@@ -82,12 +86,14 @@ Every decision that would be hard to reverse, or surprising without context, is 
 8. [Research fetches are cached](docs/adr/0008-research-fetches-are-cached.md)
 9. [The trip total is in home currency](docs/adr/0009-the-trip-total-is-in-home-currency.md)
 10. [Each price carries its own check](docs/adr/0010-each-price-carries-its-own-check.md)
+11. [The country hub prints dated dollars](docs/adr/0011-the-country-hub-prints-dated-dollars.md)
+12. [Partner listings load when the visitor taps for them](docs/adr/0012-partner-listings-load-on-tap.md)
 
 [`GLOSSARY.md`](GLOSSARY.md) defines the words the product uses (place, band, traveller, owner, allowance) and the words to avoid. Code, copy, issues and agents all use the same terms. [`PRODUCT.md`](PRODUCT.md) sets out who it's for and the design principles, starting with "local currency first, conversion second".
 
 ## Quality
 
-- **349 unit and component tests** (Vitest and Testing Library) and **39 end-to-end tests** (Playwright). There are about as many lines of tests as lines of code.
+- **396 unit and component tests** (Vitest and Testing Library) and **47 end-to-end tests** (Playwright). There are about as many lines of tests as lines of code.
 - **CI on every pull request:** unit tests, lint, type-check, and the end-to-end suite run against a production build.
 - **The end-to-end tests stub the exchange-rate API**, so they never depend on, or call, the live service.
 - **Security fixes come with a test.** An open redirect in the trailing-slash redirect was found, reproduced and fixed with a regression test, alongside an `npm audit` pass.
