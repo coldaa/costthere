@@ -35,16 +35,59 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 700,
-      "high": 1500,
-      "context": "A meal at an inexpensive local restaurant",
-      "source": {
-        "title": "Cost of Living in Osaka. Nov 2026. Prices in Osaka",
-        "url": "https://www.numbeo.com/cost-of-living/in/Osaka?displayCurrency=JPY"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 700,
+          "high": 1500,
+          "buys": "A meal at an inexpensive restaurant.",
+          "source": {
+            "title": "Numbeo Osaka prices, December 2026",
+            "url": "https://www.numbeo.com/cost-of-living/in/Osaka"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
+        },
+        {
+          "name": "mid-range",
+          "low": 1200,
+          "high": 1815,
+          "buys": "A lunch out in the centre, up to an okonomiyaki at Chibō on Dōtonbori.",
+          "points": [
+            {
+              "source": {
+                "title": "Osaka, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+                "url": "https://journest.app/en/locations/osaka"
+              },
+              "low": 1200,
+              "high": 1200,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Chibō Dōtonbori, Osaka: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/k001000/mn/menu1/rst"
+              },
+              "low": 1485,
+              "high": 1485,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Chibō Dōtonbori, Osaka: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/k001000/mn/menu1/rst"
+              },
+              "low": 1815,
+              "high": 1815,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beer",
@@ -116,16 +159,59 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 5250,
-      "high": 5250,
-      "context": "A typical evening meal at a sit-down restaurant",
-      "source": {
-        "title": "Osaka, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
-        "url": "https://journest.app/en/locations/osaka"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1000,
+          "high": 1815,
+          "buys": "A cheap restaurant meal, or an okonomiyaki at Chibō on Dōtonbori.",
+          "points": [
+            {
+              "source": {
+                "title": "Numbeo Osaka prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Osaka"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Chibō Dōtonbori, Osaka: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/k001000/mn/menu1/rst"
+              },
+              "low": 1485,
+              "high": 1485,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Chibō Dōtonbori, Osaka: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/k001000/mn/menu1/rst"
+              },
+              "low": 1815,
+              "high": 1815,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 5250,
+          "high": 5250,
+          "buys": "A restaurant dinner.",
+          "source": {
+            "title": "Osaka, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+            "url": "https://journest.app/en/locations/osaka"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
+        }
+      ]
     },
     {
       "id": "entrance-osaka-castle",
@@ -178,6 +264,14 @@
     {
       "title": "Osaka Castle Tenshukaku official site: ご利用案内 (user guide and fees)",
       "url": "https://www.osakacastle.net/guide/"
+    },
+    {
+      "title": "Numbeo Osaka prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Osaka"
+    },
+    {
+      "title": "Chibō Dōtonbori, Osaka: menu (Gurunavi)",
+      "url": "https://gurunavi.com/en/k001000/mn/menu1/rst"
     }
   ],
   "answer": "Osaka is one of the better-value big cities in Japan, with street food, standing bars and old-style coffee houses that undercut Tokyo for much the same quality. Prices do climb in the neon-lit visitor zones around Dotonbori and the bay, where the same drink or snack can cost noticeably more than a few streets away. Budget sensibly and the city's famous appetite for eating out is easy to indulge.",

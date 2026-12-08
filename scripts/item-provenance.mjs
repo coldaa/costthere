@@ -8,7 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
-import { loadCatalogue, repoRoot } from './render-guides.mjs'
+import { isTraced, loadCatalogue, repoRoot } from './render-guides.mjs'
 
 const SKIPPED = 'Search check skipped. SerpAPI was not called.'
 
@@ -102,6 +102,7 @@ function main() {
     let changed = false
     for (const item of raw.items) {
       if (item.source && item.checked) continue
+      if (isTraced(item)) continue
       const record = matchRecord(item, raw, records)
       if (!record) {
         missing.push(`${place.countrySlug}/${place.slug} ${item.id}`)

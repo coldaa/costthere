@@ -32,16 +32,49 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 12000,
-      "high": 18000,
-      "context": "A menú del día: soup, a main, a drink, and sometimes a pudding.",
-      "source": {
-        "title": "Cost of living in Colombia, Colombia Magico",
-        "url": "https://colombiamagico.com/living/cost-of-living"
-      },
-      "checked": "2026-11-04",
-      "check": "verified",
-      "searchChecked": true
+      "bands": [
+        {
+          "name": "budget",
+          "low": 12000,
+          "high": 18000,
+          "buys": "A menú del día at a local restaurant: soup, a main, a drink, and dessert.",
+          "source": {
+            "title": "Cost of living in Colombia, Colombia Magico",
+            "url": "https://colombiamagico.com/living/cost-of-living"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
+        },
+        {
+          "name": "mid-range",
+          "low": 30000,
+          "high": 47000,
+          "buys": "A meal at an inexpensive restaurant, up to a lentil cazuela or ajiaco at Mondongo's.",
+          "points": [
+            {
+              "source": {
+                "title": "Numbeo Medellín prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Medellin"
+              },
+              "low": 30000,
+              "high": 30000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Mondongo's, Medellín: menu (official site)",
+                "url": "https://www.mondongos.com.co/menu"
+              },
+              "low": 42000,
+              "high": 47000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beer",
@@ -113,16 +146,64 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 30000,
-      "high": 80000,
-      "context": "A mid-range restaurant. El Poblado sits above this.",
-      "source": {
-        "title": "Cost of living in Colombia, Colombia Magico",
-        "url": "https://colombiamagico.com/living/cost-of-living"
-      },
-      "checked": "2026-11-04",
-      "check": "hand-checked",
-      "searchChecked": true
+      "bands": [
+        {
+          "name": "budget",
+          "low": 30000,
+          "high": 42000,
+          "buys": "A meal at an inexpensive restaurant, or a lentil cazuela at Mondongo's.",
+          "points": [
+            {
+              "source": {
+                "title": "Numbeo Medellín prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Medellin"
+              },
+              "low": 30000,
+              "high": 30000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Mondongo's, Medellín: menu (official site)",
+                "url": "https://www.mondongos.com.co/menu"
+              },
+              "low": 42000,
+              "high": 42000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 30000,
+          "high": 80000,
+          "buys": "A mid-range restaurant dinner, such as mondongo soup or a típico antioqueño platter at Mondongo's in El Poblado.",
+          "points": [
+            {
+              "source": {
+                "title": "Cost of living in Colombia, Colombia Magico",
+                "url": "https://colombiamagico.com/living/cost-of-living"
+              },
+              "low": 30000,
+              "high": 80000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Mondongo's, Medellín: menu (official site)",
+                "url": "https://www.mondongos.com.co/menu"
+              },
+              "low": 58500,
+              "high": 74000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     }
   ],
   "sources": [
@@ -133,6 +214,10 @@
     {
       "title": "Numbeo Medellín prices, November 2026",
       "url": "https://www.numbeo.com/cost-of-living/in/Medellin"
+    },
+    {
+      "title": "Mondongo's, Medellín: menu (official site)",
+      "url": "https://www.mondongos.com.co/menu"
     }
   ],
   "answer": "Medellín is an easy city to eat and move in if you keep to neighbourhood habits. A set lunch is the cheap meal, and the metro is the posted way across the valley. Upscale spots in El Poblado sit above the mid-range dinner.",

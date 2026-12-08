@@ -29,6 +29,11 @@ export type BriefClaim = {
 
 export type ReFetchedQuote = {
   itemId: string
+  /** Set when this quote prices one band of the item from that band's own page (ADR 0012). */
+  band?: PriceBand['name']
+  /** One restaurant's own price, when a band is set from several (ADR 0013). */
+  low?: number
+  high?: number
   sourceTitle: string
   sourceUrl: string
   quotedLine: string
@@ -80,36 +85,39 @@ export function researchOutcome(input: {
   const conflictMultiple = readConflictMultiple(input.prompt ?? committedCheckerPrompt)
 
   for (const item of input.place.items) {
-    const quote = quoteFor(input.quotes, item.id)
+    const quotes = quotesFor(input.quotes, item)
+    const refetched = quotes.every((quote) => quote.refetched)
+    const shown = quotes.find((quote) => !quote.refetched) ?? quotes[0]
     const search = searchFor(input.searchPrices, item.id)
     const span = draftedSpan(item)
     const stated = statedPrices(search)
     const conflictingPrices = stated
       .filter((entry) => isConflict(entry.price, span.low, span.high, conflictMultiple))
       .map((entry) => entry.price)
-    const record = itemRecord(item.label, span.low, span.high, quote)
+    const record = itemRecord(item.label, span.low, span.high, quotes)
 
-    if (!quote.refetched || conflictingPrices.length > 0) {
+    if (!refetched || conflictingPrices.length > 0) {
       flaggedPrices.push({
         itemId: item.id,
         label: item.label,
         low: span.low,
         high: span.high,
-        quotedLine: quote.quotedLine,
-        sourceTitle: quote.sourceTitle,
-        sourceUrl: quote.sourceUrl,
+        quotedLine: shown.quotedLine,
+        sourceTitle: shown.sourceTitle,
+        sourceUrl: shown.sourceUrl,
         conflictingPrices,
-        quotedLineRefetched: quote.refetched,
+        quotedLineRefetched: refetched,
       })
     }
 
     const disagreements = stated.filter((entry) =>
       isSmallerDisagreement(entry.price, span.low, span.high, conflictMultiple),
     )
-    described.push(itemDescription(record, conflictingPrices, quote.refetched))
+    const missed = notRefetched(quotes)
+    described.push(itemDescription(record, conflictingPrices, missed))
     const bandReason = illegalBandReason(item)
     if (bandReason) described.push(`Flagged for review. ${item.id} ${bandReason}.`)
-    logged.push(itemLog(record, disagreements, conflictingPrices, quote.refetched))
+    logged.push(itemLog(record, disagreements, conflictingPrices, missed))
   }
 
   const accepted = input.place.items.filter(
@@ -145,21 +153,57 @@ function withProvenance(
   const drafted = input.place.items.find((candidate) => candidate.id === item.id)
   const quote = input.quotes.find((candidate) => candidate.itemId === item.id)
   if (!drafted || illegalBandReason(drafted) || !quote || !input.checkedOn) return item
-  if (!quote.refetched) return item
+  const checkedOn = input.checkedOn
   const flagged = flaggedPrices.some((price) => price.itemId === item.id)
-  return {
-    ...item,
-    source: { title: quote.sourceTitle, url: quote.sourceUrl },
+  const provenance = (from: ReFetchedQuote) => ({
+    source: { title: from.sourceTitle, url: from.sourceUrl },
     checked: input.checkedOn,
-    check: flagged ? 'hand-checked' : 'verified',
+    check: flagged ? ('hand-checked' as const) : ('verified' as const),
     searchChecked: input.searchChecked ?? true,
+  })
+  if ('bands' in item && hasBandQuotes(input.quotes, item.id)) {
+    return {
+      ...item,
+      bands: item.bands.map((band) => {
+        const own = input.quotes.filter((candidate) => candidate.itemId === item.id && candidate.band === band.name)
+        if (own.length === 0 || own.some((quote) => !quote.refetched)) return band
+        if (own.length === 1) return { ...band, ...provenance(own[0]) }
+        return {
+          ...band,
+          points: own.map((quote) => {
+            const { source, check } = provenance(quote)
+            return { source, low: quote.low ?? band.low, high: quote.high ?? band.high, checked: checkedOn, check }
+          }),
+        }
+      }),
+    }
   }
+  if (!quote.refetched) return item
+  return { ...item, ...provenance(quote) }
 }
 
-function quoteFor(quotes: ReFetchedQuote[], itemId: string): ReFetchedQuote {
-  const quote = quotes.find((candidate) => candidate.itemId === itemId)
-  if (!quote) throw new Error(`Missing quoted line for ${itemId}`)
-  return quote
+function hasBandQuotes(quotes: ReFetchedQuote[], itemId: string): boolean {
+  return quotes.some((quote) => quote.itemId === itemId && quote.band)
+}
+
+// An item is quoted once, or, when its bands come from different pages, once
+// per band. A draft that quotes some bands must quote them all.
+function quotesFor(quotes: ReFetchedQuote[], item: DraftedItem): ReFetchedQuote[] {
+  if (item.bands && hasBandQuotes(quotes, item.id)) {
+    return item.bands.flatMap((band) => {
+      const own = quotes.filter((candidate) => candidate.itemId === item.id && candidate.band === band.name)
+      if (own.length === 0) throw new Error(`Missing quoted line for ${item.id} ${band.name}`)
+      return own
+    })
+  }
+  const quote = quotes.find((candidate) => candidate.itemId === item.id)
+  if (!quote) throw new Error(`Missing quoted line for ${item.id}`)
+  return [quote]
+}
+
+// The quotes that were not re-fetched, named by band when the band has its own page.
+function notRefetched(quotes: ReFetchedQuote[]): string[] {
+  return quotes.filter((quote) => !quote.refetched).map((quote) => (quote.band ? `${quote.band} quoted line` : 'quoted line'))
 }
 
 function searchFor(searchPrices: ItemSearchPrices[], itemId: string): ItemSearchPrices {
@@ -211,20 +255,21 @@ function draftedSpan(item: DraftedItem): { low: number; high: number } {
   return { low: item.low ?? 0, high: item.high ?? 0 }
 }
 
-function itemRecord(label: string, low: number, high: number, quote: ReFetchedQuote): string[] {
+function itemRecord(label: string, low: number, high: number, quotes: ReFetchedQuote[]): string[] {
   return [
     label,
     `Range: ${low} to ${high}`,
-    `Source: ${quote.sourceTitle}`,
-    quote.sourceUrl,
-    `Quoted line: ${quote.quotedLine}`,
+    ...quotes.flatMap((quote) => {
+      const which = quote.band ? ` (${quote.band})` : ''
+      return [`Source${which}: ${quote.sourceTitle}`, quote.sourceUrl, `Quoted line${which}: ${quote.quotedLine}`]
+    }),
   ]
 }
 
-function itemDescription(record: string[], conflictingPrices: number[], refetched: boolean): string {
+function itemDescription(record: string[], conflictingPrices: number[], missed: string[]): string {
   const lines = [...record]
-  if (!refetched) {
-    lines.push('Flagged for review. The quoted line was not re-fetched.')
+  for (const line of missed) {
+    lines.push(`Flagged for review. The ${line} was not re-fetched.`)
   }
   if (conflictingPrices.length > 0) {
     lines.push(`Flagged for review. Conflicting price: ${conflictingPrices.join(', ')}.`)
@@ -236,11 +281,11 @@ function itemLog(
   record: string[],
   disagreements: StatedPrice[],
   conflictingPrices: number[],
-  refetched: boolean,
+  missed: string[],
 ): string {
   const lines = [...record]
-  if (!refetched) {
-    lines.push('Flagged price: the quoted line was not re-fetched.')
+  for (const line of missed) {
+    lines.push(`Flagged price: the ${line} was not re-fetched.`)
   }
   if (conflictingPrices.length > 0) {
     lines.push(`Flagged price: conflicting price ${conflictingPrices.join(', ')}.`)

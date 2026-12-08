@@ -39,24 +39,61 @@
       "bands": [
         {
           "name": "budget",
-          "low": 10000,
-          "high": 15000,
-          "buys": "A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink."
+          "low": 15000,
+          "high": 25000,
+          "buys": "A main at a casual local restaurant, from Two Travel's range and Numbeo's inexpensive meal.",
+          "points": [
+            {
+              "source": {
+                "title": "Cost of food in Cartagena, Two Travel",
+                "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
+              },
+              "low": 15000,
+              "high": 25000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Cartagena prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Cartagena"
+              },
+              "low": 24250,
+              "high": 24250,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "mid-range",
           "low": 28000,
-          "high": 35000,
-          "buys": "A set lunch inside the walls."
+          "high": 36000,
+          "buys": "A set lunch inside the walls, or a sandwich or waffle at a brunch café.",
+          "points": [
+            {
+              "source": {
+                "title": "Best restaurants in Cartagena, Cartagena Guide",
+                "url": "https://thecartagena.guide/best-restaurants-cartagena/"
+              },
+              "low": 28000,
+              "high": 35000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Ca.fé Brunch, Cartagena (official site)",
+                "url": "https://cafebrunchctg.com/"
+              },
+              "low": 32000,
+              "high": 36000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         }
-      ],
-      "source": {
-        "title": "Best restaurants in Cartagena, Cartagena Guide",
-        "url": "https://thecartagena.guide/best-restaurants-cartagena/"
-      },
-      "checked": "2026-10-29",
-      "check": "verified",
-      "searchChecked": true
+      ]
     },
     {
       "id": "beer",
@@ -144,28 +181,59 @@
           "name": "budget",
           "low": 15000,
           "high": 25000,
-          "buys": "A main at a casual local restaurant in Getsemaní."
+          "buys": "A main at a casual local restaurant in Getsemaní.",
+          "points": [
+            {
+              "source": {
+                "title": "Cost of food in Cartagena, Two Travel",
+                "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
+              },
+              "low": 15000,
+              "high": 25000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Cartagena prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Cartagena"
+              },
+              "low": 24250,
+              "high": 24250,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "mid-range",
-          "low": 45000,
+          "low": 40000,
           "high": 65000,
-          "buys": "A main at a mid-range restaurant in the Walled City or Getsemaní."
-        },
-        {
-          "name": "luxury",
-          "low": 60000,
-          "high": 100000,
-          "buys": "A main at an upscale restaurant in the Walled City, San Diego, or on a rooftop."
+          "buys": "A main at a mid-range restaurant in the Walled City or Getsemaní, such as mofongo or fried red snapper at Puerto Rico en Cartagena.",
+          "points": [
+            {
+              "source": {
+                "title": "Cost of food in Cartagena, Two Travel",
+                "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
+              },
+              "low": 45000,
+              "high": 65000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Puerto Rico en Cartagena: menu (official site)",
+                "url": "https://restaurantepuertoricoencartagena.com/"
+              },
+              "low": 40000,
+              "high": 45000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         }
-      ],
-      "source": {
-        "title": "Cost of food in Cartagena, Two Travel",
-        "url": "https://two.travel/cartagena/cost-of-food-cartagena-colombia/"
-      },
-      "checked": "2026-10-29",
-      "check": "verified",
-      "searchChecked": true
+      ]
     }
   ],
   "sources": [
@@ -208,6 +276,18 @@
     {
       "title": "Corpoturismo 2025 visitor balance, El Universal",
       "url": "https://www.eluniversal.com.co/cartagena/2025/12/26/corpoturismo-presenta-balance-2025-55-millones-de-visitantes-en-cartagena/"
+    },
+    {
+      "title": "El Curato, Cartagena: the menu (official site)",
+      "url": "https://elcurato.co/"
+    },
+    {
+      "title": "Ca.fé Brunch, Cartagena (official site)",
+      "url": "https://cafebrunchctg.com/"
+    },
+    {
+      "title": "Puerto Rico en Cartagena: menu (official site)",
+      "url": "https://restaurantepuertoricoencartagena.com/"
     }
   ],
   "answer": "Cartagena is the dearest city in Colombia for a tourist. The Walled City and Getsemaní charge more for the same plate than a neighbourhood table, and a tourist bar can charge several times a tienda beer. Day-to-day eating and getting around still cost tens of thousands of pesos rather than hundreds of thousands, so it is expensive by Colombian standards and cheap by Caribbean-resort ones.",

@@ -21,16 +21,92 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 1600,
-      "high": 1600,
-      "context": "Chicken curry with highland vegetables at Pilar café",
-      "source": {
-        "title": "Restaurant & Café Pilar — Hakubameshi",
-        "url": "https://hakubameshi.net/en/shop/pilar/"
-      },
-      "checked": "2026-11-09",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 700,
+          "high": 1000,
+          "buys": "A topped focaccia or a focaccia sandwich at Focaccino by JR Hakuba Station, or a pizza or hot dog at Pilar's café on the Happo-one slopes.",
+          "points": [
+            {
+              "source": {
+                "title": "Focaccino, Hakuba: what's on today (official site)",
+                "url": "https://www.focaccinohakuba.com/"
+              },
+              "low": 700,
+              "high": 1000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Restaurant & Café Pilar — Hakubameshi",
+                "url": "https://hakubameshi.net/en/shop/pilar/"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 1600,
+          "high": 1900,
+          "buys": "A burger at Calico in Echoland (Nagano Komachi's February 2024 prices), or a curry or plate lunch at Pilar.",
+          "points": [
+            {
+              "source": {
+                "title": "Calico (カリコ), Hakuba: Nagano Komachi magazine, February 2024 issue",
+                "url": "https://www.web-komachi.com/?p=146680"
+              },
+              "low": 1700,
+              "high": 1900,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Restaurant & Café Pilar — Hakubameshi",
+                "url": "https://hakubameshi.net/en/shop/pilar/"
+              },
+              "low": 1600,
+              "high": 1800,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
+          "low": 3000,
+          "high": 5500,
+          "buys": "Lunch at La Vigne Dining Fudo, French and teppanyaki, or a pasta or main course at Pilar's restaurant.",
+          "points": [
+            {
+              "source": {
+                "title": "La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce",
+                "url": "https://hakubameshi.net/en/shop/la-vigne-dining-fudo/"
+              },
+              "low": 3000,
+              "high": 5000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Restaurant & Café Pilar — Hakubameshi",
+                "url": "https://hakubameshi.net/en/shop/pilar/"
+              },
+              "low": 3300,
+              "high": 5500,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beer",
@@ -77,16 +153,92 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 1000,
-      "high": 3000,
-      "context": "Winter dinner price range at Meteor Dining; summer course excluded",
-      "source": {
-        "title": "Meteor Dining — Hakubameshi",
-        "url": "https://hakubameshi.net/en/shop/meteor-dining/"
-      },
-      "checked": "2026-11-09",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1000,
+          "high": 1800,
+          "buys": "A margherita pizza, small to large, at Hakuba SORA 8, in line with Numbeo's inexpensive meal for Japan.",
+          "points": [
+            {
+              "source": {
+                "title": "Hakuba SORA 8 menu (official site)",
+                "url": "https://hakubasora8.com/"
+              },
+              "low": 1000,
+              "high": 1800,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Japan prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 2400,
+          "high": 4600,
+          "buys": "A cheeseburger with fries at Goldy's, or charcoal-grilled beef fillet at SORA 8, 100g to 200g.",
+          "points": [
+            {
+              "source": {
+                "title": "Cafe & Pub Goldy's, Hakuba (official site)",
+                "url": "https://goldyshakuba.com/"
+              },
+              "low": 2600,
+              "high": 2600,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Hakuba SORA 8 menu (official site)",
+                "url": "https://hakubasora8.com/"
+              },
+              "low": 2400,
+              "high": 4600,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
+          "low": 4000,
+          "high": 10000,
+          "buys": "Wagyu shabu-shabu at WAGYU Hot Pot in Tsugaike, or Kagoshima-style beef and clam hotpot at YOSHINIKI in Goryu, as Hakubameshi lists them.",
+          "points": [
+            {
+              "source": {
+                "title": "WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce",
+                "url": "https://hakubameshi.net/en/shop/wagyu-hot-pot/"
+              },
+              "low": 8000,
+              "high": 10000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "YOSHINIKI: Hakubameshi, Hakuba Chamber of Commerce",
+                "url": "https://hakubameshi.net/en/shop/yoshiniki/"
+              },
+              "low": 4000,
+              "high": 10000,
+              "checked": "2026-12-07",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ski-pass",
@@ -185,6 +337,38 @@
     {
       "title": "Hakuba Valley: Shuttle bus",
       "url": "https://www.hakubavalley.com/en/access_en/shuttlebus_en/"
+    },
+    {
+      "title": "Focaccino, Hakuba: what's on today (official site)",
+      "url": "https://www.focaccinohakuba.com/"
+    },
+    {
+      "title": "Calico (カリコ), Hakuba: Nagano Komachi magazine, February 2024 issue",
+      "url": "https://www.web-komachi.com/?p=146680"
+    },
+    {
+      "title": "La Vigne Dining Fudo: Hakubameshi, Hakuba Chamber of Commerce",
+      "url": "https://hakubameshi.net/en/shop/la-vigne-dining-fudo/"
+    },
+    {
+      "title": "Hakuba SORA 8 menu (official site)",
+      "url": "https://hakubasora8.com/"
+    },
+    {
+      "title": "Cafe & Pub Goldy's, Hakuba (official site)",
+      "url": "https://goldyshakuba.com/"
+    },
+    {
+      "title": "WAGYU Hot Pot: Hakubameshi, Hakuba Chamber of Commerce",
+      "url": "https://hakubameshi.net/en/shop/wagyu-hot-pot/"
+    },
+    {
+      "title": "Numbeo Japan prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+    },
+    {
+      "title": "YOSHINIKI: Hakubameshi, Hakuba Chamber of Commerce",
+      "url": "https://hakubameshi.net/en/shop/yoshiniki/"
     }
   ],
   "answer": "Hakuba mixes premium mountain cafés with village dining that can be much gentler on the wallet. Staying near the shuttle routes helps contain transport spending, although taxis and meals beside the lifts still add a noticeable visitor premium.",

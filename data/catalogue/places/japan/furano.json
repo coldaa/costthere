@@ -21,16 +21,92 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 1430,
-      "high": 1430,
-      "context": "Daily lunch dish at Cafe Goryo, without the drink combination",
-      "source": {
-        "title": "Cafe Goryo -Furano Hokkaido-",
-        "url": "https://www.goryo.info/cafe/en/"
-      },
-      "checked": "2026-11-09",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1000,
+          "high": 1430,
+          "buys": "The daily lunch dish at Cafe Goryo, without a drink, in line with Numbeo's inexpensive meal for Japan.",
+          "points": [
+            {
+              "source": {
+                "title": "Cafe Goryo -Furano Hokkaido-",
+                "url": "https://www.goryo.info/cafe/en/"
+              },
+              "low": 1430,
+              "high": 1430,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Japan prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 1501,
+          "high": 2200,
+          "buys": "A Furano wagyu hamburg steak or a whole Furano-cheese margherita at DINER WEDNESDAY, or lunch at A bientot, whose own page gives an average lunch spend of ¥1,501 to ¥2,000.",
+          "points": [
+            {
+              "source": {
+                "title": "DINER WEDNESDAY, Furano: menu (official site)",
+                "url": "https://www.dinerwednesday.com/"
+              },
+              "low": 1980,
+              "high": 2200,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "A bientot furano, Furano wagyu sukiyaki (official site)",
+                "url": "https://abientotfurano.owst.jp/"
+              },
+              "low": 1501,
+              "high": 2000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
+          "low": 5900,
+          "high": 6600,
+          "buys": "Lunch at Le Gaulois in the Shin Furano Prince Hotel, or a Furano wagyu sukiyaki course at A bientot.",
+          "points": [
+            {
+              "source": {
+                "title": "Le Gaulois Furano, Shin Furano Prince Hotel (official site)",
+                "url": "https://www.princehotels.co.jp/shinfurano/restaurant/legaulois/"
+              },
+              "low": 6500,
+              "high": 6500,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "A bientot furano, Furano wagyu sukiyaki (official site)",
+                "url": "https://abientotfurano.owst.jp/"
+              },
+              "low": 5900,
+              "high": 6600,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "taxi",
@@ -63,16 +139,102 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 1430,
-      "high": 1430,
-      "context": "Daily dinner dish at Cafe Goryo; early dining only as the café closes in the early evening",
-      "source": {
-        "title": "Cafe Goryo -Furano Hokkaido-",
-        "url": "https://www.goryo.info/cafe/en/"
-      },
-      "checked": "2026-11-09",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1430,
+          "high": 2200,
+          "buys": "The daily dish at Cafe Goryo, early evening only, or a wagyu hamburg steak or a whole pizza at DINER WEDNESDAY, open late.",
+          "points": [
+            {
+              "source": {
+                "title": "Cafe Goryo -Furano Hokkaido-",
+                "url": "https://www.goryo.info/cafe/en/"
+              },
+              "low": 1430,
+              "high": 1430,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "DINER WEDNESDAY, Furano: menu (official site)",
+                "url": "https://www.dinerwednesday.com/"
+              },
+              "low": 1980,
+              "high": 2200,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 4000,
+          "high": 6600,
+          "buys": "Genghis Khan lamb barbecue at MASAJIN by Furano Station (Gurunavi's average dinner), or a Furano wagyu sukiyaki course at A bientot.",
+          "points": [
+            {
+              "source": {
+                "title": "Hokkaido Genghis Khan MASAJIN Furano: Gurunavi",
+                "url": "https://gurunavi.com/en/ha0f101/rst"
+              },
+              "low": 4000,
+              "high": 4000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "A bientot furano, Furano wagyu sukiyaki (official site)",
+                "url": "https://abientotfurano.owst.jp/"
+              },
+              "low": 5900,
+              "high": 6600,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
+          "low": 8500,
+          "high": 16000,
+          "buys": "Dinner at the Shin Furano Prince Hotel: a course in the Main Dining Room or at Karamatsu, or at Le Gaulois.",
+          "points": [
+            {
+              "source": {
+                "title": "Main Dining Room, Shin Furano Prince Hotel (official site)",
+                "url": "https://www.princehotels.co.jp/shinfurano/restaurant/main_dining/"
+              },
+              "low": 8500,
+              "high": 8500,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Japanese restaurant Karamatsu, Shin Furano Prince Hotel (official site)",
+                "url": "https://www.princehotels.co.jp/shinfurano/restaurant/karamatsu/"
+              },
+              "low": 8500,
+              "high": 8500,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Le Gaulois Furano, Shin Furano Prince Hotel (official site)",
+                "url": "https://www.princehotels.co.jp/shinfurano/restaurant/legaulois/"
+              },
+              "low": 16000,
+              "high": 16000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ski-pass",
@@ -153,6 +315,34 @@
     {
       "title": "Easy and Convenient with Web! Smart Tickets — Furano Ski Resort",
       "url": "https://www.princehotels.co.jp/ski/furano/winter/lift/advance_tickets/en"
+    },
+    {
+      "title": "Numbeo Japan prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+    },
+    {
+      "title": "DINER WEDNESDAY, Furano: menu (official site)",
+      "url": "https://www.dinerwednesday.com/"
+    },
+    {
+      "title": "A bientot furano, Furano wagyu sukiyaki (official site)",
+      "url": "https://abientotfurano.owst.jp/"
+    },
+    {
+      "title": "Le Gaulois Furano, Shin Furano Prince Hotel (official site)",
+      "url": "https://www.princehotels.co.jp/shinfurano/restaurant/legaulois/"
+    },
+    {
+      "title": "Hokkaido Genghis Khan MASAJIN Furano: Gurunavi",
+      "url": "https://gurunavi.com/en/ha0f101/rst"
+    },
+    {
+      "title": "Main Dining Room, Shin Furano Prince Hotel (official site)",
+      "url": "https://www.princehotels.co.jp/shinfurano/restaurant/main_dining/"
+    },
+    {
+      "title": "Japanese restaurant Karamatsu, Shin Furano Prince Hotel (official site)",
+      "url": "https://www.princehotels.co.jp/shinfurano/restaurant/karamatsu/"
     }
   ],
   "answer": "Furano gives visitors more scope to spend like a local than a self-contained ski resort does, with town cafés and simple meals alongside the ski-area hotels. The lift-base area still carries a convenience premium, and frequent taxis between town and the slopes can undo savings made on food.",

@@ -21,16 +21,92 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 17000,
-      "high": 18000,
-      "context": "A meal at an inexpensive restaurant.",
-      "source": {
-        "title": "Numbeo Cali prices, November 2026",
-        "url": "https://www.numbeo.com/cost-of-living/in/Cali"
-      },
-      "checked": "2026-11-04",
-      "check": "verified",
-      "searchChecked": true
+      "bands": [
+        {
+          "name": "budget",
+          "low": 15000,
+          "high": 24000,
+          "buys": "A meal at an inexpensive restaurant, from Numbeo's contributors' range to The Rio Times' 2026 figure.",
+          "points": [
+            {
+              "source": {
+                "title": "Numbeo Cali prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Cali"
+              },
+              "low": 15000,
+              "high": 17000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Cost of living in Cali, Colombia: 2026 guide, The Rio Times",
+                "url": "https://www.riotimesonline.com/cost-of-living-cali-colombia-expats-2026/"
+              },
+              "low": 24000,
+              "high": 24000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 29500,
+          "high": 50000,
+          "buys": "A set lunch at Ofelia in San Fernando, or a main such as vegetable chaufa at Nuestro Sueño in Ciudad Jardín.",
+          "points": [
+            {
+              "source": {
+                "title": "Ofelia at Hotel 9.5 San Fernando",
+                "url": "https://nuevepuntocincohotel.com/"
+              },
+              "low": 29500,
+              "high": 29500,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Nuestro Sueño Cocina Peruana: menu (menupp)",
+                "url": "https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2"
+              },
+              "low": 50000,
+              "high": 50000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
+          "low": 69900,
+          "high": 72000,
+          "buys": "A build-your-own grill plate at Paladar Sur, or sea bass ceviche at Nuestro Sueño, a Peruvian restaurant in Ciudad Jardín.",
+          "points": [
+            {
+              "source": {
+                "title": "Paladar Sur, Cali: menu (official site)",
+                "url": "https://www.paladarsur.com/menu/"
+              },
+              "low": 69900,
+              "high": 69900,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Nuestro Sueño Cocina Peruana: menu (menupp)",
+                "url": "https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2"
+              },
+              "low": 72000,
+              "high": 72000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beer",
@@ -104,25 +180,62 @@
       "label": "Typical dinner",
       "bands": [
         {
-          "name": "mid-range",
-          "low": 29500,
-          "high": 29500,
-          "buys": "The set menu at Ofelia, on the hotel roof."
+          "name": "budget",
+          "low": 15000,
+          "high": 24000,
+          "buys": "A meal at an inexpensive restaurant, from Numbeo's contributors' range to The Rio Times' 2026 figure.",
+          "points": [
+            {
+              "source": {
+                "title": "Numbeo Cali prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Cali"
+              },
+              "low": 15000,
+              "high": 17000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Cost of living in Cali, Colombia: 2026 guide, The Rio Times",
+                "url": "https://www.riotimesonline.com/cost-of-living-cali-colombia-expats-2026/"
+              },
+              "low": 24000,
+              "high": 24000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
-          "name": "luxury",
-          "low": 69900,
+          "name": "mid-range",
+          "low": 50000,
           "high": 69900,
-          "buys": "A composed plate at Paladar."
+          "buys": "Wok-fried vegetable chaufa at Nuestro Sueño, or a build-your-own grill plate at Paladar Sur.",
+          "points": [
+            {
+              "source": {
+                "title": "Nuestro Sueño Cocina Peruana: menu (menupp)",
+                "url": "https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2"
+              },
+              "low": 50000,
+              "high": 50000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Paladar Sur, Cali: menu (official site)",
+                "url": "https://www.paladarsur.com/menu/"
+              },
+              "low": 69900,
+              "high": 69900,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         }
-      ],
-      "source": {
-        "title": "Ofelia at Hotel 9.5 San Fernando",
-        "url": "https://nuevepuntocincohotel.com/"
-      },
-      "checked": "2026-11-04",
-      "check": "verified",
-      "searchChecked": true
+      ]
     }
   ],
   "sources": [
@@ -145,6 +258,18 @@
     {
       "title": "Things to do in Cali, My Trip to Colombia",
       "url": "https://mytriptocolombia.com/best-things-to-do-in-cali/"
+    },
+    {
+      "title": "Nuestro Sueño Cocina Peruana: menu (menupp)",
+      "url": "https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2"
+    },
+    {
+      "title": "Cost of living in Cali, Colombia: 2026 guide, The Rio Times",
+      "url": "https://www.riotimesonline.com/cost-of-living-cali-colombia-expats-2026/"
+    },
+    {
+      "title": "Milagro de Junio, Café de Origen: menu (fu.do)",
+      "url": "https://menu.fu.do/milagrodejuniocafe/qr-menu"
     }
   ],
   "answer": "Cali is a big salsa city where an inexpensive restaurant lunch is the ordinary meal and the MIO is how you cross town. A shop beer and a restaurant draft are different prices. Dinner steps up from a set menu to a composed plate, and a yellow cab has its own posted minimum.",

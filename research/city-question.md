@@ -20,7 +20,7 @@ The place page ranks on unique copy: the answer, the brief, and each band's buys
 
 The checker re-fetches each quoted line and accepts it only when the scraped page text contains that string exactly, character for character. Copy one unbroken span from the opened page. Keep the original language. Do not translate, paraphrase, flatten a table, strip markdown links or bold markers, or insert or remove spaces.
 
-That span must contain every low and every high you store for the item, including every band. A rounded, converted, or calculated number is a failure.
+That span must contain every low and every high you store for the item, including every band. When an item's bands come from different pages, such as two restaurants' menus, quote each band on its own with `band` set to its name; each span must then contain that band's low and high. A rounded, converted, or calculated number is a failure.
 
 The opened page must name {{place}} in connection with the price. A national guide that only names the place in an introduction cannot support the item. Prefer official fare pages, city tourism statistics, and place-named price pages over competitor aggregators when both exist. A page that prices several places may be used by each place it actually prices, with the span that contains that place's amounts.
 

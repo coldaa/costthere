@@ -31,22 +31,72 @@
           "name": "budget",
           "low": 10,
           "high": 20,
-          "buys": "A local restaurant lunch menu: soup, a main, and juice."
+          "buys": "A local restaurant lunch menu: soup, a main, and juice.",
+          "points": [
+            {
+              "source": {
+                "title": "Currency and cash in Cusco, Rainbow Mountain Peru",
+                "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
+              },
+              "low": 10,
+              "high": 20,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Peru prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Peru"
+              },
+              "low": 12,
+              "high": 12,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "mid-range",
+          "low": 25,
+          "high": 40,
+          "buys": "A set lunch in San Blas, from Blackbird Club's menú turístico to Bah Bah Persian Garden's daily menu with soup, tea and lemonade.",
+          "points": [
+            {
+              "source": {
+                "title": "Blackbird Club San Blas, Cusco (official site)",
+                "url": "https://blackbirdclubsanblas.com/"
+              },
+              "low": 25,
+              "high": 25,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Bah Bah Persian Garden, Cusco: menu (official site)",
+                "url": "https://bahbahrestaurant.com/"
+              },
+              "low": 40,
+              "high": 40,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
           "low": 50,
           "high": 90,
-          "buys": "A meal at a tourist restaurant."
+          "buys": "A meal at a tourist restaurant.",
+          "source": {
+            "title": "Currency and cash in Cusco, Rainbow Mountain Peru",
+            "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
         }
-      ],
-      "source": {
-        "title": "Currency and cash in Cusco, Rainbow Mountain Peru",
-        "url": "https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/"
-      },
-      "checked": "2026-10-30",
-      "check": "verified",
-      "searchChecked": true
+      ]
     },
     {
       "id": "beer",
@@ -120,25 +170,75 @@
       "label": "Typical dinner",
       "bands": [
         {
+          "name": "budget",
+          "low": 12,
+          "high": 30,
+          "buys": "A main at a simple local restaurant, or a Persian stew with rice at Bah Bah Persian Garden in San Blas.",
+          "points": [
+            {
+              "source": {
+                "title": "Numbeo Peru prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Peru"
+              },
+              "low": 12,
+              "high": 12,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Bah Bah Persian Garden, Cusco: menu (official site)",
+                "url": "https://bahbahrestaurant.com/"
+              },
+              "low": 30,
+              "high": 30,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
           "name": "mid-range",
-          "low": 35,
+          "low": 30,
           "high": 70,
-          "buys": "A main at a tourist-facing restaurant."
+          "buys": "A main at a tourist-facing restaurant, such as Blackbird Club in San Blas.",
+          "points": [
+            {
+              "source": {
+                "title": "Best restaurants in Cusco 2026, Yapa Explorers",
+                "url": "https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/"
+              },
+              "low": 35,
+              "high": 70,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Blackbird Club San Blas, Cusco (official site)",
+                "url": "https://blackbirdclubsanblas.com/"
+              },
+              "low": 30,
+              "high": 55,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "luxury",
           "low": 100,
           "high": 180,
-          "buys": "A dinner at MAP Café or Chicha por Gastón Acurio, including drinks."
+          "buys": "A dinner at MAP Café or Chicha por Gastón Acurio, including drinks.",
+          "source": {
+            "title": "Best restaurants in Cusco 2026, Yapa Explorers",
+            "url": "https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
         }
-      ],
-      "source": {
-        "title": "Best restaurants in Cusco 2026, Yapa Explorers",
-        "url": "https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/"
-      },
-      "checked": "2026-10-30",
-      "check": "verified",
-      "searchChecked": true
+      ]
     },
     {
       "id": "entrance-boleto-turistico",
@@ -183,6 +283,18 @@
     {
       "title": "Tarifario, COSITUC (Boleto Turístico del Cusco)",
       "url": "https://cosituccusco.pe/tarifario/"
+    },
+    {
+      "title": "Blackbird Club San Blas, Cusco (official site)",
+      "url": "https://blackbirdclubsanblas.com/"
+    },
+    {
+      "title": "Bah Bah Persian Garden, Cusco: menu (official site)",
+      "url": "https://bahbahrestaurant.com/"
+    },
+    {
+      "title": "Numbeo Peru prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Peru"
     }
   ],
   "answer": "Cusco is a tourist city at altitude, and plaza-facing cafés and restaurants charge more than a side-street comedor. Day-to-day eating and getting around still cost a handful of soles rather than a restaurant bill, so a visitor who leaves the Plaza de Armas eats and moves cheaply by Andean-city standards. The Machu Picchu train and ticket sit outside this day-to-day spend.",

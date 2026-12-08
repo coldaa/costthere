@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "place": "japan/niseko",
+  "actor": "compass/crawler-google-places",
+  "input": {
+    "searchStringsArray": [
+      "restaurant",
+      "cafe"
+    ],
+    "locationQuery": "Niseko, Japan",
+    "maxCrawledPlacesPerSearch": 20,
+    "language": "en",
+    "maxReviews": 0,
+    "scrapeReviewsPersonalData": false,
+    "maxImages": 0,
+    "scrapeImageAuthors": false
+  },
+  "venues": [
+    {
+      "name": "Afuri",
+      "category": "Ramen restaurant",
+      "placeId": "ChIJnb_NHRqxCl8RpgTEWzUNcFI",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Afuri&query_place_id=ChIJnb_NHRqxCl8RpgTEWzUNcFI",
+      "price": null,
+      "ratingCount": 3849,
+      "screen": "passed",
+      "website": "https://afuri.com/",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "AFURI Setsu Niseko Hirafu"
+    },
+    {
+      "name": "Tsubara Tsubara",
+      "category": "Japanese curry restaurant",
+      "placeId": "ChIJTSpIEnKwCl8R91smBHmZNX8",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Tsubara%20Tsubara&query_place_id=ChIJTSpIEnKwCl8R91smBHmZNX8",
+      "price": null,
+      "ratingCount": 573,
+      "screen": "passed",
+      "website": "https://niseko-soupcurry.com/",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "Niseko Soup Curry Tsubara Tsubara"
+    },
+    {
+      "name": "Rest House (Free Rest Area & Cafeteria)",
+      "category": "Restaurant",
+      "placeId": "ChIJyyVyu2GlCl8RNTmw4Z89l6E",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Rest%20House%20(Free%20Rest%20Area%20%26%20Cafeteria)&query_place_id=ChIJyyVyu2GlCl8RNTmw4Z89l6E",
+      "price": null,
+      "ratingCount": 76,
+      "screen": "failed",
+      "website": "https://annupuri.info/restaurant/",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": "temporarily",
+      "searchString": "Niseko Annupuri Rest House"
+    }
+  ]
+}

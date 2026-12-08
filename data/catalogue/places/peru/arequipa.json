@@ -26,28 +26,72 @@
           "name": "budget",
           "low": 10,
           "high": 18,
-          "buys": "A set lunch: starter, main, and a drink."
+          "buys": "A set lunch: starter, main, and a drink.",
+          "points": [
+            {
+              "source": {
+                "title": "Arequipa travel budget 2026, Turismo Liberty",
+                "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+              },
+              "low": 10,
+              "high": 18,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Peru prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Peru"
+              },
+              "low": 12,
+              "high": 12,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "mid-range",
           "low": 25,
-          "high": 50,
-          "buys": "A traditional picantería lunch, such as rocoto relleno or adobo."
+          "high": 60,
+          "buys": "A traditional picantería lunch, such as rocoto relleno or adobo, or a volcanic-stone grill at Zig Zag.",
+          "points": [
+            {
+              "source": {
+                "title": "Arequipa travel budget 2026, Turismo Liberty",
+                "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+              },
+              "low": 25,
+              "high": 50,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Zig Zag, Arequipa: menú (official site)",
+                "url": "https://www.zigzagrestaurant.com/menu"
+              },
+              "low": 44,
+              "high": 60,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "luxury",
           "low": 70,
           "high": 130,
-          "buys": "A tasting menu at a premium restaurant."
+          "buys": "A tasting menu at a premium restaurant.",
+          "source": {
+            "title": "Arequipa travel budget 2026, Turismo Liberty",
+            "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
         }
-      ],
-      "source": {
-        "title": "Arequipa travel budget 2026, Turismo Liberty",
-        "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
-      },
-      "checked": "2026-11-04",
-      "check": "verified",
-      "searchChecked": true
+      ]
     },
     {
       "id": "beer",
@@ -108,16 +152,49 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 70,
-      "high": 130,
-      "context": "A premium restaurant. A picantería lunch is the cheaper traditional meal.",
-      "source": {
-        "title": "Arequipa travel budget 2026, Turismo Liberty",
-        "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
-      },
-      "checked": "2026-11-04",
-      "check": "verified",
-      "searchChecked": true
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 35,
+          "high": 76,
+          "buys": "A main at a tourist restaurant, such as alpaca or Andean lamb from Zig Zag's volcanic-stone grill.",
+          "points": [
+            {
+              "source": {
+                "title": "Arequipa travel budget 2026, Turismo Liberty",
+                "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+              },
+              "low": 35,
+              "high": 65,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Zig Zag, Arequipa: menú (official site)",
+                "url": "https://www.zigzagrestaurant.com/menu"
+              },
+              "low": 44,
+              "high": 76,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
+          "low": 70,
+          "high": 130,
+          "buys": "A tasting menu or creative cuisine at a premium restaurant.",
+          "source": {
+            "title": "Arequipa travel budget 2026, Turismo Liberty",
+            "url": "https://turismoliberty.pe/en/arequipa-travel-budget-2026/"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
+        }
+      ]
     }
   ],
   "sources": [
@@ -128,6 +205,14 @@
     {
       "title": "Numbeo Arequipa prices, November 2026",
       "url": "https://www.numbeo.com/cost-of-living/in/Arequipa-Peru"
+    },
+    {
+      "title": "Numbeo Peru prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Peru"
+    },
+    {
+      "title": "Zig Zag, Arequipa: menú (official site)",
+      "url": "https://www.zigzagrestaurant.com/menu"
     }
   ],
   "answer": "Arequipa’s centre is a walking city with a cheap set lunch and a dearer picantería meal. The combi is a small fare. The taxi number on this page is the meter start, not a ride across town. A premium dinner is a different purchase from the set menu.",

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "place": "colombia/medellin",
+  "actor": "compass/crawler-google-places",
+  "input": {
+    "searchStringsArray": [
+      "restaurant",
+      "cafe"
+    ],
+    "locationQuery": "Medellín, Colombia",
+    "maxCrawledPlacesPerSearch": 20,
+    "language": "en",
+    "maxReviews": 0,
+    "scrapeReviewsPersonalData": false,
+    "maxImages": 0,
+    "scrapeImageAuthors": false
+  },
+  "venues": [
+    {
+      "name": "Restaurante Mondongo's El Poblado",
+      "category": "Colombian restaurant",
+      "placeId": "ChIJJTEMeCkoRI4RUrz-xjhNnxw",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante%20Mondongo's%20El%20Poblado&query_place_id=ChIJJTEMeCkoRI4RUrz-xjhNnxw",
+      "price": null,
+      "ratingCount": 11779,
+      "screen": "passed",
+      "website": "http://mondongos.com.co/",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "Mondongo's El Poblado Medellin"
+    }
+  ]
+}

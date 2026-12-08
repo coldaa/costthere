@@ -24,16 +24,74 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 800,
-      "high": 1200,
-      "context": "A café or casual restaurant lunch in the city",
-      "source": {
-        "title": "Hiroshima - Travel Guide | Journest",
-        "url": "https://journest.app/en/locations/hiroshima"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 800,
+          "high": 1200,
+          "buys": "A simple lunch in the centre.",
+          "points": [
+            {
+              "source": {
+                "title": "Hiroshima - Travel Guide | Journest",
+                "url": "https://journest.app/en/locations/hiroshima"
+              },
+              "low": 800,
+              "high": 1200,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Japan prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 1000,
+          "high": 1500,
+          "buys": "A Hiroshima-style okonomiyaki with noodles at Okonomimura or Mitchan, up to an oyster okonomiyaki.",
+          "points": [
+            {
+              "source": {
+                "title": "Hiroshima - Travel Guide | Journest",
+                "url": "https://journest.app/en/locations/hiroshima"
+              },
+              "low": 1100,
+              "high": 1400,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/y796202/mn/menu1/rst"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/y796202/mn/menu1/rst"
+              },
+              "low": 1500,
+              "high": 1500,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beer",
@@ -94,16 +152,64 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 4000,
-      "high": 6000,
-      "context": "An evening meal at a sit-down restaurant",
-      "source": {
-        "title": "Hiroshima - Travel Guide | Journest",
-        "url": "https://journest.app/en/locations/hiroshima"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1000,
+          "high": 1000,
+          "buys": "A simple dinner, such as a pork and squid okonomiyaki at Mitchan on Jizō-dōri.",
+          "points": [
+            {
+              "source": {
+                "title": "Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/y796202/mn/menu1/rst"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Japan prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 4000,
+          "high": 6000,
+          "buys": "A restaurant dinner, up to Shutendōji's 11-dish Hiroshima course with two hours of drinks.",
+          "points": [
+            {
+              "source": {
+                "title": "Hiroshima - Travel Guide | Journest",
+                "url": "https://journest.app/en/locations/hiroshima"
+              },
+              "low": 4000,
+              "high": 6000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Hiroshima Shutendōji: 6,000 yen course (Gurunavi)",
+                "url": "https://gurunavi.com/en/ya46900/mn/course1/1/rst"
+              },
+              "low": 6000,
+              "high": 6000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "transfer-airport-hiroshima-station",
@@ -148,6 +254,22 @@
     {
       "title": "Hiroshima Airport: Limousine bus timetable and fares, Hiroshima Station Shinkansen Gate (Hiroshima Electric Railway)",
       "url": "https://www.hij.airport.jp/en/access/timetable/2.html"
+    },
+    {
+      "title": "Tokugawa Sohonten, Hiroshima: menu (Gurunavi)",
+      "url": "https://gurunavi.com/en/y044600/mn/menu1/rst"
+    },
+    {
+      "title": "Numbeo Japan prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan"
+    },
+    {
+      "title": "Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)",
+      "url": "https://gurunavi.com/en/y796202/mn/menu1/rst"
+    },
+    {
+      "title": "Hiroshima Shutendōji: 6,000 yen course (Gurunavi)",
+      "url": "https://gurunavi.com/en/ya46900/mn/course1/1/rst"
     }
   ],
   "answer": "Hiroshima is among the gentler Japanese cities on a traveller's wallet, with hearty okonomiyaki counters and a single flat streetcar fare doing much of the heavy lifting. The main extras are evening meals at proper restaurants and taxis, which start higher here than in Tokyo or Kyoto. Most visitors find the city noticeably cheaper than the Kansai and Kanto hubs.",

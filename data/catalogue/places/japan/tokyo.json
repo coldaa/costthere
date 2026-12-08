@@ -35,16 +35,74 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 1000,
-      "high": 2000,
-      "context": "Per-person lunch at a family restaurant, izakaya or casual ethnic spot",
-      "source": {
-        "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
-        "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 700,
+          "high": 1200,
+          "buys": "A bowl of tonkotsu ramen at Ichiran's Kabukichō branch, in line with E-Housing's ¥700 to ¥1,000 basic ramen and Numbeo's inexpensive meal for Tokyo.",
+          "points": [
+            {
+              "source": {
+                "title": "ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)",
+                "url": "https://ichiran.com/shop/tokyo/kabukicho/"
+              },
+              "low": 1180,
+              "high": 1180,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
+                "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
+              },
+              "low": 700,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Tokyo prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Tokyo"
+              },
+              "low": 1200,
+              "high": 1200,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 1000,
+          "high": 2000,
+          "buys": "Gyopao Shinjuku's all-you-can-eat gyoza lunch, or lunch at a family restaurant, izakaya or casual ethnic restaurant as E-Housing prices it.",
+          "points": [
+            {
+              "source": {
+                "title": "Gyopao Gyoza Shinjuku (official site)",
+                "url": "https://gyopao-shinjuku.com/"
+              },
+              "low": 1980,
+              "high": 1980,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
+                "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
+              },
+              "low": 1000,
+              "high": 2000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beer",
@@ -105,16 +163,64 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 3000,
-      "high": 6000,
-      "context": "Per-person dinner at a mid-range sit-down restaurant or izakaya",
-      "source": {
-        "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
-        "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 800,
+          "high": 1500,
+          "buys": "A bowl of Ichiran ramen in Kabukichō, or a main at a family-restaurant chain such as Saizeriya or Gusto.",
+          "points": [
+            {
+              "source": {
+                "title": "ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)",
+                "url": "https://ichiran.com/shop/tokyo/kabukicho/"
+              },
+              "low": 1180,
+              "high": 1180,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
+                "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
+              },
+              "low": 800,
+              "high": 1500,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 3000,
+          "high": 6600,
+          "buys": "Dinner at a mid-range sit-down restaurant or izakaya, up to Shinjuku Kabuki Hall's 12-dish course with all-you-can-drink.",
+          "points": [
+            {
+              "source": {
+                "title": "How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing",
+                "url": "https://e-housing.jp/post/how-much-does-food-really-cost"
+              },
+              "low": 3000,
+              "high": 6000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Shinjuku Kabuki Hall (official site)",
+                "url": "https://kabukihall.com/"
+              },
+              "low": 6600,
+              "high": 6600,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "entrance-tokyo-skytree",
@@ -181,6 +287,22 @@
     {
       "title": "Tokyo Tower official site: Fees / Business hours",
       "url": "https://en.tokyotower.co.jp/fee/"
+    },
+    {
+      "title": "ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)",
+      "url": "https://ichiran.com/shop/tokyo/kabukicho/"
+    },
+    {
+      "title": "Gyopao Gyoza Shinjuku (official site)",
+      "url": "https://gyopao-shinjuku.com/"
+    },
+    {
+      "title": "Numbeo Tokyo prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Tokyo"
+    },
+    {
+      "title": "Shinjuku Kabuki Hall (official site)",
+      "url": "https://kabukihall.com/"
     }
   ],
   "answer": "Tokyo is the priciest of Japan's big four for a visitor, though it rarely matches London or New York for everyday spending. The real premium shows up in tourist-district cafés, hotel bars and sit-down dinners, while chain eateries, convenience shops and the subway stay remarkably reasonable. Eat where office workers eat and the capital becomes far more forgiving than its reputation.",

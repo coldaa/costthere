@@ -116,8 +116,8 @@ const cartagenaTranslation: PlaceTranslation = {
   ranges: [
     ['Coffee', 'COP 3,000 to 6,000', '£0.71 to £1.42'],
     ['Coffee', 'COP 8,000 to 15,000', '£1.90 to £3.56'],
-    ['Casual lunch', 'COP 10,000 to 15,000', '£2.37 to £3.56'],
-    ['Casual lunch', 'COP 28,000 to 35,000', '£6.64 to £8.30'],
+    ['Casual lunch', 'COP 15,000 to 25,000', '£3.56 to £5.93'],
+    ['Casual lunch', 'COP 28,000 to 36,000', '£6.64 to £8.54'],
     ['Local beer', 'COP 3,500 to 6,000', '£0.83 to £1.42'],
     ['Local beer', 'COP 10,000 to 18,000', '£2.37 to £4.27'],
     ['Bottled water', 'COP 3,495 to 5,100', '£0.83 to £1.21'],
@@ -125,15 +125,14 @@ const cartagenaTranslation: PlaceTranslation = {
     ['Short taxi', 'COP 12,250 to 18,300', '£2.91 to £4.34'],
     ['City bus', 'COP 3,900 to 4,000', '£0.92 to £0.95'],
     ['Typical dinner', 'COP 15,000 to 25,000', '£3.56 to £5.93'],
-    ['Typical dinner', 'COP 45,000 to 65,000', '£10.67 to £15.42'],
-    ['Typical dinner', 'COP 60,000 to 100,000', '£14.23 to £23.72'],
+    ['Typical dinner', 'COP 40,000 to 65,000', '£9.49 to £15.42'],
   ],
   currencyChange: [
     {
       label: 'Casual lunch',
-      local: 'COP 10,000 to 15,000',
-      dollars: 'US$3.17 to US$4.76',
-      pounds: '£2.37 to £3.56',
+      local: 'COP 15,000 to 25,000',
+      dollars: 'US$4.76 to US$7.93',
+      pounds: '£3.56 to £5.93',
     },
     {
       label: 'Coffee',
@@ -144,9 +143,9 @@ const cartagenaTranslation: PlaceTranslation = {
   ],
   lastSaved: {
     label: 'Casual lunch',
-    local: 'COP 10,000 to 15,000',
-    pounds: '£1.25 to £1.88',
-    bundledPounds: '£2.37 to £3.56',
+    local: 'COP 15,000 to 25,000',
+    pounds: '£1.88 to £3.13',
+    bundledPounds: '£3.56 to £5.93',
     typedLocal: '10000',
     typedPounds: '1.25',
     laterLocal: '15000',
@@ -274,7 +273,7 @@ test('home explains the guides and names dollars until a currency is saved', asy
   await expect(page.getByRole('option', { name: 'Peru' })).toHaveAttribute('href', '/peru')
   await expect(page.getByRole('option', { name: /France/ })).toHaveAttribute('aria-disabled', 'true')
   await expect(page.getByText('into dollars')).toBeVisible()
-  await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
+  await expect(page.getByText('COP 108,250 to 170,300')).toBeVisible()
   expect(unexpectedHosts(requests)).toEqual([])
 })
 
@@ -333,7 +332,7 @@ test('home uses a saved home currency without another lookup', async ({ page }) 
 
 test('home city menu opens a city page', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('COP 113,250 to 169,300')).toBeVisible()
+  await expect(page.getByText('COP 108,250 to 170,300')).toBeVisible()
   await page.getByRole('button', { name: 'Cartagena' }).click()
   await page.getByRole('option', { name: 'Lima' }).click()
   await expect(page).toHaveURL(/\/peru\/lima$/)
@@ -948,7 +947,7 @@ test('a trip starts in Cusco, adds Bogotá, and converts in each guide’s curre
   await page.getByRole('option', { name: 'Bogotá' }).click()
   await expect(page.getByLabel('Colombian peso (COP)')).toBeVisible()
   await expect(page.getByLabel('Peruvian sol (PEN)')).toHaveCount(0)
-  await expect(page.getByRole('region', { name: 'Bogotá price guide' }).getByText('COP 12,000 to 22,000')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Bogotá price guide' }).getByText('COP 12,000 to 22,000', { exact: true })).toBeVisible()
   const shareUrl = page.url()
 
   await page.goto('/peru/cusco')

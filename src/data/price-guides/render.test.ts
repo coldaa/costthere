@@ -103,11 +103,11 @@ describe('city page renderer', () => {
 
     expect(html).toContain('<title>Bogotá, Colombia Prices 2026: Food, Drink &amp; Taxis | CostThere</title>')
     expect(html).toContain(
-      '<meta name="description" content="Bogotá is 23% above our Colombia average. Coffee 7,000–18,000, lunch 12,000–22,000, beer 8,000–15,000, dinner 30,000–80,000, short taxi 15,000–35,000." />',
+      '<meta name="description" content="Bogotá is 19% above our Colombia average. Coffee 7,000–18,000, lunch 16,000–26,000, beer 8,000–15,000, dinner 30,000–80,000, short taxi 15,000–35,000." />',
     )
     expect(html).toContain(`"description":"${lede}"`)
     expect(region(body, 'Comparison')).toContain(
-      'The country average is COP 10,579 for coffee, COP 18,625 for lunch, COP 9,500 for beer, and COP 41,688 for dinner.',
+      'The country average is COP 10,579 for coffee, COP 24,906 for lunch, COP 9,500 for beer, and COP 45,181 for dinner.',
     )
     expect(body.indexOf(lede)).toBeLessThan(body.indexOf('aria-label="Comparison"'))
     expect(body.indexOf('aria-label="Comparison"')).toBeLessThan(body.indexOf('id="place-picker"'))
@@ -315,7 +315,7 @@ describe('city page renderer', () => {
     const hub = countryShellHtml(shellHtml, { country: colombia, places, siteUrl: 'https://costthere.com' })
     expect(hub).toContain('<title>Colombia Prices 2026: Food, Drink &amp; Taxis in 8 Places | CostThere</title>')
     expect(hub).toContain(
-      '<meta name="description" content="Colombia is 23% below our overall average. Averages: coffee 10,600, lunch 18,600, beer 9,500, dinner 41,700. Price guides for Bogotá, Cali, Cartagena and more." />',
+      '<meta name="description" content="Colombia is 22% below our overall average. Averages: coffee 10,600, lunch 24,900, beer 9,500, dinner 45,200. Price guides for Bogotá, Cali, Cartagena and more." />',
     )
     expect(hub).toContain('<link rel="canonical" href="https://costthere.com/colombia" />')
     expect(hub.match(/<title>/g)).toHaveLength(1)
@@ -324,7 +324,7 @@ describe('city page renderer', () => {
     expect(hub).toContain('<h1 class="place-title">Prices in Colombia</h1>')
     expect(hub).toContain('Colombia uses the Colombian peso (COP).')
     for (const place of places) expect(hub).toContain(`<a href="/colombia/${place.slug}">`)
-    expect(hub).toContain('Averaged across 8 Colombia price guides, a meal out costs about COP\u00a018,600 (US$5.90) for a casual lunch')
+    expect(hub).toContain('Averaged across 8 Colombia price guides, a meal out costs about COP\u00a024,900 (US$7.90) for a casual lunch')
     expect(hub).toContain('<h2 id="country-prices-heading">Food and drink prices in Colombia</h2>')
     expect(hub).toContain('<h2 id="country-compare-heading">Cheapest to most expensive places in Colombia</h2>')
     expect(hub).toContain('Dollars at the mid-market rate of 27 Oct 2026.')
@@ -340,7 +340,7 @@ describe('city page renderer', () => {
     if (!colombia) throw new Error('Colombia missing')
     const usdRates = { date: '2026-12-04', rates: { USD: 1, COP: 4000, PEN: 3.7, JPY: 150 } }
     const hub = countryShellHtml(shellHtml, { country: colombia, places, siteUrl: 'https://costthere.com', usdRates })
-    expect(hub).toContain('a meal out costs about COP\u00a018,600 (US$4.66) for a casual lunch')
+    expect(hub).toContain('a meal out costs about COP\u00a024,900 (US$6.23) for a casual lunch')
     expect(hub).toContain('Dollars at the mid-market rate of 4 Dec 2026.')
     expect(hub).toContain('{"date":"2026-12-04","rates":{"USD":1,"COP":4000,"PEN":3.7,"JPY":150}}')
   })
@@ -428,7 +428,7 @@ describe('home page', () => {
     expect(html).toContain('Coming soon')
     expect(html).not.toContain('href="/france"')
     expect(html).not.toContain('Plan the whole trip')
-    expect(html).toContain('COP 113,250 to 169,300')
+    expect(html).toContain('COP 108,250 to 170,300')
     expect(html).toContain('Two local beers')
     expect(html).toContain('A day in')
     expect(html).toContain('id="home-city-menu"')
