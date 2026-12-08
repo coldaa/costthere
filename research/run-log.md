@@ -2800,3 +2800,116 @@ Source (luxury): YOSHINIKI: Hakubameshi, Hakuba Chamber of Commerce
 https://hakubameshi.net/en/shop/yoshiniki/
 Quoted line (luxury): Price
  ¥4000~¥10000
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 1000 to 6600
+Source (budget): Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line (budget): *Today's dishes (Lunch and Dinner) 1430yen
+Source (budget): Numbeo Japan prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+
+780.00 - 2,000.00
+Source (mid-range): DINER WEDNESDAY, Furano: menu (official site)
+https://www.dinerwednesday.com/
+Quoted line (mid-range): Furano Wagyu Hamburg Steak 200g
+
+¥1980
+
+ Furano Cheese Margherita Pizza 30cm Whole
+
+¥2200
+Source (mid-range): A bientot furano, Furano wagyu sukiyaki (official site)
+https://abientotfurano.owst.jp/
+Quoted line (mid-range): 平均予算 昼：1501～2000円　夜：5001～6000円
+Source (luxury): Le Gaulois Furano, Shin Furano Prince Hotel (official site)
+https://www.princehotels.co.jp/shinfurano/restaurant/legaulois/
+Quoted line (luxury): ランチ 
+
+
+
+
+
+&yen;6,500～
+Source (luxury): A bientot furano, Furano wagyu sukiyaki (official site)
+https://abientotfurano.owst.jp/
+Quoted line (luxury): プレミアムコースで味わう富良野和牛の贅沢
+6,600円 (税込)
+
+6600円のプレミアムコースでは、富良野和牛リブロースを贅沢にすき焼きでご提供！脂が複雑に入り組んだ上質な部位を大判カットで楽しめる一方、脂身は軽やかでくどさがなく、昆布だし割り下と絶妙に絡み合います。卵は江別産ファフィ卵を使用し、なめらかな黄身が肉の旨味をさらに引き立てる至福のコース。
+ READ MORE
+
+ 1 / 10
+
+プレミアムコースで味わう富良野和牛の贅沢
+
+6,600円 (税込)
+ 6600円のプレミアムコースでは、富良野和牛リブロースを贅沢にすき焼きでご提供！脂が複雑に入り組んだ上質な部位を大判カットで楽しめる一方、脂身は軽やかでくどさがなく、昆布だし割り下と絶妙に絡み合います。卵は江別産ファフィ卵を使用し、なめらかな黄身が肉の旨味をさらに引き立てる至福のコース。
+
+ 赤身もも で至福のひとときを彩るスタンダードコース
+5,900円 (税込)
+
+Typical dinner
+Range: 1430 to 16000
+Source (budget): Cafe Goryo -Furano Hokkaido-
+https://www.goryo.info/cafe/en/
+Quoted line (budget): *Today's dishes (Lunch and Dinner) 1430yen
+Source (budget): DINER WEDNESDAY, Furano: menu (official site)
+https://www.dinerwednesday.com/
+Quoted line (budget): Furano Wagyu Hamburg Steak 200g
+
+¥1980
+
+ Furano Cheese Margherita Pizza 30cm Whole
+
+¥2200
+Source (mid-range): Hokkaido Genghis Khan MASAJIN Furano: Gurunavi
+https://gurunavi.com/en/ha0f101/rst
+Quoted line (mid-range): | Average price | Dinner 4,000 JPY |
+Source (mid-range): A bientot furano, Furano wagyu sukiyaki (official site)
+https://abientotfurano.owst.jp/
+Quoted line (mid-range): プレミアムコースで味わう富良野和牛の贅沢
+6,600円 (税込)
+
+6600円のプレミアムコースでは、富良野和牛リブロースを贅沢にすき焼きでご提供！脂が複雑に入り組んだ上質な部位を大判カットで楽しめる一方、脂身は軽やかでくどさがなく、昆布だし割り下と絶妙に絡み合います。卵は江別産ファフィ卵を使用し、なめらかな黄身が肉の旨味をさらに引き立てる至福のコース。
+ READ MORE
+
+ 1 / 10
+
+プレミアムコースで味わう富良野和牛の贅沢
+
+6,600円 (税込)
+ 6600円のプレミアムコースでは、富良野和牛リブロースを贅沢にすき焼きでご提供！脂が複雑に入り組んだ上質な部位を大判カットで楽しめる一方、脂身は軽やかでくどさがなく、昆布だし割り下と絶妙に絡み合います。卵は江別産ファフィ卵を使用し、なめらかな黄身が肉の旨味をさらに引き立てる至福のコース。
+
+ 赤身もも で至福のひとときを彩るスタンダードコース
+5,900円 (税込)
+Source (luxury): Main Dining Room, Shin Furano Prince Hotel (official site)
+https://www.princehotels.co.jp/shinfurano/restaurant/main_dining/
+Quoted line (luxury): ディナー 
+
+
+
+
+
+&yen;8,500～
+Source (luxury): Japanese restaurant Karamatsu, Shin Furano Prince Hotel (official site)
+https://www.princehotels.co.jp/shinfurano/restaurant/karamatsu/
+Quoted line (luxury): ディナー 
+
+
+
+
+
+&yen;8,500～
+Source (luxury): Le Gaulois Furano, Shin Furano Prince Hotel (official site)
+https://www.princehotels.co.jp/shinfurano/restaurant/legaulois/
+Quoted line (luxury): ディナー 
+
+
+
+
+
+&yen;16,000～
