@@ -3226,3 +3226,1227 @@ Arroz frito salteado al wok a fuego alto con vegetales frescos, salsas oscuras d
 Source (mid-range): Paladar Sur, Cali: menu (official site)
 https://www.paladarsur.com/menu/
 Quoted line (mid-range): ✨ Valor por plato: $69.900
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 750 to 4000
+Source (budget): Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity
+https://spendsanity.com/japan/kyoto
+Quoted line (budget):  Ramen Bowl JPY 750–1,000
+Source (budget): Numbeo Kyoto prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Kyoto
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+Source (budget): Omen Ginkakuji main store: menu (Gurunavi)
+https://gurunavi.com/en/kdd5000/mn/menu1/rst
+Quoted line (budget): - 1,150 JPY
+
+tax included
+
+おめん天ぷら付
+
+### Wheat noodles with tempura
+
+Recommend
+
+- **Ingredients:**
+Udon, Shrimp
+- **Flavor:**
+Cooking oil
+- **Cooking:**
+Boil, Deep-fry
+
+- 1,850 JPY
+Source (mid-range): Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity
+https://spendsanity.com/japan/kyoto
+Quoted line (mid-range):  Obanzai Lunch JPY 1,000–1,800 JPY 2,500–4,000
+Source (mid-range): Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest
+https://journest.app/en/locations/kyoto
+Quoted line (mid-range):  Lunch 1,500 ¥
+Source (mid-range): Omen Ginkakuji main store: menu (Gurunavi)
+https://gurunavi.com/en/kdd5000/mn/menu1/rst
+Quoted line (mid-range): - 1,150 JPY
+
+tax included
+
+おめん天ぷら付
+
+### Wheat noodles with tempura
+
+Recommend
+
+- **Ingredients:**
+Udon, Shrimp
+- **Flavor:**
+Cooking oil
+- **Cooking:**
+Boil, Deep-fry
+
+- 1,850 JPY
+Source (luxury): Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity
+https://spendsanity.com/japan/kyoto
+Quoted line (luxury):  Obanzai Lunch JPY 1,000–1,800 JPY 2,500–4,000
+
+Typical dinner
+Range: 1000 to 15000
+Source (budget): Numbeo Kyoto prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Kyoto
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+Source (budget): Omen Ginkakuji main store: menu (Gurunavi)
+https://gurunavi.com/en/kdd5000/mn/menu1/rst
+Quoted line (budget): - 1,150 JPY
+
+tax included
+
+おめん天ぷら付
+
+### Wheat noodles with tempura
+
+Recommend
+
+- **Ingredients:**
+Udon, Shrimp
+- **Flavor:**
+Cooking oil
+- **Cooking:**
+Boil, Deep-fry
+
+- 1,850 JPY
+Source (mid-range): Kusushi, Shijō Kawaramachi: menu (Gurunavi)
+https://gurunavi.com/en/kdh9700/mn/recommend/rst/
+Quoted line (mid-range): - Vegetables Dish,Kyoto Style Small Dishes,Izakaya (Japanese Style Pub)
+- Dinner 4,400 JPY
+Source (mid-range): Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest
+https://journest.app/en/locations/kyoto
+Quoted line (mid-range):  Restaurant dinner 6,750 ¥
+Source (luxury): Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity
+https://spendsanity.com/japan/kyoto
+Quoted line (luxury):  Kaiseki Dinner JPY 8,000–15,000 JPY 20,000–50,000
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 770 to 1500
+Source (budget): Tokugawa Sohonten, Hiroshima: menu (Gurunavi)
+https://gurunavi.com/en/y044600/mn/menu1/rst
+Quoted line (budget): 初代将軍　　　家康（豚肉入り）
+
+### Other okonomiyaki / flour-based dishes
+
+- **Ingredients:**
+Cabbage, Soft flour, Pork belly, Scallion/Green onion/Leek, Hen's egg
+- **Flavor:**
+Okonomiyaki sauce
+- **Cooking:**
+Bake/Roast
+
+- 770 JPY
+- 880 JPY
+- 990 JPY
+Source (budget): Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line (budget):  Lunch 800–1,200 ¥
+Source (budget): Numbeo Japan prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+Source (mid-range): Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line (mid-range): Try the classic with noodles, pork, and egg (around 1,100-1,400 yen).
+Source (mid-range): Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)
+https://gurunavi.com/en/y796202/mn/menu1/rst
+Quoted line (mid-range): イカ肉玉子
+
+### Pork and squid okonomiyaki
+
+Pork, squid and other ingredients added to batter made with flour and grilled on an iron hot plate.
+
+- **Ingredients:**
+Pork belly, Squid, Cabbage, Hen's egg, Wheat flour
+- **Flavor:**
+Mayonnaise, Okonomiyaki sauce
+- **Cooking:**
+Bake/Roast
+
+- 1,000 JPY
+Source (mid-range): Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)
+https://gurunavi.com/en/y796202/mn/menu1/rst
+Quoted line (mid-range): - **Ingredients:**
+Oyster, Pork, Hen's egg, Cabbage, Soft flour
+- **Flavor:**
+Okonomiyaki sauce, Mayonnaise
+- **Cooking:**
+Bake/Roast
+
+- 1,500 JPY
+
+Typical dinner
+Range: 770 to 6000
+Source (budget): Tokugawa Sohonten, Hiroshima: menu (Gurunavi)
+https://gurunavi.com/en/y044600/mn/menu1/rst
+Quoted line (budget): 初代将軍　　　家康（豚肉入り）
+
+### Other okonomiyaki / flour-based dishes
+
+- **Ingredients:**
+Cabbage, Soft flour, Pork belly, Scallion/Green onion/Leek, Hen's egg
+- **Flavor:**
+Okonomiyaki sauce
+- **Cooking:**
+Bake/Roast
+
+- 770 JPY
+- 880 JPY
+- 990 JPY
+Source (budget): Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)
+https://gurunavi.com/en/y796202/mn/menu1/rst
+Quoted line (budget): イカ肉玉子
+
+### Pork and squid okonomiyaki
+
+Pork, squid and other ingredients added to batter made with flour and grilled on an iron hot plate.
+
+- **Ingredients:**
+Pork belly, Squid, Cabbage, Hen's egg, Wheat flour
+- **Flavor:**
+Mayonnaise, Okonomiyaki sauce
+- **Cooking:**
+Bake/Roast
+
+- 1,000 JPY
+Source (budget): Numbeo Japan prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+Source (mid-range): Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line (mid-range):  Restaurant dinner 4,000–6,000 ¥
+Source (mid-range): Hiroshima Shutendōji: 6,000 yen course (Gurunavi)
+https://gurunavi.com/en/ya46900/mn/course1/1/rst
+Quoted line (mid-range): ### 6,000 JPY Course
+
+【２時間飲み放題付】広島食べ尽くしコース (11品)　クーポン利用で 6000円
+
+- **Offer period:**
+
+
+Year-round
+- **Menu Order Reception Time:**
+
+
+17:00 - 21:00
+- **Time Limit:**
+120 Min
+- **Last Order:**
+30 Min before
+
+- 6,000 JPY
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 700 to 1815
+Source (budget): Numbeo Osaka prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Osaka
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+
+700.00 - 1,500.00
+Source (mid-range): Osaka, Japan 2026 — Things to Do, Hotels, How to Get | Journest
+https://journest.app/en/locations/osaka
+Quoted line (mid-range):  Lunch 1,200 ¥
+Source (mid-range): Chibō Dōtonbori, Osaka: menu (Gurunavi)
+https://gurunavi.com/en/k001000/mn/menu1/rst
+Quoted line (mid-range): ミックス焼
+
+### Mixed okonomiyaki
+
+Recommend
+
+Okonomiyaki with an assortment of toppings consisting of squid, beef and shrimp.
+
+- **Ingredients:**
+Shrimp, Squid, Pork
+- **Cooking:**
+Bake/Roast
+
+- 1,485 JPY
+Source (mid-range): Chibō Dōtonbori, Osaka: menu (Gurunavi)
+https://gurunavi.com/en/k001000/mn/menu1/rst
+Quoted line (mid-range): 道頓堀焼
+
+### Dotonbori okonomiyaki
+
+Recommend
+
+- **Ingredients:**
+Pork, Konjac, Beef tendon, Shrimp, Squid, Cheese
+- **Cooking:**
+Bake/Roast
+
+- 1,815 JPY
+
+Typical dinner
+Range: 1000 to 5250
+Source (budget): Numbeo Osaka prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Osaka
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+
+700.00 - 1,500.00
+Source (budget): Chibō Dōtonbori, Osaka: menu (Gurunavi)
+https://gurunavi.com/en/k001000/mn/menu1/rst
+Quoted line (budget): ミックス焼
+
+### Mixed okonomiyaki
+
+Recommend
+
+Okonomiyaki with an assortment of toppings consisting of squid, beef and shrimp.
+
+- **Ingredients:**
+Shrimp, Squid, Pork
+- **Cooking:**
+Bake/Roast
+
+- 1,485 JPY
+Source (budget): Chibō Dōtonbori, Osaka: menu (Gurunavi)
+https://gurunavi.com/en/k001000/mn/menu1/rst
+Quoted line (budget): 道頓堀焼
+
+### Dotonbori okonomiyaki
+
+Recommend
+
+- **Ingredients:**
+Pork, Konjac, Beef tendon, Shrimp, Squid, Cheese
+- **Cooking:**
+Bake/Roast
+
+- 1,815 JPY
+Source (mid-range): Osaka, Japan 2026 — Things to Do, Hotels, How to Get | Journest
+https://journest.app/en/locations/osaka
+Quoted line (mid-range):  Restaurant dinner 5,250 ¥
+
+Accepted 1 of 2.
+
+Casual lunch
+Range: 1100 to 1800
+Source (budget): Country House (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/country-house/menu/
+Quoted line (budget): Soy Sauce Flavor Ramen Noodle Soup
+
+ 1,200 JPY
+
+Miso Flavor Ramen Noodle Soup
+
+ 1,200 JPY
+
+Soba (Buckwheat Noodle) with Shrimp Tempura
+
+ 1,400 JPY
+
+Udon (Thick Japanese Noodle) with Shrimp Tempura
+
+ 1,400 JPY
+
+Soba (Buckwheat Noodle) with Fried Tofu
+
+ 1,100 JPY
+Source (budget): Lone Pine (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/lone-pine/menu/
+Quoted line (budget): Miso Ramen　1,300 JPY
+
+Soy Sauce Ramen　1,300 JPY
+
+Miso Ramen with Roast Pork　1,700 JPY
+
+Soy Sauce Ramen with Roast Pork　1,700 JPY
+Source (mid-range): Horn (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/horn/menu/
+Quoted line (mid-range): Ginger pork Meal SET
+
+ 1,800 JPY
+
+Hokkaido fried fish Meal SET
+
+ 1,700 JPY
+
+Beef Curry
+
+ 1,300 JPY
+Source (mid-range): Steamboat (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/steamboat/menu/
+Quoted line (mid-range): Stewed Pork Bowl with Soft Boiled Egg
+
+ 1,800 JPY
+
+Salmon Bowl
+
+ 1,800 JPY
+
+Char-Grilled Chicken Bowl
+
+ 1,700 JPY
+
+Curry with Beef on Rice
+
+ 1,600 JPY
+Source (mid-range): Lone Pine (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/lone-pine/menu/
+Quoted line (mid-range): Miso Ramen　1,300 JPY
+
+Soy Sauce Ramen　1,300 JPY
+
+Miso Ramen with Roast Pork　1,700 JPY
+
+Soy Sauce Ramen with Roast Pork　1,700 JPY
+
+Typical dinner
+Range: 7000 to 8000
+Source (mid-range): Crescent Hall — Rusutsu Resort
+https://rusutsu.com/en/dining/crescent-hall/
+Quoted line (mid-range): Dinner Adult 7,000 JPY / Children 4,900 JPY
+Source (mid-range): Kanten (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/kanten/menu/
+Quoted line (mid-range): Hu Po
+
+3 Kinds of Appetizers / 2 Types of Dim Sum / Shrimp in a thin omelet with scallo sauce / Simmered Kesennuma Shark Fin / Shrimp chili sause / Baked pork wrapped in puff pastry / Fried Rice with Seafood / Two Kinds of Dessert
+
+
+
+※This menu will not be available from December 29th to January 3rd.
+
+ 8,000 JPY
+
+Kyutei 12/29～1/3
+
+12/29～1/3
+
+Four kinds of appitizer / Three kind of duplings / Deep-fried scallop / Shrimp in a thin omelet with scallop sauce / Kesennuma Shark fin stew / Shrimp chili sauce / Hokkaido beef steak / Eel rice porridge / Dessert
+
+ 12,000 JPY
+
+Tong zi
+
+Steamed Chicken with Sesame Sauce / Two Kinds of Fried Food / Corn Soup / Shrimp chili with kataifl pastry / Rusutsu Pork berry stewed in soy sauce / Shrimp Fried Rice / 2 Kinds of Dessert
+
+
+
+
+
+※This menu will not be available from December 29th to January 3rd.
+
+ 7,800 JPY
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 1100 to 1800
+Source (budget): Country House (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/country-house/menu/
+Quoted line (budget): Soy Sauce Flavor Ramen Noodle Soup
+
+ 1,200 JPY
+
+Miso Flavor Ramen Noodle Soup
+
+ 1,200 JPY
+
+Soba (Buckwheat Noodle) with Shrimp Tempura
+
+ 1,400 JPY
+
+Udon (Thick Japanese Noodle) with Shrimp Tempura
+
+ 1,400 JPY
+
+Soba (Buckwheat Noodle) with Fried Tofu
+
+ 1,100 JPY
+Source (budget): Lone Pine (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/lone-pine/menu/
+Quoted line (budget): Miso Ramen　1,300 JPY
+
+Soy Sauce Ramen　1,300 JPY
+
+Miso Ramen with Roast Pork　1,700 JPY
+
+Soy Sauce Ramen with Roast Pork　1,700 JPY
+Source (mid-range): Horn (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/horn/menu/
+Quoted line (mid-range): Ginger pork Meal SET
+
+ 1,800 JPY
+
+Hokkaido fried fish Meal SET
+
+ 1,700 JPY
+
+Beef Curry
+
+ 1,300 JPY
+Source (mid-range): Steamboat (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/steamboat/menu/
+Quoted line (mid-range): Stewed Pork Bowl with Soft Boiled Egg
+
+ 1,800 JPY
+
+Salmon Bowl
+
+ 1,800 JPY
+
+Char-Grilled Chicken Bowl
+
+ 1,700 JPY
+
+Curry with Beef on Rice
+
+ 1,600 JPY
+Source (mid-range): Lone Pine (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/lone-pine/menu/
+Quoted line (mid-range): Miso Ramen　1,300 JPY
+
+Soy Sauce Ramen　1,300 JPY
+
+Miso Ramen with Roast Pork　1,700 JPY
+
+Soy Sauce Ramen with Roast Pork　1,700 JPY
+
+Typical dinner
+Range: 7000 to 33000
+Source (mid-range): Crescent Hall — Rusutsu Resort
+https://rusutsu.com/en/dining/crescent-hall/
+Quoted line (mid-range): Dinner Adult 7,000 JPY / Children 4,900 JPY
+Source (mid-range): Kanten (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/kanten/menu/
+Quoted line (mid-range): Hu Po
+
+3 Kinds of Appetizers / 2 Types of Dim Sum / Shrimp in a thin omelet with scallo sauce / Simmered Kesennuma Shark Fin / Shrimp chili sause / Baked pork wrapped in puff pastry / Fried Rice with Seafood / Two Kinds of Dessert
+
+
+
+※This menu will not be available from December 29th to January 3rd.
+
+ 8,000 JPY
+
+Kyutei 12/29～1/3
+
+12/29～1/3
+
+Four kinds of appitizer / Three kind of duplings / Deep-fried scallop / Shrimp in a thin omelet with scallop sauce / Kesennuma Shark fin stew / Shrimp chili sauce / Hokkaido beef steak / Eel rice porridge / Dessert
+
+ 12,000 JPY
+
+Tong zi
+
+Steamed Chicken with Sesame Sauce / Two Kinds of Fried Food / Corn Soup / Shrimp chili with kataifl pastry / Rusutsu Pork berry stewed in soy sauce / Shrimp Fried Rice / 2 Kinds of Dessert
+
+
+
+
+
+※This menu will not be available from December 29th to January 3rd.
+
+ 7,800 JPY
+Source (luxury): Belle Vue (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/belle-vue/menu/
+Quoted line (luxury): Hokkaido Beef Tenderloin Steak 300g 23,000 JPY
+
+Hokkaido Beef Petite Tenderloin Steak 150g 17,000 JPY
+
+Grilled Hokkaido Wagyu Sirloin Steak A5 200g 19,000 JPY
+
+Grilled Hokkaido Wagyu Tenderloin Steak, A5 200g 24,000 JPY
+
+US T-Bone Steak 600g 18,500 JPY
+
+TOKACHI Herb Beef Sirloin Steak 300g 16,500 JPY
+Source (luxury): Teppanyaki Shiki (Menu) — Rusutsu Resort
+https://rusutsu.com/en/dining/teppanyaki-shiki/menu/
+Quoted line (luxury): Special Seafood Marinade and Vegetables / Sauteed Foie Gras / Tiger Prown and Steam Abalone / Salad / Prime Hokkaido Beef Steak Tenderloin / Sauteed Vegetable / Garlic Fried Rice / Miso Soup / Pickles / Dessert Shiki Style / Coffee
+
+ 33,000 JPY
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 1500 to 4000
+Source (budget): Niseko Annupuri Rest House: menu (Gurunavi)
+https://gurunavi.com/en/ha7a901/mn/menu1/rst
+Quoted line (budget): ### Shoyu ramen
+
+Ramen noodles in soy sauce flavored broth topped with meat and vegetables.
+
+- **Ingredients:**
+Ramen
+- **Flavor:**
+Soy sauce
+- **Cooking:**
+Boil
+
+- 1,500 JPY
+
+tax included
+
+[![Tonkotsu miso ramen](https://gurunavi.com/en/ha7a901/imgs/t_cm_01_003.jpg?dt=1796375347)](https://gurunavi.com/en/ha7a901/imgs/s_cm_01_003.jpg?dt=1796375347)
+
+とんこつ味噌ラーメン
+
+### Tonkotsu miso ramen
+
+- **Ingredients:**
+Ramen
+- **Flavor:**
+Miso, Pork bones
+- **Cooking:**
+Boil
+
+- 1,600 JPY
+
+tax included
+
+[![Spicy miso ramen](https://gurunavi.com/en/ha7a901/imgs/t_cm_01_004.jpg?dt=1796375347)](https://gurunavi.com/en/ha7a901/imgs/s_cm_01_004.jpg?dt=1796375347)
+
+辛味噌ラーメン
+
+### Spicy miso ramen
+
+Noodles in a miso-based spicy hot soup, topped with meat and vegetables.
+
+- **Ingredients:**
+Ramen
+- **Flavor:**
+Miso
+- **Cooking:**
+Boil
+
+- 1,700 JPY
+
+tax included
+
+[![Soy sauce chashu noodles](https://gurunavi.com/en/ha7a901/imgs/t_cm_01_005.jpg?dt=1796375347)](https://gurunavi.com/en/ha7a901/imgs/s_cm_01_005.jpg?dt=1796375347)
+
+醤油チャーシュー
+
+### Soy sauce chashu noodles
+
+Noodles added to a soy sauce-based soup, then topped with chashu.
+
+- **Ingredients:**
+Roasted pork, Chinese noodles
+- **Flavor:**
+Soy sauce
+- **Cooking:**
+Boil
+
+- 1,950 JPY
+
+tax included
+
+[![Tonkotsu miso chashu noodles](https://gurunavi.com/en/ha7a901/imgs/t_cm_01_006.jpg?dt=1796375347)](https://gurunavi.com/en/ha7a901/imgs/s_cm_01_006.jpg?dt=1796375347)
+
+とんこつ味噌チャーシュー
+
+### Tonkotsu miso chashu noodles
+
+- **Ingredients:**
+Roasted pork, Chinese noodles
+- **Flavor:**
+Miso, Pork bones
+- **Cooking:**
+Boil
+
+- 2,050 JPY
+Source (budget): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (budget): King Bell serves beef bowls, pork katsu curry, miso ramen, and udon from 10:30 to 15:00. Food costs ¥1,500–¥2,800 per main.
+Source (mid-range): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (mid-range): Budget reference: meals in central Hirafu typically run ¥2,000–¥4,000 for a solo lunch and ¥6,000–¥15,000 for dinner per person. Kutchan drops that dinner range to ¥3,000–¥7,000. On-mountain food courts (King Bell Hut, Tanta-an) sit around ¥1,500–¥3,500 per main.
+Source (mid-range): ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line (mid-range): Cicken & vegetables Curry 2400 yen
+
+焙りぶた
+カレー
+
+Roast pork & Leeks Curry 2400 yen
+
+和風鶏つみれ
+カレー
+
+Japanse chicken meat ball Curry 2400 yen
+
+野菜たっぷり
+カレー
+
+Vegetables Curry 2400 yen
+Source (mid-range): AFURI Setsu Niseko, TableCheck
+https://www.tablecheck.com/en/afuri-niseko
+Quoted line (mid-range): Yuzu Shio Ramen & Handmade Gyoza in Hirafu
+Enjoy handcrafted ramen, grilled gyoza, and homemade tofu in the clear surroundings of Niseko. Our bright, warm, stylish space is kept spotless, with large windows offering views of Mt. Yotei. From fragrant yuzu ramen to dishes that relax you after a day on the slopes, we highlight each ingredient’s natural flavor. Pair your meal with sake, cocktails, and other drinks as you unwind in Niseko.
+Featured menu
+
+Yuzu Shio Ramen
+ AFURI’s signature Yuzu Shio Ramen. A clear, salt-seasoned broth draws its savory depth from carefully selected chicken and seafood, with a delicate aroma of yuzu. Enjoy it with silky, extra-thin noodles and a clean, refreshing finish.
+
+ ¥2,750 Tax included
+
+Wagyu Mazesoba
+ A brothless bowl of thick, chewy noodles that brings out the rich, savory flavor of wagyu. Topped with a soft-boiled egg, scallions, aged bonito flakes, and shredded nori. Mix well from the bottom of the bowl to coat the noodles in sauce and bring the toppings’ aromas together with the richness of the wagyu. Available only in Niseko during winter.
+
+ ¥3,300 Tax included
+
+Typical dinner
+Range: 4000 to 15000
+Source (mid-range): Niseko dinner and izakaya guide — Niseko Tours
+https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya
+Quoted line (mid-range): Around 5,000 yen/person: Choose a seafood izakaya or robatayaki type restaurant in the Hirafu area.
+Source (mid-range): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (mid-range): Sumika in Kutchan Town is where Niseko's seasonal staff and local residents eat. The pricing reflects Kutchan rather than Hirafu: ¥4,000–¥7,000 per person covers a thorough izakaya spread
+Source (luxury): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (luxury): Budget reference: meals in central Hirafu typically run ¥2,000–¥4,000 for a solo lunch and ¥6,000–¥15,000 for dinner per person. Kutchan drops that dinner range to ¥3,000–¥7,000. On-mountain food courts (King Bell Hut, Tanta-an) sit around ¥1,500–¥3,500 per main.
+Source (luxury): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (luxury): Dinner sets start around ¥12,000 per person
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 1500 to 4000
+Source (budget): Niseko Annupuri Rest House: menu (Gurunavi)
+https://gurunavi.com/en/ha7a901/mn/menu1/rst
+Quoted line (budget): ### Shoyu ramen
+
+Ramen noodles in soy sauce flavored broth topped with meat and vegetables.
+
+- **Ingredients:**
+Ramen
+- **Flavor:**
+Soy sauce
+- **Cooking:**
+Boil
+
+- 1,500 JPY
+
+tax included
+
+[![Tonkotsu miso ramen](https://gurunavi.com/en/ha7a901/imgs/t_cm_01_003.jpg?dt=1796375347)](https://gurunavi.com/en/ha7a901/imgs/s_cm_01_003.jpg?dt=1796375347)
+
+とんこつ味噌ラーメン
+
+### Tonkotsu miso ramen
+
+- **Ingredients:**
+Ramen
+- **Flavor:**
+Miso, Pork bones
+- **Cooking:**
+Boil
+
+- 1,600 JPY
+
+tax included
+
+[![Spicy miso ramen](https://gurunavi.com/en/ha7a901/imgs/t_cm_01_004.jpg?dt=1796375347)](https://gurunavi.com/en/ha7a901/imgs/s_cm_01_004.jpg?dt=1796375347)
+
+辛味噌ラーメン
+
+### Spicy miso ramen
+
+Noodles in a miso-based spicy hot soup, topped with meat and vegetables.
+
+- **Ingredients:**
+Ramen
+- **Flavor:**
+Miso
+- **Cooking:**
+Boil
+
+- 1,700 JPY
+
+tax included
+
+[![Soy sauce chashu noodles](https://gurunavi.com/en/ha7a901/imgs/t_cm_01_005.jpg?dt=1796375347)](https://gurunavi.com/en/ha7a901/imgs/s_cm_01_005.jpg?dt=1796375347)
+
+醤油チャーシュー
+
+### Soy sauce chashu noodles
+
+Noodles added to a soy sauce-based soup, then topped with chashu.
+
+- **Ingredients:**
+Roasted pork, Chinese noodles
+- **Flavor:**
+Soy sauce
+- **Cooking:**
+Boil
+
+- 1,950 JPY
+
+tax included
+
+[![Tonkotsu miso chashu noodles](https://gurunavi.com/en/ha7a901/imgs/t_cm_01_006.jpg?dt=1796375347)](https://gurunavi.com/en/ha7a901/imgs/s_cm_01_006.jpg?dt=1796375347)
+
+とんこつ味噌チャーシュー
+
+### Tonkotsu miso chashu noodles
+
+- **Ingredients:**
+Roasted pork, Chinese noodles
+- **Flavor:**
+Miso, Pork bones
+- **Cooking:**
+Boil
+
+- 2,050 JPY
+Source (budget): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (budget): King Bell serves beef bowls, pork katsu curry, miso ramen, and udon from 10:30 to 15:00. Food costs ¥1,500–¥2,800 per main.
+Source (mid-range): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (mid-range): Budget reference: meals in central Hirafu typically run ¥2,000–¥4,000 for a solo lunch and ¥6,000–¥15,000 for dinner per person. Kutchan drops that dinner range to ¥3,000–¥7,000. On-mountain food courts (King Bell Hut, Tanta-an) sit around ¥1,500–¥3,500 per main.
+Source (mid-range): ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line (mid-range): Cicken & vegetables Curry 2400 yen
+
+焙りぶた
+カレー
+
+Roast pork & Leeks Curry 2400 yen
+
+和風鶏つみれ
+カレー
+
+Japanse chicken meat ball Curry 2400 yen
+
+野菜たっぷり
+カレー
+
+Vegetables Curry 2400 yen
+Source (mid-range): AFURI Setsu Niseko, TableCheck
+https://www.tablecheck.com/en/afuri-niseko
+Quoted line (mid-range): Yuzu Shio Ramen & Handmade Gyoza in Hirafu
+Enjoy handcrafted ramen, grilled gyoza, and homemade tofu in the clear surroundings of Niseko. Our bright, warm, stylish space is kept spotless, with large windows offering views of Mt. Yotei. From fragrant yuzu ramen to dishes that relax you after a day on the slopes, we highlight each ingredient’s natural flavor. Pair your meal with sake, cocktails, and other drinks as you unwind in Niseko.
+Featured menu
+
+Yuzu Shio Ramen
+ AFURI’s signature Yuzu Shio Ramen. A clear, salt-seasoned broth draws its savory depth from carefully selected chicken and seafood, with a delicate aroma of yuzu. Enjoy it with silky, extra-thin noodles and a clean, refreshing finish.
+
+ ¥2,750 Tax included
+
+Wagyu Mazesoba
+ A brothless bowl of thick, chewy noodles that brings out the rich, savory flavor of wagyu. Topped with a soft-boiled egg, scallions, aged bonito flakes, and shredded nori. Mix well from the bottom of the bowl to coat the noodles in sauce and bring the toppings’ aromas together with the richness of the wagyu. Available only in Niseko during winter.
+
+ ¥3,300 Tax included
+
+Typical dinner
+Range: 4000 to 15000
+Source (mid-range): Niseko dinner and izakaya guide — Niseko Tours
+https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya
+Quoted line (mid-range): Around 5,000 yen/person: Choose a seafood izakaya or robatayaki type restaurant in the Hirafu area.
+Source (mid-range): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (mid-range): Sumika in Kutchan Town is where Niseko's seasonal staff and local residents eat. The pricing reflects Kutchan rather than Hirafu: ¥4,000–¥7,000 per person covers a thorough izakaya spread
+Source (luxury): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (luxury): Budget reference: meals in central Hirafu typically run ¥2,000–¥4,000 for a solo lunch and ¥6,000–¥15,000 for dinner per person. Kutchan drops that dinner range to ¥3,000–¥7,000. On-mountain food courts (King Bell Hut, Tanta-an) sit around ¥1,500–¥3,500 per main.
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 12000 to 26000
+Source (budget): Cost of living in Bogotá 2026, Ruta Colombia
+https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/
+Quoted line (budget): - Menú del día (workers' set lunch): $12,000 – $22,000 COP
+Source (budget): The corrientazo will reach COP 20,000 in 2026, Valora Analitik
+https://www.valoraanalitik.com/precio-del-corrientazo-llegara-a-20000-en-2026/
+Quoted line (budget): “En Bogotá el corrientazo hoy se está moviendo en un promedio de entre $14.000 a $18.000 pesos”
+Source (mid-range): The corrientazo will reach COP 20,000 in 2026, Valora Analitik
+https://www.valoraanalitik.com/precio-del-corrientazo-llegara-a-20000-en-2026/
+Quoted line (mid-range): “Hay localidades residenciales que tienen un corrientazo de $14.000, $15.000 pesos, pero hay zonas comerciales y empresariales que lo tienen incluso desde $16.000 pesos. Y ya están tocando los $26.000 pesos”
+Source (mid-range): Numbeo Bogotá prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Bogota
+Quoted line (mid-range):  Meal at an Inexpensive Restaurant Col$25,000.00
+
+Typical dinner
+Range: 30000 to 800000
+Source (mid-range): Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line (mid-range): Restaurant dinner: 30,000-80,000 COP ($8-$22) at mid-range restaurants.
+Source (mid-range): Ébano Bogotá's menu and all-you-can-eat prices, Valora Analitik
+https://www.valoraanalitik.com/restaurante-ebano-all-you-can-eat-precios/
+Quoted line (mid-range): Una de las opciones más llamativas de la carta, es el _all you can eat_ que hacen de lunes a jueves por un valora de $58.000 (no incluye bebidas).
+
+Los lunes ofrecen buffet del chef con comida de diferentes países y cocina de autor; los martes, comida colombiana; los miércoles, frijolada y los jueves, gastronomía de la costa.
+
+**El viernes no aplica el all you can eat pero ofrecen la opción de parrillada por $64.000
+Source (luxury): Cost of living in Bogotá 2026, Ruta Colombia
+https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/
+Quoted line (luxury): - World-class tasting menu (Criterión, Leo, Prudencia): $400,000 – $800,000 COP per person
+Smaller disagreement: AI overview states 25000. The scraped range still stands.
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 12000 to 47000
+Source (budget): Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line (budget):  Menu del dia (lunch): 12,000-18,000 COP ($3-$5). A full meal with soup, main course, drink, and dessert. Available at most local restaurants.
+Source (mid-range): Numbeo Medellín prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Medellin
+Quoted line (mid-range):  Meal at an Inexpensive Restaurant Col$30,000.00
+Source (mid-range): Mondongo's, Medellín: menu (official site)
+https://www.mondongos.com.co/menu
+Quoted line (mid-range): aguacate, banano, limón, cilantro, ají picante, ají dulce, arroz y arepa.
+
+ Valor: $ 58.500
+
+ MONDONGO JUNIOR
+
+ Valor: $ 43.500
+
+ Ajíaco
+
+ Acompañantes:
+aguacate, alcaparras, crema de leche
+arepa, limón y arroz.
+
+ Valor: $ 47.000
+
+ Típico antioqueño
+
+ Componentes: frijol cargamanto, chicharrón,
+carne molida, huevo, tajada de maduro, papa al
+vapor y arroz. Acompañantes: aguacate, banano, limón cilantro, ají picante, ají dulce, arepa.
+
+ Valor: $ 61.500
+
+ Cazuela de lentejas
+
+ componentes:
+lentejas, chicharrón, carne molida, ripio de papa, aguacate, plátano maduro picado.
+
+acompañantes: arepa, cilantro, ají picante y ají dulce.
+
+ Valor: $ 42.000
+
+ Típico mixto
+
+ componentes: mondongo, frijol junior, chicharrón, carne molida, huevo, tajada de maduro, papa al vapor y arroz.
+acompañantes: aguacate, banano, limón, cilantro, ají picante, ají dulce, arepa.
+
+ Valor: $ 74.000
+
+Typical dinner
+Range: 30000 to 80000
+Source (budget): Numbeo Medellín prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Medellin
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$30,000.00
+Source (budget): Mondongo's, Medellín: menu (official site)
+https://www.mondongos.com.co/menu
+Quoted line (budget): aguacate, banano, limón, cilantro, ají picante, ají dulce, arroz y arepa.
+
+ Valor: $ 58.500
+
+ MONDONGO JUNIOR
+
+ Valor: $ 43.500
+
+ Ajíaco
+
+ Acompañantes:
+aguacate, alcaparras, crema de leche
+arepa, limón y arroz.
+
+ Valor: $ 47.000
+
+ Típico antioqueño
+
+ Componentes: frijol cargamanto, chicharrón,
+carne molida, huevo, tajada de maduro, papa al
+vapor y arroz. Acompañantes: aguacate, banano, limón cilantro, ají picante, ají dulce, arepa.
+
+ Valor: $ 61.500
+
+ Cazuela de lentejas
+
+ componentes:
+lentejas, chicharrón, carne molida, ripio de papa, aguacate, plátano maduro picado.
+
+acompañantes: arepa, cilantro, ají picante y ají dulce.
+
+ Valor: $ 42.000
+
+ Típico mixto
+
+ componentes: mondongo, frijol junior, chicharrón, carne molida, huevo, tajada de maduro, papa al vapor y arroz.
+acompañantes: aguacate, banano, limón, cilantro, ají picante, ají dulce, arepa.
+
+ Valor: $ 74.000
+Source (mid-range): Cost of living in Colombia, Colombia Magico
+https://colombiamagico.com/living/cost-of-living
+Quoted line (mid-range): Restaurant dinner: 30,000-80,000 COP ($8-$22) at mid-range restaurants.
+Source (mid-range): Mondongo's, Medellín: menu (official site)
+https://www.mondongos.com.co/menu
+Quoted line (mid-range): aguacate, banano, limón, cilantro, ají picante, ají dulce, arroz y arepa.
+
+ Valor: $ 58.500
+
+ MONDONGO JUNIOR
+
+ Valor: $ 43.500
+
+ Ajíaco
+
+ Acompañantes:
+aguacate, alcaparras, crema de leche
+arepa, limón y arroz.
+
+ Valor: $ 47.000
+
+ Típico antioqueño
+
+ Componentes: frijol cargamanto, chicharrón,
+carne molida, huevo, tajada de maduro, papa al
+vapor y arroz. Acompañantes: aguacate, banano, limón cilantro, ají picante, ají dulce, arepa.
+
+ Valor: $ 61.500
+
+ Cazuela de lentejas
+
+ componentes:
+lentejas, chicharrón, carne molida, ripio de papa, aguacate, plátano maduro picado.
+
+acompañantes: arepa, cilantro, ají picante y ají dulce.
+
+ Valor: $ 42.000
+
+ Típico mixto
+
+ componentes: mondongo, frijol junior, chicharrón, carne molida, huevo, tajada de maduro, papa al vapor y arroz.
+acompañantes: aguacate, banano, limón, cilantro, ají picante, ají dulce, arepa.
+
+ Valor: $ 74.000
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 10 to 130
+Source (budget): Arequipa travel budget 2026, Turismo Liberty
+https://turismoliberty.pe/en/arequipa-travel-budget-2026/
+Quoted line (budget):  Set lunch menu S/. 10–18 ($3–5) Starter + main + drink
+Source (budget): Numbeo Peru prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Peru
+Quoted line (budget):  Meal at an Inexpensive Restaurant S/.12.00
+Source (mid-range): Arequipa travel budget 2026, Turismo Liberty
+https://turismoliberty.pe/en/arequipa-travel-budget-2026/
+Quoted line (mid-range):  Traditional picantería S/. 25–50 ($7–14) Rocoto relleno, adobo, chicharrón
+Source (mid-range): Zig Zag, Arequipa: menú (official site)
+https://www.zigzagrestaurant.com/menu
+Quoted line (mid-range): Steak molido de carne
+ S/44
+
+(res, alpaca o cordero)
+
+Trío clásico de carnes
+ S/60
+
+(res, alpaca y pollo)
+
+Trío especial de carnes
+ S/68
+
+(res, alpaca y cordero)
+
+Carne
+ 200g
+
+Lomo fino de res de establo arequipeño
+ S/66
+
+Magret de pato de granja orgánica
+ S/76
+
+Costillar de cordero del Altiplano
+ S/76
+Source (luxury): Arequipa travel budget 2026, Turismo Liberty
+https://turismoliberty.pe/en/arequipa-travel-budget-2026/
+Quoted line (luxury):  Premium restaurant S/. 70–130 ($19–35) Tasting menu, creative cuisine
+
+Typical dinner
+Range: 35 to 130
+Source (mid-range): Arequipa travel budget 2026, Turismo Liberty
+https://turismoliberty.pe/en/arequipa-travel-budget-2026/
+Quoted line (mid-range):  Tourist restaurant S/. 35–65 ($10–18) Chupe de camarones, cuy, alpaca
+Source (mid-range): Zig Zag, Arequipa: menú (official site)
+https://www.zigzagrestaurant.com/menu
+Quoted line (mid-range): Steak molido de carne
+ S/44
+
+(res, alpaca o cordero)
+
+Trío clásico de carnes
+ S/60
+
+(res, alpaca y pollo)
+
+Trío especial de carnes
+ S/68
+
+(res, alpaca y cordero)
+
+Carne
+ 200g
+
+Lomo fino de res de establo arequipeño
+ S/66
+
+Magret de pato de granja orgánica
+ S/76
+
+Costillar de cordero del Altiplano
+ S/76
+Source (luxury): Arequipa travel budget 2026, Turismo Liberty
+https://turismoliberty.pe/en/arequipa-travel-budget-2026/
+Quoted line (luxury):  Premium restaurant S/. 70–130 ($19–35) Tasting menu, creative cuisine
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 800 to 1500
+Source (budget): Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line (budget):  Lunch 800–1,200 ¥
+Source (budget): Numbeo Japan prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+Source (mid-range): Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line (mid-range): Try the classic with noodles, pork, and egg (around 1,100-1,400 yen).
+Source (mid-range): Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)
+https://gurunavi.com/en/y796202/mn/menu1/rst
+Quoted line (mid-range): イカ肉玉子
+
+### Pork and squid okonomiyaki
+
+Pork, squid and other ingredients added to batter made with flour and grilled on an iron hot plate.
+
+- **Ingredients:**
+Pork belly, Squid, Cabbage, Hen's egg, Wheat flour
+- **Flavor:**
+Mayonnaise, Okonomiyaki sauce
+- **Cooking:**
+Bake/Roast
+
+- 1,000 JPY
+Source (mid-range): Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)
+https://gurunavi.com/en/y796202/mn/menu1/rst
+Quoted line (mid-range): - **Ingredients:**
+Oyster, Pork, Hen's egg, Cabbage, Soft flour
+- **Flavor:**
+Okonomiyaki sauce, Mayonnaise
+- **Cooking:**
+Bake/Roast
+
+- 1,500 JPY
+
+Typical dinner
+Range: 1000 to 6000
+Source (budget): Mitchan Sohonten Jizō-dōri, Hiroshima: menu (Gurunavi)
+https://gurunavi.com/en/y796202/mn/menu1/rst
+Quoted line (budget): イカ肉玉子
+
+### Pork and squid okonomiyaki
+
+Pork, squid and other ingredients added to batter made with flour and grilled on an iron hot plate.
+
+- **Ingredients:**
+Pork belly, Squid, Cabbage, Hen's egg, Wheat flour
+- **Flavor:**
+Mayonnaise, Okonomiyaki sauce
+- **Cooking:**
+Bake/Roast
+
+- 1,000 JPY
+Source (budget): Numbeo Japan prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Japan
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,000.00
+Source (mid-range): Hiroshima - Travel Guide | Journest
+https://journest.app/en/locations/hiroshima
+Quoted line (mid-range):  Restaurant dinner 4,000–6,000 ¥
+Source (mid-range): Hiroshima Shutendōji: 6,000 yen course (Gurunavi)
+https://gurunavi.com/en/ya46900/mn/course1/1/rst
+Quoted line (mid-range): ### 6,000 JPY Course
+
+【２時間飲み放題付】広島食べ尽くしコース (11品)　クーポン利用で 6000円
+
+- **Offer period:**
+
+
+Year-round
+- **Menu Order Reception Time:**
+
+
+17:00 - 21:00
+- **Time Limit:**
+120 Min
+- **Last Order:**
+30 Min before
+
+- 6,000 JPY
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 1500 to 4000
+Source (budget): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (budget): King Bell serves beef bowls, pork katsu curry, miso ramen, and udon from 10:30 to 15:00. Food costs ¥1,500–¥2,800 per main.
+Source (mid-range): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (mid-range): Budget reference: meals in central Hirafu typically run ¥2,000–¥4,000 for a solo lunch and ¥6,000–¥15,000 for dinner per person. Kutchan drops that dinner range to ¥3,000–¥7,000. On-mountain food courts (King Bell Hut, Tanta-an) sit around ¥1,500–¥3,500 per main.
+Source (mid-range): ニセコスープカレーつばらつばら
+https://niseko-soupcurry.com/
+Quoted line (mid-range): Cicken & vegetables Curry 2400 yen
+
+焙りぶた
+カレー
+
+Roast pork & Leeks Curry 2400 yen
+
+和風鶏つみれ
+カレー
+
+Japanse chicken meat ball Curry 2400 yen
+
+野菜たっぷり
+カレー
+
+Vegetables Curry 2400 yen
+Source (mid-range): AFURI Setsu Niseko, TableCheck
+https://www.tablecheck.com/en/afuri-niseko
+Quoted line (mid-range): Yuzu Shio Ramen & Handmade Gyoza in Hirafu
+Enjoy handcrafted ramen, grilled gyoza, and homemade tofu in the clear surroundings of Niseko. Our bright, warm, stylish space is kept spotless, with large windows offering views of Mt. Yotei. From fragrant yuzu ramen to dishes that relax you after a day on the slopes, we highlight each ingredient’s natural flavor. Pair your meal with sake, cocktails, and other drinks as you unwind in Niseko.
+Featured menu
+
+Yuzu Shio Ramen
+ AFURI’s signature Yuzu Shio Ramen. A clear, salt-seasoned broth draws its savory depth from carefully selected chicken and seafood, with a delicate aroma of yuzu. Enjoy it with silky, extra-thin noodles and a clean, refreshing finish.
+
+ ¥2,750 Tax included
+
+Wagyu Mazesoba
+ A brothless bowl of thick, chewy noodles that brings out the rich, savory flavor of wagyu. Topped with a soft-boiled egg, scallions, aged bonito flakes, and shredded nori. Mix well from the bottom of the bowl to coat the noodles in sauce and bring the toppings’ aromas together with the richness of the wagyu. Available only in Niseko during winter.
+
+ ¥3,300 Tax included
+
+Typical dinner
+Range: 4000 to 15000
+Source (mid-range): Niseko dinner and izakaya guide — Niseko Tours
+https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya
+Quoted line (mid-range): Around 5,000 yen/person: Choose a seafood izakaya or robatayaki type restaurant in the Hirafu area.
+Source (mid-range): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (mid-range): Sumika in Kutchan Town is where Niseko's seasonal staff and local residents eat. The pricing reflects Kutchan rather than Hirafu: ¥4,000–¥7,000 per person covers a thorough izakaya spread
+Source (luxury): 12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions
+https://tourismattractions.net/japan/niseko-restaurants-guide
+Quoted line (luxury): Budget reference: meals in central Hirafu typically run ¥2,000–¥4,000 for a solo lunch and ¥6,000–¥15,000 for dinner per person. Kutchan drops that dinner range to ¥3,000–¥7,000. On-mountain food courts (King Bell Hut, Tanta-an) sit around ¥1,500–¥3,500 per main.

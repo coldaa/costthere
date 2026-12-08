@@ -32,16 +32,64 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 12000,
-      "high": 22000,
-      "context": "A workers’ menú del día: soup, a main, and a drink.",
-      "source": {
-        "title": "Cost of living in Bogotá 2026, Ruta Colombia",
-        "url": "https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/"
-      },
-      "checked": "2026-11-04",
-      "check": "verified",
-      "searchChecked": true
+      "bands": [
+        {
+          "name": "budget",
+          "low": 12000,
+          "high": 22000,
+          "buys": "A workers' menú del día, the corrientazo: soup, a main, and a drink.",
+          "points": [
+            {
+              "source": {
+                "title": "Cost of living in Bogotá 2026, Ruta Colombia",
+                "url": "https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/"
+              },
+              "low": 12000,
+              "high": 22000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "The corrientazo will reach COP 20,000 in 2026, Valora Analitik",
+                "url": "https://www.valoraanalitik.com/precio-del-corrientazo-llegara-a-20000-en-2026/"
+              },
+              "low": 14000,
+              "high": 18000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 16000,
+          "high": 26000,
+          "buys": "A set lunch in a business district, or a meal at an inexpensive restaurant.",
+          "points": [
+            {
+              "source": {
+                "title": "The corrientazo will reach COP 20,000 in 2026, Valora Analitik",
+                "url": "https://www.valoraanalitik.com/precio-del-corrientazo-llegara-a-20000-en-2026/"
+              },
+              "low": 16000,
+              "high": 26000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Bogotá prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Bogota"
+              },
+              "low": 25000,
+              "high": 25000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beer",
@@ -118,22 +166,44 @@
           "name": "mid-range",
           "low": 30000,
           "high": 80000,
-          "buys": "A mid-range restaurant dinner."
+          "buys": "A mid-range restaurant dinner, such as the weeknight all-you-can-eat or Friday grill at Ébano in the Movich Buró 26 hotel.",
+          "points": [
+            {
+              "source": {
+                "title": "Cost of living in Colombia, Colombia Magico",
+                "url": "https://colombiamagico.com/living/cost-of-living"
+              },
+              "low": 30000,
+              "high": 80000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Ébano Bogotá's menu and all-you-can-eat prices, Valora Analitik",
+                "url": "https://www.valoraanalitik.com/restaurante-ebano-all-you-can-eat-precios/"
+              },
+              "low": 58000,
+              "high": 64000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "luxury",
           "low": 400000,
           "high": 800000,
-          "buys": "A tasting menu at Criterión, Leo, or Prudencia."
+          "buys": "A tasting menu at Criterión, Leo, or Prudencia.",
+          "source": {
+            "title": "Cost of living in Bogotá 2026, Ruta Colombia",
+            "url": "https://ruta-colombia.com/bogota/real-estate/cost-of-living-bogota-2026/"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
         }
-      ],
-      "source": {
-        "title": "Cost of living in Colombia, Colombia Magico",
-        "url": "https://colombiamagico.com/living/cost-of-living"
-      },
-      "checked": "2026-11-04",
-      "check": "verified",
-      "searchChecked": true
+      ]
     }
   ],
   "sources": [
@@ -152,6 +222,14 @@
     {
       "title": "Colombia travel budget guide, Hello",
       "url": "https://www.travelwithhello.com/blog/colombia-travel-budget-guide"
+    },
+    {
+      "title": "The corrientazo will reach COP 20,000 in 2026, Valora Analitik",
+      "url": "https://www.valoraanalitik.com/precio-del-corrientazo-llegara-a-20000-en-2026/"
+    },
+    {
+      "title": "Ébano Bogotá's menu and all-you-can-eat prices, Valora Analitik",
+      "url": "https://www.valoraanalitik.com/restaurante-ebano-all-you-can-eat-precios/"
     }
   ],
   "answer": "Bogotá is manageable if lunch stays a workers’ set menu and you cross town on TransMilenio. The jump is a tasting menu at the top restaurants, or a ride-hail hop instead of the bus.",

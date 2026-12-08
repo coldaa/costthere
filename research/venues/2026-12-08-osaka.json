@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "place": "japan/osaka",
+  "actor": "compass/crawler-google-places",
+  "input": {
+    "searchStringsArray": [
+      "restaurant",
+      "cafe"
+    ],
+    "locationQuery": "Osaka, Japan",
+    "maxCrawledPlacesPerSearch": 20,
+    "language": "en",
+    "maxReviews": 0,
+    "scrapeReviewsPersonalData": false,
+    "maxImages": 0,
+    "scrapeImageAuthors": false
+  },
+  "venues": [
+    {
+      "name": "CHIBO Dotonbori",
+      "category": "Okonomiyaki restaurant",
+      "placeId": "ChIJk9v34BTnAGAR8SL3pWF-3Js",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=CHIBO%20Dotonbori&query_place_id=ChIJk9v34BTnAGAR8SL3pWF-3Js",
+      "price": null,
+      "ratingCount": 5416,
+      "screen": "passed",
+      "website": "https://shop.chibo.com/detail/28/",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "Chibo Dotonbori okonomiyaki Osaka"
+    }
+  ]
+}

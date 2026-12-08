@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "place": "colombia/bogota",
+  "actor": "compass/crawler-google-places",
+  "input": {
+    "searchStringsArray": [
+      "restaurant",
+      "cafe"
+    ],
+    "locationQuery": "Bogotá, Colombia",
+    "maxCrawledPlacesPerSearch": 20,
+    "language": "en",
+    "maxReviews": 0,
+    "scrapeReviewsPersonalData": false,
+    "maxImages": 0,
+    "scrapeImageAuthors": false
+  },
+  "venues": [
+    {
+      "name": "Restaurante Ébano Bogotá by Movich Hotels",
+      "category": "Restaurant",
+      "placeId": "ChIJWYJkEh6dP44RtzBvNhexess",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurante%20%C3%89bano%20Bogot%C3%A1%20by%20Movich%20Hotels&query_place_id=ChIJWYJkEh6dP44RtzBvNhexess",
+      "price": null,
+      "ratingCount": 12,
+      "screen": "corroborate",
+      "website": "https://www.ebanorestaurantes.com/bogota",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "Ebano restaurante Movich Buro 26 Bogota"
+    }
+  ]
+}

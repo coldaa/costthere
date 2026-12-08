@@ -21,16 +21,59 @@
     {
       "id": "lunch",
       "label": "Casual lunch",
-      "low": 2400,
-      "high": 2400,
-      "context": "Chicken and vegetable curry from the lunch menu at Tsubara Tsubara",
-      "source": {
-        "title": "ニセコスープカレーつばらつばら",
-        "url": "https://niseko-soupcurry.com/"
-      },
-      "checked": "2026-11-09",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1500,
+          "high": 2800,
+          "buys": "A beef bowl, katsu curry, ramen or udon at King Bell, the mountain restaurant at the top of the Hirafu gondola.",
+          "source": {
+            "title": "12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions",
+            "url": "https://tourismattractions.net/japan/niseko-restaurants-guide"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
+        },
+        {
+          "name": "mid-range",
+          "low": 2000,
+          "high": 4000,
+          "buys": "A sit-down lunch in Hirafu, such as soup curry at Tsubara Tsubara or yuzu shio ramen at AFURI.",
+          "points": [
+            {
+              "source": {
+                "title": "12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions",
+                "url": "https://tourismattractions.net/japan/niseko-restaurants-guide"
+              },
+              "low": 2000,
+              "high": 4000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "ニセコスープカレーつばらつばら",
+                "url": "https://niseko-soupcurry.com/"
+              },
+              "low": 2400,
+              "high": 2400,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "AFURI Setsu Niseko, TableCheck",
+                "url": "https://www.tablecheck.com/en/afuri-niseko"
+              },
+              "low": 2750,
+              "high": 3300,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "beer",
@@ -49,16 +92,49 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 5000,
-      "high": 5000,
-      "context": "Approximate per-person seafood izakaya or robatayaki dinner in Hirafu",
-      "source": {
-        "title": "Niseko dinner and izakaya guide — Niseko Tours",
-        "url": "https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya"
-      },
-      "checked": "2026-11-09",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "mid-range",
+          "low": 4000,
+          "high": 7000,
+          "buys": "A seafood izakaya or robatayaki dinner, or an izakaya spread at Sumika in Kutchan.",
+          "points": [
+            {
+              "source": {
+                "title": "Niseko dinner and izakaya guide — Niseko Tours",
+                "url": "https://niseko.hokkaido.world-tours.jp/en/column/dinner-izakaya"
+              },
+              "low": 5000,
+              "high": 5000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions",
+                "url": "https://tourismattractions.net/japan/niseko-restaurants-guide"
+              },
+              "low": 4000,
+              "high": 7000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
+          "low": 6000,
+          "high": 15000,
+          "buys": "Dinner at a restaurant in central Hirafu, the guide's range for a full dinner per person.",
+          "source": {
+            "title": "12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions",
+            "url": "https://tourismattractions.net/japan/niseko-restaurants-guide"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
+        }
+      ]
     },
     {
       "id": "ski-pass",
@@ -149,6 +225,18 @@
     {
       "title": "Rusutsu and Niseko FAQs — SkiJapan.com",
       "url": "https://www.skijapan.com/resorts/rusutsu/faqs"
+    },
+    {
+      "title": "Niseko Annupuri Rest House: menu (Gurunavi)",
+      "url": "https://gurunavi.com/en/ha7a901/mn/menu1/rst"
+    },
+    {
+      "title": "12 Best Niseko Restaurants: The Ultimate 2026 Dining Guide, Tourism Attractions",
+      "url": "https://tourismattractions.net/japan/niseko-restaurants-guide"
+    },
+    {
+      "title": "AFURI Setsu Niseko, TableCheck",
+      "url": "https://www.tablecheck.com/en/afuri-niseko"
     }
   ],
   "answer": "Niseko can feel expensive around Hirafu, where visitor-focused restaurants and après-ski drinks carry a clear resort premium. Casual curry houses and convenience shopping make everyday spending easier to control, while seafood dinners near the lifts can quickly stretch the budget.",

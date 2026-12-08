@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "place": "japan/hiroshima",
+  "actor": "compass/crawler-google-places",
+  "input": {
+    "searchStringsArray": [
+      "restaurant",
+      "cafe"
+    ],
+    "locationQuery": "Hiroshima, Japan",
+    "maxCrawledPlacesPerSearch": 20,
+    "language": "en",
+    "maxReviews": 0,
+    "scrapeReviewsPersonalData": false,
+    "maxImages": 0,
+    "scrapeImageAuthors": false
+  },
+  "venues": [
+    {
+      "name": "Okonomiyaki Mitchan Sohonten Jizo-dori",
+      "category": "Okonomiyaki restaurant",
+      "placeId": "ChIJ0-BXGhGiWjURsW59iSmAGpA",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Okonomiyaki%20Mitchan%20Sohonten%20Jizo-dori&query_place_id=ChIJ0-BXGhGiWjURsW59iSmAGpA",
+      "price": null,
+      "ratingCount": 997,
+      "screen": "passed",
+      "website": "https://www.okonomi.co.jp/jizo.html",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "Mitchan Sohonten Jizo-dori Hiroshima"
+    },
+    {
+      "name": "Hiroshima Shuten-doji",
+      "category": "Izakaya restaurant",
+      "placeId": "ChIJdZuD9QyiWjURCv_atZk4vwU",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hiroshima%20Shuten-doji&query_place_id=ChIJdZuD9QyiWjURCv_atZk4vwU",
+      "price": null,
+      "ratingCount": 523,
+      "screen": "passed",
+      "website": "https://ya46900.gorp.jp/",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "Hiroshima Shutendoji izakaya"
+    },
+    {
+      "name": "Tokugawa Souhonten",
+      "category": "お好み焼き店",
+      "placeId": "ChIJOd1BdQaiWjUR-tuCj9MYQV8",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Tokugawa%20Souhonten&query_place_id=ChIJOd1BdQaiWjUR-tuCj9MYQV8",
+      "price": null,
+      "ratingCount": 516,
+      "screen": "failed",
+      "website": null,
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "お好み焼 鉄板焼 徳川 総本店 広島"
+    }
+  ]
+}

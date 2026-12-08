@@ -26,25 +26,95 @@
       "label": "Casual lunch",
       "bands": [
         {
+          "name": "budget",
+          "low": 750,
+          "high": 1150,
+          "buys": "A bowl of ramen, or plain udon at Omen near Ginkaku-ji.",
+          "points": [
+            {
+              "source": {
+                "title": "Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity",
+                "url": "https://spendsanity.com/japan/kyoto"
+              },
+              "low": 750,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Numbeo Kyoto prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Kyoto"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Omen Ginkakuji main store: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/kdd5000/mn/menu1/rst"
+              },
+              "low": 1150,
+              "high": 1150,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
           "name": "mid-range",
           "low": 1000,
-          "high": 1800,
-          "buys": "An obanzai home-style set lunch at a neighbourhood eatery"
+          "high": 1850,
+          "buys": "An obanzai home-style set lunch at a neighbourhood eatery, or Omen's udon with tempura.",
+          "points": [
+            {
+              "source": {
+                "title": "Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity",
+                "url": "https://spendsanity.com/japan/kyoto"
+              },
+              "low": 1000,
+              "high": 1800,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+                "url": "https://journest.app/en/locations/kyoto"
+              },
+              "low": 1500,
+              "high": 1500,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Omen Ginkakuji main store: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/kdd5000/mn/menu1/rst"
+              },
+              "low": 1850,
+              "high": 1850,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
         },
         {
           "name": "luxury",
           "low": 2500,
           "high": 4000,
-          "buys": "An obanzai lunch at a restaurant in the tourist areas"
+          "buys": "An obanzai lunch at a restaurant in the tourist areas.",
+          "source": {
+            "title": "Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity",
+            "url": "https://spendsanity.com/japan/kyoto"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
         }
-      ],
-      "source": {
-        "title": "Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity",
-        "url": "https://spendsanity.com/japan/kyoto"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      ]
     },
     {
       "id": "beer",
@@ -122,16 +192,77 @@
     {
       "id": "dinner",
       "label": "Typical dinner",
-      "low": 6750,
-      "high": 6750,
-      "context": "A typical evening meal at a restaurant rather than a kaiseki splurge",
-      "source": {
-        "title": "Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
-        "url": "https://journest.app/en/locations/kyoto"
-      },
-      "checked": "2026-11-05",
-      "check": "verified",
-      "searchChecked": false
+      "bands": [
+        {
+          "name": "budget",
+          "low": 1000,
+          "high": 1850,
+          "buys": "A simple restaurant meal, such as Omen's udon, with or without tempura.",
+          "points": [
+            {
+              "source": {
+                "title": "Numbeo Kyoto prices, December 2026",
+                "url": "https://www.numbeo.com/cost-of-living/in/Kyoto"
+              },
+              "low": 1000,
+              "high": 1000,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Omen Ginkakuji main store: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/kdd5000/mn/menu1/rst"
+              },
+              "low": 1150,
+              "high": 1850,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "mid-range",
+          "low": 4400,
+          "high": 6750,
+          "buys": "An evening at a restaurant or izakaya, such as Kusushi's Kyoto-style vegetable dishes near Shijō Kawaramachi.",
+          "points": [
+            {
+              "source": {
+                "title": "Kusushi, Shijō Kawaramachi: menu (Gurunavi)",
+                "url": "https://gurunavi.com/en/kdh9700/mn/recommend/rst/"
+              },
+              "low": 4400,
+              "high": 4400,
+              "checked": "2026-12-08",
+              "check": "verified"
+            },
+            {
+              "source": {
+                "title": "Kyoto, Japan 2026 — Things to Do, Hotels, How to Get | Journest",
+                "url": "https://journest.app/en/locations/kyoto"
+              },
+              "low": 6750,
+              "high": 6750,
+              "checked": "2026-12-08",
+              "check": "verified"
+            }
+          ]
+        },
+        {
+          "name": "luxury",
+          "low": 8000,
+          "high": 15000,
+          "buys": "A kaiseki dinner at the price locals pay.",
+          "source": {
+            "title": "Kyoto Prices 2026: What Locals Pay vs Tourists | SpendSanity",
+            "url": "https://spendsanity.com/japan/kyoto"
+          },
+          "checked": "2026-12-08",
+          "check": "verified",
+          "searchChecked": true
+        }
+      ]
     },
     {
       "id": "transfer-tokyo-kyoto",
@@ -198,6 +329,18 @@
     {
       "title": "Imperial Household Agency: Kyoto Imperial Palace, Visit",
       "url": "https://kyoto-gosho.kunaicho.go.jp/en/visit"
+    },
+    {
+      "title": "Numbeo Kyoto prices, December 2026",
+      "url": "https://www.numbeo.com/cost-of-living/in/Kyoto"
+    },
+    {
+      "title": "Omen Ginkakuji main store: menu (Gurunavi)",
+      "url": "https://gurunavi.com/en/kdd5000/mn/menu1/rst"
+    },
+    {
+      "title": "Kusushi, Shijō Kawaramachi: menu (Gurunavi)",
+      "url": "https://gurunavi.com/en/kdh9700/mn/recommend/rst/"
     }
   ],
   "answer": "Kyoto is moderately priced by Japanese standards, but the temple districts and Gion's lanes carry a clear visitor premium on lunches, drinks and anything served with a garden view. Away from the headline sights, neighbourhood canteens, the flat-fare buses and supermarket drinks keep a day's spending firmly in check. The city rewards travellers who eat one stop beyond the crowds.",

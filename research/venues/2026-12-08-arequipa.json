@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "place": "peru/arequipa",
+  "actor": "compass/crawler-google-places",
+  "input": {
+    "searchStringsArray": [
+      "restaurant",
+      "cafe"
+    ],
+    "locationQuery": "Arequipa, Peru",
+    "maxCrawledPlacesPerSearch": 20,
+    "language": "en",
+    "maxReviews": 0,
+    "scrapeReviewsPersonalData": false,
+    "maxImages": 0,
+    "scrapeImageAuthors": false
+  },
+  "venues": [
+    {
+      "name": "Zig Zag",
+      "category": "Restaurant",
+      "placeId": "ChIJe6hxkSpLQpER9xnle6tI3Ts",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Zig%20Zag&query_place_id=ChIJe6hxkSpLQpER9xnle6tI3Ts",
+      "price": null,
+      "ratingCount": 4171,
+      "screen": "passed",
+      "website": "http://www.zigzagrestaurant.com/",
+      "menuUrl": null,
+      "menuPhotos": [],
+      "menuPhotoTab": false,
+      "closed": null,
+      "searchString": "Zig Zag restaurant Arequipa"
+    }
+  ]
+}
