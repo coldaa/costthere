@@ -2955,3 +2955,274 @@ https://kabukihall.com/
 Quoted line (mid-range): FROM ¥6,600 / 人
 
 飲み放題付・全12品〜
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 15000 to 72000
+Source (budget): Numbeo Cali prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$17,000.00
+
+15,000.00 - 17,000.00
+Source (budget): Cost of living in Cali, Colombia: 2026 guide, The Rio Times
+https://www.riotimesonline.com/cost-of-living-cali-colombia-expats-2026/
+Quoted line (budget): An inexpensive meal was COP 24,000
+Source (mid-range): Ofelia at Hotel 9.5 San Fernando
+https://nuevepuntocincohotel.com/
+Quoted line (mid-range): Menú del día $29.500
+Source (mid-range): Milagro de Junio, Café de Origen: menu (fu.do)
+https://menu.fu.do/milagrodejuniocafe/qr-menu
+Quoted line (mid-range): Pan masa madre tostado, guacamole de la casa, hogao, queso para asar y dos huevos caseros..\\
+\\
+$31.900,00
+Source (luxury): Paladar Sur, Cali: menu (official site)
+https://www.paladarsur.com/menu/
+Quoted line (luxury): ✨ Valor por plato: $69.900
+Source (luxury): Nuestro Sueño Cocina Peruana: menu (menupp)
+https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2
+Quoted line (luxury): ## CEVICHE DE CORVINA
+
+![](https://menupp.co/svg-alergens/dairy.svg)
+
+72.000
+Smaller disagreement: AI overview states 8000. The scraped range still stands.
+
+Typical dinner
+Range: 15000 to 69900
+Source (budget): Numbeo Cali prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$17,000.00
+
+15,000.00 - 17,000.00
+Source (budget): Cost of living in Cali, Colombia: 2026 guide, The Rio Times
+https://www.riotimesonline.com/cost-of-living-cali-colombia-expats-2026/
+Quoted line (budget): An inexpensive meal was COP 24,000
+Source (mid-range): Nuestro Sueño Cocina Peruana: menu (menupp)
+https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2
+Quoted line (mid-range): ## CHAUFA DE VEGETALES
+
+![](https://menupp.co/svg-alergens/vegetarian.svg)
+
+Arroz frito salteado al wok a fuego alto con vegetales frescos, salsas oscuras de la casa y tortilla de huevo. Homenaje a la herencia nikkei del Perú.
+
+50.000
+Source (mid-range): Paladar Sur, Cali: menu (official site)
+https://www.paladarsur.com/menu/
+Quoted line (mid-range): ✨ Valor por plato: $69.900
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 10 to 45
+Source (budget): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (budget): - Set lunch _menú_ in Miraflores: 15 to 25 soles, around USD 4 to 7.
+- Set lunch _menú_ in less touristed districts: 10 to 15 soles.
+Source (budget): Numbeo Lima prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Lima
+Quoted line (budget):  Meal at an Inexpensive Restaurant S/.17.00
+
+12.00 - 30.00
+Source (mid-range): Tip Top, Lima: online menu (official site)
+https://www.tiptop.com.pe/
+Quoted line (mid-range): 1/4 de Pollo Oferta
+ Ofertas con papas y chicha , Promociones
+
+ 1/4 de pollo acompañado de papas fritas y ensalada de lechuga, tomate, rabanito, pepino y&hellip;
+ Añadir al carrito
+
+ S/ 27.90
+Source (mid-range): Edo Sushi Bar, Lima: carta (official site)
+https://www.edosushibar.com/
+Quoted line (mid-range): Combo Para 1 
+ 
+
+Combo de 18 piezas de makis con 3 variedades a tu... 
+
+ 45.00
+
+Typical dinner
+Range: 45 to 700
+Source (budget): Edo Sushi Bar, Lima: carta (official site)
+https://www.edosushibar.com/
+Quoted line (budget): Combo Para 1 
+ 
+
+Combo de 18 piezas de makis con 3 variedades a tu... 
+
+ 45.00
+Source (budget): Zen Sushi Bar, San Isidro: carta (official site)
+https://www.zensushibarperu.com/
+Quoted line (budget): LOMITO MAKI
+ S/. 63.00
+ Langostino empanizado, crocante de tempura, cebolla salteada, con tomate y por fuera l&aacute;minas de lomito fino flambeado, y papitas al hilo.
+
+ FUTOMAKI
+ S/. 47.00
+Source (mid-range): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (mid-range): - A mid-range rooftop dinner with cocktails: 90 to 150 soles per person.
+Source (luxury): Best restaurants in Lima for budget travelers 2026, Huacachina.com
+https://www.huacachina.com/travel-tips/best-restaurants-in-lima-for-budget-travelers/
+Quoted line (luxury): - A headline tasting menu: 700 soles and up, per person.
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 15000 to 36000
+Source (budget): Cost of food in Cartagena, Two Travel
+https://two.travel/cartagena/cost-of-food-cartagena-colombia/
+Quoted line (budget): The cost of food in Cartagena, Colombia at casual local restaurants usually ranges from 15,000 to 25,000 COP for a main dish
+Source (budget): Numbeo Cartagena prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Cartagena
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$24,250.00
+Source (mid-range): Best restaurants in Cartagena, Cartagena Guide
+https://thecartagena.guide/best-restaurants-cartagena/
+Quoted line (mid-range): Set lunch ( menú del día ) COP 28,000 to 35,000
+Source (mid-range): Ca.fé Brunch, Cartagena (official site)
+https://cafebrunchctg.com/
+Quoted line (mid-range): Sándwich de Pollo
+
+Relleno de pollo cocido con aguacate, cebolla, ajo, mayonesa y yogurt griego.
+
+$36.000
+
+Waffle de Casa
+
+Waffle artesanal de yuca, naturalmente libre de gluten, con huevo al sartén, tocineta crocante, aguacate fresco y queso costeño.
+
+$32.000
+Smaller disagreement: AI overview states 8000. The scraped range still stands.
+
+Typical dinner
+Range: 15000 to 65000
+Source (budget): Cost of food in Cartagena, Two Travel
+https://two.travel/cartagena/cost-of-food-cartagena-colombia/
+Quoted line (budget): The cost of food in Cartagena, Colombia at casual local restaurants usually ranges from 15,000 to 25,000 COP for a main dish
+Source (budget): Numbeo Cartagena prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Cartagena
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$24,250.00
+Source (mid-range): Cost of food in Cartagena, Two Travel
+https://two.travel/cartagena/cost-of-food-cartagena-colombia/
+Quoted line (mid-range): The average cost of a meal at a mid-range restaurant in Cartagena ranges from 45,000 to 65,000 COP per person for a main course
+Source (mid-range): Puerto Rico en Cartagena: menu (official site)
+https://restaurantepuertoricoencartagena.com/
+Quoted line (mid-range): [![Mofongo de Yuca con Ropa Vieja](https://horizons-cdn.hostinger.com/636eff1c-2f7c-4758-94cc-9a5392bdb2db/cba59c5d5954e377ee662040b2f92cd8.png)\\
+\\
+$40.000\\
+\\
+**Mofongo de Yuca con Ropa Vieja** \\
+\\
+Mofongo de yuca acompañado de ropa vieja estilo boricua, aceitunas y caldito de la casa. Un clásico de Puerto Rico en Cartagena.\\
+\\
+Add to order](https://restaurantepuertoricoencartagena.com/plato/prod_01KYX225MXXDDDX6HQ541KT94B)[![Alcapurrias (3 unidades)](https://horizons-cdn.hostinger.com/636eff1c-2f7c-4758-94cc-9a5392bdb2db/0a1ce35f48ce28b7a6fadc08b28026c3.png)\\
+\\
+$15.000\\
+\\
+**Alcapurrias (3 unidades)** \\
+\\
+Fritura de yautía y plátano rellena de carne guisada.\\
+\\
+Add to order](https://restaurantepuertoricoencartagena.com/plato/prod_01KYX2256D034ZT53E42W85N0S)[![Mojarra Roja Frita con Arroz, Patacones y Ensalada](https://horizons-cdn.hostinger.com/636eff1c-2f7c-4758-94cc-9a5392bdb2db/1fe790ecee61948142e18643f8773692.png)\\
+\\
+$45.000
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 10 to 90
+Source (budget): Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line (budget): A local restaurant lunch menu runs about 10 to 20 soles.
+Source (budget): Numbeo Peru prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Peru
+Quoted line (budget):  Meal at an Inexpensive Restaurant S/.12.00
+Source (mid-range): Blackbird Club San Blas, Cusco (official site)
+https://blackbirdclubsanblas.com/
+Quoted line (mid-range): Menú turístico
+Entrada, bebida y un fondo a elegir entre cuatro por S/25, al mediodía.
+Source (mid-range): Bah Bah Persian Garden, Cusco: menu (official site)
+https://bahbahrestaurant.com/
+Quoted line (mid-range): For S/ 40: Ash Reshteh soup, a main course, a side, lemonade, and Persian tea with dates and walnuts.
+Source (luxury): Currency and cash in Cusco, Rainbow Mountain Peru
+https://www.rainbowmountainperu.com/blog/currency-and-cash-in-cusco-soles-dollars-atms-and-costs/
+Quoted line (luxury): Meanwhile, a tourist restaurant meal runs 50 to 90 soles.
+
+Typical dinner
+Range: 12 to 180
+Source (budget): Numbeo Peru prices, December 2026
+https://www.numbeo.com/cost-of-living/country_result.jsp?country=Peru
+Quoted line (budget):  Meal at an Inexpensive Restaurant S/.12.00
+Source (budget): Bah Bah Persian Garden, Cusco: menu (official site)
+https://bahbahrestaurant.com/
+Quoted line (budget): Fesenjoon S/ 30
+Pomegranate stew with peanuts and eggplant, with rice.
+Source (mid-range): Best restaurants in Cusco 2026, Yapa Explorers
+https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/
+Quoted line (mid-range): A main course at a mid-range tourist-facing restaurant: S/35–70 ($9–18 USD). A full dinner at MAP Café or Chicha por Gastón Acurio: S/100–180 per person including drinks ($26–47 USD).
+Source (mid-range): Blackbird Club San Blas, Cusco (official site)
+https://blackbirdclubsanblas.com/
+Quoted line (mid-range): Platos de fondo de S/ 30 a S/ 55
+Source (luxury): Best restaurants in Cusco 2026, Yapa Explorers
+https://www.yapaexplorers.com/travel-guides/best-restaurants-in-cusco-where-i-ate-before-and-after-machu-picchu/
+Quoted line (luxury): A main course at a mid-range tourist-facing restaurant: S/35–70 ($9–18 USD). A full dinner at MAP Café or Chicha por Gastón Acurio: S/100–180 per person including drinks ($26–47 USD).
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 15000 to 72000
+Source (budget): Numbeo Cali prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$17,000.00
+
+15,000.00 - 17,000.00
+Source (budget): Cost of living in Cali, Colombia: 2026 guide, The Rio Times
+https://www.riotimesonline.com/cost-of-living-cali-colombia-expats-2026/
+Quoted line (budget): An inexpensive meal was COP 24,000
+Source (mid-range): Ofelia at Hotel 9.5 San Fernando
+https://nuevepuntocincohotel.com/
+Quoted line (mid-range): Menú del día $29.500
+Source (mid-range): Nuestro Sueño Cocina Peruana: menu (menupp)
+https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2
+Quoted line (mid-range): ## CHAUFA DE VEGETALES
+
+![](https://menupp.co/svg-alergens/vegetarian.svg)
+
+Arroz frito salteado al wok a fuego alto con vegetales frescos, salsas oscuras de la casa y tortilla de huevo. Homenaje a la herencia nikkei del Perú.
+
+50.000
+Source (luxury): Paladar Sur, Cali: menu (official site)
+https://www.paladarsur.com/menu/
+Quoted line (luxury): ✨ Valor por plato: $69.900
+Source (luxury): Nuestro Sueño Cocina Peruana: menu (menupp)
+https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2
+Quoted line (luxury): ## CEVICHE DE CORVINA
+
+![](https://menupp.co/svg-alergens/dairy.svg)
+
+72.000
+Smaller disagreement: AI overview states 8000. The scraped range still stands.
+
+Typical dinner
+Range: 15000 to 69900
+Source (budget): Numbeo Cali prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Cali
+Quoted line (budget):  Meal at an Inexpensive Restaurant Col$17,000.00
+
+15,000.00 - 17,000.00
+Source (budget): Cost of living in Cali, Colombia: 2026 guide, The Rio Times
+https://www.riotimesonline.com/cost-of-living-cali-colombia-expats-2026/
+Quoted line (budget): An inexpensive meal was COP 24,000
+Source (mid-range): Nuestro Sueño Cocina Peruana: menu (menupp)
+https://menupp.co/nsperu/venue/GgXpygWDKwhnGozrsfMa/menu/4bfa99b4-9c54-4ef8-8fd4-40aee4d099a2
+Quoted line (mid-range): ## CHAUFA DE VEGETALES
+
+![](https://menupp.co/svg-alergens/vegetarian.svg)
+
+Arroz frito salteado al wok a fuego alto con vegetales frescos, salsas oscuras de la casa y tortilla de huevo. Homenaje a la herencia nikkei del Perú.
+
+50.000
+Source (mid-range): Paladar Sur, Cali: menu (official site)
+https://www.paladarsur.com/menu/
+Quoted line (mid-range): ✨ Valor por plato: $69.900

@@ -41,3 +41,20 @@ None: no menu photos were requested (`maxImages: 0`), and no reviews.
 A venue is cited only if Google rates it 4.0 or more. One with fewer than 50 ratings is cited only when an independent guide figure agrees with its price. The scores themselves stay out of the repo (Google's terms); the screen picks which venue to quote and is never a source.
 
 El Curato (dinner luxury) passed. The other dinner bands quote Two Travel, a guide.
+
+## Bands from several restaurants (2026-12-08, ADR 0013)
+
+`place-run.mjs` accepted both items on 2026-12-08. The lunch item no longer has one source for both bands.
+
+| Item | Band | Range | Points |
+|---|---|---|---|
+| Casual lunch | budget | COP 15,000 to 25,000 | Two Travel casual main 15,000 to 25,000; Numbeo Cartagena inexpensive meal 24,250 |
+| Casual lunch | mid-range | COP 28,000 to 36,000 | Cartagena Guide set lunch 28,000 to 35,000; Ca.fé Brunch waffle to chicken sandwich 32,000 to 36,000 |
+| Typical dinner | budget | COP 15,000 to 25,000 | Two Travel; Numbeo |
+| Typical dinner | mid-range | COP 40,000 to 65,000 | Two Travel mid-range main 45,000 to 65,000; Puerto Rico en Cartagena mofongo to fried red snapper 40,000 to 45,000 |
+
+The old budget lunch (COP 10,000 to 15,000) is gone from the Cartagena Guide page, which now says budget set lunches start at COP 28,000 inside the walls, so that band moved to Two Travel and Numbeo.
+
+The luxury dinner band (El Curato, COP 90,000) was dropped: El Curato is the only venue, and one venue does not set a band.
+
+Ca.fé Brunch and Puerto Rico en Cartagena both passed the rating screen in the earlier lookup.
