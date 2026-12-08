@@ -2913,3 +2913,45 @@ Quoted line (luxury): ディナー
 
 
 &yen;16,000～
+
+Accepted 2 of 2.
+
+Casual lunch
+Range: 700 to 2000
+Source (budget): ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)
+https://ichiran.com/shop/tokyo/kabukicho/
+Quoted line (budget):  天然とんこつラーメン（創業以来） （
+ 1180円）
+Source (budget): How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing
+https://e-housing.jp/post/how-much-does-food-really-cost
+Quoted line (budget): Ramen: A basic ramen bowl in Tokyo usually costs ¥700–¥1,000
+Source (budget): Numbeo Tokyo prices, December 2026
+https://www.numbeo.com/cost-of-living/in/Tokyo
+Quoted line (budget):  Meal at an Inexpensive Restaurant ¥1,200.00
+
+800.00 - 2,000.00
+Source (mid-range): Gyopao Gyoza Shinjuku (official site)
+https://gyopao-shinjuku.com/
+Quoted line (mid-range): 餃包食べ放題！お腹も心も大満足♪／全5品 税込1,980円
+12:00〜17:00の限定プラン！
+Source (mid-range): How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing
+https://e-housing.jp/post/how-much-does-food-really-cost
+Quoted line (mid-range): These places typically charge ¥1,000–¥2,000 per person for lunch
+
+Typical dinner
+Range: 800 to 6600
+Source (budget): ICHIRAN Shinjuku Kabukicho: shop page and menu (official site)
+https://ichiran.com/shop/tokyo/kabukicho/
+Quoted line (budget):  天然とんこつラーメン（創業以来） （
+ 1180円）
+Source (budget): How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing
+https://e-housing.jp/post/how-much-does-food-really-cost
+Quoted line (budget): Family Restaurants: Chains like Saizeriya (Italian), Gusto, Royal Host offer meals in the ¥800–¥1,500 range for mains.
+Source (mid-range): How Much Does Food Really Cost in Japan? A 2025 Guide to Grocery and Meal Prices | E-Housing
+https://e-housing.jp/post/how-much-does-food-really-cost
+Quoted line (mid-range): A casual mid-range dinner in Tokyo is often ¥3,000–¥6,000 per person
+Source (mid-range): Shinjuku Kabuki Hall (official site)
+https://kabukihall.com/
+Quoted line (mid-range): FROM ¥6,600 / 人
+
+飲み放題付・全12品〜
