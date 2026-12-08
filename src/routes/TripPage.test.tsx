@@ -174,21 +174,21 @@ describe('TripPage', () => {
     expect(within(guide).getByRole('heading', { name: 'Typical dinner' })).toBeVisible()
     expect(within(guide).getByText('COP 3,000 to 6,000')).toBeVisible()
     expect(within(guide).getByText('A coffee in a neighbourhood spot, where residents buy it.')).toBeVisible()
-    expect(within(guide).getByText('COP 10,000 to 15,000')).toBeVisible()
+    expect(within(guide).getAllByText('COP 15,000 to 25,000')).toHaveLength(2)
     expect(
       within(guide).getByText(
-        'A menú del día at a neighbourhood fonda: soup, main, rice, beans, salad, and a drink.',
+        "A main at a casual local restaurant, from Two Travel's range and Numbeo's inexpensive meal.",
       ),
     ).toBeVisible()
-    expect(within(guide).getByText('COP 28,000 to 35,000')).toBeVisible()
-    expect(within(guide).getByText('A set lunch inside the walls.')).toBeVisible()
+    expect(within(guide).getByText('COP 28,000 to 36,000')).toBeVisible()
+    expect(within(guide).getByText('A set lunch inside the walls, or a sandwich or waffle at a brunch café.')).toBeVisible()
     expect(within(guide).getByText('COP 3,500 to 6,000')).toBeVisible()
     expect(within(guide).getByText('A bottle of Águila or Club Colombia from a neighbourhood tienda.')).toBeVisible()
     expect(within(guide).getByText('COP 3,495 to 5,100')).toBeVisible()
     expect(within(guide).getByText('A 1.5 litre bottle from a neighbourhood shop.')).toBeVisible()
     expect(within(guide).getByText('COP 6,000 to 9,421')).toBeVisible()
     expect(within(guide).getByText('A small restaurant bottle.')).toBeVisible()
-    expect(within(guide).getByText('COP 60,000 to 100,000')).toBeVisible()
+    expect(within(guide).getByText('COP 40,000 to 65,000')).toBeVisible()
     expect(within(guide).getAllByText('Luxury')).toHaveLength(5)
     expect(within(guide).queryByRole('button', { name: /Add to daily spend/ })).not.toBeInTheDocument()
     expect(within(guide).getByText('COP 3,900 to 4,000')).toBeVisible()
@@ -197,7 +197,7 @@ describe('TripPage', () => {
     ).toBeVisible()
     expect(within(guide).getAllByText('No luxury band for this item in Cartagena').length).toBeGreaterThan(0)
     expect(within(guide).getByText('Typical ranges, not a live menu.')).toBeVisible()
-    expect(within(guide).getByText('£2.37 to £3.56')).toBeVisible()
+    expect(within(guide).getAllByText('£3.56 to £5.93')).toHaveLength(2)
     expect(guide).not.toHaveTextContent('Snapshot reviewed')
     expect(guide.textContent?.indexOf('Food and drink')).toBeLessThan(guide.textContent?.indexOf('Getting around') ?? -1)
     expect(guide.textContent?.indexOf('Budget')).toBeLessThan(guide.textContent?.indexOf('Mid-range') ?? -1)

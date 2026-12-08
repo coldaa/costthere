@@ -19,7 +19,7 @@ const RATES: RateSnapshot = {
 }
 
 const COFFEE: SpendLine[] = [{ item: 'coffee', band: null, quantity: 1 }]
-const LUNCH: SpendLine[] = [{ item: 'lunch', band: null, quantity: 1 }]
+const LUNCH: SpendLine[] = [{ item: 'lunch', band: 'budget', quantity: 1 }]
 
 function tripFrom(stops: string) {
   const decoded = decodeTripSearch(`?stops=${stops}`)
@@ -63,7 +63,7 @@ describe('tripTotal', () => {
 
     expect(total.countries.map((subtotal) => [subtotal.country.slug, subtotal.low, subtotal.high])).toEqual([
       ['peru', 40, 75],
-      // Bogotá lunch is COP 12,000 to 22,000 a day, for 2 nights.
+      // Bogotá's budget lunch is COP 12,000 to 22,000 a day, for 2 nights.
       ['colombia', 24000, 44000],
     ])
     expect(total.notCounted).toEqual([])
